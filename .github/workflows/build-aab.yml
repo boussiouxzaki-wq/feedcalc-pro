@@ -25,9 +25,11 @@ jobs:
         with:
           channel: 'stable'
 
-      - name: Complete Android platform scaffold
+      - name: Regenerate clean Android platform files
         working-directory: flutter_app
-        run: flutter create --platforms=android --no-pub --project-name feedcalc_pro --org com.zakaryabessioud .
+        run: |
+          rm -rf android
+          flutter create --platforms=android --no-pub --project-name feedcalc_pro --org com.zakaryabessioud .
 
       - name: Install dependencies
         working-directory: flutter_app
@@ -43,7 +45,7 @@ jobs:
 
       - name: Build release App Bundle
         working-directory: flutter_app
-        run: flutter build appbundle --release --android-skip-build-dependency-validation
+        run: flutter build appbundle --release
 
       - name: Upload AAB Artifact
         uses: actions/upload-artifact@v4
