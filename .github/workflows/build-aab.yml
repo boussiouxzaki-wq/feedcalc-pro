@@ -65,6 +65,88 @@ jobs:
                   settings_file.write_text(s)
           '
 
+      - name: Decode Keystore and configure Release Signing
+        working-directory: flutter_app
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -z "$ANDROID_KEYSTORE_BASE64" ] || [ -z "$ANDROID_KEYSTORE_PASSWORD" ] || [ -z "$ANDROID_KEY_ALIAS" ] || [ -z "$ANDROID_KEY_PASSWORD" ]; then
+            echo "ERROR: Missing one or more Android signing secrets (ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD)."
+            exit 1
+          fi
+
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | tr -d '[:space:]' | base64 --decode > android/app/keystore.jks
+
+          python3 -c '
+          import os, re, pathlib
+
+          def esc(v: str) -> str:
+              return v.replace("\\", "\\\\")
+
+          props = "\n".join([
+              "storePassword=" + esc(os.environ["ANDROID_KEYSTORE_PASSWORD"]),
+              "keyPassword=" + esc(os.environ["ANDROID_KEY_PASSWORD"]),
+              "keyAlias=" + esc(os.environ["ANDROID_KEY_ALIAS"]),
+              "storeFile=keystore.jks",
+              "",
+          ])
+          pathlib.Path("android/key.properties").write_text(props)
+
+          gradle_file = pathlib.Path("android/app/build.gradle.kts")
+          txt = gradle_file.read_text()
+
+          header = "\n".join([
+              "import java.io.FileInputStream",
+              "import java.util.Properties",
+              "",
+          ])
+          if "import java.util.Properties" not in txt:
+              txt = header + txt
+
+          props_loader = "\n".join([
+              "val keystoreProperties = Properties()",
+              "val keystorePropertiesFile = rootProject.file(\"key.properties\")",
+              "if (keystorePropertiesFile.exists()) {",
+              "    FileInputStream(keystorePropertiesFile).use { keystoreProperties.load(it) }",
+              "}",
+              "",
+              "android {",
+          ])
+          if "keystorePropertiesFile" not in txt:
+              txt = txt.replace("android {", props_loader, 1)
+
+          signing_cfg = """    signingConfigs {
+                  create("release") {
+                      keyAlias = keystoreProperties.getProperty("keyAlias")
+                      keyPassword = keystoreProperties.getProperty("keyPassword")
+                      storeFile = file(keystoreProperties.getProperty("storeFile"))
+                      storePassword = keystoreProperties.getProperty("storePassword")
+                  }
+              }
+
+              buildTypes {"""
+          if "create(\"release\")" not in txt:
+              txt = txt.replace("    buildTypes {", signing_cfg, 1)
+
+          txt = re.sub(
+              r"signingConfig\s*=\s*signingConfigs\.getByName\(\"debug\"\)",
+              "signingConfig = signingConfigs.getByName(\"release\")",
+              txt,
+          )
+          gradle_file.write_text(txt)
+          '
+
+      - name: Export Upload Certificate PEM
+        working-directory: flutter_app/android/app
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          keytool -export -rfc -keystore keystore.jks -alias "$ANDROID_KEY_ALIAS" -storepass "$ANDROID_KEYSTORE_PASSWORD" -file upload_certificate.pem
+
       - name: Install dependencies
         working-directory: flutter_app
         run: flutter pub get
@@ -77,12 +159,20 @@ jobs:
         working-directory: flutter_app
         run: flutter test || true
 
-      - name: Build release App Bundle
+      - name: Build signed release App Bundle
         working-directory: flutter_app
-        run: flutter build appbundle --release
+        run: |
+          BUILD_NUM=$((GITHUB_RUN_NUMBER + 1))
+          flutter build appbundle --release --build-name="1.0.${BUILD_NUM}" --build-number="${BUILD_NUM}"
 
       - name: Upload AAB Artifact
         uses: actions/upload-artifact@v4
         with:
           name: feedcalc-aab
           path: flutter_app/build/app/outputs/bundle/release/app-release.aab
+
+      - name: Upload Certificate PEM Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: upload-certificate
+          path: flutter_app/android/app/upload_certificate.pem
