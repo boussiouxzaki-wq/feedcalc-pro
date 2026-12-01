@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Bird, Egg, Wheat, Milestone, TrendingUp, Fish, PiggyBank, Hexagon, Sparkles, Sun, Milk, Lock, Sprout, Leaf, Flower2, Snail, Waves, Trees } from 'lucide-react';
+import { Bird, Egg, Wheat, Milestone, TrendingUp, Fish, PiggyBank, Hexagon, Sparkles, Sun, Milk, Lock, Sprout, Leaf, Flower2, Snail, Waves, Trees, Dna, Droplets, Bug, Worm } from 'lucide-react';
 import { Species, Language, AnimalCategory } from '../types';
 import { SPECIES_LIST } from '../data/speciesData';
 import { TRANSLATIONS } from '../utils/translations';
@@ -118,6 +118,14 @@ export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
         return <Waves className={className} />;
       case 'fruit_trees':
         return <Trees className={className} />;
+      case 'spirulina':
+        return <Dna className={className} />;
+      case 'hydroponics':
+        return <Droplets className={className} />;
+      case 'bsf_insects':
+        return <Bug className={className} />;
+      case 'vermicompost':
+        return <Worm className={className} />;
       default:
         return <Wheat className={className} />;
     }

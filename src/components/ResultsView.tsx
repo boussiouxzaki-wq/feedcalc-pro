@@ -446,7 +446,7 @@ ${devLine}`;
     {
       label: t.crudeProtein,
       value: feedType.protein,
-      max: 50,
+      max: feedType.protein > 50 ? 75 : 50,
       unit: '%',
       color: 'bg-emerald-600',
     },
@@ -462,7 +462,7 @@ ${devLine}`;
           {
             label: t.crudeFat,
             value: feedType.fat,
-            max: 30,
+            max: feedType.fat > 30 ? 40 : 30,
             unit: '%',
             color: 'bg-yellow-500',
           },
@@ -478,7 +478,7 @@ ${devLine}`;
     {
       label: t.moisture,
       value: feedType.moisture,
-      max: 70,
+      max: feedType.moisture > 70 ? 90 : 70,
       unit: '%',
       color: 'bg-sky-500',
     },
@@ -505,7 +505,7 @@ ${devLine}`;
                 {t.resultsCardTitle}
               </h2>
               <p className="text-xs text-slate-500">
-                {species.id === 'mariculture' ? t.filterAquatic : species.category === 'aquatic' ? t.aquacultureTank : species.category === 'crops' ? t.filterCrops : species.category === 'specialty' ? t.filterSpecialty : t.farmLot}
+                {(species.id === 'mariculture' || species.id === 'spirulina') ? t.filterAquatic : species.category === 'aquatic' ? t.aquacultureTank : species.category === 'crops' ? t.filterCrops : species.category === 'specialty' ? t.filterSpecialty : t.farmLot}
                 {' — '}
                 <span className="tabular-nums">{input.count}</span> {speciesUnit} {t.atWeight}{' '}
                 <span className="tabular-nums">{input.weight}</span> {weightUnitStr}

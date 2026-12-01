@@ -214,6 +214,66 @@ export function getFeedingSchedule(species: Species, lang: Language = 'ar'): {
     };
   }
 
+  if (species.id === 'spirulina') {
+    const times: Record<Language, string[]> = {
+      ar: ['الصباح الباكر: حصاد 25-30% على شاش 35µm وتعويض الأملاح pH 9.8 (07:30)', 'بعد الظهيرة: فحص حرارة 30-35°م ودوران البدالات ومنع التكتل (15:00)'],
+      en: ['Early Morning 25–30% Harvest (35 µm) & Nutrient Salt Replenishment (7:30 AM)', 'Afternoon Temp (30–35°C), pH (9.5–10.5) & Paddlewheel Flow Check (3:00 PM)'],
+      fr: ['Tôt le matin : Récolte 25-30% (35 µm) & rééquilibrage sels Zarrouk (07:30)', 'Après-midi : Contrôle 30-35°C, pH 9,5-10,5 & agitation (15:00)'],
+      es: ['Mañana temprano: Cosecha 25-30% (35 µm) y reposición de sales (07:30)', 'Tarde: Control 30-35°C, pH 9.5-10.5 y agitación uniforme (15:00)'],
+      de: ['Frühmorgens: 25-30% Ernte (35 µm) & Nährsalz-Nachdosierung (07:30)', 'Nachmittags: 30-35°C, pH 9,5-10,5 & Schaufelrad-Strömung (15:00)'],
+      zh: ['清晨：35µm网筛采收25-30%藻泥并按比例补加培养基盐分 (07:30)', '午后：检测水温30-35°C、pH 9.5-10.5及推水轮均匀循环 (15:00)'],
+    };
+    return {
+      feedingFrequency: 2,
+      feedingTimes: times[lang] || times.en,
+    };
+  }
+
+  if (species.id === 'hydroponics') {
+    const times: Record<Language, string[]> = {
+      ar: ['الصباح: فحص pH (5.5-6.2) وEC (1.5-2.5) ودورات الرش/التنقيط (07:00)', 'الظهيرة: دورة ري/رذاذ قصيرة وتهوية لمنع التعفن (13:00)', 'المساء: قياس الأكسجين الذائب (>6.5 ملغ/ل) وتصريف المياه الزائدة (19:00)'],
+      en: ['Morning pH (5.5–6.2), EC (1.5–2.5 mS/cm) & Mist Cycle (7:00 AM)', 'Midday Short Irrigation Pulse & Airflow Check (1:00 PM)', 'Evening Dissolved Oxygen (>6.5 mg/L) & Drain Verification (7:00 PM)'],
+      fr: ['Matin : Contrôle pH (5,5-6,2), EC (1,5-2,5) & brumisation (07:00)', 'Midi : Impulsion courte & ventilation anti-moisissure (13:00)', 'Soir : Vérification O₂ (>6,5 mg/L) & drainage complet (19:00)'],
+      es: ['Mañana: Control pH (5.5-6.2), CE (1.5-2.5) y nebulización (07:00)', 'Mediodía: Pulso corto de riego y ventilación activa (13:00)', 'Tarde: Medición O₂ disuelto (>6.5 mg/L) y drenaje limpio (19:00)'],
+      de: ['Morgens: pH (5,5-6,2), EC (1,5-2,5) & Sprühzyklus prüfen (07:00)', 'Mittags: Kurzer Bewässerungsimpuls & Umluftcheck (13:00)', 'Abends: Gelöster Sauerstoff (>6,5 mg/L) & Ablaufkontrolle (19:00)'],
+      zh: ['清晨：检测pH(5.5-6.2)、EC(1.5-2.5)并开启首轮循环雾化 (07:00)', '午间：短脉冲补液与风机换气防霉菌巡检 (13:00)', '傍晚：溶氧(>6.5 mg/L)复核与回水排空检查 (19:00)'],
+    };
+    return {
+      feedingFrequency: 3,
+      feedingTimes: times[lang] || times.en,
+    };
+  }
+
+  if (species.id === 'bsf_insects') {
+    const times: Record<Language, string[]> = {
+      ar: ['الصباح: توزيع ركيزة غذائية رطبة 65% وفحص تهوية الصناديق (08:00)', 'المساء: فحص الحرارة (27-30°م) وتقليب الطبقة العليا دون سوائل زائدة (18:00)'],
+      en: ['Morning 65%-Moisture Substrate Feeding & Crate Airflow Check (8:00 AM)', 'Evening Temperature (27–30°C) & Surface Moisture Inspection (6:00 PM)'],
+      fr: ['Matin : Distribution substrat à 65% d\'humidité & aération caisses (08:00)', 'Soir : Contrôle thermique (27-30°C) & humidité de surface (18:00)'],
+      es: ['Mañana: Alimentación con sustrato al 65% humedad y aireación (08:00)', 'Tarde: Control térmico (27-30°C) y drenaje sin encharcamiento (18:00)'],
+      de: ['Morgens: Substratgabe bei 65% Feuchte & Kistenbelüftung (08:00)', 'Abends: Temperatur- (27-30°C) & Oberflächenfeuchtecheck (18:00)'],
+      zh: ['上午：投喂65%含水率均衡底物并巡检虫箱通风 (08:00)', '傍晚：核查温度(27-30°C)与表层干湿度防积水厌氧 (18:00)'],
+    };
+    return {
+      feedingFrequency: 2,
+      feedingTimes: times[lang] || times.en,
+    };
+  }
+
+  if (species.id === 'vermicompost') {
+    const times: Record<Language, string[]> = {
+      ar: ['المساء: إضافة دفعة رقيقة من المخلفات (بعد استهلاك 80%) وترطيب 75% (18:00)'],
+      en: ['Evening Thin-Layer Organic Feeding (after 80% consumption) & 75% Misting (6:00 PM)'],
+      fr: ['Soir : Apport en couche mince (après 80% de consommation) & humidification 75% (18:00)'],
+      es: ['Tarde: Alimentación en capa fina (tras 80% consumo) y riego al 75% (18:00)'],
+      de: ['Abends: Dünne Futterzugabe (nach 80% Verzehr) & 75% Befeuchtung (18:00)'],
+      zh: ['傍晚：待旧料消化80%后薄层投喂碳氮混合料并喷水维持75%湿度 (18:00)'],
+    };
+    return {
+      feedingFrequency: 1,
+      feedingTimes: times[lang] || times.en,
+    };
+  }
+
   // Default: sheep, beef, layers, rabbits
   const times: Record<Language, string[]> = {
     ar: ['الصباح (7:00)', 'المساء (17:00)'],

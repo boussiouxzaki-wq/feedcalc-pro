@@ -40,6 +40,10 @@ export const LOCKABLE_SERVICES: ServiceItem[] = [
   { id: 'snail', code: 'SNL', nameAr: 'تربية الحلزون بأنواعه', nameEn: 'Snail Farming (Heliciculture)', emoji: '🐌' },
   { id: 'mariculture', code: 'MAR', nameAr: 'الزراعة البحرية للاقتصاد الأزرق', nameEn: 'Blue Economy Marine Agriculture', emoji: '🌊' },
   { id: 'fruit_trees', code: 'FRT', nameAr: 'العناية بالأشجار المثمرة', nameEn: 'Fruit Trees & Orchard Care', emoji: '🌳' },
+  { id: 'spirulina', code: 'SPR', nameAr: 'زراعة السبيرولينا (طحالب دقيقة)', nameEn: 'Spirulina Microalgae Cultivation', emoji: '🧬' },
+  { id: 'hydroponics', code: 'HYD', nameAr: 'الزراعة المائية والشعير المستنبت', nameEn: 'Hydroponics & Sprouted Fodder', emoji: '💧' },
+  { id: 'bsf_insects', code: 'BSF', nameAr: 'ذبابة الجندي الأسود والبروتين الحشري', nameEn: 'Black Soldier Fly & Insect Protein', emoji: '🪲' },
+  { id: 'vermicompost', code: 'VRM', nameAr: 'تربية الديدان الحمراء والفيرمي كومبوست', nameEn: 'Vermicomposting & Bio-Fertilizer', emoji: '🪱' },
   { id: 'all', code: 'ALL', nameAr: 'الباقة الشاملة VIP (كافة الأيقونات)', nameEn: 'All Species (VIP Full)', emoji: '👑' },
 ];
 

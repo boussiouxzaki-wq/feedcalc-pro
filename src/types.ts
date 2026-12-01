@@ -41,7 +41,7 @@ export interface Species {
   nameEs: string;
   nameZh: string;
   nameDe?: string;
-  iconName: 'bird' | 'egg' | 'wheat' | 'cow' | 'trending-up' | 'fish' | 'pig' | 'bee' | 'rabbit' | 'camel' | 'goat' | 'mushroom' | 'azolla' | 'alfalfa' | 'snail' | 'mariculture' | 'fruit_trees';
+  iconName: 'bird' | 'egg' | 'wheat' | 'cow' | 'trending-up' | 'fish' | 'pig' | 'bee' | 'rabbit' | 'camel' | 'goat' | 'mushroom' | 'azolla' | 'alfalfa' | 'snail' | 'mariculture' | 'fruit_trees' | 'spirulina' | 'hydroponics' | 'bsf_insects' | 'vermicompost';
   unit: string;
   unitEn: string;
   unitFr: string;
