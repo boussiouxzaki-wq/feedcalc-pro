@@ -30,6 +30,15 @@ jobs:
         run: |
           rm -rf android
           flutter create --platforms=android --no-pub --project-name feedcalc_pro --org com.zakaryabessioud .
+          python3 -c '
+          p = "android/settings.gradle.kts"
+          s = open(p).read()
+          target = "pluginManagement {\n"
+          repos = "pluginManagement {\n    repositories {\n        google()\n        mavenCentral()\n        gradlePluginPortal()\n    }\n"
+          if "google()" not in s and target in s:
+              s = s.replace(target, repos, 1)
+              open(p, "w").write(s)
+          '
 
       - name: Install dependencies
         working-directory: flutter_app
