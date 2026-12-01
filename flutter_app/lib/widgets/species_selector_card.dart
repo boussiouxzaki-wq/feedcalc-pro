@@ -181,7 +181,7 @@ class _SpeciesSelectorCardState extends State<SpeciesSelectorCard> {
                           ? const Color(0xFFECFDF5)
                           : isUnlocked
                               ? Colors.grey.shade50
-                              : Colors.amber.shade50.withOpacity(0.35),
+                              : Colors.amber.shade50.withAlpha(89),
                       borderRadius: BorderRadius.circular(14),
                       border: Border.all(
                         color: isSelected

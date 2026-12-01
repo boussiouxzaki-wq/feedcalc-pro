@@ -71,6 +71,7 @@ class _ActivationLicenseScreenState extends State<ActivationLicenseScreen> {
       _keyCtrl.text,
       clientName: _clientCtrl.text,
     );
+    if (!mounted) return;
     setState(() {
       _feedback = res.message;
       _feedbackSuccess = res.success;
@@ -83,6 +84,7 @@ class _ActivationLicenseScreenState extends State<ActivationLicenseScreen> {
 
   Future<void> _resetVisitor() async {
     await LicenseService.resetToVisitorMode();
+    if (!mounted) return;
     setState(() {
       _feedback = _pick('تم الرجوع إلى وضع الزائر التجريبي المجاني (البلطي مفتوح).', 'Reset to free visitor trial mode (Tilapia unlocked).');
       _feedbackSuccess = true;
@@ -304,45 +306,57 @@ class _ActivationLicenseScreenState extends State<ActivationLicenseScreen> {
                     ],
                   ),
                   const SizedBox(height: 12),
-                  DropdownButtonFormField<String>(
-                    value: _genServiceCode,
-                    isExpanded: true,
+                  InputDecorator(
                     decoration: InputDecoration(
                       labelText: _pick('الخدمة / الأيقونة', 'Target Service'),
                       border: const OutlineInputBorder(),
                       filled: true,
                       fillColor: Colors.white,
+                      contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                       isDense: true,
                     ),
-                    items: LicenseService.lockableServices
-                        .map((s) => DropdownMenuItem(
-                              value: s.code,
-                              child: Text('${s.emoji} [${s.code}] ${widget.lang == AppLanguage.ar ? s.nameAr : s.nameEn}'),
-                            ))
-                        .toList(),
-                    onChanged: (v) {
-                      if (v != null) setState(() => _genServiceCode = v);
-                    },
+                    child: DropdownButtonHideUnderline(
+                      child: DropdownButton<String>(
+                        value: _genServiceCode,
+                        isExpanded: true,
+                        isDense: true,
+                        items: LicenseService.lockableServices
+                            .map((s) => DropdownMenuItem(
+                                  value: s.code,
+                                  child: Text('${s.emoji} [${s.code}] ${widget.lang == AppLanguage.ar ? s.nameAr : s.nameEn}'),
+                                ))
+                            .toList(),
+                        onChanged: (v) {
+                          if (v != null) setState(() => _genServiceCode = v);
+                        },
+                      ),
+                    ),
                   ),
                   const SizedBox(height: 10),
-                  DropdownButtonFormField<int>(
-                    value: _genDays,
-                    isExpanded: true,
+                  InputDecorator(
                     decoration: InputDecoration(
                       labelText: _pick('مدة الصلاحية', 'Validity Duration'),
                       border: const OutlineInputBorder(),
                       filled: true,
                       fillColor: Colors.white,
+                      contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                       isDense: true,
                     ),
-                    items: [
-                      DropdownMenuItem(value: 30, child: Text(_pick('30 يوماً (اشتراك شهري)', '30 Days (Monthly)'))),
-                      DropdownMenuItem(value: 90, child: Text(_pick('90 يوماً (اشتراك فصلي)', '90 Days (Quarterly)'))),
-                      DropdownMenuItem(value: 365, child: Text(_pick('365 يوماً (اشتراك سنوي)', '365 Days (Annual)'))),
-                    ],
-                    onChanged: (v) {
-                      if (v != null) setState(() => _genDays = v);
-                    },
+                    child: DropdownButtonHideUnderline(
+                      child: DropdownButton<int>(
+                        value: _genDays,
+                        isExpanded: true,
+                        isDense: true,
+                        items: [
+                          DropdownMenuItem(value: 30, child: Text(_pick('30 يوماً (اشتراك شهري)', '30 Days (Monthly)'))),
+                          DropdownMenuItem(value: 90, child: Text(_pick('90 يوماً (اشتراك فصلي)', '90 Days (Quarterly)'))),
+                          DropdownMenuItem(value: 365, child: Text(_pick('365 يوماً (اشتراك سنوي)', '365 Days (Annual)'))),
+                        ],
+                        onChanged: (v) {
+                          if (v != null) setState(() => _genDays = v);
+                        },
+                      ),
+                    ),
                   ),
                   const SizedBox(height: 10),
                   SizedBox(
@@ -515,9 +529,9 @@ class _PlanTile extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.08),
+        color: color.withAlpha(20),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: color.withOpacity(0.25)),
+        border: Border.all(color: color.withAlpha(64)),
       ),
       child: Row(
         children: [

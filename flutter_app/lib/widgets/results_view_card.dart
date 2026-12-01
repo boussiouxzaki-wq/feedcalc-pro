@@ -160,7 +160,7 @@ class ResultsViewCard extends StatelessWidget {
                 width: double.infinity,
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.14),
+                  color: Colors.white.withAlpha(36),
                   borderRadius: BorderRadius.circular(14),
                 ),
                 child: Column(
@@ -212,7 +212,7 @@ class ResultsViewCard extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                   decoration: BoxDecoration(
-                    color: Colors.black.withOpacity(0.2),
+                    color: Colors.black.withAlpha(51),
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Row(
@@ -429,7 +429,7 @@ class _MiniKpi extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.12),
+        color: Colors.white.withAlpha(31),
         borderRadius: BorderRadius.circular(10),
       ),
       child: Column(

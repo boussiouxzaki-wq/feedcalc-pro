@@ -4,7 +4,7 @@ import '../data/species_data.dart';
 import '../data/currencies_data.dart';
 import '../data/translations.dart';
 
-class InputFormCard extends StatelessWidget {
+class InputFormCard extends StatefulWidget {
   final Species species;
   final CalculationInput input;
   final AppLanguage lang;
@@ -20,11 +20,87 @@ class InputFormCard extends StatelessWidget {
     required this.onCalculate,
   });
 
+  @override
+  State<InputFormCard> createState() => _InputFormCardState();
+}
+
+class _InputFormCardState extends State<InputFormCard> {
+  late final TextEditingController _weightCtrl;
+  late final TextEditingController _countCtrl;
+  late final TextEditingController _ageCtrl;
+  late final TextEditingController _costCtrl;
+  late final TextEditingController _customFcrCtrl;
+  late final TextEditingController _proteinCtrl;
+  late final TextEditingController _energyCtrl;
+  late final TextEditingController _fiberCtrl;
+  late final TextEditingController _fatCtrl;
+
+  @override
+  void initState() {
+    super.initState();
+    _weightCtrl = TextEditingController(text: widget.input.weight);
+    _countCtrl = TextEditingController(text: widget.input.count);
+    _ageCtrl = TextEditingController(text: widget.input.age);
+    _costCtrl = TextEditingController(text: widget.input.costPerKg);
+    _customFcrCtrl = TextEditingController(
+      text: widget.input.customFcr.isEmpty
+          ? widget.species.defaultFcr.toString()
+          : widget.input.customFcr,
+    );
+    _proteinCtrl = TextEditingController(text: widget.input.customProtein);
+    _energyCtrl = TextEditingController(text: widget.input.customEnergy);
+    _fiberCtrl = TextEditingController(text: widget.input.customFiber);
+    _fatCtrl = TextEditingController(text: widget.input.customFat);
+  }
+
+  void _syncController(TextEditingController ctrl, String nextText) {
+    if (ctrl.text != nextText) {
+      ctrl.value = TextEditingValue(
+        text: nextText,
+        selection: TextSelection.collapsed(offset: nextText.length),
+      );
+    }
+  }
+
+  @override
+  void didUpdateWidget(covariant InputFormCard oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    _syncController(_weightCtrl, widget.input.weight);
+    _syncController(_countCtrl, widget.input.count);
+    _syncController(_ageCtrl, widget.input.age);
+    _syncController(_costCtrl, widget.input.costPerKg);
+    final nextFcr = widget.input.customFcr.isEmpty
+        ? widget.species.defaultFcr.toString()
+        : widget.input.customFcr;
+    if (oldWidget.species.id != widget.species.id ||
+        oldWidget.input.customFcr != widget.input.customFcr) {
+      _syncController(_customFcrCtrl, nextFcr);
+    }
+    _syncController(_proteinCtrl, widget.input.customProtein);
+    _syncController(_energyCtrl, widget.input.customEnergy);
+    _syncController(_fiberCtrl, widget.input.customFiber);
+    _syncController(_fatCtrl, widget.input.customFat);
+  }
+
+  @override
+  void dispose() {
+    _weightCtrl.dispose();
+    _countCtrl.dispose();
+    _ageCtrl.dispose();
+    _costCtrl.dispose();
+    _customFcrCtrl.dispose();
+    _proteinCtrl.dispose();
+    _energyCtrl.dispose();
+    _fiberCtrl.dispose();
+    _fatCtrl.dispose();
+    super.dispose();
+  }
+
   void _calculate(BuildContext context) {
-    final normalizedCount = normalizeDigits(input.count).trim();
+    final normalizedCount = normalizeDigits(widget.input.count).trim();
     final count = int.tryParse(normalizedCount);
     if (count == null || count <= 0) {
-      final message = lang == AppLanguage.ar
+      final message = widget.lang == AppLanguage.ar
           ? 'أدخل عددًا صحيحًا أكبر من صفر.'
           : 'Enter a whole number greater than zero.';
       ScaffoldMessenger.of(context)
@@ -33,10 +109,10 @@ class InputFormCard extends StatelessWidget {
       return;
     }
 
-    if (input.useCustomFcr) {
-      final fcr = double.tryParse(normalizeDigits(input.customFcr).trim());
+    if (widget.input.useCustomFcr) {
+      final fcr = double.tryParse(normalizeDigits(widget.input.customFcr).trim());
       if (fcr == null || !fcr.isFinite || fcr <= 0) {
-        final message = lang == AppLanguage.ar
+        final message = widget.lang == AppLanguage.ar
             ? 'أدخل قيمة FCR صحيحة أكبر من صفر.'
             : 'Enter a valid FCR greater than zero.';
         ScaffoldMessenger.of(context)
@@ -46,14 +122,17 @@ class InputFormCard extends StatelessWidget {
       }
     }
 
-    onCalculate();
+    widget.onCalculate();
   }
 
   @override
   Widget build(BuildContext context) {
-    final strings = AppStrings(lang);
-    final feeds = kFeedsBySpecies[species.id] ?? [];
-    final unitSym = input.weightUnit == WeightUnit.lb ? 'lb' : 'kg';
+    final strings = AppStrings(widget.lang);
+    final feeds = kFeedsBySpecies[widget.species.id] ?? [];
+    final unitSym = widget.input.weightUnit == WeightUnit.lb ? 'lb' : 'kg';
+    final selectedFeedId = feeds.any((f) => f.id == widget.input.feedTypeId)
+        ? widget.input.feedTypeId
+        : (feeds.isNotEmpty ? feeds.first.id : null);
 
     return Card(
       elevation: 0,
@@ -68,7 +147,7 @@ class InputFormCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              strings.step2Title(species.localizedName(lang)),
+              strings.step2Title(widget.species.localizedName(widget.lang)),
               style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
             ),
             const SizedBox(height: 12),
@@ -80,20 +159,20 @@ class InputFormCard extends StatelessWidget {
                       ButtonSegment(value: WeightUnit.kg, label: Text('kg')),
                       ButtonSegment(value: WeightUnit.lb, label: Text('lb')),
                     ],
-                    selected: {input.weightUnit},
+                    selected: {widget.input.weightUnit},
                     onSelectionChanged: (set) {
                       final nextUnit = set.first;
-                      if (nextUnit == input.weightUnit) return;
+                      if (nextUnit == widget.input.weightUnit) return;
                       final currentPrice = double.tryParse(
-                        normalizeDigits(input.costPerKg).trim(),
+                        normalizeDigits(widget.input.costPerKg).trim(),
                       );
                       final convertedPrice = currentPrice == null
-                          ? input.costPerKg
+                          ? widget.input.costPerKg
                           : (nextUnit == WeightUnit.lb
                                   ? currentPrice * 0.45359237
                                   : currentPrice / 0.45359237)
-                              .toString();
-                      onChanged(input.copyWith(
+                              .toStringAsFixed(2);
+                      widget.onChanged(widget.input.copyWith(
                         weightUnit: nextUnit,
                         costPerKg: convertedPrice,
                       ));
@@ -102,23 +181,30 @@ class InputFormCard extends StatelessWidget {
                 ),
                 const SizedBox(width: 10),
                 Expanded(
-                  child: DropdownButtonFormField<String>(
-                    value: input.currency,
-                    isExpanded: true,
+                  child: InputDecorator(
                     decoration: const InputDecoration(
                       border: OutlineInputBorder(),
-                      contentPadding: EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                      contentPadding: EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                       isDense: true,
                     ),
-                    items: kCurrencies
-                        .map((c) => DropdownMenuItem(
-                              value: c.code,
-                              child: Text('${c.code} (${c.symbol})', style: const TextStyle(fontSize: 12)),
-                            ))
-                        .toList(),
-                    onChanged: (val) {
-                      if (val != null) onChanged(input.copyWith(currency: val));
-                    },
+                    child: DropdownButtonHideUnderline(
+                      child: DropdownButton<String>(
+                        value: widget.input.currency,
+                        isExpanded: true,
+                        isDense: true,
+                        items: kCurrencies
+                            .map((c) => DropdownMenuItem(
+                                  value: c.code,
+                                  child: Text('${c.code} (${c.symbol})', style: const TextStyle(fontSize: 12)),
+                                ))
+                            .toList(),
+                        onChanged: (val) {
+                          if (val != null) {
+                            widget.onChanged(widget.input.copyWith(currency: val));
+                          }
+                        },
+                      ),
+                    ),
                   ),
                 ),
               ],
@@ -128,29 +214,27 @@ class InputFormCard extends StatelessWidget {
               children: [
                 Expanded(
                   child: TextFormField(
-                    key: ValueKey('weight_${species.id}_${input.weight}'),
-                    initialValue: input.weight,
+                    controller: _weightCtrl,
                     keyboardType: const TextInputType.numberWithOptions(decimal: true),
                     decoration: InputDecoration(
                       labelText: '${strings.weightLabel} ($unitSym)',
                       border: const OutlineInputBorder(),
                       isDense: true,
                     ),
-                    onChanged: (v) => onChanged(input.copyWith(weight: v)),
+                    onChanged: (v) => widget.onChanged(widget.input.copyWith(weight: v)),
                   ),
                 ),
                 const SizedBox(width: 10),
                 Expanded(
                   child: TextFormField(
-                    key: ValueKey('count_${species.id}_${input.count}'),
-                    initialValue: input.count,
+                    controller: _countCtrl,
                     keyboardType: TextInputType.number,
                     decoration: InputDecoration(
-                      labelText: strings.countLabel(species.localizedUnit(lang)),
+                      labelText: strings.countLabel(widget.species.localizedUnit(widget.lang)),
                       border: const OutlineInputBorder(),
                       isDense: true,
                     ),
-                    onChanged: (v) => onChanged(input.copyWith(count: v)),
+                    onChanged: (v) => widget.onChanged(widget.input.copyWith(count: v)),
                   ),
                 ),
               ],
@@ -160,86 +244,98 @@ class InputFormCard extends StatelessWidget {
               children: [
                 Expanded(
                   child: TextFormField(
-                    key: ValueKey('age_${species.id}_${input.age}'),
-                    initialValue: input.age,
+                    controller: _ageCtrl,
                     keyboardType: TextInputType.number,
                     decoration: InputDecoration(
                       labelText: '${strings.ageLabel} (${strings.optional})',
                       border: const OutlineInputBorder(),
                       isDense: true,
                     ),
-                    onChanged: (v) => onChanged(input.copyWith(age: v)),
+                    onChanged: (v) => widget.onChanged(widget.input.copyWith(age: v)),
                   ),
                 ),
                 const SizedBox(width: 10),
                 Expanded(
                   child: TextFormField(
-                    key: ValueKey('cost_${species.id}_${input.costPerKg}'),
-                    initialValue: input.costPerKg,
+                    controller: _costCtrl,
                     keyboardType: const TextInputType.numberWithOptions(decimal: true),
                     decoration: InputDecoration(
-                      labelText: '${strings.costLabel} (${getCurrencySymbol(input.currency)}/$unitSym)',
+                      labelText: '${strings.costLabel} (${getCurrencySymbol(widget.input.currency)}/$unitSym)',
                       border: const OutlineInputBorder(),
                       isDense: true,
                     ),
-                    onChanged: (v) => onChanged(input.copyWith(costPerKg: v)),
+                    onChanged: (v) => widget.onChanged(widget.input.copyWith(costPerKg: v)),
                   ),
                 ),
               ],
             ),
             const SizedBox(height: 12),
-            if (feeds.isNotEmpty)
-              DropdownButtonFormField<String>(
-                value: feeds.any((f) => f.id == input.feedTypeId) ? input.feedTypeId : feeds.first.id,
-                isExpanded: true,
+            if (feeds.isNotEmpty && selectedFeedId != null)
+              InputDecorator(
                 decoration: InputDecoration(
                   labelText: strings.feedTypeLabel,
                   border: const OutlineInputBorder(),
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                   isDense: true,
                 ),
-                items: feeds
-                    .map((f) => DropdownMenuItem(
-                          value: f.id,
-                          child: Text(
-                            f.localizedName(lang),
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(fontSize: 13),
-                          ),
-                        ))
-                    .toList(),
-                onChanged: (id) {
-                  if (id == null) return;
-                  final f = feeds.firstWhere((item) => item.id == id, orElse: () => feeds.first);
-                  onChanged(input.copyWith(
-                    feedTypeId: id,
-                    isCustomFeed: false,
-                    customProtein: f.protein.toString(),
-                    customEnergy: f.energy.toString(),
-                    customFiber: f.fiber.toString(),
-                    customFat: (f.fat ?? 4.5).toString(),
-                    customMoisture: f.moisture.toString(),
-                    customAsh: f.ash.toString(),
-                  ));
-                },
+                child: DropdownButtonHideUnderline(
+                  child: DropdownButton<String>(
+                    value: selectedFeedId,
+                    isExpanded: true,
+                    isDense: true,
+                    items: feeds
+                        .map((f) => DropdownMenuItem(
+                              value: f.id,
+                              child: Text(
+                                f.localizedName(widget.lang),
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(fontSize: 13),
+                              ),
+                            ))
+                        .toList(),
+                    onChanged: (id) {
+                      if (id == null) return;
+                      final f = feeds.firstWhere((item) => item.id == id, orElse: () => feeds.first);
+                      widget.onChanged(widget.input.copyWith(
+                        feedTypeId: id,
+                        isCustomFeed: false,
+                        customProtein: f.protein.toString(),
+                        customEnergy: f.energy.toString(),
+                        customFiber: f.fiber.toString(),
+                        customFat: (f.fat ?? 4.5).toString(),
+                        customMoisture: f.moisture.toString(),
+                        customAsh: f.ash.toString(),
+                      ));
+                    },
+                  ),
+                ),
               ),
             const SizedBox(height: 10),
             SwitchListTile.adaptive(
               contentPadding: EdgeInsets.zero,
               dense: true,
               title: Text(strings.customFcrToggle, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
-              value: input.useCustomFcr,
-              onChanged: (v) => onChanged(input.copyWith(useCustomFcr: v)),
+              value: widget.input.useCustomFcr,
+              onChanged: (v) {
+                final nextFcr = v && widget.input.customFcr.isEmpty
+                    ? widget.species.defaultFcr.toString()
+                    : widget.input.customFcr;
+                widget.onChanged(widget.input.copyWith(
+                  useCustomFcr: v,
+                  customFcr: nextFcr,
+                ));
+              },
             ),
-            if (input.useCustomFcr) ...[
+            if (widget.input.useCustomFcr) ...[
               TextFormField(
-                initialValue: input.customFcr.isEmpty ? species.defaultFcr.toString() : input.customFcr,
+                controller: _customFcrCtrl,
                 keyboardType: const TextInputType.numberWithOptions(decimal: true),
                 decoration: InputDecoration(
-                  labelText: 'FCR (${species.defaultFcr})',
+                  labelText: 'FCR (${widget.species.defaultFcr})',
                   border: const OutlineInputBorder(),
                   isDense: true,
                 ),
-                onChanged: (v) => onChanged(input.copyWith(customFcr: v)),
+                onChanged: (v) => widget.onChanged(widget.input.copyWith(customFcr: v)),
               ),
               const SizedBox(height: 10),
             ],
@@ -247,28 +343,36 @@ class InputFormCard extends StatelessWidget {
               contentPadding: EdgeInsets.zero,
               dense: true,
               title: Text(strings.customizeFeedNutrients, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
-              value: input.isCustomFeed,
-              onChanged: (v) => onChanged(input.copyWith(isCustomFeed: v)),
+              value: widget.input.isCustomFeed,
+              onChanged: (v) => widget.onChanged(widget.input.copyWith(isCustomFeed: v)),
             ),
-            if (input.isCustomFeed) ...[
+            if (widget.input.isCustomFeed) ...[
               const SizedBox(height: 6),
               Row(
                 children: [
                   Expanded(
                     child: TextFormField(
-                      initialValue: input.customProtein,
+                      controller: _proteinCtrl,
                       keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                      decoration: InputDecoration(labelText: '${strings.crudeProtein} %', border: const OutlineInputBorder(), isDense: true),
-                      onChanged: (v) => onChanged(input.copyWith(customProtein: v)),
+                      decoration: InputDecoration(
+                        labelText: '${strings.crudeProtein} %',
+                        border: const OutlineInputBorder(),
+                        isDense: true,
+                      ),
+                      onChanged: (v) => widget.onChanged(widget.input.copyWith(customProtein: v)),
                     ),
                   ),
                   const SizedBox(width: 8),
                   Expanded(
                     child: TextFormField(
-                      initialValue: input.customEnergy,
+                      controller: _energyCtrl,
                       keyboardType: TextInputType.number,
-                      decoration: const InputDecoration(labelText: 'Energy kcal', border: OutlineInputBorder(), isDense: true),
-                      onChanged: (v) => onChanged(input.copyWith(customEnergy: v)),
+                      decoration: const InputDecoration(
+                        labelText: 'Energy kcal',
+                        border: OutlineInputBorder(),
+                        isDense: true,
+                      ),
+                      onChanged: (v) => widget.onChanged(widget.input.copyWith(customEnergy: v)),
                     ),
                   ),
                 ],
@@ -278,19 +382,27 @@ class InputFormCard extends StatelessWidget {
                 children: [
                   Expanded(
                     child: TextFormField(
-                      initialValue: input.customFiber,
+                      controller: _fiberCtrl,
                       keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                      decoration: InputDecoration(labelText: '${strings.crudeFiber} %', border: const OutlineInputBorder(), isDense: true),
-                      onChanged: (v) => onChanged(input.copyWith(customFiber: v)),
+                      decoration: InputDecoration(
+                        labelText: '${strings.crudeFiber} %',
+                        border: const OutlineInputBorder(),
+                        isDense: true,
+                      ),
+                      onChanged: (v) => widget.onChanged(widget.input.copyWith(customFiber: v)),
                     ),
                   ),
                   const SizedBox(width: 8),
                   Expanded(
                     child: TextFormField(
-                      initialValue: input.customFat,
+                      controller: _fatCtrl,
                       keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                      decoration: InputDecoration(labelText: '${strings.crudeFat} %', border: const OutlineInputBorder(), isDense: true),
-                      onChanged: (v) => onChanged(input.copyWith(customFat: v)),
+                      decoration: InputDecoration(
+                        labelText: '${strings.crudeFat} %',
+                        border: const OutlineInputBorder(),
+                        isDense: true,
+                      ),
+                      onChanged: (v) => widget.onChanged(widget.input.copyWith(customFat: v)),
                     ),
                   ),
                 ],

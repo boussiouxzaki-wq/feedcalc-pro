@@ -115,7 +115,7 @@ class _SolarPumpScreenState extends State<SolarPumpScreen> {
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.18),
+                  color: Colors.white.withAlpha(46),
                   borderRadius: BorderRadius.circular(14),
                 ),
                 child: const Icon(Icons.solar_power_rounded, color: Colors.white, size: 30),
@@ -291,69 +291,81 @@ class _SolarPumpScreenState extends State<SolarPumpScreen> {
                 const SizedBox(height: 12),
 
                 // Technical dropdowns
-                DropdownButtonFormField<PumpMotorType>(
-                  value: _pumpType,
-                  isExpanded: true,
+                InputDecorator(
                   decoration: InputDecoration(
                     labelText: _pick('نوع محرك المضخة', 'Pump Motor Type'),
                     border: const OutlineInputBorder(),
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                     isDense: true,
                   ),
-                  items: [
-                    DropdownMenuItem(
-                      value: PumpMotorType.ac3Phase,
-                      child: Text(_pick('مضخة غاطسة AC 3 فاز (380V - كفاءة 52%)', '3-Phase AC Submersible (52% Eff.)')),
-                    ),
-                    DropdownMenuItem(
-                      value: PumpMotorType.dcBldc,
-                      child: Text(_pick('مضخة DC BLDC مغناطيس دائم (كفاءة 78%)', 'DC BLDC Brushless Pump (78% Eff.)')),
-                    ),
-                    DropdownMenuItem(
-                      value: PumpMotorType.ac1Phase,
-                      child: Text(_pick('مضخة 1 فاز 220V (كفاءة 46%)', '1-Phase 220V AC Pump (46% Eff.)')),
-                    ),
-                  ],
-                  onChanged: (v) {
-                    if (v != null) {
-                      setState(() {
-                        _pumpType = v;
-                        if (v == PumpMotorType.dcBldc) {
-                          _inverterType = InverterType.dcMppt;
-                        } else if (_gridStatus == GridStatus.yes) {
-                          _inverterType = InverterType.hybrid;
-                        } else {
-                          _inverterType = InverterType.solarVfd;
+                  child: DropdownButtonHideUnderline(
+                    child: DropdownButton<PumpMotorType>(
+                      value: _pumpType,
+                      isExpanded: true,
+                      isDense: true,
+                      items: [
+                        DropdownMenuItem(
+                          value: PumpMotorType.ac3Phase,
+                          child: Text(_pick('مضخة غاطسة AC 3 فاز (380V - كفاءة 52%)', '3-Phase AC Submersible (52% Eff.)')),
+                        ),
+                        DropdownMenuItem(
+                          value: PumpMotorType.dcBldc,
+                          child: Text(_pick('مضخة DC BLDC مغناطيس دائم (كفاءة 78%)', 'DC BLDC Brushless Pump (78% Eff.)')),
+                        ),
+                        DropdownMenuItem(
+                          value: PumpMotorType.ac1Phase,
+                          child: Text(_pick('مضخة 1 فاز 220V (كفاءة 46%)', '1-Phase 220V AC Pump (46% Eff.)')),
+                        ),
+                      ],
+                      onChanged: (v) {
+                        if (v != null) {
+                          setState(() {
+                            _pumpType = v;
+                            if (v == PumpMotorType.dcBldc) {
+                              _inverterType = InverterType.dcMppt;
+                            } else if (_gridStatus == GridStatus.yes) {
+                              _inverterType = InverterType.hybrid;
+                            } else {
+                              _inverterType = InverterType.solarVfd;
+                            }
+                          });
                         }
-                      });
-                    }
-                  },
+                      },
+                    ),
+                  ),
                 ),
                 const SizedBox(height: 10),
-                DropdownButtonFormField<SolarPanelType>(
-                  value: _panelType,
-                  isExpanded: true,
+                InputDecorator(
                   decoration: InputDecoration(
                     labelText: _pick('تقنية الألواح الشمسية', 'PV Panel Technology'),
                     border: const OutlineInputBorder(),
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                     isDense: true,
                   ),
-                  items: [
-                    DropdownMenuItem(
-                      value: SolarPanelType.monoBlack,
-                      child: Text(_pick('أحادي البلورة PERC (كفاءة قياسية 21%)', 'Monocrystalline PERC (~21%)')),
+                  child: DropdownButtonHideUnderline(
+                    child: DropdownButton<SolarPanelType>(
+                      value: _panelType,
+                      isExpanded: true,
+                      isDense: true,
+                      items: [
+                        DropdownMenuItem(
+                          value: SolarPanelType.monoBlack,
+                          child: Text(_pick('أحادي البلورة PERC (كفاءة قياسية 21%)', 'Monocrystalline PERC (~21%)')),
+                        ),
+                        DropdownMenuItem(
+                          value: SolarPanelType.topconN,
+                          child: Text(_pick('N-Type TOPCon ثنائي الوجه (فقد حراري منخفض)', 'N-Type TOPCon Bifacial (Low loss)')),
+                        ),
+                        DropdownMenuItem(
+                          value: SolarPanelType.polyBlue,
+                          child: Text(_pick('متعدد البلورة الأزرق (اقتصادي)', 'Polycrystalline Blue (Economic)')),
+                        ),
+                      ],
+                      onChanged: (v) {
+                        if (v != null) setState(() => _panelType = v);
+                      },
                     ),
-                    DropdownMenuItem(
-                      value: SolarPanelType.topconN,
-                      child: Text(_pick('N-Type TOPCon ثنائي الوجه (فقد حراري منخفض)', 'N-Type TOPCon Bifacial (Low loss)')),
-                    ),
-                    DropdownMenuItem(
-                      value: SolarPanelType.polyBlue,
-                      child: Text(_pick('متعدد البلورة الأزرق (اقتصادي)', 'Polycrystalline Blue (Economic)')),
-                    ),
-                  ],
-                  onChanged: (v) {
-                    if (v != null) setState(() => _panelType = v);
-                  },
+                  ),
                 ),
               ],
             ),
@@ -421,7 +433,7 @@ class _SolarPumpScreenState extends State<SolarPumpScreen> {
                   width: double.infinity,
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(0.12),
+                    color: Colors.white.withAlpha(31),
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Column(
@@ -510,7 +522,7 @@ class _SolarKpiBox extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.12),
+        color: Colors.white.withAlpha(31),
         borderRadius: BorderRadius.circular(12),
       ),
       child: Column(

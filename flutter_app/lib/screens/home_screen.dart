@@ -228,7 +228,7 @@ class _HomeScreenState extends State<HomeScreen> {
           controller: controller,
           padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
           itemCount: kQuickPresets.length + 1,
-          separatorBuilder: (_, __) => const SizedBox(height: 8),
+          separatorBuilder: (context, index) => const SizedBox(height: 8),
           itemBuilder: (context, idx) {
             if (idx == 0) {
               return Padding(
@@ -441,7 +441,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   margin: const EdgeInsets.only(bottom: 12),
                   padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFFEF3C7).withOpacity(0.55),
+                    color: const Color(0xFFFEF3C7).withAlpha(140),
                     borderRadius: BorderRadius.circular(14),
                     border: Border.all(color: Colors.amber.shade200),
                   ),

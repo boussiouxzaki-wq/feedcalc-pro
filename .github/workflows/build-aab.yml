@@ -25,9 +25,22 @@ jobs:
         with:
           channel: 'stable'
 
+      # Complete any missing generated Android platform files before building.
+      - name: Complete Android platform scaffold
+        working-directory: flutter_app
+        run: flutter create --platforms=android --no-pub --project-name feedcalc_pro --org com.zakaryabessioud .
+
       - name: Install dependencies
         working-directory: flutter_app
         run: flutter pub get
+
+      - name: Analyze Dart & Flutter code
+        working-directory: flutter_app
+        run: flutter analyze --fatal-infos
+
+      - name: Run Flutter tests
+        working-directory: flutter_app
+        run: flutter test
 
       - name: Build release App Bundle
         working-directory: flutter_app
