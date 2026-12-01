@@ -20,6 +20,35 @@ class InputFormCard extends StatelessWidget {
     required this.onCalculate,
   });
 
+  void _calculate(BuildContext context) {
+    final normalizedCount = normalizeDigits(input.count).trim();
+    final count = int.tryParse(normalizedCount);
+    if (count == null || count <= 0) {
+      final message = lang == AppLanguage.ar
+          ? 'أدخل عددًا صحيحًا أكبر من صفر.'
+          : 'Enter a whole number greater than zero.';
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(message)));
+      return;
+    }
+
+    if (input.useCustomFcr) {
+      final fcr = double.tryParse(normalizeDigits(input.customFcr).trim());
+      if (fcr == null || !fcr.isFinite || fcr <= 0) {
+        final message = lang == AppLanguage.ar
+            ? 'أدخل قيمة FCR صحيحة أكبر من صفر.'
+            : 'Enter a valid FCR greater than zero.';
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(SnackBar(content: Text(message)));
+        return;
+      }
+    }
+
+    onCalculate();
+  }
+
   @override
   Widget build(BuildContext context) {
     final strings = AppStrings(lang);
@@ -43,8 +72,6 @@ class InputFormCard extends StatelessWidget {
               style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
             ),
             const SizedBox(height: 12),
-
-            // Weight unit & Currency toggle row
             Row(
               children: [
                 Expanded(
@@ -55,7 +82,21 @@ class InputFormCard extends StatelessWidget {
                     ],
                     selected: {input.weightUnit},
                     onSelectionChanged: (set) {
-                      onChanged(input.copyWith(weightUnit: set.first));
+                      final nextUnit = set.first;
+                      if (nextUnit == input.weightUnit) return;
+                      final currentPrice = double.tryParse(
+                        normalizeDigits(input.costPerKg).trim(),
+                      );
+                      final convertedPrice = currentPrice == null
+                          ? input.costPerKg
+                          : (nextUnit == WeightUnit.lb
+                                  ? currentPrice * 0.45359237
+                                  : currentPrice / 0.45359237)
+                              .toString();
+                      onChanged(input.copyWith(
+                        weightUnit: nextUnit,
+                        costPerKg: convertedPrice,
+                      ));
                     },
                   ),
                 ),
@@ -83,8 +124,6 @@ class InputFormCard extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 12),
-
-            // Weight & Count
             Row(
               children: [
                 Expanded(
@@ -117,8 +156,6 @@ class InputFormCard extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 12),
-
-            // Age & Cost
             Row(
               children: [
                 Expanded(
@@ -141,7 +178,7 @@ class InputFormCard extends StatelessWidget {
                     initialValue: input.costPerKg,
                     keyboardType: const TextInputType.numberWithOptions(decimal: true),
                     decoration: InputDecoration(
-                      labelText: '${strings.costLabel} (${getCurrencySymbol(input.currency)})',
+                      labelText: '${strings.costLabel} (${getCurrencySymbol(input.currency)}/$unitSym)',
                       border: const OutlineInputBorder(),
                       isDense: true,
                     ),
@@ -151,8 +188,6 @@ class InputFormCard extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 12),
-
-            // Feed Type Selector
             if (feeds.isNotEmpty)
               DropdownButtonFormField<String>(
                 value: feeds.any((f) => f.id == input.feedTypeId) ? input.feedTypeId : feeds.first.id,
@@ -187,10 +222,7 @@ class InputFormCard extends StatelessWidget {
                   ));
                 },
               ),
-
             const SizedBox(height: 10),
-
-            // Custom FCR toggle
             SwitchListTile.adaptive(
               contentPadding: EdgeInsets.zero,
               dense: true,
@@ -211,8 +243,6 @@ class InputFormCard extends StatelessWidget {
               ),
               const SizedBox(height: 10),
             ],
-
-            // Custom Feed Nutrients toggle
             SwitchListTile.adaptive(
               contentPadding: EdgeInsets.zero,
               dense: true,
@@ -237,7 +267,7 @@ class InputFormCard extends StatelessWidget {
                     child: TextFormField(
                       initialValue: input.customEnergy,
                       keyboardType: TextInputType.number,
-                      decoration: InputDecoration(labelText: 'Energy kcal', border: const OutlineInputBorder(), isDense: true),
+                      decoration: const InputDecoration(labelText: 'Energy kcal', border: OutlineInputBorder(), isDense: true),
                       onChanged: (v) => onChanged(input.copyWith(customEnergy: v)),
                     ),
                   ),
@@ -267,7 +297,6 @@ class InputFormCard extends StatelessWidget {
               ),
               const SizedBox(height: 8),
             ],
-
             const SizedBox(height: 12),
             SizedBox(
               width: double.infinity,
@@ -277,7 +306,7 @@ class InputFormCard extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                 ),
-                onPressed: onCalculate,
+                onPressed: () => _calculate(context),
                 icon: const Icon(Icons.calculate_rounded),
                 label: Text(
                   strings.calculateBtn,
