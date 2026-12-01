@@ -25,19 +25,44 @@ jobs:
         with:
           channel: 'stable'
 
-      - name: Regenerate clean Android platform files
+      - name: Regenerate clean Android platform files with exact package name
         working-directory: flutter_app
         run: |
           rm -rf android
-          flutter create --platforms=android --no-pub --project-name feedcalc_pro --org com.zakaryabessioud .
+          flutter create --platforms=android --no-pub --project-name feedcalc_pro --org app.vercel.feedcalc_pro.twa .
           python3 -c '
-          p = "android/settings.gradle.kts"
-          s = open(p).read()
-          target = "pluginManagement {\n"
-          repos = "pluginManagement {\n    repositories {\n        google()\n        mavenCentral()\n        gradlePluginPortal()\n    }\n"
-          if "google()" not in s and target in s:
-              s = s.replace(target, repos, 1)
-              open(p, "w").write(s)
+          import re, pathlib
+
+          pkg = "app.vercel.feedcalc_pro.twa"
+          gradle_file = pathlib.Path("android/app/build.gradle.kts")
+          if gradle_file.exists():
+              txt = gradle_file.read_text()
+              txt = re.sub(r"namespace\s*=\s*\"[^\"]+\"", f"namespace = \"{pkg}\"", txt)
+              txt = re.sub(r"applicationId\s*=\s*\"[^\"]+\"", f"applicationId = \"{pkg}\"", txt)
+              gradle_file.write_text(txt)
+
+          for kt in list(pathlib.Path("android/app/src").rglob("MainActivity.kt")):
+              kt_dir = pathlib.Path("android/app/src/main/kotlin/app/vercel/feedcalc_pro/twa")
+              kt_dir.mkdir(parents=True, exist_ok=True)
+              new_kt = kt_dir / "MainActivity.kt"
+              new_kt.write_text(re.sub(r"package\s+[^\s]+", f"package {pkg}", kt.read_text(), count=1))
+              if kt.resolve() != new_kt.resolve():
+                  kt.unlink()
+
+          manifest_file = pathlib.Path("android/app/src/main/AndroidManifest.xml")
+          if manifest_file.exists():
+              m = manifest_file.read_text()
+              m = re.sub(r"android:label=\"[^\"]+\"", "android:label=\"FeedCalc Pro\"", m)
+              manifest_file.write_text(m)
+
+          settings_file = pathlib.Path("android/settings.gradle.kts")
+          if settings_file.exists():
+              s = settings_file.read_text()
+              target = "pluginManagement {\n"
+              repos = "pluginManagement {\n    repositories {\n        google()\n        mavenCentral()\n        gradlePluginPortal()\n    }\n"
+              if "google()" not in s and target in s:
+                  s = s.replace(target, repos, 1)
+                  settings_file.write_text(s)
           '
 
       - name: Install dependencies
