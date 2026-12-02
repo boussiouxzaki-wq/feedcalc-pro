@@ -97,9 +97,21 @@ class _InputFormCardState extends State<InputFormCard> {
   }
 
   void _calculate(BuildContext context) {
+    final normalizedWeight = normalizeDigits(widget.input.weight).trim();
+    final weight = double.tryParse(normalizedWeight);
+    if (weight == null || !weight.isFinite || weight <= 0 || weight > 1000000) {
+      final message = widget.lang == AppLanguage.ar
+          ? 'أدخل وزناً صحيحاً أكبر من صفر.'
+          : 'Enter a valid positive weight.';
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(message)));
+      return;
+    }
+
     final normalizedCount = normalizeDigits(widget.input.count).trim();
     final count = int.tryParse(normalizedCount);
-    if (count == null || count <= 0) {
+    if (count == null || count <= 0 || count > 10000000) {
       final message = widget.lang == AppLanguage.ar
           ? 'أدخل عددًا صحيحًا أكبر من صفر.'
           : 'Enter a whole number greater than zero.';

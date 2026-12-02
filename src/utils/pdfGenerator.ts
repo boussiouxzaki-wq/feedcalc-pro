@@ -481,6 +481,15 @@ function getLocalizedFeedName(feedType: FeedType, lang: Language): string {
   return feedType.nameEn || feedType.name;
 }
 
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 export async function generatePdfReport(params: {
   species: Species;
   feedType: FeedType;
@@ -491,9 +500,9 @@ export async function generatePdfReport(params: {
   const { species, feedType, input, result, lang } = params;
   const dict = REPORT_I18N[lang] || REPORT_I18N.ar;
 
-  const speciesName = getLocalizedSpeciesName(species, lang);
-  const speciesUnit = getLocalizedSpeciesUnit(species, lang);
-  const feedName = getLocalizedFeedName(feedType, lang);
+  const speciesName = escapeHtml(getLocalizedSpeciesName(species, lang));
+  const speciesUnit = escapeHtml(getLocalizedSpeciesUnit(species, lang));
+  const feedName = escapeHtml(getLocalizedFeedName(feedType, lang));
 
   const isMetric = input.weightUnit !== 'lb';
   const weightUnitStr = isMetric 
@@ -503,7 +512,7 @@ export async function generatePdfReport(params: {
     ? (lang === 'ar' ? 'غرام' : 'g') 
     : (lang === 'ar' ? 'أونصة' : 'oz');
   const smallWeightVal = Math.round(result.dailyFeedPerUnit * (isMetric ? 1000 : 16));
-  const currencyCode = input.currency || 'USD';
+  const currencyCode = escapeHtml(input.currency || 'USD');
   const totalBiomass = (Number(input.count) * Number(input.weight)).toFixed(1);
 
   const now = new Date();

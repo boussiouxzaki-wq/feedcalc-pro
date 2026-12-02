@@ -25,7 +25,7 @@ jobs:
         with:
           channel: 'stable'
 
-      - name: Regenerate clean Android platform files with exact package name
+      - name: Regenerate clean Android platform files with hardened manifest & R8
         working-directory: flutter_app
         run: |
           rm -rf android
@@ -39,7 +39,24 @@ jobs:
               txt = gradle_file.read_text()
               txt = re.sub(r"namespace\s*=\s*\"[^\"]+\"", f"namespace = \"{pkg}\"", txt)
               txt = re.sub(r"applicationId\s*=\s*\"[^\"]+\"", f"applicationId = \"{pkg}\"", txt)
+              txt = re.sub(
+                  r"buildTypes\s*\{\s*release\s*\{",
+                  "buildTypes {\n        release {\n            isMinifyEnabled = true\n            isShrinkResources = true\n            proguardFiles(getDefaultProguardFile(\"proguard-android-optimize.txt\"), \"proguard-rules.pro\")",
+                  txt,
+                  flags=re.S,
+              )
               gradle_file.write_text(txt)
+
+          proguard_file = pathlib.Path("android/app/proguard-rules.pro")
+          proguard_file.write_text(
+              "-keep class io.flutter.app.** { *; }\n"
+              "-keep class io.flutter.plugin.** { *; }\n"
+              "-keep class io.flutter.util.** { *; }\n"
+              "-keep class io.flutter.view.** { *; }\n"
+              "-keep class io.flutter.** { *; }\n"
+              "-keep class io.flutter.embedding.** { *; }\n"
+              "-dontwarn io.flutter.embedding.**\n"
+          )
 
           for kt in list(pathlib.Path("android/app/src").rglob("MainActivity.kt")):
               kt_dir = pathlib.Path("android/app/src/main/kotlin/app/vercel/feedcalc_pro/twa")
@@ -53,6 +70,14 @@ jobs:
           if manifest_file.exists():
               m = manifest_file.read_text()
               m = re.sub(r"android:label=\"[^\"]+\"", "android:label=\"FeedCalc Pro\"", m)
+              if "android:allowBackup=" not in m:
+                  m = m.replace("<application", "<application\n        android:allowBackup=\"false\"", 1)
+              else:
+                  m = re.sub(r"android:allowBackup=\"[^\"]+\"", "android:allowBackup=\"false\"", m)
+              if "android:usesCleartextTraffic=" not in m:
+                  m = m.replace("<application", "<application\n        android:usesCleartextTraffic=\"false\"", 1)
+              else:
+                  m = re.sub(r"android:usesCleartextTraffic=\"[^\"]+\"", "android:usesCleartextTraffic=\"false\"", m)
               manifest_file.write_text(m)
 
           settings_file = pathlib.Path("android/settings.gradle.kts")
@@ -173,17 +198,21 @@ jobs:
 
       - name: Analyze Dart & Flutter code
         working-directory: flutter_app
-        run: flutter analyze lib || true
+        run: flutter analyze lib test
 
       - name: Run Flutter tests
         working-directory: flutter_app
-        run: flutter test || true
+        run: flutter test
 
-      - name: Build signed release App Bundle
+      - name: Build obfuscated & signed release App Bundle
         working-directory: flutter_app
         run: |
           BUILD_NUM=$((GITHUB_RUN_NUMBER + 1))
-          flutter build appbundle --release --build-name="1.0.${BUILD_NUM}" --build-number="${BUILD_NUM}"
+          flutter build appbundle --release \
+            --obfuscate \
+            --split-debug-info=build/app/outputs/symbols \
+            --build-name="1.0.${BUILD_NUM}" \
+            --build-number="${BUILD_NUM}"
 
       - name: Upload AAB Artifact
         uses: actions/upload-artifact@v4

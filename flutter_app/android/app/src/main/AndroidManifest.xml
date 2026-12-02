@@ -2,7 +2,9 @@
     <application
         android:name="${applicationName}"
         android:label="FeedCalc Pro"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/ic_launcher"
+        android:allowBackup="false"
+        android:usesCleartextTraffic="false">
         <activity
             android:name=".MainActivity"
             android:exported="true"

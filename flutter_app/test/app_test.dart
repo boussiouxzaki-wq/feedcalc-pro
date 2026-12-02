@@ -90,15 +90,43 @@ void main() {
     expect(res.backupGeneratorKva, isNotNull);
   });
 
-  test('LicenseService validates generated keys and master developer key', () {
-    final masterResult = LicenseService.verifyLicenseKey(LicenseService.masterDeveloperKey);
-    expect(masterResult.valid, isTrue);
-    expect(masterResult.tier, 'lifetime');
+  test('Pure-Dart SHA-256 matches standard NIST test vector', () {
+    expect(
+      LicenseService.sha256Hex('abc'),
+      'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad',
+    );
+  });
+
+  test('LicenseService validates keys safely and blocks tampered storage and brute-force', () async {
+    LicenseService.resetRateLimiterForTest();
 
     final generated = LicenseService.generateClientKey(serviceCode: 'SPR', days: 30);
     final clientResult = LicenseService.verifyLicenseKey(generated);
     expect(clientResult.valid, isTrue);
     expect(clientResult.serviceId, 'spirulina');
+
+    // Oversized / malformed numbers never throw exceptions.
+    final badKey = LicenseService.verifyLicenseKey('FC-SPR-9999999999D-ZZZZZZ-0000-ZB');
+    expect(badKey.valid, isFalse);
+
+    // Tampered SharedPreferences without valid HMAC seal is rejected and wiped.
+    SharedPreferences.setMockInitialValues(<String, Object>{
+      'feedcalc_master_activated_v4': true,
+      'feedcalc_integrity_hmac_v4': 'forged_tampered_signature',
+    });
+    final statusAfterTamper = await LicenseService.getLicenseStatus();
+    expect(statusAfterTamper.isActivated, isFalse);
+    expect(statusAfterTamper.hasMasterAccess, isFalse);
+
+    // Rate limiting activates after 5 failed attempts.
+    for (var i = 0; i < 5; i++) {
+      final attempt = await LicenseService.activateKey('INVALID-KEY-$i');
+      expect(attempt.success, isFalse);
+    }
+    final lockedAttempt = await LicenseService.activateKey(generated);
+    expect(lockedAttempt.success, isFalse);
+
+    LicenseService.resetRateLimiterForTest();
   });
 
   testWidgets('FeedCalcProApp builds cleanly in Arabic RTL mode', (tester) async {
