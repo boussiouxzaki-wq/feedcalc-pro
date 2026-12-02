@@ -4,6 +4,10 @@ import { CalculationInput, Language, FeedType } from './types';
 import { SPECIES_LIST, FEEDS_BY_SPECIES, QuickPreset } from './data/speciesData';
 import { calculateFeed } from './utils/calculator';
 import { Header } from './components/Header';
+import { AppTopBar, AppTab } from './components/AppTopBar';
+import { BottomNav } from './components/BottomNav';
+import { AccountTab } from './components/AccountTab';
+import { OfflineScreen } from './components/OfflineScreen';
 import { SpeciesSelector } from './components/SpeciesSelector';
 import { InputForm } from './components/InputForm';
 import { ResultsView } from './components/ResultsView';
@@ -20,6 +24,7 @@ import { SolarPumpCalculator } from './components/SolarPumpCalculator';
 import { SolarReportPage } from './components/SolarReportPage';
 import { getLicenseStatus, resetToVisitorMode, isSpeciesUnlocked } from './utils/license';
 import { isMasterAdminUrl } from './utils/adminSecret';
+import { useAppEnvironment } from './hooks/useAppEnvironment';
 
 export default function App() {
   const isSolarReportMode = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('solar_report') === '1';
@@ -44,6 +49,15 @@ export default function App() {
   const [isAdminDirectMode, setIsAdminDirectMode] = useState(false);
   const [isAdminView, setIsAdminView] = useState(() => isMasterAdminUrl());
   const [isActivated, setIsActivated] = useState(() => getLicenseStatus().isActivated);
+  const { isStandaloneApp, isOnline } = useAppEnvironment();
+  const [activeTab, setActiveTab] = useState<AppTab>('calculator');
+  const [offlineDismissed, setOfflineDismissed] = useState(false);
+
+  useEffect(() => {
+    if (isOnline) {
+      setOfflineDismissed(false);
+    }
+  }, [isOnline]);
 
   // Default state initialized with an illustrative broiler setup
   const [input, setInput] = useState<CalculationInput>({
@@ -375,147 +389,236 @@ export default function App() {
     );
   }
 
+  const handleRetryConnection = () => {
+    if (typeof navigator !== 'undefined' && navigator.onLine) {
+      setOfflineDismissed(false);
+      showToast(
+        lang === 'ar' ? 'تم استعادة الاتصال بالإنترنت' : 'Internet connection restored',
+        'success'
+      );
+    } else {
+      showToast(
+        lang === 'ar'
+          ? 'لا يزال الاتصال غير متوفر — يمكنك المتابعة بدون إنترنت'
+          : 'Still offline — local calculators remain available',
+        'info'
+      );
+    }
+  };
+
   return (
     <div
       dir={lang === 'ar' ? 'rtl' : 'ltr'}
       className="min-h-screen bg-slate-50/70 text-slate-900 font-sans flex flex-col justify-between selection:bg-emerald-500 selection:text-white"
     >
       <div>
-        <Header
+        <OfflineScreen
           lang={lang}
-          onSelectLang={setLang}
-          onSelectPreset={handleSelectPreset}
-          onOpenExportModal={() => setIsExportModalOpen(true)}
-          onOpenPricingModal={() => setIsPricingModalOpen(true)}
-          onOpenIpModal={() => setIsIpModalOpen(true)}
-          onOpenActivationModal={() => {
-            setIsAdminDirectMode(false);
-            setIsActivationModalOpen(true);
-          }}
-          onOpenAdmin={() => setIsAdminModalOpen(true)}
-          onOpenSolarCalc={() => setIsSolarModalOpen(true)}
-          isActivated={isActivated}
+          isOnline={isOnline}
+          dismissed={offlineDismissed}
+          onRetry={handleRetryConnection}
+          onContinueOffline={() => setOfflineDismissed(true)}
         />
 
-        <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
-          {/* Visitor trial banner when not activated */}
-          {!isActivated && (
-            <div className="mb-6 rounded-2xl border border-amber-300 bg-amber-50/95 p-4 text-amber-900 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 no-print">
-              <div className="flex items-center gap-3">
-                <div className="size-9 rounded-xl bg-amber-100 border border-amber-300 flex items-center justify-center text-amber-700 shrink-0">
-                  <Lock className="size-4" />
-                </div>
-                <div>
-                  <div className="text-xs sm:text-sm font-bold flex items-center gap-2">
-                    <span>{lang === 'ar' ? 'وضع الزائر (معاينة تجريبية مجانية)' : 'Visitor Trial Mode'}</span>
-                    <span className="rounded-full bg-emerald-600 text-white text-[10px] px-2 py-0.5 font-bold">
-                      {lang === 'ar' ? 'سمك البلطي متاح مجاناً للتجربة' : 'Tilapia Free Demo'}
-                    </span>
+        {/* Native-style compact Top App Bar in standalone app / mobile */}
+        <div className={isStandaloneApp ? 'block' : 'md:hidden'}>
+          <AppTopBar
+            lang={lang}
+            onSelectLang={setLang}
+            onSelectPreset={(preset) => {
+              handleSelectPreset(preset);
+              setActiveTab('calculator');
+            }}
+            onOpenAdmin={() => setIsAdminModalOpen(true)}
+            onGoToAccountTab={() => setActiveTab('account')}
+            isActivated={isActivated}
+            activeTab={activeTab}
+          />
+        </div>
+
+        {/* Full web header only on desktop browser when not running inside installed app */}
+        {!isStandaloneApp && (
+          <div className="hidden md:block">
+            <Header
+              lang={lang}
+              onSelectLang={setLang}
+              onSelectPreset={handleSelectPreset}
+              onOpenExportModal={() => setIsExportModalOpen(true)}
+              onOpenPricingModal={() => setIsPricingModalOpen(true)}
+              onOpenIpModal={() => setIsIpModalOpen(true)}
+              onOpenActivationModal={() => {
+                setIsAdminDirectMode(false);
+                setIsActivationModalOpen(true);
+              }}
+              onOpenAdmin={() => setIsAdminModalOpen(true)}
+              onOpenSolarCalc={() => setIsSolarModalOpen(true)}
+              isActivated={isActivated}
+            />
+          </div>
+        )}
+
+        <main className={`mx-auto max-w-6xl px-4 py-5 sm:py-8 sm:px-6 lg:px-8 ${isStandaloneApp ? 'pb-24' : 'pb-24 md:pb-8'}`}>
+          {activeTab === 'solar' ? (
+            <SolarPumpCalculator
+              lang={lang}
+              isModal={false}
+              onToast={showToast}
+            />
+          ) : activeTab === 'account' ? (
+            <AccountTab
+              lang={lang}
+              isActivated={isActivated}
+              isOnline={isOnline}
+              onOpenActivation={() => {
+                setIsAdminDirectMode(false);
+                setIsActivationModalOpen(true);
+              }}
+              onOpenCheckout={() => openCheckoutForSpecies()}
+              onOpenPricing={() => setIsPricingModalOpen(true)}
+              onOpenIpModal={() => setIsIpModalOpen(true)}
+              onOpenAdmin={() => setIsAdminModalOpen(true)}
+            />
+          ) : (
+            <>
+              {/* Visitor trial banner when not activated */}
+              {!isActivated && (
+                <div className="mb-6 rounded-2xl border border-amber-300 bg-amber-50/95 p-4 text-amber-900 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 no-print">
+                  <div className="flex items-center gap-3">
+                    <div className="size-9 rounded-xl bg-amber-100 border border-amber-300 flex items-center justify-center text-amber-700 shrink-0">
+                      <Lock className="size-4" />
+                    </div>
+                    <div>
+                      <div className="text-xs sm:text-sm font-bold flex items-center gap-2">
+                        <span>{lang === 'ar' ? 'وضع الزائر (معاينة تجريبية مجانية)' : 'Visitor Trial Mode'}</span>
+                        <span className="rounded-full bg-emerald-600 text-white text-[10px] px-2 py-0.5 font-bold">
+                          {lang === 'ar' ? 'سمك البلطي متاح مجاناً للتجربة' : 'Tilapia Free Demo'}
+                        </span>
+                      </div>
+                      <p className="text-[11px] sm:text-xs text-amber-800/85 mt-0.5">
+                        {lang === 'ar'
+                          ? 'سمك البلطي متاح للتجربة الحرة مجاناً. دجاج اللحم وباقي السلالات تتطلب كود تفعيل بـ 3$ مع توليد فوري.'
+                          : 'Tilapia aquaculture is 100% free for demo. Broiler chicken and all other species require $3 license.'}
+                      </p>
+                    </div>
                   </div>
-                  <p className="text-[11px] sm:text-xs text-amber-800/85 mt-0.5">
-                    {lang === 'ar'
-                      ? 'سمك البلطي متاح للتجربة الحرة مجاناً. دجاج اللحم وباقي السلالات تتطلب كود تفعيل بـ 3$ مع توليد فوري.'
-                      : 'Tilapia aquaculture is 100% free for demo. Broiler chicken and all other species require $3 license.'}
-                  </p>
+                  <div className="flex flex-wrap items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => openCheckoutForSpecies()}
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black px-3.5 py-2 text-xs shadow-xs transition cursor-pointer"
+                    >
+                      <Zap className="size-3.5 text-amber-300 fill-amber-300" />
+                      <span>{lang === 'ar' ? 'تفعيل فوري بـ 3$ ⚡' : 'Instant Unlock ($3) ⚡'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setIsActivationModalOpen(true)}
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold px-3 py-2 text-xs shadow-xs transition cursor-pointer"
+                    >
+                      <KeyRound className="size-3.5" />
+                      <span>{lang === 'ar' ? 'إدخال كود 🔑' : 'Enter Key 🔑'}</span>
+                    </button>
+                  </div>
                 </div>
-              </div>
-              <div className="flex flex-wrap items-center gap-2 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => openCheckoutForSpecies()}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black px-3.5 py-2 text-xs shadow-xs transition cursor-pointer"
-                >
-                  <Zap className="size-3.5 text-amber-300 fill-amber-300" />
-                  <span>{lang === 'ar' ? 'تفعيل فوري بـ 3$ ⚡' : 'Instant Unlock ($3) ⚡'}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setIsActivationModalOpen(true)}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold px-3 py-2 text-xs shadow-xs transition cursor-pointer"
-                >
-                  <KeyRound className="size-3.5" />
-                  <span>{lang === 'ar' ? 'إدخال كود 🔑' : 'Enter Key 🔑'}</span>
-                </button>
-              </div>
-            </div>
-          )}
-
-          {/* بطاقة حاسبة الطاقة الشمسية للآبار الفلاحية - إعداد وتطوير مطور التطبيقات والبرامج الحر زكريا بسيود */}
-          <div className="mb-8 rounded-2xl border border-amber-200/90 bg-gradient-to-r from-amber-50/90 via-white to-emerald-50/70 p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 no-print">
-            <div className="flex items-start sm:items-center gap-3.5">
-              <div className="size-11 rounded-xl bg-gradient-to-br from-amber-400 to-amber-500 text-white flex items-center justify-center shadow-xs shrink-0">
-                <Sun className="size-6 text-white" />
-              </div>
-              <div>
-                <div className="text-sm sm:text-base font-extrabold text-slate-900 flex flex-wrap items-center gap-2">
-                  <span>{lang === 'ar' ? 'حاسبة الطاقة الشمسية للآبار الفلاحية' : 'Solar Pump Calculator for Wells'}</span>
-                  <span className="rounded-full bg-emerald-600 text-white text-[10px] px-2.5 py-0.5 font-bold shadow-2xs">
-                    {lang === 'ar' ? 'معايير كامبردج و FAO ☀️' : 'Cambridge & FAO Standards ☀️'}
-                  </span>
-                </div>
-                <p className="text-xs text-slate-600 mt-1 leading-relaxed max-w-2xl">
-                  {lang === 'ar'
-                    ? 'تصميم دقيق لمنظومات الضخ: مضخات متناوبة AC / مستمرة DC، ألواح مونو سوداء وبولي زرقاء، انفرترات هجينة VFD مع مولد احتياطي، وتوزيع سلاسل الألواح.'
-                    : 'Precision solar pump sizing: AC vs DC motors, Black Mono vs Blue Poly panels, Hybrid VFD inverters with generator backup, and string configuration.'}
-                </p>
-              </div>
-            </div>
-            <button
-              type="button"
-              id="btn-open-solar-banner"
-              onClick={() => setIsSolarModalOpen(true)}
-              className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2.5 text-xs shadow-xs transition cursor-pointer shrink-0"
-            >
-              <Sun className="size-4 text-amber-300" />
-              <span>{lang === 'ar' ? 'احسب المنظومة المطلوبة' : 'Open Solar Calculator'}</span>
-            </button>
-          </div>
-
-          {/* دجاج اللحم وسمك البلطي متاحان دائماً ومجاناً للجميع للتجربة والمعاينة، وباقي الحيوانات تطلب التفعيل */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            {/* Left Column: Species & Inputs (5 cols on lg) */}
-            <div className="lg:col-span-5 space-y-6 no-print">
-              <SpeciesSelector
-                selectedSpeciesId={input.speciesId}
-                onSelectSpecies={handleSelectSpecies}
-                lang={lang}
-                isActivated={isActivated}
-                onRequireActivation={(speciesId) => openCheckoutForSpecies(speciesId)}
-              />
-
-              {selectedSpecies && (
-                <InputForm
-                  species={selectedSpecies}
-                  input={input}
-                  onChange={handleInputChange}
-                  onCalculate={handleCalculate}
-                  lang={lang}
-                />
               )}
-            </div>
 
-            {/* Right Column: Calculations & Results (7 cols on lg) */}
-            <div className="lg:col-span-7 space-y-6 print:w-full print:col-span-12">
-              <ResultsView
-                species={selectedSpecies}
-                feedType={effectiveFeedType}
-                input={input}
-                result={calculationResult}
-                onReset={handleReset}
-                lang={lang}
-                onToast={showToast}
-              />
-            </div>
-          </div>
+              {/* بطاقة حاسبة الطاقة الشمسية للآبار الفلاحية - إعداد وتطوير مطور التطبيقات والبرامج الحر زكريا بسيود */}
+              <div className="mb-8 rounded-2xl border border-amber-200/90 bg-gradient-to-r from-amber-50/90 via-white to-emerald-50/70 p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 no-print">
+                <div className="flex items-start sm:items-center gap-3.5">
+                  <div className="size-11 rounded-xl bg-gradient-to-br from-amber-400 to-amber-500 text-white flex items-center justify-center shadow-xs shrink-0">
+                    <Sun className="size-6 text-white" />
+                  </div>
+                  <div>
+                    <div className="text-sm sm:text-base font-extrabold text-slate-900 flex flex-wrap items-center gap-2">
+                      <span>{lang === 'ar' ? 'حاسبة الطاقة الشمسية للآبار الفلاحية' : 'Solar Pump Calculator for Wells'}</span>
+                      <span className="rounded-full bg-emerald-600 text-white text-[10px] px-2.5 py-0.5 font-bold shadow-2xs">
+                        {lang === 'ar' ? 'معايير كامبردج و FAO ☀️' : 'Cambridge & FAO Standards ☀️'}
+                      </span>
+                    </div>
+                    <p className="text-xs text-slate-600 mt-1 leading-relaxed max-w-2xl">
+                      {lang === 'ar'
+                        ? 'تصميم دقيق لمنظومات الضخ: مضخات متناوبة AC / مستمرة DC، ألواح مونو سوداء وبولي زرقاء، انفرترات هجينة VFD مع مولد احتياطي، وتوزيع سلاسل الألواح.'
+                        : 'Precision solar pump sizing: AC vs DC motors, Black Mono vs Blue Poly panels, Hybrid VFD inverters with generator backup, and string configuration.'}
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  id="btn-open-solar-banner"
+                  onClick={() => {
+                    if (isStandaloneApp || window.innerWidth < 768) {
+                      setActiveTab('solar');
+                    } else {
+                      setIsSolarModalOpen(true);
+                    }
+                  }}
+                  className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2.5 text-xs shadow-xs transition cursor-pointer shrink-0"
+                >
+                  <Sun className="size-4 text-amber-300" />
+                  <span>{lang === 'ar' ? 'احسب المنظومة المطلوبة' : 'Open Solar Calculator'}</span>
+                </button>
+              </div>
+
+              {/* دجاج اللحم وسمك البلطي متاحان دائماً ومجاناً للجميع للتجربة والمعاينة، وباقي الحيوانات تطلب التفعيل */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                {/* Left Column: Species & Inputs (5 cols on lg) */}
+                <div className="lg:col-span-5 space-y-6 no-print">
+                  <SpeciesSelector
+                    selectedSpeciesId={input.speciesId}
+                    onSelectSpecies={handleSelectSpecies}
+                    lang={lang}
+                    isActivated={isActivated}
+                    onRequireActivation={(speciesId) => openCheckoutForSpecies(speciesId)}
+                  />
+
+                  {selectedSpecies && (
+                    <InputForm
+                      species={selectedSpecies}
+                      input={input}
+                      onChange={handleInputChange}
+                      onCalculate={handleCalculate}
+                      lang={lang}
+                    />
+                  )}
+                </div>
+
+                {/* Right Column: Calculations & Results (7 cols on lg) */}
+                <div className="lg:col-span-7 space-y-6 print:w-full print:col-span-12">
+                  <ResultsView
+                    species={selectedSpecies}
+                    feedType={effectiveFeedType}
+                    input={input}
+                    result={calculationResult}
+                    onReset={handleReset}
+                    lang={lang}
+                    onToast={showToast}
+                  />
+                </div>
+              </div>
+            </>
+          )}
         </main>
       </div>
 
-      <Footer
+      {/* Hide web footer inside standalone app and mobile bottom-nav shell */}
+      {!isStandaloneApp && (
+        <div className="hidden md:block">
+          <Footer
+            lang={lang}
+            onOpenExportModal={() => setIsExportModalOpen(true)}
+            onOpenIpModal={() => setIsIpModalOpen(true)}
+            onOpenAdmin={() => setIsAdminModalOpen(true)}
+            onOpenSolarCalc={() => setIsSolarModalOpen(true)}
+          />
+        </div>
+      )}
+
+      <BottomNav
+        activeTab={activeTab}
+        onChangeTab={setActiveTab}
         lang={lang}
-        onOpenExportModal={() => setIsExportModalOpen(true)}
-        onOpenIpModal={() => setIsIpModalOpen(true)}
-        onOpenAdmin={() => setIsAdminModalOpen(true)}
-        onOpenSolarCalc={() => setIsSolarModalOpen(true)}
+        isStandaloneApp={isStandaloneApp}
+        isActivated={isActivated}
       />
       <AppExportModal
         isOpen={isExportModalOpen}

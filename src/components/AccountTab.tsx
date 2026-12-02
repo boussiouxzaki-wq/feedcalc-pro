@@ -1,0 +1,213 @@
+import React from 'react';
+import {
+  KeyRound,
+  Zap,
+  Sparkles,
+  ShieldCheck,
+  Phone,
+  MessageSquare,
+  Mail,
+  Wifi,
+  WifiOff,
+  CheckCircle2,
+  Lock,
+} from 'lucide-react';
+import { Language } from '../types';
+import { TRANSLATIONS } from '../utils/translations';
+
+interface AccountTabProps {
+  lang: Language;
+  isActivated: boolean;
+  isOnline: boolean;
+  onOpenActivation: () => void;
+  onOpenCheckout: () => void;
+  onOpenPricing: () => void;
+  onOpenIpModal: () => void;
+  onOpenAdmin: () => void;
+}
+
+export const AccountTab: React.FC<AccountTabProps> = ({
+  lang,
+  isActivated,
+  isOnline,
+  onOpenActivation,
+  onOpenCheckout,
+  onOpenPricing,
+  onOpenIpModal,
+  onOpenAdmin,
+}) => {
+  const t = TRANSLATIONS[lang];
+  const isAr = lang === 'ar';
+
+  return (
+    <div className="mx-auto max-w-2xl space-y-4">
+      {/* License Status Card */}
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-4">
+        <div className="flex items-start justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <div
+              className={`size-11 rounded-2xl flex items-center justify-center shrink-0 ${
+                isActivated
+                  ? 'bg-emerald-100 text-emerald-700'
+                  : 'bg-amber-100 text-amber-700'
+              }`}
+            >
+              {isActivated ? (
+                <CheckCircle2 className="size-6" />
+              ) : (
+                <Lock className="size-6" />
+              )}
+            </div>
+            <div>
+              <h2 className="text-base font-extrabold text-slate-900">
+                {isActivated
+                  ? isAr
+                    ? 'الترخيص الاحترافي مفعّل'
+                    : 'Pro License Active'
+                  : isAr
+                  ? 'وضع التجربة المجاني (البلطي)'
+                  : 'Visitor Demo Mode (Tilapia)'}
+              </h2>
+              <p className="text-xs text-slate-500 mt-0.5">
+                {isActivated
+                  ? isAr
+                    ? 'جميع الحيوانات والأسماك والحسابات مفتوحة بالكامل.'
+                    : 'All livestock, poultry, aquaculture & feed formulas unlocked.'
+                  : isAr
+                  ? 'يمكنك تفعيل أي سلالة بـ 3$ أو الباقة الشاملة VIP.'
+                  : 'Unlock individual species ($3) or the VIP bundle anytime.'}
+              </p>
+            </div>
+          </div>
+
+          <span
+            className={`rounded-xl px-2.5 py-1 text-[11px] font-black shrink-0 ${
+              isActivated
+                ? 'bg-emerald-600 text-white'
+                : 'bg-amber-400 text-slate-950'
+            }`}
+          >
+            {isActivated ? 'PRO' : 'DEMO'}
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          {!isActivated && (
+            <button
+              type="button"
+              onClick={onOpenCheckout}
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-3 text-xs shadow-xs transition cursor-pointer"
+            >
+              <Zap className="size-4 text-amber-300 fill-amber-300" />
+              <span>{isAr ? 'تفعيل فوري بـ 3$' : 'Instant Unlock ($3)'}</span>
+            </button>
+          )}
+
+          <button
+            type="button"
+            onClick={onOpenActivation}
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold px-4 py-3 text-xs shadow-xs transition cursor-pointer"
+          >
+            <KeyRound className="size-4" />
+            <span>{isAr ? 'إدخال كود التفعيل' : 'Enter Activation Key'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onOpenPricing}
+            className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 font-bold px-4 py-3 text-xs transition cursor-pointer sm:col-span-2"
+          >
+            <Sparkles className="size-4 text-emerald-600" />
+            <span>{t.goProBtn}</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Offline & App Status Card */}
+      <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs flex items-center justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <div
+            className={`size-10 rounded-xl flex items-center justify-center ${
+              isOnline ? 'bg-emerald-50 text-emerald-600' : 'bg-amber-50 text-amber-600'
+            }`}
+          >
+            {isOnline ? <Wifi className="size-5" /> : <WifiOff className="size-5" />}
+          </div>
+          <div>
+            <div className="text-xs font-extrabold text-slate-900">
+              {isOnline
+                ? isAr
+                  ? 'متصل بالإنترنت — جاهز للعمل بدون إنترنت أيضاً'
+                  : 'Online — Offline Cache Ready'
+                : isAr
+                ? 'وضع عدم الاتصال — الحسابات تعمل محلياً بالكامل'
+                : 'Offline Mode — All Calculators Work Locally'}
+            </div>
+            <div className="text-[11px] text-slate-500 mt-0.5">
+              {t.scientificallyGrounded}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Developer & Intellectual Property Card */}
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-4">
+        <div className="flex items-center justify-between gap-2">
+          <div>
+            <div className="text-[11px] font-semibold text-slate-500">{t.devBy}</div>
+            <div className="text-sm font-extrabold text-slate-900">{t.devName}</div>
+          </div>
+          <button
+            type="button"
+            onClick={onOpenIpModal}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-800 hover:bg-emerald-100 transition cursor-pointer"
+          >
+            <ShieldCheck className="size-4 text-emerald-600" />
+            <span>{t.ipBtn}</span>
+          </button>
+        </div>
+
+        <p className="text-xs text-slate-500 leading-relaxed">{t.footerDisclaimer}</p>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <a
+            href="tel:+213655870392"
+            className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-2.5 text-xs font-bold text-white hover:bg-emerald-700 transition"
+          >
+            <Phone className="size-3.5" />
+            <span className="dir-ltr tabular-nums">+213655870392</span>
+          </a>
+
+          <a
+            href="https://wa.me/213655870392"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2.5 text-xs font-bold text-emerald-800 hover:bg-emerald-100 transition"
+          >
+            <MessageSquare className="size-3.5 text-emerald-600" />
+            <span>{t.whatsapp}</span>
+          </a>
+
+          <a
+            href="mailto:boussiouxzaki@gmail.com"
+            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-100 transition"
+          >
+            <Mail className="size-3.5 text-emerald-600" />
+            <span>{isAr ? 'البريد' : 'Email'}</span>
+          </a>
+        </div>
+
+        <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
+          <span>FeedCalc Pro © 2026</span>
+          <button
+            type="button"
+            onClick={onOpenAdmin}
+            className="text-slate-500 hover:text-slate-800 font-semibold cursor-pointer"
+          >
+            {isAr ? 'لوحة المطور 🔑' : 'Developer Admin 🔑'}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
