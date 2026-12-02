@@ -5,6 +5,12 @@ on:
     branches:
       - main
   workflow_dispatch:
+    inputs:
+      skip_sha1_check:
+        description: "Skip Google Play SHA-1 check (use only after requesting an Upload Key Reset)"
+        required: false
+        default: false
+        type: boolean
 
 jobs:
   build:
@@ -98,12 +104,52 @@ jobs:
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
-          if [ -z "$ANDROID_KEYSTORE_BASE64" ] || [ -z "$ANDROID_KEYSTORE_PASSWORD" ] || [ -z "$ANDROID_KEY_ALIAS" ] || [ -z "$ANDROID_KEY_PASSWORD" ]; then
-            echo "ERROR: Missing one or more Android signing secrets (ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD)."
+          MISSING=""
+          [ -z "$ANDROID_KEYSTORE_BASE64" ] && MISSING="$MISSING ANDROID_KEYSTORE_BASE64"
+          [ -z "$ANDROID_KEYSTORE_PASSWORD" ] && MISSING="$MISSING ANDROID_KEYSTORE_PASSWORD"
+          [ -z "$ANDROID_KEY_ALIAS" ] && MISSING="$MISSING ANDROID_KEY_ALIAS"
+          [ -z "$ANDROID_KEY_PASSWORD" ] && MISSING="$MISSING ANDROID_KEY_PASSWORD"
+          if [ -n "$MISSING" ]; then
+            echo "ERROR: Missing Android signing secret(s):$MISSING"
+            echo "Add them under GitHub Repo -> Settings -> Secrets and variables -> Actions -> Repository secrets."
             exit 1
           fi
 
-          printf '%s' "$ANDROID_KEYSTORE_BASE64" | tr -d '[:space:]' | base64 --decode > android/app/keystore.jks
+          python3 -c '
+          import base64, os, pathlib, re, sys
+
+          raw = os.environ["ANDROID_KEYSTORE_BASE64"].strip().lstrip("\ufeff")
+          if (raw.startswith("\"") and raw.endswith("\"")) or (raw.startswith("\x27") and raw.endswith("\x27")):
+              raw = raw[1:-1].strip()
+
+          if "BEGIN PRIVATE KEY" in raw or "BEGIN RSA PRIVATE KEY" in raw or "BEGIN ENCRYPTED PRIVATE KEY" in raw:
+              sys.exit("ERROR: ANDROID_KEYSTORE_BASE64 contains a PEM private key instead of a .jks/.keystore file.")
+
+          # Support Windows `certutil -encode` output which wraps Base64 in BEGIN/END CERTIFICATE lines
+          if "-----BEGIN CERTIFICATE-----" in raw and "-----END CERTIFICATE-----" in raw:
+              lines = [ln for ln in raw.splitlines() if not ln.strip().startswith("-----")]
+              raw = "".join(lines)
+
+          cleaned = re.sub(r"\s+", "", raw).replace("-", "+").replace("_", "/")
+          if len(cleaned) < 100:
+              sys.exit("ERROR: ANDROID_KEYSTORE_BASE64 is too short (" + str(len(cleaned)) + " chars). Paste the full Base64 contents of keystore.b64, not the filename.")
+
+          rem = len(cleaned) % 4
+          if rem == 1:
+              sys.exit("ERROR: ANDROID_KEYSTORE_BASE64 is truncated or corrupted (invalid Base64 length).")
+          if rem:
+              cleaned += "=" * (4 - rem)
+
+          try:
+              data = base64.b64decode(cleaned, validate=True)
+          except Exception as exc:
+              sys.exit("ERROR: ANDROID_KEYSTORE_BASE64 is not valid Base64 (" + str(exc) + "). Re-generate keystore.b64 from upload-keystore.jks and copy its full contents.")
+
+          if data[:4] == b"PK\x03\x04":
+              sys.exit("ERROR: ANDROID_KEYSTORE_BASE64 decodes to a ZIP archive (e.g. project ZIP / FeedCalc-Pro-Base64.txt), NOT an Android .jks/.keystore file. Encode your upload-keystore.jks file instead.")
+
+          pathlib.Path("android/app/keystore.jks").write_bytes(data)
+          '
 
           python3 -c '
           import os, re, pathlib
@@ -164,33 +210,48 @@ jobs:
           gradle_file.write_text(txt)
           '
 
-      - name: Verify Google Play upload certificate
+      - name: Verify Keystore, Alias, and Google Play Upload Certificate
         working-directory: flutter_app
         env:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          SKIP_SHA1_CHECK: ${{ inputs.skip_sha1_check || false }}
         run: |
+          if ! keytool -list -keystore android/app/keystore.jks -storepass "$ANDROID_KEYSTORE_PASSWORD" >/tmp/keystore_list.txt 2>&1; then
+            echo "ERROR: Could not open keystore.jks with ANDROID_KEYSTORE_PASSWORD. Check that ANDROID_KEYSTORE_BASE64 is a valid .jks/.p12 keystore and ANDROID_KEYSTORE_PASSWORD is exact."
+            cat /tmp/keystore_list.txt
+            exit 1
+          fi
+
+          if ! keytool -list -keystore android/app/keystore.jks -storepass "$ANDROID_KEYSTORE_PASSWORD" -alias "$ANDROID_KEY_ALIAS" >/dev/null 2>&1; then
+            echo "ERROR: Key alias '$ANDROID_KEY_ALIAS' was not found inside keystore.jks."
+            echo "Available entries in your keystore:"
+            grep -E "PrivateKeyEntry|trustedCertEntry|KeyEntry" /tmp/keystore_list.txt || cat /tmp/keystore_list.txt
+            exit 1
+          fi
+
+          if ! keytool -exportcert -rfc -keystore android/app/keystore.jks -alias "$ANDROID_KEY_ALIAS" -storepass "$ANDROID_KEYSTORE_PASSWORD" -file android/app/upload_certificate.pem; then
+            echo "ERROR: Failed to export upload_certificate.pem from keystore.jks."
+            exit 1
+          fi
+
           EXPECTED_SHA1="028D72A3DF799C643ECE094BC62B87D2ECB9A7EB"
-          ACTUAL_SHA1=$(keytool -exportcert -rfc -keystore android/app/keystore.jks -alias "$ANDROID_KEY_ALIAS" -storepass "$ANDROID_KEYSTORE_PASSWORD" 2>/dev/null | openssl x509 -noout -fingerprint -sha1 | cut -d= -f2 | tr -d ':' | tr '[:lower:]' '[:upper:]')
+          ACTUAL_SHA1=$(openssl x509 -in android/app/upload_certificate.pem -noout -fingerprint -sha1 | cut -d= -f2 | tr -d ':' | tr '[:lower:]' '[:upper:]')
 
           echo "Google Play upload certificate SHA1: $EXPECTED_SHA1"
           echo "Keystore upload certificate SHA1:     $ACTUAL_SHA1"
 
           if [ "$ACTUAL_SHA1" != "$EXPECTED_SHA1" ]; then
-            echo "ERROR: The keystore certificate does not match the upload certificate registered in Google Play."
-            echo "The existing keystore was not changed. Build stopped to prevent another mismatched AAB."
-            exit 1
+            if [ "$SKIP_SHA1_CHECK" = "true" ]; then
+              echo "WARNING: SHA1 mismatch bypassed via workflow_dispatch (skip_sha1_check=true)."
+            else
+              echo "ERROR: The keystore certificate does not match the upload certificate registered in Google Play."
+              echo "If you intentionally created a new keystore to reset your Play upload key, download the 'upload-certificate' artifact (upload_certificate.pem) from this run, submit an Upload Key Reset in Google Play Console, or re-run with skip_sha1_check=true."
+              exit 1
+            fi
+          else
+            echo "Certificate SHA1 matches. Continuing with the build."
           fi
-
-          echo "Certificate SHA1 matches. Continuing with the build."
-
-      - name: Export Upload Certificate PEM
-        working-directory: flutter_app/android/app
-        env:
-          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-        run: |
-          keytool -export -rfc -keystore keystore.jks -alias "$ANDROID_KEY_ALIAS" -storepass "$ANDROID_KEYSTORE_PASSWORD" -file upload_certificate.pem
 
       - name: Install dependencies
         working-directory: flutter_app
@@ -221,7 +282,9 @@ jobs:
           path: flutter_app/build/app/outputs/bundle/release/app-release.aab
 
       - name: Upload Certificate PEM Artifact
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: upload-certificate
           path: flutter_app/android/app/upload_certificate.pem
+          if-no-files-found: ignore
