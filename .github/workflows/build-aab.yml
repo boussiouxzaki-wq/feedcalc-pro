@@ -139,6 +139,26 @@ jobs:
           gradle_file.write_text(txt)
           '
 
+      - name: Verify Google Play upload certificate
+        working-directory: flutter_app
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          EXPECTED_SHA1="028D72A3DF799C643ECE094BC62B87D2ECB9A7EB"
+          ACTUAL_SHA1=$(keytool -exportcert -rfc -keystore android/app/keystore.jks -alias "$ANDROID_KEY_ALIAS" -storepass "$ANDROID_KEYSTORE_PASSWORD" 2>/dev/null | openssl x509 -noout -fingerprint -sha1 | cut -d= -f2 | tr -d ':' | tr '[:lower:]' '[:upper:]')
+
+          echo "Google Play upload certificate SHA1: $EXPECTED_SHA1"
+          echo "Keystore upload certificate SHA1:     $ACTUAL_SHA1"
+
+          if [ "$ACTUAL_SHA1" != "$EXPECTED_SHA1" ]; then
+            echo "ERROR: The keystore certificate does not match the upload certificate registered in Google Play."
+            echo "The existing keystore was not changed. Build stopped to prevent another mismatched AAB."
+            exit 1
+          fi
+
+          echo "Certificate SHA1 matches. Continuing with the build."
+
       - name: Export Upload Certificate PEM
         working-directory: flutter_app/android/app
         env:
