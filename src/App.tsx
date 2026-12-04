@@ -1,5 +1,5 @@
 import { useState, useMemo, useEffect } from 'react';
-import { Lock, KeyRound, Sun, Zap } from 'lucide-react';
+import { Lock, KeyRound, Sun, Zap, ArrowRight, ArrowLeft, Calculator, BarChart3, GraduationCap, Grid2x2 } from 'lucide-react';
 import { CalculationInput, Language, FeedType } from './types';
 import { SPECIES_LIST, FEEDS_BY_SPECIES, QuickPreset } from './data/speciesData';
 import { calculateFeed } from './utils/calculator';
@@ -28,6 +28,8 @@ import { isMasterAdminUrl } from './utils/adminSecret';
 import { useAppEnvironment } from './hooks/useAppEnvironment';
 import {
   CourseProgressMap,
+  getCourseByIconId,
+  getCourseCompletionPercent,
   loadCourseProgress,
   saveCourseProgress,
 } from './data/coursesData';
@@ -61,8 +63,8 @@ export default function App() {
   const [courseProgress, setCourseProgress] = useState<CourseProgressMap>(() =>
     loadCourseProgress()
   );
-  const [tabCourseId, setTabCourseId] = useState<string | null>(null);
-  const [modalCourseId, setModalCourseId] = useState<string | null>(null);
+  const [isIconWorkspaceOpen, setIsIconWorkspaceOpen] = useState(false);
+  const [iconSubTab, setIconSubTab] = useState<'inputs' | 'results' | 'course'>('inputs');
 
   useEffect(() => {
     if (isOnline) {
@@ -143,8 +145,16 @@ export default function App() {
     return availableFeeds.find((f) => f.id === input.feedTypeId) || availableFeeds[0] || null;
   }, [availableFeeds, input.feedTypeId]);
 
-  // Handle species change: automatically switch feed type to first available of new species
-  const handleSelectSpecies = (speciesId: string) => {
+  const scrollToTopImmediate = () => {
+    try {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch {
+      window.scrollTo(0, 0);
+    }
+  };
+
+  // Handle species selection & jump straight into that icon's workspace
+  const handleSelectSpecies = (speciesId: string, initialSubTab: 'inputs' | 'results' | 'course' = 'inputs') => {
     const feeds = FEEDS_BY_SPECIES[speciesId] || [];
     const firstFeed = feeds.length > 0 ? feeds[0] : null;
     setInput((prev) => ({
@@ -162,6 +172,10 @@ export default function App() {
       customMoisture: firstFeed ? String(firstFeed.moisture) : '12.0',
       customAsh: firstFeed ? String(firstFeed.ash) : '6.0',
     }));
+    setActiveTab('calculator');
+    setIsIconWorkspaceOpen(true);
+    setIconSubTab(initialSubTab);
+    window.scrollTo(0, 0);
   };
 
   const openCheckoutForSpecies = (speciesId?: string) => {
@@ -174,7 +188,7 @@ export default function App() {
   const handleAutoCheckoutSuccess = (unlockedServiceId: string) => {
     setIsActivated(true);
     if (unlockedServiceId && unlockedServiceId !== 'all') {
-      handleSelectSpecies(unlockedServiceId);
+      handleSelectSpecies(unlockedServiceId, 'inputs');
     }
   };
 
@@ -214,6 +228,10 @@ export default function App() {
       customMoisture: matchedFeed ? String(matchedFeed.moisture) : '12.0',
       customAsh: matchedFeed ? String(matchedFeed.ash) : '6.0',
     }));
+    setActiveTab('calculator');
+    setIsIconWorkspaceOpen(true);
+    setIconSubTab('results');
+    window.scrollTo(0, 0);
 
     const presetName =
       lang === 'fr'
@@ -275,6 +293,9 @@ export default function App() {
       return;
     }
 
+    setIconSubTab('results');
+    scrollToTopImmediate();
+
     const successMsg =
       lang === 'fr'
         ? 'Ration et planning calculés avec succès'
@@ -288,11 +309,10 @@ export default function App() {
 
   const handleReset = () => {
     setInput((prev) => ({
-      speciesId: '',
+      ...prev,
       age: '',
       weight: '',
       count: '1',
-      feedTypeId: '',
       customFcr: '',
       useCustomFcr: false,
       costPerKg: '',
@@ -300,13 +320,9 @@ export default function App() {
       weightUnit: prev.weightUnit || 'kg',
       isCustomFeed: false,
       customFeedName: '',
-      customProtein: '20.0',
-      customEnergy: '3000',
-      customFiber: '4.0',
-      customFat: '4.5',
-      customMoisture: '12.0',
-      customAsh: '6.0',
     }));
+    setIconSubTab('inputs');
+    scrollToTopImmediate();
 
     const resetMsg =
       lang === 'fr'
@@ -465,25 +481,50 @@ export default function App() {
     );
   };
 
-  const handleOpenCalculatorFromCourse = (iconId: string) => {
-    setModalCourseId(null);
-    if (iconId === 'solar_pump') {
-      if (isStandaloneApp || window.innerWidth < 768) {
-        setActiveTab('solar');
-      } else {
-        setActiveTab('calculator');
-        setIsSolarModalOpen(true);
-      }
+  const handleOpenCalculatorFromCourse = () => {
+    setIconSubTab('inputs');
+    window.scrollTo(0, 0);
+  };
+
+  const handleOpenIconCourse = (iconId: string) => {
+    if (!isSpeciesUnlocked(iconId)) {
+      openCheckoutForSpecies(iconId);
       return;
     }
-    if (isSpeciesUnlocked(iconId)) {
-      handleSelectSpecies(iconId);
-      setActiveTab('calculator');
+    if (input.speciesId !== iconId || !isIconWorkspaceOpen) {
+      handleSelectSpecies(iconId, 'course');
     } else {
-      setActiveTab('calculator');
-      openCheckoutForSpecies(iconId);
+      setIconSubTab('course');
+      window.scrollTo(0, 0);
     }
   };
+
+  const handleSwitchBottomTab = (nextTab: AppTab) => {
+    if (nextTab === 'calculator' && activeTab === 'calculator' && isIconWorkspaceOpen) {
+      setIsIconWorkspaceOpen(false);
+    }
+    setActiveTab(nextTab);
+    window.scrollTo(0, 0);
+  };
+
+  const currentSpeciesCourse = selectedSpecies ? getCourseByIconId(selectedSpecies.id) : null;
+  const currentCoursePct = currentSpeciesCourse
+    ? getCourseCompletionPercent(currentSpeciesCourse, courseProgress)
+    : 0;
+  const BackChevron = lang === 'ar' ? ArrowRight : ArrowLeft;
+  const selectedSpeciesTitle = selectedSpecies
+    ? lang === 'de'
+      ? selectedSpecies.nameDe || selectedSpecies.nameEn
+      : lang === 'zh'
+      ? selectedSpecies.nameZh || selectedSpecies.nameEn
+      : lang === 'fr'
+      ? selectedSpecies.nameFr
+      : lang === 'es'
+      ? selectedSpecies.nameEs
+      : lang === 'en'
+      ? selectedSpecies.nameEn
+      : selectedSpecies.name
+    : '';
 
   return (
     <div
@@ -504,12 +545,9 @@ export default function App() {
           <AppTopBar
             lang={lang}
             onSelectLang={setLang}
-            onSelectPreset={(preset) => {
-              handleSelectPreset(preset);
-              setActiveTab('calculator');
-            }}
+            onSelectPreset={handleSelectPreset}
             onOpenAdmin={() => setIsAdminModalOpen(true)}
-            onGoToAccountTab={() => setActiveTab('account')}
+            onGoToAccountTab={() => handleSwitchBottomTab('account')}
             isActivated={isActivated}
             activeTab={activeTab}
           />
@@ -531,32 +569,20 @@ export default function App() {
               }}
               onOpenAdmin={() => setIsAdminModalOpen(true)}
               onOpenSolarCalc={() => setIsSolarModalOpen(true)}
-              onOpenCourses={() => {
-                setTabCourseId(null);
-                setActiveTab((prev) => (prev === 'courses' ? 'calculator' : 'courses'));
-              }}
               isActivated={isActivated}
             />
           </div>
         )}
 
-        <main className={`mx-auto max-w-6xl px-4 py-5 sm:py-8 sm:px-6 lg:px-8 ${isStandaloneApp ? 'pb-24' : 'pb-24 md:pb-8'}`}>
+        <main className={`mx-auto max-w-6xl px-4 py-4 sm:py-6 sm:px-6 lg:px-8 ${isStandaloneApp ? 'pb-24' : 'pb-24 md:pb-8'}`}>
           {activeTab === 'solar' ? (
             <SolarPumpCalculator
               lang={lang}
               isModal={false}
               onToast={showToast}
-              onOpenCourse={(iconId) => setModalCourseId(iconId)}
-            />
-          ) : activeTab === 'courses' ? (
-            <CoursesAcademy
-              lang={lang}
-              selectedCourseId={tabCourseId}
-              onSelectCourse={setTabCourseId}
-              progress={courseProgress}
-              onToggleModule={handleToggleCourseModule}
-              onQuizPassed={handleCourseQuizPassed}
-              onOpenCalculatorForIcon={handleOpenCalculatorFromCourse}
+              courseProgress={courseProgress}
+              onToggleCourseModule={handleToggleCourseModule}
+              onCourseQuizPassed={handleCourseQuizPassed}
             />
           ) : activeTab === 'account' ? (
             <AccountTab
@@ -572,11 +598,200 @@ export default function App() {
               onOpenIpModal={() => setIsIpModalOpen(true)}
               onOpenAdmin={() => setIsAdminModalOpen(true)}
             />
+          ) : isIconWorkspaceOpen && selectedSpecies ? (
+            /* -------------------- FOCUSED ICON WORKSPACE (DIRECT VIEW, NO SCROLLING) -------------------- */
+            <div className="space-y-4">
+              {/* Top Sticky Workspace Bar with Instant Sub-Tabs */}
+              <div className="rounded-2xl border border-emerald-200 bg-white p-3.5 sm:p-4 shadow-sm space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2.5">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <button
+                      type="button"
+                      id="btn-back-to-icons"
+                      onClick={() => {
+                        setIsIconWorkspaceOpen(false);
+                        window.scrollTo(0, 0);
+                      }}
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 px-3 py-2 text-xs font-extrabold text-slate-700 transition cursor-pointer shrink-0"
+                    >
+                      <BackChevron className="size-3.5 text-emerald-600" />
+                      <Grid2x2 className="size-3.5 text-slate-500" />
+                      <span>{lang === 'ar' ? 'كل الأيقونات' : 'All Icons'}</span>
+                    </button>
+
+                    <div className="min-w-0">
+                      <div className="text-sm sm:text-base font-black text-slate-900 truncate flex items-center gap-1.5">
+                        {currentSpeciesCourse && <span>{currentSpeciesCourse.emoji}</span>}
+                        <span className="truncate">{selectedSpeciesTitle}</span>
+                      </div>
+                      <div className="text-[11px] text-slate-500 truncate">
+                        {lang === 'ar'
+                          ? 'الحاسبة والنتائج والكورس التدريبي داخل نفس الأيقونة'
+                          : 'Calculator, results & training course inside this icon'}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Desktop instant toggle between Calculator+Results and Embedded Course */}
+                  <div className="hidden lg:flex items-center gap-1.5 rounded-xl bg-slate-100 p-1 text-xs font-extrabold">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIconSubTab('inputs');
+                        window.scrollTo(0, 0);
+                      }}
+                      className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 transition cursor-pointer ${
+                        iconSubTab !== 'course'
+                          ? 'bg-emerald-600 text-white shadow-xs'
+                          : 'text-slate-600 hover:text-slate-900'
+                      }`}
+                    >
+                      <Calculator className="size-3.5" />
+                      <span>{lang === 'ar' ? 'الحاسبة والنتائج' : 'Calculator & Results'}</span>
+                    </button>
+
+                    {currentSpeciesCourse && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setIconSubTab('course');
+                          window.scrollTo(0, 0);
+                        }}
+                        className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 transition cursor-pointer ${
+                          iconSubTab === 'course'
+                            ? 'bg-violet-600 text-white shadow-xs'
+                            : 'text-violet-700 hover:bg-violet-50'
+                        }`}
+                      >
+                        <GraduationCap className="size-3.5" />
+                        <span>{lang === 'ar' ? 'الكورس التدريبي المدمج' : 'Embedded Course'}</span>
+                        {currentCoursePct > 0 && (
+                          <span
+                            className={`rounded-full px-1.5 py-0.5 text-[10px] ${
+                              iconSubTab === 'course'
+                                ? 'bg-white/20 text-white'
+                                : 'bg-violet-100 text-violet-800'
+                            }`}
+                          >
+                            {currentCoursePct}%
+                          </span>
+                        )}
+                      </button>
+                    )}
+                  </div>
+                </div>
+
+                {/* Mobile & Tablet 3-way Instant Sub-Tabs (Zero Scrolling Needed) */}
+                <div className="grid grid-cols-3 gap-1.5 lg:hidden p-1 rounded-xl bg-slate-100 text-[11px] font-extrabold">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIconSubTab('inputs');
+                      window.scrollTo(0, 0);
+                    }}
+                    className={`flex items-center justify-center gap-1 rounded-lg py-2 px-1.5 transition cursor-pointer ${
+                      iconSubTab === 'inputs'
+                        ? 'bg-emerald-600 text-white shadow-xs'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    <Calculator className="size-3.5 shrink-0" />
+                    <span className="truncate">{lang === 'ar' ? 'الحاسبة' : 'Inputs'}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIconSubTab('results');
+                      window.scrollTo(0, 0);
+                    }}
+                    className={`flex items-center justify-center gap-1 rounded-lg py-2 px-1.5 transition cursor-pointer ${
+                      iconSubTab === 'results'
+                        ? 'bg-sky-600 text-white shadow-xs'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    <BarChart3 className="size-3.5 shrink-0" />
+                    <span className="truncate">{lang === 'ar' ? 'النتائج' : 'Results'}</span>
+                  </button>
+
+                  {currentSpeciesCourse && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIconSubTab('course');
+                        window.scrollTo(0, 0);
+                      }}
+                      className={`flex items-center justify-center gap-1 rounded-lg py-2 px-1.5 transition cursor-pointer ${
+                        iconSubTab === 'course'
+                          ? 'bg-violet-600 text-white shadow-xs'
+                          : 'text-violet-700 hover:bg-violet-50'
+                      }`}
+                    >
+                      <GraduationCap className="size-3.5 shrink-0" />
+                      <span className="truncate">
+                        {lang === 'ar' ? 'الكورس' : 'Course'}
+                        {currentCoursePct > 0 ? ` ${currentCoursePct}%` : ''}
+                      </span>
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {/* Direct Sub-Tab Content */}
+              {iconSubTab === 'course' && currentSpeciesCourse ? (
+                <CoursesAcademy
+                  lang={lang}
+                  selectedCourseId={selectedSpecies.id}
+                  progress={courseProgress}
+                  onToggleModule={handleToggleCourseModule}
+                  onQuizPassed={handleCourseQuizPassed}
+                  onOpenCalculatorForIcon={handleOpenCalculatorFromCourse}
+                />
+              ) : (
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                  <div
+                    className={`lg:col-span-5 no-print ${
+                      iconSubTab === 'inputs' ? 'block' : 'hidden lg:block'
+                    }`}
+                  >
+                    <InputForm
+                      species={selectedSpecies}
+                      input={input}
+                      onChange={handleInputChange}
+                      onCalculate={handleCalculate}
+                      lang={lang}
+                    />
+                  </div>
+
+                  <div
+                    className={`lg:col-span-7 print:w-full print:col-span-12 ${
+                      iconSubTab === 'results' ? 'block' : 'hidden lg:block'
+                    }`}
+                  >
+                    <ResultsView
+                      species={selectedSpecies}
+                      feedType={effectiveFeedType}
+                      input={input}
+                      result={calculationResult}
+                      onReset={handleReset}
+                      lang={lang}
+                      onToast={showToast}
+                      onOpenCourse={() => {
+                        setIconSubTab('course');
+                        window.scrollTo(0, 0);
+                      }}
+                    />
+                  </div>
+                </div>
+              )}
+            </div>
           ) : (
+            /* -------------------- ICONS SELECTOR LANDING VIEW -------------------- */
             <>
               {/* Visitor trial banner when not activated */}
               {!isActivated && (
-                <div className="mb-6 rounded-2xl border border-amber-300 bg-amber-50/95 p-4 text-amber-900 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 no-print">
+                <div className="mb-5 rounded-2xl border border-amber-300 bg-amber-50/95 p-4 text-amber-900 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 no-print">
                   <div className="flex items-center gap-3">
                     <div className="size-9 rounded-xl bg-amber-100 border border-amber-300 flex items-center justify-center text-amber-700 shrink-0">
                       <Lock className="size-4" />
@@ -590,8 +805,8 @@ export default function App() {
                       </div>
                       <p className="text-[11px] sm:text-xs text-amber-800/85 mt-0.5">
                         {lang === 'ar'
-                          ? 'سمك البلطي متاح للتجربة الحرة مجاناً. دجاج اللحم وباقي السلالات تتطلب كود تفعيل بـ 3$ مع توليد فوري.'
-                          : 'Tilapia aquaculture is 100% free for demo. Broiler chicken and all other species require $3 license.'}
+                          ? 'سمك البلطي متاح للتجربة الحرة مجاناً مع كورسه التدريبي. باقي الأيقونات تتضمن حاسبة + كورس تدريبي حصري عند التفعيل بـ 3$.'
+                          : 'Tilapia is 100% free with its course. Every other icon unlocks its calculator + exclusive course for $3.'}
                       </p>
                     </div>
                   </div>
@@ -616,8 +831,8 @@ export default function App() {
                 </div>
               )}
 
-              {/* بطاقة حاسبة الطاقة الشمسية للآبار الفلاحية - إعداد وتطوير مطور التطبيقات والبرامج الحر زكريا بسيود */}
-              <div className="mb-8 rounded-2xl border border-amber-200/90 bg-gradient-to-r from-amber-50/90 via-white to-emerald-50/70 p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 no-print">
+              {/* بطاقة حاسبة الطاقة الشمسية للآبار الفلاحية */}
+              <div className="mb-6 rounded-2xl border border-amber-200/90 bg-gradient-to-r from-amber-50/90 via-white to-emerald-50/70 p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 no-print">
                 <div className="flex items-start sm:items-center gap-3.5">
                   <div className="size-11 rounded-xl bg-gradient-to-br from-amber-400 to-amber-500 text-white flex items-center justify-center shadow-xs shrink-0">
                     <Sun className="size-6 text-white" />
@@ -626,13 +841,13 @@ export default function App() {
                     <div className="text-sm sm:text-base font-extrabold text-slate-900 flex flex-wrap items-center gap-2">
                       <span>{lang === 'ar' ? 'حاسبة الطاقة الشمسية للآبار الفلاحية' : 'Solar Pump Calculator for Wells'}</span>
                       <span className="rounded-full bg-emerald-600 text-white text-[10px] px-2.5 py-0.5 font-bold shadow-2xs">
-                        {lang === 'ar' ? 'معايير كامبردج و FAO ☀️' : 'Cambridge & FAO Standards ☀️'}
+                        {lang === 'ar' ? 'مع كورس الضخ الشمسي المدمج ☀️' : 'Includes Embedded Solar Course ☀️'}
                       </span>
                     </div>
                     <p className="text-xs text-slate-600 mt-1 leading-relaxed max-w-2xl">
                       {lang === 'ar'
-                        ? 'تصميم دقيق لمنظومات الضخ: مضخات متناوبة AC / مستمرة DC، ألواح مونو سوداء وبولي زرقاء، انفرترات هجينة VFD مع مولد احتياطي، وتوزيع سلاسل الألواح.'
-                        : 'Precision solar pump sizing: AC vs DC motors, Black Mono vs Blue Poly panels, Hybrid VFD inverters with generator backup, and string configuration.'}
+                        ? 'تصميم دقيق لمنظومات الضخ: مضخات AC / DC، ألواح مونو وبولي، انفرترات هجينة VFD، مع كورس تدريبي مدمج داخل الأيقونة.'
+                        : 'Precision solar pump sizing: AC/DC motors, Mono/Poly panels, Hybrid VFD inverters, plus an embedded training course inside.'}
                     </p>
                   </div>
                 </div>
@@ -641,7 +856,7 @@ export default function App() {
                   id="btn-open-solar-banner"
                   onClick={() => {
                     if (isStandaloneApp || window.innerWidth < 768) {
-                      setActiveTab('solar');
+                      handleSwitchBottomTab('solar');
                     } else {
                       setIsSolarModalOpen(true);
                     }
@@ -653,45 +868,15 @@ export default function App() {
                 </button>
               </div>
 
-              {/* دجاج اللحم وسمك البلطي متاحان دائماً ومجاناً للجميع للتجربة والمعاينة، وباقي الحيوانات تطلب التفعيل */}
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                {/* Left Column: Species & Inputs (5 cols on lg) */}
-                <div className="lg:col-span-5 space-y-6 no-print">
-                  <SpeciesSelector
-                    selectedSpeciesId={input.speciesId}
-                    onSelectSpecies={handleSelectSpecies}
-                    lang={lang}
-                    isActivated={isActivated}
-                    onRequireActivation={(speciesId) => openCheckoutForSpecies(speciesId)}
-                    onOpenCourse={(iconId) => setModalCourseId(iconId)}
-                    courseProgress={courseProgress}
-                  />
-
-                  {selectedSpecies && (
-                    <InputForm
-                      species={selectedSpecies}
-                      input={input}
-                      onChange={handleInputChange}
-                      onCalculate={handleCalculate}
-                      lang={lang}
-                    />
-                  )}
-                </div>
-
-                {/* Right Column: Calculations & Results (7 cols on lg) */}
-                <div className="lg:col-span-7 space-y-6 print:w-full print:col-span-12">
-                  <ResultsView
-                    species={selectedSpecies}
-                    feedType={effectiveFeedType}
-                    input={input}
-                    result={calculationResult}
-                    onReset={handleReset}
-                    lang={lang}
-                    onToast={showToast}
-                    onOpenCourse={(iconId) => setModalCourseId(iconId)}
-                  />
-                </div>
-              </div>
+              <SpeciesSelector
+                selectedSpeciesId={isIconWorkspaceOpen ? input.speciesId : ''}
+                onSelectSpecies={(speciesId) => handleSelectSpecies(speciesId, 'inputs')}
+                lang={lang}
+                isActivated={isActivated}
+                onRequireActivation={(speciesId) => openCheckoutForSpecies(speciesId)}
+                onOpenCourse={handleOpenIconCourse}
+                courseProgress={courseProgress}
+              />
             </>
           )}
         </main>
@@ -712,7 +897,7 @@ export default function App() {
 
       <BottomNav
         activeTab={activeTab}
-        onChangeTab={setActiveTab}
+        onChangeTab={handleSwitchBottomTab}
         lang={lang}
         isStandaloneApp={isStandaloneApp}
         isActivated={isActivated}
@@ -781,43 +966,10 @@ export default function App() {
           isModal={true}
           onClose={() => setIsSolarModalOpen(false)}
           onToast={showToast}
-          onOpenCourse={(iconId) => {
-            setIsSolarModalOpen(false);
-            setModalCourseId(iconId);
-          }}
+          courseProgress={courseProgress}
+          onToggleCourseModule={handleToggleCourseModule}
+          onCourseQuizPassed={handleCourseQuizPassed}
         />
-      )}
-      {modalCourseId && (
-        <div
-          id="course-reader-modal"
-          className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-2 sm:p-5 overflow-y-auto"
-          onClick={() => setModalCourseId(null)}
-        >
-          <div
-            className="w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-3xl bg-slate-50 p-3 sm:p-5 shadow-2xl border border-slate-200"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <CoursesAcademy
-              lang={lang}
-              selectedCourseId={modalCourseId}
-              onSelectCourse={(nextId) => {
-                if (nextId === null) {
-                  setModalCourseId(null);
-                  setTabCourseId(null);
-                  setActiveTab('courses');
-                } else {
-                  setModalCourseId(nextId);
-                }
-              }}
-              progress={courseProgress}
-              onToggleModule={handleToggleCourseModule}
-              onQuizPassed={handleCourseQuizPassed}
-              onOpenCalculatorForIcon={handleOpenCalculatorFromCourse}
-              isModal={true}
-              onCloseModal={() => setModalCourseId(null)}
-            />
-          </div>
-        </div>
       )}
       <ToastContainer toasts={toasts} onDismiss={dismissToast} />
     </div>

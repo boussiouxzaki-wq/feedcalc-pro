@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Bird, Egg, Wheat, Milestone, TrendingUp, Fish, PiggyBank, Hexagon, Sparkles, Sun, Milk, Lock, Sprout, Leaf, Flower2, Snail, Waves, Trees, Dna, Droplets, Bug, Worm, GraduationCap, Check } from 'lucide-react';
-import { Species, Language, AnimalCategory } from '../types';
+import { Species, Language } from '../types';
 import { SPECIES_LIST } from '../data/speciesData';
 import { TRANSLATIONS } from '../utils/translations';
 import { isSpeciesUnlocked } from '../utils/license';
@@ -291,33 +291,45 @@ export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
                 <span>{species.proteinRange[0]}-{species.proteinRange[1]}% P</span>
               </div>
 
-              {onOpenCourse && course && (
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onOpenCourse(species.id);
-                  }}
-                  className={`mt-2 w-full inline-flex items-center justify-between gap-1 rounded-lg border px-2 py-1 text-[10px] font-bold transition cursor-pointer ${
-                    coursePct === 100
-                      ? 'border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100'
-                      : 'border-slate-200 bg-slate-50/90 text-slate-700 hover:border-emerald-400 hover:bg-emerald-50 hover:text-emerald-800'
-                  }`}
-                >
-                  <span className="inline-flex items-center gap-1 truncate">
-                    <GraduationCap className="size-3 text-emerald-600 shrink-0" />
-                    <span className="truncate">
-                      {lang === 'ar' ? 'كورس تدريبي' : 'Training Course'}
+              {course && (
+                isLocked ? (
+                  <div className="mt-2 w-full inline-flex items-center justify-between gap-1 rounded-lg border border-amber-300/80 bg-amber-50/80 px-2 py-1 text-[10px] font-bold text-amber-900">
+                    <span className="inline-flex items-center gap-1 truncate">
+                      <GraduationCap className="size-3 text-amber-700 shrink-0" />
+                      <span className="truncate">
+                        {lang === 'ar' ? 'يشمل كورس تدريبي' : 'Includes Course'}
+                      </span>
                     </span>
-                  </span>
-                  {coursePct === 100 ? (
-                    <Check className="size-3 text-emerald-600 shrink-0" />
-                  ) : coursePct > 0 ? (
-                    <span className="text-emerald-700 shrink-0">{coursePct}%</span>
-                  ) : (
-                    <span className="text-[9px] text-emerald-600 shrink-0">Learn</span>
-                  )}
-                </button>
+                    <Lock className="size-2.5 text-amber-700 shrink-0" />
+                  </div>
+                ) : onOpenCourse ? (
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onOpenCourse(species.id);
+                    }}
+                    className={`mt-2 w-full inline-flex items-center justify-between gap-1 rounded-lg border px-2 py-1 text-[10px] font-bold transition cursor-pointer ${
+                      coursePct === 100
+                        ? 'border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100'
+                        : 'border-violet-200 bg-violet-50/80 text-violet-800 hover:border-violet-400 hover:bg-violet-100'
+                    }`}
+                  >
+                    <span className="inline-flex items-center gap-1 truncate">
+                      <GraduationCap className="size-3 text-violet-600 shrink-0" />
+                      <span className="truncate">
+                        {lang === 'ar' ? 'الكورس المدمج' : 'Icon Course'}
+                      </span>
+                    </span>
+                    {coursePct === 100 ? (
+                      <Check className="size-3 text-emerald-600 shrink-0" />
+                    ) : coursePct > 0 ? (
+                      <span className="text-violet-700 shrink-0">{coursePct}%</span>
+                    ) : (
+                      <span className="text-[9px] text-violet-600 shrink-0">🎓</span>
+                    )}
+                  </button>
+                ) : null
               )}
             </div>
           );

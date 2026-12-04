@@ -3,7 +3,7 @@ import { Globe, Check, ChevronDown, Zap, KeyRound, ShieldCheck } from 'lucide-re
 import { QUICK_PRESETS, QuickPreset } from '../data/speciesData';
 import { Language } from '../types';
 
-export type AppTab = 'calculator' | 'solar' | 'courses' | 'account';
+export type AppTab = 'calculator' | 'solar' | 'account';
 
 interface AppTopBarProps {
   lang: Language;
@@ -84,28 +84,20 @@ export const AppTopBar: React.FC<AppTopBarProps> = ({
 
   const tabSubtitle: Record<AppTab, Record<Language, string>> = {
     calculator: {
-      ar: 'حاسبة الأعلاف والإنتاج',
-      en: 'Feed & Ration Calculator',
-      fr: 'Calculateur de Rations',
-      es: 'Calculadora de Raciones',
-      de: 'Futterrechner',
-      zh: '饲料计算器',
+      ar: 'حاسبة الأعلاف والكورسات المدمجة',
+      en: 'Feed Calculator & Icon Courses',
+      fr: 'Calculateur & Cours Intégrés',
+      es: 'Calculadora y Cursos Integrados',
+      de: 'Futterrechner & Kurse',
+      zh: '饲料计算与内置课程',
     },
     solar: {
-      ar: 'حاسبة الطاقة الشمسية',
-      en: 'Solar Well Pumping',
-      fr: 'Pompage Solaire',
-      es: 'Bombeo Solar',
-      de: 'Solarpumpen-Rechner',
-      zh: '太阳能水泵计算',
-    },
-    courses: {
-      ar: 'الكورسات التدريبية (Learn Anything)',
-      en: 'Training Courses (Learn Anything)',
-      fr: 'Cours de Formation',
-      es: 'Cursos de Formación',
-      de: 'Schulungskurse',
-      zh: '实战培训课程',
+      ar: 'الضخ الشمسي والكورس التدريبي',
+      en: 'Solar Pumping & Training',
+      fr: 'Pompage Solaire & Cours',
+      es: 'Bombeo Solar y Curso',
+      de: 'Solarpumpen & Kurs',
+      zh: '太阳能水泵与课程',
     },
     account: {
       ar: 'الترخيص والإعدادات',

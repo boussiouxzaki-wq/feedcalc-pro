@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   Sun,
   Droplets,
@@ -38,13 +38,17 @@ import { formatNum, normalizeDigits } from '../utils/translations';
 import { exportSolarPumpPdfReport } from '../utils/solarPdfGenerator';
 import { generateSolarOfflineHtmlReport } from '../utils/offlineReportGenerator';
 import { universalDownloadText, detectDevice } from '../utils/universalDownloader';
+import { CoursesAcademy } from './CoursesAcademy';
+import { CourseProgressMap, getCourseByIconId, getCourseCompletionPercent } from '../data/coursesData';
 
 interface SolarPumpCalculatorProps {
   lang: Language;
   isModal?: boolean;
   onClose?: () => void;
   onToast?: (message: string, type?: 'success' | 'error' | 'info') => void;
-  onOpenCourse?: (iconId: string) => void;
+  courseProgress?: CourseProgressMap;
+  onToggleCourseModule?: (iconId: string, moduleId: string) => void;
+  onCourseQuizPassed?: (iconId: string) => void;
 }
 
 export type PumpMotorType = 'ac_3phase' | 'dc_bldc' | 'ac_1phase';
@@ -83,7 +87,9 @@ export const SolarPumpCalculator: React.FC<SolarPumpCalculatorProps> = ({
   isModal = false,
   onClose,
   onToast,
-  onOpenCourse,
+  courseProgress = {},
+  onToggleCourseModule,
+  onCourseQuizPassed,
 }) => {
   // Three core guided questions state
   const [gridStatus, setGridStatus] = useState<GridStatus>('no');
@@ -99,6 +105,7 @@ export const SolarPumpCalculator: React.FC<SolarPumpCalculatorProps> = ({
   const [peakSunHours, setPeakSunHours] = useState('5');
 
   // UI state
+  const [solarSection, setSolarSection] = useState<'calculator' | 'course'>('calculator');
   const [activeTab, setActiveTab] = useState<'wizard' | 'custom'>('wizard');
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [showGuide, setShowGuide] = useState(false);
@@ -109,6 +116,9 @@ export const SolarPumpCalculator: React.FC<SolarPumpCalculatorProps> = ({
   const [downloadFeedback, setDownloadFeedback] = useState('');
   const [preparedPdf, setPreparedPdf] = useState<{ blob?: Blob; blobUrl: string; file?: File; fileName: string; dataUrl?: string } | null>(null);
   const device = detectDevice();
+  const resultSectionRef = useRef<HTMLDivElement>(null);
+  const solarCourse = getCourseByIconId('solar_pump');
+  const solarCoursePct = solarCourse ? getCourseCompletionPercent(solarCourse, courseProgress) : 0;
 
   // Synchronize Question 1 (Grid connection) with Inverter Type
   const handleGridChange = (status: GridStatus) => {
@@ -284,6 +294,10 @@ export const SolarPumpCalculator: React.FC<SolarPumpCalculatorProps> = ({
     };
 
     setResult(calculated);
+
+    setTimeout(() => {
+      resultSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
 
     if (onToast) {
       onToast(
@@ -633,17 +647,6 @@ Email: boussiouxzaki@gmail.com`;
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
-          {onOpenCourse && (
-            <button
-              type="button"
-              onClick={() => onOpenCourse('solar_pump')}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 px-3 py-1.5 text-xs font-bold transition cursor-pointer"
-            >
-              <GraduationCap className="size-3.5 text-emerald-600" />
-              <span>{lang === 'ar' ? 'كورس الضخ الشمسي 🎓' : 'Solar Course 🎓'}</span>
-            </button>
-          )}
-
           {isModal && onClose && (
             <button
               type="button"
@@ -656,6 +659,62 @@ Email: boussiouxzaki@gmail.com`;
         </div>
       </div>
 
+      {/* Embedded Section Switcher: Calculator vs Course INSIDE Solar Icon */}
+      <div className="grid grid-cols-2 gap-2 mb-4 p-1 bg-slate-100 rounded-xl text-xs font-extrabold">
+        <button
+          type="button"
+          onClick={() => {
+            setSolarSection('calculator');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+          className={`py-2.5 px-3 rounded-lg flex items-center justify-center gap-1.5 transition cursor-pointer ${
+            solarSection === 'calculator'
+              ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-sm'
+              : 'text-slate-600 hover:text-slate-900'
+          }`}
+        >
+          <Sun className="size-4" />
+          <span>{lang === 'ar' ? 'حاسبة الضخ الشمسي' : 'Solar Calculator'}</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => {
+            setSolarSection('course');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+          className={`py-2.5 px-3 rounded-lg flex items-center justify-center gap-1.5 transition cursor-pointer ${
+            solarSection === 'course'
+              ? 'bg-gradient-to-r from-violet-600 to-indigo-600 text-white shadow-sm'
+              : 'text-violet-700 hover:bg-violet-50'
+          }`}
+        >
+          <GraduationCap className="size-4" />
+          <span>{lang === 'ar' ? 'الكورس التدريبي المدمج' : 'Embedded Course'}</span>
+          {solarCoursePct > 0 && (
+            <span className={`rounded-full px-1.5 py-0.5 text-[10px] ${
+              solarSection === 'course' ? 'bg-white/20 text-white' : 'bg-violet-100 text-violet-800'
+            }`}>
+              {solarCoursePct}%
+            </span>
+          )}
+        </button>
+      </div>
+
+      {solarSection === 'course' ? (
+        <CoursesAcademy
+          lang={lang}
+          selectedCourseId="solar_pump"
+          progress={courseProgress}
+          onToggleModule={(iconId, modId) => onToggleCourseModule?.(iconId, modId)}
+          onQuizPassed={(iconId) => onCourseQuizPassed?.(iconId)}
+          onOpenCalculatorForIcon={() => {
+            setSolarSection('calculator');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+        />
+      ) : (
+      <>
       {/* Mode Switcher Tabs */}
       <div className="flex items-center gap-2 mb-4 p-1 bg-slate-100 rounded-xl text-xs font-bold">
         <button
@@ -1285,7 +1344,11 @@ Email: boussiouxzaki@gmail.com`;
 
       {/* Result Card Box */}
       {result && (
-        <div id="solarResult" className="mt-6 p-4 sm:p-6 bg-gradient-to-br from-slate-50 via-emerald-50/20 to-white rounded-2xl border border-emerald-200 shadow-sm space-y-4">
+        <div
+          id="solarResult"
+          ref={resultSectionRef}
+          className="mt-6 scroll-mt-20 p-4 sm:p-6 bg-gradient-to-br from-slate-50 via-emerald-50/20 to-white rounded-2xl border border-emerald-200 shadow-sm space-y-4"
+        >
           <div className="flex items-center justify-between pb-3 border-b border-emerald-100">
             <div className="flex items-center gap-2">
               <span className="size-2.5 rounded-full bg-emerald-500 animate-ping" />
@@ -1682,6 +1745,8 @@ Email: boussiouxzaki@gmail.com`;
             </div>
           </div>
         </div>
+      )}
+      </>
       )}
     </div>
   );

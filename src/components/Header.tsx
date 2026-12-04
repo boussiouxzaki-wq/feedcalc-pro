@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Wheat, Globe, Sparkles, Phone, Check, ChevronDown, Smartphone, ShieldCheck, Download, ExternalLink, KeyRound, Sun, GraduationCap } from 'lucide-react';
+import { Wheat, Globe, Sparkles, Phone, Check, ChevronDown, Smartphone, ShieldCheck, Download, ExternalLink, KeyRound, Sun } from 'lucide-react';
 import { QUICK_PRESETS, QuickPreset } from '../data/speciesData';
 import { Language } from '../types';
 import { TRANSLATIONS } from '../utils/translations';
@@ -15,7 +15,6 @@ interface HeaderProps {
   onOpenActivationModal?: () => void;
   onOpenAdmin?: () => void;
   onOpenSolarCalc?: () => void;
-  onOpenCourses?: () => void;
   isActivated?: boolean;
 }
 
@@ -38,7 +37,6 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenActivationModal,
   onOpenAdmin,
   onOpenSolarCalc,
-  onOpenCourses,
   isActivated = false,
 }) => {
   const [langMenuOpen, setLangMenuOpen] = useState(false);
@@ -267,20 +265,6 @@ export const Header: React.FC<HeaderProps> = ({
             >
               <Sun className="size-3.5 text-amber-600" />
               <span>{lang === 'ar' ? 'طاقة شمسية للآبار ☀️' : 'Solar Well Pump ☀️'}</span>
-            </button>
-          )}
-
-          {/* Training Courses Academy (Learn Anything) */}
-          {onOpenCourses && (
-            <button
-              type="button"
-              id="btn-header-courses"
-              onClick={onOpenCourses}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-300/90 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 px-2.5 py-1.5 text-xs font-bold shadow-2xs transition cursor-pointer"
-              title={lang === 'ar' ? 'الكورسات التدريبية لكل أيقونة' : 'Training Courses Academy'}
-            >
-              <GraduationCap className="size-3.5 text-emerald-600" />
-              <span>{lang === 'ar' ? 'الكورسات 🎓' : 'Courses 🎓'}</span>
             </button>
           )}
 
