@@ -30,7 +30,8 @@ import {
   Globe,
   Share2,
   Loader2,
-  FileCheck
+  FileCheck,
+  GraduationCap,
 } from 'lucide-react';
 import { Language } from '../types';
 import { formatNum, normalizeDigits } from '../utils/translations';
@@ -43,6 +44,7 @@ interface SolarPumpCalculatorProps {
   isModal?: boolean;
   onClose?: () => void;
   onToast?: (message: string, type?: 'success' | 'error' | 'info') => void;
+  onOpenCourse?: (iconId: string) => void;
 }
 
 export type PumpMotorType = 'ac_3phase' | 'dc_bldc' | 'ac_1phase';
@@ -81,6 +83,7 @@ export const SolarPumpCalculator: React.FC<SolarPumpCalculatorProps> = ({
   isModal = false,
   onClose,
   onToast,
+  onOpenCourse,
 }) => {
   // Three core guided questions state
   const [gridStatus, setGridStatus] = useState<GridStatus>('no');
@@ -629,15 +632,28 @@ Email: boussiouxzaki@gmail.com`;
           </div>
         </div>
 
-        {isModal && onClose && (
-          <button
-            type="button"
-            onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition cursor-pointer"
-          >
-            <X className="size-5" />
-          </button>
-        )}
+        <div className="flex items-center gap-2 shrink-0">
+          {onOpenCourse && (
+            <button
+              type="button"
+              onClick={() => onOpenCourse('solar_pump')}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 px-3 py-1.5 text-xs font-bold transition cursor-pointer"
+            >
+              <GraduationCap className="size-3.5 text-emerald-600" />
+              <span>{lang === 'ar' ? 'كورس الضخ الشمسي 🎓' : 'Solar Course 🎓'}</span>
+            </button>
+          )}
+
+          {isModal && onClose && (
+            <button
+              type="button"
+              onClick={onClose}
+              className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition cursor-pointer"
+            >
+              <X className="size-5" />
+            </button>
+          )}
+        </div>
       </div>
 
       {/* Mode Switcher Tabs */}

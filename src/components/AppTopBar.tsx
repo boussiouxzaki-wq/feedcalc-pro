@@ -3,7 +3,7 @@ import { Globe, Check, ChevronDown, Zap, KeyRound, ShieldCheck } from 'lucide-re
 import { QUICK_PRESETS, QuickPreset } from '../data/speciesData';
 import { Language } from '../types';
 
-export type AppTab = 'calculator' | 'solar' | 'account';
+export type AppTab = 'calculator' | 'solar' | 'courses' | 'account';
 
 interface AppTopBarProps {
   lang: Language;
@@ -98,6 +98,14 @@ export const AppTopBar: React.FC<AppTopBarProps> = ({
       es: 'Bombeo Solar',
       de: 'Solarpumpen-Rechner',
       zh: '太阳能水泵计算',
+    },
+    courses: {
+      ar: 'الكورسات التدريبية (Learn Anything)',
+      en: 'Training Courses (Learn Anything)',
+      fr: 'Cours de Formation',
+      es: 'Cursos de Formación',
+      de: 'Schulungskurse',
+      zh: '实战培训课程',
     },
     account: {
       ar: 'الترخيص والإعدادات',

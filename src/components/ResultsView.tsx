@@ -25,6 +25,7 @@ import {
   X,
   Globe,
   Share2,
+  GraduationCap,
 } from 'lucide-react';
 import { Species, FeedType, CalculationInput, CalculationResult, Language } from '../types';
 import { TRANSLATIONS, formatNum } from '../utils/translations';
@@ -42,6 +43,7 @@ interface ResultsViewProps {
   onReset: () => void;
   lang: Language;
   onToast?: (message: string, type?: 'success' | 'error' | 'info') => void;
+  onOpenCourse?: (iconId: string) => void;
 }
 
 export const ResultsView: React.FC<ResultsViewProps> = ({
@@ -52,6 +54,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
   onReset,
   lang,
   onToast,
+  onOpenCourse,
 }) => {
   const [copied, setCopied] = useState(false);
   const [isGeneratingPdf, setIsGeneratingPdf] = useState(false);
@@ -869,6 +872,18 @@ ${devLine}`;
             <Printer className="size-3.5 text-slate-500" />
             <span>{t.print}</span>
           </button>
+
+          {onOpenCourse && (
+            <button
+              type="button"
+              id="btn-results-open-course"
+              onClick={() => onOpenCourse(species.id)}
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-emerald-300 bg-emerald-600 hover:bg-emerald-700 px-3 py-2 text-xs font-bold text-white transition-colors cursor-pointer shadow-2xs"
+            >
+              <GraduationCap className="size-3.5" />
+              <span>{lang === 'ar' ? 'كورس هذه الأيقونة 🎓' : 'Icon Course 🎓'}</span>
+            </button>
+          )}
 
           <button
             type="button"

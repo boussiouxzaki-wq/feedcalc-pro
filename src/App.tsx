@@ -8,6 +8,7 @@ import { AppTopBar, AppTab } from './components/AppTopBar';
 import { BottomNav } from './components/BottomNav';
 import { AccountTab } from './components/AccountTab';
 import { OfflineScreen } from './components/OfflineScreen';
+import { CoursesAcademy } from './components/CoursesAcademy';
 import { SpeciesSelector } from './components/SpeciesSelector';
 import { InputForm } from './components/InputForm';
 import { ResultsView } from './components/ResultsView';
@@ -25,6 +26,11 @@ import { SolarReportPage } from './components/SolarReportPage';
 import { getLicenseStatus, resetToVisitorMode, isSpeciesUnlocked } from './utils/license';
 import { isMasterAdminUrl } from './utils/adminSecret';
 import { useAppEnvironment } from './hooks/useAppEnvironment';
+import {
+  CourseProgressMap,
+  loadCourseProgress,
+  saveCourseProgress,
+} from './data/coursesData';
 
 export default function App() {
   const isSolarReportMode = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('solar_report') === '1';
@@ -52,6 +58,11 @@ export default function App() {
   const { isStandaloneApp, isOnline } = useAppEnvironment();
   const [activeTab, setActiveTab] = useState<AppTab>('calculator');
   const [offlineDismissed, setOfflineDismissed] = useState(false);
+  const [courseProgress, setCourseProgress] = useState<CourseProgressMap>(() =>
+    loadCourseProgress()
+  );
+  const [tabCourseId, setTabCourseId] = useState<string | null>(null);
+  const [modalCourseId, setModalCourseId] = useState<string | null>(null);
 
   useEffect(() => {
     if (isOnline) {
@@ -406,6 +417,74 @@ export default function App() {
     }
   };
 
+  const handleToggleCourseModule = (iconId: string, moduleId: string) => {
+    setCourseProgress((prev) => {
+      const existing = prev[iconId] || {
+        completedModuleIds: [],
+        quizPassed: false,
+        lastStudiedAt: new Date().toISOString(),
+      };
+      const exists = existing.completedModuleIds.includes(moduleId);
+      const nextModules = exists
+        ? existing.completedModuleIds.filter((id) => id !== moduleId)
+        : [...existing.completedModuleIds, moduleId];
+      const next: CourseProgressMap = {
+        ...prev,
+        [iconId]: {
+          ...existing,
+          completedModuleIds: nextModules,
+          lastStudiedAt: new Date().toISOString(),
+        },
+      };
+      saveCourseProgress(next);
+      return next;
+    });
+  };
+
+  const handleCourseQuizPassed = (iconId: string) => {
+    setCourseProgress((prev) => {
+      const existing = prev[iconId] || {
+        completedModuleIds: [],
+        quizPassed: false,
+        lastStudiedAt: new Date().toISOString(),
+      };
+      const next: CourseProgressMap = {
+        ...prev,
+        [iconId]: {
+          ...existing,
+          quizPassed: true,
+          lastStudiedAt: new Date().toISOString(),
+        },
+      };
+      saveCourseProgress(next);
+      return next;
+    });
+    showToast(
+      lang === 'ar' ? 'أحسنت! تم توثيق إتمام الكورس التدريبي 🎓' : 'Course mastery badge earned! 🎓',
+      'success'
+    );
+  };
+
+  const handleOpenCalculatorFromCourse = (iconId: string) => {
+    setModalCourseId(null);
+    if (iconId === 'solar_pump') {
+      if (isStandaloneApp || window.innerWidth < 768) {
+        setActiveTab('solar');
+      } else {
+        setActiveTab('calculator');
+        setIsSolarModalOpen(true);
+      }
+      return;
+    }
+    if (isSpeciesUnlocked(iconId)) {
+      handleSelectSpecies(iconId);
+      setActiveTab('calculator');
+    } else {
+      setActiveTab('calculator');
+      openCheckoutForSpecies(iconId);
+    }
+  };
+
   return (
     <div
       dir={lang === 'ar' ? 'rtl' : 'ltr'}
@@ -452,6 +531,10 @@ export default function App() {
               }}
               onOpenAdmin={() => setIsAdminModalOpen(true)}
               onOpenSolarCalc={() => setIsSolarModalOpen(true)}
+              onOpenCourses={() => {
+                setTabCourseId(null);
+                setActiveTab((prev) => (prev === 'courses' ? 'calculator' : 'courses'));
+              }}
               isActivated={isActivated}
             />
           </div>
@@ -463,6 +546,17 @@ export default function App() {
               lang={lang}
               isModal={false}
               onToast={showToast}
+              onOpenCourse={(iconId) => setModalCourseId(iconId)}
+            />
+          ) : activeTab === 'courses' ? (
+            <CoursesAcademy
+              lang={lang}
+              selectedCourseId={tabCourseId}
+              onSelectCourse={setTabCourseId}
+              progress={courseProgress}
+              onToggleModule={handleToggleCourseModule}
+              onQuizPassed={handleCourseQuizPassed}
+              onOpenCalculatorForIcon={handleOpenCalculatorFromCourse}
             />
           ) : activeTab === 'account' ? (
             <AccountTab
@@ -569,6 +663,8 @@ export default function App() {
                     lang={lang}
                     isActivated={isActivated}
                     onRequireActivation={(speciesId) => openCheckoutForSpecies(speciesId)}
+                    onOpenCourse={(iconId) => setModalCourseId(iconId)}
+                    courseProgress={courseProgress}
                   />
 
                   {selectedSpecies && (
@@ -592,6 +688,7 @@ export default function App() {
                     onReset={handleReset}
                     lang={lang}
                     onToast={showToast}
+                    onOpenCourse={(iconId) => setModalCourseId(iconId)}
                   />
                 </div>
               </div>
@@ -684,7 +781,43 @@ export default function App() {
           isModal={true}
           onClose={() => setIsSolarModalOpen(false)}
           onToast={showToast}
+          onOpenCourse={(iconId) => {
+            setIsSolarModalOpen(false);
+            setModalCourseId(iconId);
+          }}
         />
+      )}
+      {modalCourseId && (
+        <div
+          id="course-reader-modal"
+          className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-2 sm:p-5 overflow-y-auto"
+          onClick={() => setModalCourseId(null)}
+        >
+          <div
+            className="w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-3xl bg-slate-50 p-3 sm:p-5 shadow-2xl border border-slate-200"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <CoursesAcademy
+              lang={lang}
+              selectedCourseId={modalCourseId}
+              onSelectCourse={(nextId) => {
+                if (nextId === null) {
+                  setModalCourseId(null);
+                  setTabCourseId(null);
+                  setActiveTab('courses');
+                } else {
+                  setModalCourseId(nextId);
+                }
+              }}
+              progress={courseProgress}
+              onToggleModule={handleToggleCourseModule}
+              onQuizPassed={handleCourseQuizPassed}
+              onOpenCalculatorForIcon={handleOpenCalculatorFromCourse}
+              isModal={true}
+              onCloseModal={() => setModalCourseId(null)}
+            />
+          </div>
+        </div>
       )}
       <ToastContainer toasts={toasts} onDismiss={dismissToast} />
     </div>

@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { Bird, Egg, Wheat, Milestone, TrendingUp, Fish, PiggyBank, Hexagon, Sparkles, Sun, Milk, Lock, Sprout, Leaf, Flower2, Snail, Waves, Trees, Dna, Droplets, Bug, Worm } from 'lucide-react';
+import { Bird, Egg, Wheat, Milestone, TrendingUp, Fish, PiggyBank, Hexagon, Sparkles, Sun, Milk, Lock, Sprout, Leaf, Flower2, Snail, Waves, Trees, Dna, Droplets, Bug, Worm, GraduationCap, Check } from 'lucide-react';
 import { Species, Language, AnimalCategory } from '../types';
 import { SPECIES_LIST } from '../data/speciesData';
 import { TRANSLATIONS } from '../utils/translations';
 import { isSpeciesUnlocked } from '../utils/license';
+import { CourseProgressMap, getCourseByIconId, getCourseCompletionPercent } from '../data/coursesData';
 
 interface SpeciesSelectorProps {
   selectedSpeciesId: string;
@@ -11,6 +12,8 @@ interface SpeciesSelectorProps {
   lang: Language;
   isActivated?: boolean;
   onRequireActivation?: (speciesId?: string) => void;
+  onOpenCourse?: (iconId: string) => void;
+  courseProgress?: CourseProgressMap;
 }
 
 export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
@@ -19,6 +22,8 @@ export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
   lang,
   isActivated = false,
   onRequireActivation,
+  onOpenCourse,
+  courseProgress = {},
 }) => {
   const [filter, setFilter] = useState<'all' | 'land' | 'aquatic' | 'specialty' | 'crops'>('all');
   const t = TRANSLATIONS[lang];
@@ -220,12 +225,22 @@ export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
             onSelectSpecies(species.id);
           };
 
+          const course = getCourseByIconId(species.id);
+          const coursePct = course ? getCourseCompletionPercent(course, courseProgress) : 0;
+
           return (
-            <button
+            <div
               key={species.id}
-              type="button"
               id={`species-btn-${species.id}`}
+              role="button"
+              tabIndex={0}
               onClick={handleClick}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  handleClick();
+                }
+              }}
               className={`group relative flex flex-col items-start rounded-xl border p-3 text-start transition-all cursor-pointer ${
                 isSelected
                   ? 'border-emerald-600 bg-emerald-50/50 shadow-xs ring-2 ring-emerald-600/20'
@@ -235,7 +250,7 @@ export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
               }`}
             >
               {isLocked && (
-                <div 
+                <div
                   title="3$ تفعيل فوري مع توليد الكود آلياً"
                   className="absolute top-2.5 end-2.5 flex items-center gap-1 rounded-md bg-amber-400 text-slate-950 px-1.5 py-0.5 text-[10px] font-black shadow-2xs"
                 >
@@ -275,7 +290,36 @@ export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
                 <span>FCR: {species.defaultFcr}</span>
                 <span>{species.proteinRange[0]}-{species.proteinRange[1]}% P</span>
               </div>
-            </button>
+
+              {onOpenCourse && course && (
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onOpenCourse(species.id);
+                  }}
+                  className={`mt-2 w-full inline-flex items-center justify-between gap-1 rounded-lg border px-2 py-1 text-[10px] font-bold transition cursor-pointer ${
+                    coursePct === 100
+                      ? 'border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100'
+                      : 'border-slate-200 bg-slate-50/90 text-slate-700 hover:border-emerald-400 hover:bg-emerald-50 hover:text-emerald-800'
+                  }`}
+                >
+                  <span className="inline-flex items-center gap-1 truncate">
+                    <GraduationCap className="size-3 text-emerald-600 shrink-0" />
+                    <span className="truncate">
+                      {lang === 'ar' ? 'كورس تدريبي' : 'Training Course'}
+                    </span>
+                  </span>
+                  {coursePct === 100 ? (
+                    <Check className="size-3 text-emerald-600 shrink-0" />
+                  ) : coursePct > 0 ? (
+                    <span className="text-emerald-700 shrink-0">{coursePct}%</span>
+                  ) : (
+                    <span className="text-[9px] text-emerald-600 shrink-0">Learn</span>
+                  )}
+                </button>
+              )}
+            </div>
           );
         })}
       </div>
