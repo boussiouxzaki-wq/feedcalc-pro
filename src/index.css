@@ -56,5 +56,167 @@
     margin: 0 !important;
     max-width: 100% !important;
   }
+  .eye-comfort-shield {
+    display: none !important;
+  }
+}
+
+/* Eye Protection Mode 1: Warm Anti-Blue-Light Paper Reading */
+html.eye-warm body {
+  background-color: #f4ebd6 !important;
+  color: #1f1b13 !important;
+}
+
+html.eye-warm .bg-white,
+html.eye-warm .bg-white\/95,
+html.eye-warm .bg-white\/90,
+html.eye-warm .bg-white\/60 {
+  background-color: #fbf5e6 !important;
+}
+
+html.eye-warm .bg-slate-50,
+html.eye-warm .bg-slate-50\/70,
+html.eye-warm .bg-slate-50\/60,
+html.eye-warm .bg-slate-50\/50,
+html.eye-warm .bg-slate-50\/40,
+html.eye-warm .bg-slate-50\/90 {
+  background-color: #f3ead4 !important;
+}
+
+html.eye-warm .bg-slate-100 {
+  background-color: #ebe0c7 !important;
+}
+
+html.eye-warm .border-slate-200,
+html.eye-warm .border-slate-100 {
+  border-color: #ded0b0 !important;
+}
+
+/* Eye Protection Mode 2: Soft Night Reading */
+html.eye-night body {
+  background-color: #0b1322 !important;
+  color: #e2e8f0 !important;
+}
+
+html.eye-night header,
+html.eye-night nav,
+html.eye-night footer {
+  background-color: #0f192d !important;
+  border-color: #24324b !important;
+}
+
+html.eye-night .bg-white,
+html.eye-night .bg-white\/95,
+html.eye-night .bg-white\/90,
+html.eye-night .bg-white\/60 {
+  background-color: #131e33 !important;
+  color: #e2e8f0;
+}
+
+html.eye-night .bg-slate-50,
+html.eye-night .bg-slate-50\/70,
+html.eye-night .bg-slate-50\/60,
+html.eye-night .bg-slate-50\/50,
+html.eye-night .bg-slate-50\/40,
+html.eye-night .bg-slate-50\/90 {
+  background-color: #17233a !important;
+}
+
+html.eye-night .bg-slate-100,
+html.eye-night .bg-slate-200\/80 {
+  background-color: #1e2c46 !important;
+}
+
+html.eye-night .bg-emerald-50,
+html.eye-night .bg-emerald-50\/90,
+html.eye-night .bg-emerald-50\/80,
+html.eye-night .bg-emerald-50\/70,
+html.eye-night .bg-emerald-50\/60,
+html.eye-night .bg-emerald-50\/50,
+html.eye-night .bg-emerald-50\/40,
+html.eye-night .bg-emerald-50\/25 {
+  background-color: #0c2b24 !important;
+}
+
+html.eye-night .bg-violet-50,
+html.eye-night .bg-violet-50\/90,
+html.eye-night .bg-violet-50\/80,
+html.eye-night .bg-violet-50\/40 {
+  background-color: #1d183b !important;
+}
+
+html.eye-night .bg-amber-50,
+html.eye-night .bg-amber-50\/95,
+html.eye-night .bg-amber-50\/90,
+html.eye-night .bg-amber-50\/80,
+html.eye-night .bg-amber-50\/70 {
+  background-color: #2b210d !important;
+}
+
+html.eye-night .text-slate-900,
+html.eye-night .text-slate-950,
+html.eye-night .text-gray-900,
+html.eye-night .text-slate-800,
+html.eye-night .text-gray-800 {
+  color: #f1f5f9 !important;
+}
+
+html.eye-night .text-slate-700,
+html.eye-night .text-gray-700,
+html.eye-night .text-slate-600 {
+  color: #cbd5e1 !important;
+}
+
+html.eye-night .text-slate-500,
+html.eye-night .text-slate-400 {
+  color: #94a3b8 !important;
+}
+
+html.eye-night .text-emerald-900,
+html.eye-night .text-emerald-800 {
+  color: #6ee7b7 !important;
+}
+
+html.eye-night .text-violet-900,
+html.eye-night .text-violet-800,
+html.eye-night .text-violet-700 {
+  color: #c4b5fd !important;
+}
+
+html.eye-night .text-amber-950,
+html.eye-night .text-amber-900,
+html.eye-night .text-amber-800,
+html.eye-night .text-amber-950\/90,
+html.eye-night .text-amber-800\/85 {
+  color: #fde68a !important;
+}
+
+html.eye-night .border-slate-200,
+html.eye-night .border-slate-200\/90,
+html.eye-night .border-slate-200\/80,
+html.eye-night .border-slate-100 {
+  border-color: #26344d !important;
+}
+
+html.eye-night .border-emerald-200,
+html.eye-night .border-emerald-300 {
+  border-color: #145341 !important;
+}
+
+html.eye-night .border-violet-200,
+html.eye-night .border-violet-300 {
+  border-color: #3b2d70 !important;
+}
+
+html.eye-night .border-amber-200,
+html.eye-night .border-amber-300 {
+  border-color: #5c4314 !important;
+}
+
+html.eye-night input,
+html.eye-night select {
+  background-color: #0f172a !important;
+  color: #f8fafc !important;
+  border-color: #334155 !important;
 }
 

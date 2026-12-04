@@ -13,8 +13,10 @@ import {
   Sparkles,
   Check,
   HelpCircle,
+  Eye,
+  Moon,
 } from 'lucide-react';
-import { Language } from '../types';
+import { EyeComfortMode, Language } from '../types';
 import {
   ICON_COURSES,
   CourseProgressMap,
@@ -29,6 +31,8 @@ interface CoursesAcademyProps {
   onToggleModule: (iconId: string, moduleId: string) => void;
   onQuizPassed: (iconId: string) => void;
   onOpenCalculatorForIcon: (iconId: string) => void;
+  eyeMode?: EyeComfortMode;
+  onCycleEyeMode?: () => void;
 }
 
 const UI_COPY: Record<
@@ -190,6 +194,8 @@ export const CoursesAcademy: React.FC<CoursesAcademyProps> = ({
   onToggleModule,
   onQuizPassed,
   onOpenCalculatorForIcon,
+  eyeMode = 'off',
+  onCycleEyeMode,
 }) => {
   const isAr = lang === 'ar';
   const copy = UI_COPY[lang] || UI_COPY.en;
@@ -251,16 +257,51 @@ export const CoursesAcademy: React.FC<CoursesAcademyProps> = ({
             </span>
           </div>
 
-          <a
-            href={getLearnAnythingUrl(activeCourse.learnAnythingSlug)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-violet-300 bg-white px-3 py-1.5 text-[11px] font-bold text-violet-800 hover:bg-violet-50 transition"
-          >
-            <Network className="size-3.5 text-violet-600" />
-            <span>{copy.openLearnAnything}</span>
-            <ExternalLink className="size-3" />
-          </a>
+          <div className="flex flex-wrap items-center gap-2">
+            {onCycleEyeMode && (
+              <button
+                type="button"
+                onClick={onCycleEyeMode}
+                className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-[11px] font-bold transition cursor-pointer ${
+                  eyeMode === 'warm'
+                    ? 'border-amber-400 bg-amber-100 text-amber-950'
+                    : eyeMode === 'night'
+                    ? 'border-indigo-400 bg-indigo-900 text-indigo-100'
+                    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                }`}
+              >
+                {eyeMode === 'night' ? (
+                  <Moon className="size-3.5 text-amber-300" />
+                ) : (
+                  <Eye className={`size-3.5 ${eyeMode === 'warm' ? 'text-amber-700' : 'text-emerald-600'}`} />
+                )}
+                <span>
+                  {isAr
+                    ? eyeMode === 'warm'
+                      ? 'حماية العين: دافئ'
+                      : eyeMode === 'night'
+                      ? 'حماية العين: ليلي'
+                      : 'وضع حماية العينين'
+                    : eyeMode === 'warm'
+                    ? 'Warm Eye Filter'
+                    : eyeMode === 'night'
+                    ? 'Night Reading'
+                    : 'Eye Comfort'}
+                </span>
+              </button>
+            )}
+
+            <a
+              href={getLearnAnythingUrl(activeCourse.learnAnythingSlug)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-violet-300 bg-white px-3 py-1.5 text-[11px] font-bold text-violet-800 hover:bg-violet-50 transition"
+            >
+              <Network className="size-3.5 text-violet-600" />
+              <span>{copy.openLearnAnything}</span>
+              <ExternalLink className="size-3" />
+            </a>
+          </div>
         </div>
 
         {/* Course Title & Direct Apply Action */}

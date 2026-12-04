@@ -2,6 +2,8 @@ export type AnimalCategory = 'land' | 'aquatic' | 'specialty' | 'crops';
 
 export type Language = 'en' | 'ar' | 'fr' | 'es' | 'de' | 'zh';
 
+export type EyeComfortMode = 'off' | 'warm' | 'night';
+
 export type WeightUnit = 'kg' | 'lb';
 
 export interface CurrencyConfig {

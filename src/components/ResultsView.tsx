@@ -878,10 +878,10 @@ ${devLine}`;
               type="button"
               id="btn-results-open-course"
               onClick={() => onOpenCourse(species.id)}
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-emerald-300 bg-emerald-600 hover:bg-emerald-700 px-3 py-2 text-xs font-bold text-white transition-colors cursor-pointer shadow-2xs"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-violet-300 bg-violet-50 hover:bg-violet-100 px-3 py-2 text-xs font-extrabold text-violet-900 transition-colors cursor-pointer shadow-2xs"
             >
-              <GraduationCap className="size-3.5" />
-              <span>{lang === 'ar' ? 'كورس هذه الأيقونة 🎓' : 'Icon Course 🎓'}</span>
+              <GraduationCap className="size-5 text-slate-950 fill-slate-900 shrink-0" />
+              <span>{lang === 'ar' ? 'كورس هذه الأيقونة' : 'Icon Course'}</span>
             </button>
           )}
 

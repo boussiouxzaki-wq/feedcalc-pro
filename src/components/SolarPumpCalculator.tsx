@@ -33,7 +33,7 @@ import {
   FileCheck,
   GraduationCap,
 } from 'lucide-react';
-import { Language } from '../types';
+import { EyeComfortMode, Language } from '../types';
 import { formatNum, normalizeDigits } from '../utils/translations';
 import { exportSolarPumpPdfReport } from '../utils/solarPdfGenerator';
 import { generateSolarOfflineHtmlReport } from '../utils/offlineReportGenerator';
@@ -49,6 +49,8 @@ interface SolarPumpCalculatorProps {
   courseProgress?: CourseProgressMap;
   onToggleCourseModule?: (iconId: string, moduleId: string) => void;
   onCourseQuizPassed?: (iconId: string) => void;
+  eyeMode?: EyeComfortMode;
+  onCycleEyeMode?: () => void;
 }
 
 export type PumpMotorType = 'ac_3phase' | 'dc_bldc' | 'ac_1phase';
@@ -90,6 +92,8 @@ export const SolarPumpCalculator: React.FC<SolarPumpCalculatorProps> = ({
   courseProgress = {},
   onToggleCourseModule,
   onCourseQuizPassed,
+  eyeMode = 'off',
+  onCycleEyeMode,
 }) => {
   // Three core guided questions state
   const [gridStatus, setGridStatus] = useState<GridStatus>('no');
@@ -683,13 +687,15 @@ Email: boussiouxzaki@gmail.com`;
             setSolarSection('course');
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
-          className={`py-2.5 px-3 rounded-lg flex items-center justify-center gap-1.5 transition cursor-pointer ${
+          className={`py-2.5 px-3 rounded-lg flex items-center justify-center gap-2 transition cursor-pointer ${
             solarSection === 'course'
               ? 'bg-gradient-to-r from-violet-600 to-indigo-600 text-white shadow-sm'
-              : 'text-violet-700 hover:bg-violet-50'
+              : 'text-violet-800 hover:bg-violet-50'
           }`}
         >
-          <GraduationCap className="size-4" />
+          <span className={`inline-flex items-center justify-center rounded-md p-0.5 ${solarSection === 'course' ? 'bg-white' : ''}`}>
+            <GraduationCap className="size-5 text-slate-950 fill-slate-900" />
+          </span>
           <span>{lang === 'ar' ? 'الكورس التدريبي المدمج' : 'Embedded Course'}</span>
           {solarCoursePct > 0 && (
             <span className={`rounded-full px-1.5 py-0.5 text-[10px] ${
@@ -712,6 +718,8 @@ Email: boussiouxzaki@gmail.com`;
             setSolarSection('calculator');
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
+          eyeMode={eyeMode}
+          onCycleEyeMode={onCycleEyeMode}
         />
       ) : (
       <>

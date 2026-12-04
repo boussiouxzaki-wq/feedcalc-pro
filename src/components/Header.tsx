@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Wheat, Globe, Sparkles, Phone, Check, ChevronDown, Smartphone, ShieldCheck, Download, ExternalLink, KeyRound, Sun } from 'lucide-react';
+import { Wheat, Globe, Sparkles, Phone, Check, ChevronDown, Smartphone, ShieldCheck, Download, ExternalLink, KeyRound, Sun, Eye, Moon } from 'lucide-react';
 import { QUICK_PRESETS, QuickPreset } from '../data/speciesData';
-import { Language } from '../types';
+import { EyeComfortMode, Language } from '../types';
 import { TRANSLATIONS } from '../utils/translations';
 import { downloadFile } from '../utils/downloader';
 
@@ -16,6 +16,8 @@ interface HeaderProps {
   onOpenAdmin?: () => void;
   onOpenSolarCalc?: () => void;
   isActivated?: boolean;
+  eyeMode?: EyeComfortMode;
+  onCycleEyeMode?: () => void;
 }
 
 const LANGUAGES: { code: Language; label: string; flag: string }[] = [
@@ -38,6 +40,8 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenAdmin,
   onOpenSolarCalc,
   isActivated = false,
+  eyeMode = 'off',
+  onCycleEyeMode,
 }) => {
   const [langMenuOpen, setLangMenuOpen] = useState(false);
   const [adminClicks, setAdminClicks] = useState(0);
@@ -144,6 +148,42 @@ export const Header: React.FC<HeaderProps> = ({
               <span className="text-[11px] dir-ltr tabular-nums">+213655870392</span>
             </a>
           </div>
+
+          {/* Eye Protection Mode Toggle */}
+          {onCycleEyeMode && (
+            <button
+              type="button"
+              id="btn-header-eye-comfort"
+              onClick={onCycleEyeMode}
+              className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-bold shadow-2xs transition cursor-pointer ${
+                eyeMode === 'warm'
+                  ? 'border-amber-400 bg-amber-100 text-amber-950'
+                  : eyeMode === 'night'
+                  ? 'border-indigo-400 bg-indigo-900 text-indigo-100'
+                  : 'border-slate-200 bg-white/95 text-slate-700 hover:bg-slate-50'
+              }`}
+              title={lang === 'ar' ? 'تبديل وضع حماية العينين للقراءة المريحة' : 'Toggle Eye Protection Mode'}
+            >
+              {eyeMode === 'night' ? (
+                <Moon className="size-3.5 text-amber-300" />
+              ) : (
+                <Eye className={`size-3.5 ${eyeMode === 'warm' ? 'text-amber-700' : 'text-emerald-600'}`} />
+              )}
+              <span>
+                {lang === 'ar'
+                  ? eyeMode === 'warm'
+                    ? 'حماية العين: دافئ 👁️'
+                    : eyeMode === 'night'
+                    ? 'حماية العين: ليلي 🌙'
+                    : 'حماية العينين 👁️'
+                  : eyeMode === 'warm'
+                  ? 'Eye Care: Warm'
+                  : eyeMode === 'night'
+                  ? 'Eye Care: Night'
+                  : 'Eye Care'}
+              </span>
+            </button>
+          )}
 
           {/* Multilingual Selector */}
           <div className="relative" ref={langMenuRef}>

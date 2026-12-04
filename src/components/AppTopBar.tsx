@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Globe, Check, ChevronDown, Zap, KeyRound, ShieldCheck } from 'lucide-react';
+import { Globe, Check, ChevronDown, Zap, KeyRound, ShieldCheck, Eye, Moon } from 'lucide-react';
 import { QUICK_PRESETS, QuickPreset } from '../data/speciesData';
-import { Language } from '../types';
+import { EyeComfortMode, Language } from '../types';
 
 export type AppTab = 'calculator' | 'solar' | 'account';
 
@@ -13,6 +13,8 @@ interface AppTopBarProps {
   onGoToAccountTab: () => void;
   isActivated: boolean;
   activeTab: AppTab;
+  eyeMode: EyeComfortMode;
+  onCycleEyeMode: () => void;
 }
 
 const LANGUAGES: { code: Language; label: string; flag: string }[] = [
@@ -32,6 +34,8 @@ export const AppTopBar: React.FC<AppTopBarProps> = ({
   onGoToAccountTab,
   isActivated,
   activeTab,
+  eyeMode,
+  onCycleEyeMode,
 }) => {
   const [langOpen, setLangOpen] = useState(false);
   const [presetsOpen, setPresetsOpen] = useState(false);
@@ -171,6 +175,49 @@ export const AppTopBar: React.FC<AppTopBarProps> = ({
               )}
             </div>
           )}
+
+          {/* Eye Protection Mode Toggle */}
+          <button
+            type="button"
+            id="btn-topbar-eye-comfort"
+            onClick={onCycleEyeMode}
+            aria-label={lang === 'ar' ? 'وضع حماية العينين' : 'Eye Protection Mode'}
+            title={
+              lang === 'ar'
+                ? eyeMode === 'warm'
+                  ? 'حماية العينين: فلتر دافئ مُفعّل'
+                  : eyeMode === 'night'
+                  ? 'حماية العينين: الوضع الليلي مُفعّل'
+                  : 'تفعيل حماية العينين للقراءة المريحة'
+                : 'Toggle Eye Protection Mode'
+            }
+            className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-bold transition cursor-pointer ${
+              eyeMode === 'warm'
+                ? 'border-amber-400 bg-amber-100 text-amber-950 shadow-2xs'
+                : eyeMode === 'night'
+                ? 'border-indigo-400 bg-indigo-900 text-indigo-100 shadow-2xs'
+                : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
+            }`}
+          >
+            {eyeMode === 'night' ? (
+              <Moon className="size-3.5 text-amber-300" />
+            ) : (
+              <Eye className={`size-3.5 ${eyeMode === 'warm' ? 'text-amber-700' : 'text-emerald-600'}`} />
+            )}
+            <span className="hidden sm:inline text-[11px]">
+              {lang === 'ar'
+                ? eyeMode === 'warm'
+                  ? 'حماية العين'
+                  : eyeMode === 'night'
+                  ? 'ليلي'
+                  : 'حماية العين'
+                : eyeMode === 'warm'
+                ? 'Warm Eye'
+                : eyeMode === 'night'
+                ? 'Night'
+                : 'Eye Care'}
+            </span>
+          </button>
 
           {/* Language Selector */}
           <div className="relative" ref={langRef}>

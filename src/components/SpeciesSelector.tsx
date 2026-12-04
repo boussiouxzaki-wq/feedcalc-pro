@@ -293,14 +293,14 @@ export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
 
               {course && (
                 isLocked ? (
-                  <div className="mt-2 w-full inline-flex items-center justify-between gap-1 rounded-lg border border-amber-300/80 bg-amber-50/80 px-2 py-1 text-[10px] font-bold text-amber-900">
-                    <span className="inline-flex items-center gap-1 truncate">
-                      <GraduationCap className="size-3 text-amber-700 shrink-0" />
+                  <div className="mt-2 w-full inline-flex items-center justify-between gap-1.5 rounded-lg border border-amber-300/90 bg-amber-50/90 px-2 py-1.5 text-[11px] font-bold text-amber-950">
+                    <span className="inline-flex items-center gap-1.5 truncate">
+                      <GraduationCap className="size-5 text-slate-950 fill-slate-900 shrink-0" />
                       <span className="truncate">
                         {lang === 'ar' ? 'يشمل كورس تدريبي' : 'Includes Course'}
                       </span>
                     </span>
-                    <Lock className="size-2.5 text-amber-700 shrink-0" />
+                    <Lock className="size-3 text-amber-700 shrink-0" />
                   </div>
                 ) : onOpenCourse ? (
                   <button
@@ -309,24 +309,26 @@ export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
                       e.stopPropagation();
                       onOpenCourse(species.id);
                     }}
-                    className={`mt-2 w-full inline-flex items-center justify-between gap-1 rounded-lg border px-2 py-1 text-[10px] font-bold transition cursor-pointer ${
+                    className={`mt-2 w-full inline-flex items-center justify-between gap-1.5 rounded-lg border px-2 py-1.5 text-[11px] font-bold transition cursor-pointer ${
                       coursePct === 100
-                        ? 'border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100'
-                        : 'border-violet-200 bg-violet-50/80 text-violet-800 hover:border-violet-400 hover:bg-violet-100'
+                        ? 'border-emerald-300 bg-emerald-50 text-emerald-900 hover:bg-emerald-100'
+                        : 'border-violet-200 bg-violet-50/90 text-violet-900 hover:border-violet-400 hover:bg-violet-100'
                     }`}
                   >
-                    <span className="inline-flex items-center gap-1 truncate">
-                      <GraduationCap className="size-3 text-violet-600 shrink-0" />
+                    <span className="inline-flex items-center gap-1.5 truncate">
+                      <GraduationCap className="size-5 text-slate-950 fill-slate-900 shrink-0" />
                       <span className="truncate">
                         {lang === 'ar' ? 'الكورس المدمج' : 'Icon Course'}
                       </span>
                     </span>
                     {coursePct === 100 ? (
-                      <Check className="size-3 text-emerald-600 shrink-0" />
+                      <Check className="size-3.5 text-emerald-600 shrink-0" />
                     ) : coursePct > 0 ? (
-                      <span className="text-violet-700 shrink-0">{coursePct}%</span>
+                      <span className="text-violet-800 font-extrabold shrink-0">{coursePct}%</span>
                     ) : (
-                      <span className="text-[9px] text-violet-600 shrink-0">🎓</span>
+                      <span className="text-[10px] font-extrabold text-violet-700 shrink-0">
+                        {lang === 'ar' ? 'افتح' : 'Open'}
+                      </span>
                     )}
                   </button>
                 ) : null

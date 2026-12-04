@@ -11,8 +11,11 @@ import {
   WifiOff,
   CheckCircle2,
   Lock,
+  Eye,
+  Sun,
+  Moon,
 } from 'lucide-react';
-import { Language } from '../types';
+import { EyeComfortMode, Language } from '../types';
 import { TRANSLATIONS } from '../utils/translations';
 
 interface AccountTabProps {
@@ -24,6 +27,8 @@ interface AccountTabProps {
   onOpenPricing: () => void;
   onOpenIpModal: () => void;
   onOpenAdmin: () => void;
+  eyeMode: EyeComfortMode;
+  onChangeEyeMode: (mode: EyeComfortMode) => void;
 }
 
 export const AccountTab: React.FC<AccountTabProps> = ({
@@ -35,6 +40,8 @@ export const AccountTab: React.FC<AccountTabProps> = ({
   onOpenPricing,
   onOpenIpModal,
   onOpenAdmin,
+  eyeMode,
+  onChangeEyeMode,
 }) => {
   const t = TRANSLATIONS[lang];
   const isAr = lang === 'ar';
@@ -119,6 +126,66 @@ export const AccountTab: React.FC<AccountTabProps> = ({
           >
             <Sparkles className="size-4 text-emerald-600" />
             <span>{t.goProBtn}</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Eye Protection & Comfortable Reading Card */}
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-3">
+        <div className="flex items-center gap-2.5">
+          <div className="size-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0">
+            <Eye className="size-5" />
+          </div>
+          <div>
+            <h3 className="text-sm font-extrabold text-slate-900">
+              {isAr ? 'حماية العينين والقراءة المريحة' : 'Eye Protection & Reading Comfort'}
+            </h3>
+            <p className="text-[11px] text-slate-500">
+              {isAr
+                ? 'تقليل الضوء الأزرق وسطوع الشاشة لقراءة الكورسات والتقارير براحة'
+                : 'Reduce blue light and screen glare for comfortable reading'}
+            </p>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-3 gap-2">
+          <button
+            type="button"
+            onClick={() => onChangeEyeMode('off')}
+            className={`flex flex-col items-center justify-center gap-1.5 rounded-xl border p-3 text-xs font-bold transition cursor-pointer ${
+              eyeMode === 'off'
+                ? 'border-emerald-600 bg-emerald-50 text-emerald-900 ring-2 ring-emerald-500/20'
+                : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
+            }`}
+          >
+            <Sun className="size-4 text-emerald-600" />
+            <span>{isAr ? 'قياسي' : 'Standard'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onChangeEyeMode('warm')}
+            className={`flex flex-col items-center justify-center gap-1.5 rounded-xl border p-3 text-xs font-bold transition cursor-pointer ${
+              eyeMode === 'warm'
+                ? 'border-amber-500 bg-amber-100 text-amber-950 ring-2 ring-amber-400/30'
+                : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
+            }`}
+          >
+            <Eye className="size-4 text-amber-700" />
+            <span>{isAr ? 'دافئ (فلتر)' : 'Warm Filter'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onChangeEyeMode('night')}
+            className={`flex flex-col items-center justify-center gap-1.5 rounded-xl border p-3 text-xs font-bold transition cursor-pointer ${
+              eyeMode === 'night'
+                ? 'border-indigo-500 bg-indigo-900 text-white ring-2 ring-indigo-400/30'
+                : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
+            }`}
+          >
+            <Moon className="size-4 text-amber-400" />
+            <span>{isAr ? 'ليلي مريح' : 'Night Mode'}</span>
           </button>
         </div>
       </div>

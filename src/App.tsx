@@ -1,6 +1,6 @@
 import { useState, useMemo, useEffect } from 'react';
 import { Lock, KeyRound, Sun, Zap, ArrowRight, ArrowLeft, Calculator, BarChart3, GraduationCap, Grid2x2 } from 'lucide-react';
-import { CalculationInput, Language, FeedType } from './types';
+import { CalculationInput, EyeComfortMode, Language, FeedType } from './types';
 import { SPECIES_LIST, FEEDS_BY_SPECIES, QuickPreset } from './data/speciesData';
 import { calculateFeed } from './utils/calculator';
 import { Header } from './components/Header';
@@ -65,6 +65,14 @@ export default function App() {
   );
   const [isIconWorkspaceOpen, setIsIconWorkspaceOpen] = useState(false);
   const [iconSubTab, setIconSubTab] = useState<'inputs' | 'results' | 'course'>('inputs');
+  const [eyeMode, setEyeMode] = useState<EyeComfortMode>(() => {
+    try {
+      const saved = localStorage.getItem('feedcalc_eye_comfort') as EyeComfortMode;
+      return saved && ['off', 'warm', 'night'].includes(saved) ? saved : 'off';
+    } catch {
+      return 'off';
+    }
+  });
 
   useEffect(() => {
     if (isOnline) {
@@ -102,6 +110,17 @@ export default function App() {
       localStorage.setItem('feedcalc_lang', lang);
     } catch {}
   }, [lang]);
+
+  // Keep Eye Comfort Mode classes synced with <html>
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.remove('eye-warm', 'eye-night');
+    if (eyeMode === 'warm') root.classList.add('eye-warm');
+    if (eyeMode === 'night') root.classList.add('eye-night');
+    try {
+      localStorage.setItem('feedcalc_eye_comfort', eyeMode);
+    } catch {}
+  }, [eyeMode]);
 
   // فحص الرابط السري لمطور التطبيقات زكريا للدخول الفوري للوحة الإدارة المستقلة
   useEffect(() => {
@@ -507,6 +526,25 @@ export default function App() {
     window.scrollTo(0, 0);
   };
 
+  const handleCycleEyeMode = () => {
+    const next: EyeComfortMode =
+      eyeMode === 'off' ? 'warm' : eyeMode === 'warm' ? 'night' : 'off';
+    setEyeMode(next);
+    const msg =
+      lang === 'ar'
+        ? next === 'warm'
+          ? 'تم تفعيل وضع حماية العينين (فلتر دافئ) 👁️'
+          : next === 'night'
+          ? 'تم تفعيل وضع القراءة الليلية المريحة 🌙'
+          : 'تمت العودة للوضع القياسي'
+        : next === 'warm'
+        ? 'Warm Eye Protection enabled 👁️'
+        : next === 'night'
+        ? 'Comfortable Night Reading enabled 🌙'
+        : 'Standard display restored';
+    showToast(msg, 'info');
+  };
+
   const currentSpeciesCourse = selectedSpecies ? getCourseByIconId(selectedSpecies.id) : null;
   const currentCoursePct = currentSpeciesCourse
     ? getCourseCompletionPercent(currentSpeciesCourse, courseProgress)
@@ -531,6 +569,12 @@ export default function App() {
       dir={lang === 'ar' ? 'rtl' : 'ltr'}
       className="min-h-screen bg-slate-50/70 text-slate-900 font-sans flex flex-col justify-between selection:bg-emerald-500 selection:text-white"
     >
+      {eyeMode === 'warm' && (
+        <div
+          aria-hidden="true"
+          className="eye-comfort-shield fixed inset-0 pointer-events-none z-[90] bg-amber-300/20 mix-blend-multiply transition-opacity duration-300"
+        />
+      )}
       <div>
         <OfflineScreen
           lang={lang}
@@ -550,6 +594,8 @@ export default function App() {
             onGoToAccountTab={() => handleSwitchBottomTab('account')}
             isActivated={isActivated}
             activeTab={activeTab}
+            eyeMode={eyeMode}
+            onCycleEyeMode={handleCycleEyeMode}
           />
         </div>
 
@@ -570,6 +616,8 @@ export default function App() {
               onOpenAdmin={() => setIsAdminModalOpen(true)}
               onOpenSolarCalc={() => setIsSolarModalOpen(true)}
               isActivated={isActivated}
+              eyeMode={eyeMode}
+              onCycleEyeMode={handleCycleEyeMode}
             />
           </div>
         )}
@@ -583,6 +631,8 @@ export default function App() {
               courseProgress={courseProgress}
               onToggleCourseModule={handleToggleCourseModule}
               onCourseQuizPassed={handleCourseQuizPassed}
+              eyeMode={eyeMode}
+              onCycleEyeMode={handleCycleEyeMode}
             />
           ) : activeTab === 'account' ? (
             <AccountTab
@@ -597,6 +647,8 @@ export default function App() {
               onOpenPricing={() => setIsPricingModalOpen(true)}
               onOpenIpModal={() => setIsIpModalOpen(true)}
               onOpenAdmin={() => setIsAdminModalOpen(true)}
+              eyeMode={eyeMode}
+              onChangeEyeMode={setEyeMode}
             />
           ) : isIconWorkspaceOpen && selectedSpecies ? (
             /* -------------------- FOCUSED ICON WORKSPACE (DIRECT VIEW, NO SCROLLING) -------------------- */
@@ -657,13 +709,15 @@ export default function App() {
                           setIconSubTab('course');
                           window.scrollTo(0, 0);
                         }}
-                        className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 transition cursor-pointer ${
+                        className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 transition cursor-pointer ${
                           iconSubTab === 'course'
                             ? 'bg-violet-600 text-white shadow-xs'
-                            : 'text-violet-700 hover:bg-violet-50'
+                            : 'text-violet-800 hover:bg-violet-50'
                         }`}
                       >
-                        <GraduationCap className="size-3.5" />
+                        <span className={`inline-flex items-center justify-center rounded-md p-0.5 ${iconSubTab === 'course' ? 'bg-white' : ''}`}>
+                          <GraduationCap className="size-5 text-slate-950 fill-slate-900" />
+                        </span>
                         <span>{lang === 'ar' ? 'الكورس التدريبي المدمج' : 'Embedded Course'}</span>
                         {currentCoursePct > 0 && (
                           <span
@@ -722,13 +776,15 @@ export default function App() {
                         setIconSubTab('course');
                         window.scrollTo(0, 0);
                       }}
-                      className={`flex items-center justify-center gap-1 rounded-lg py-2 px-1.5 transition cursor-pointer ${
+                      className={`flex items-center justify-center gap-1.5 rounded-lg py-2 px-1.5 transition cursor-pointer ${
                         iconSubTab === 'course'
                           ? 'bg-violet-600 text-white shadow-xs'
-                          : 'text-violet-700 hover:bg-violet-50'
+                          : 'text-violet-800 hover:bg-violet-50'
                       }`}
                     >
-                      <GraduationCap className="size-3.5 shrink-0" />
+                      <span className={`inline-flex items-center justify-center rounded p-0.5 shrink-0 ${iconSubTab === 'course' ? 'bg-white' : ''}`}>
+                        <GraduationCap className="size-4.5 text-slate-950 fill-slate-900" />
+                      </span>
                       <span className="truncate">
                         {lang === 'ar' ? 'الكورس' : 'Course'}
                         {currentCoursePct > 0 ? ` ${currentCoursePct}%` : ''}
@@ -747,6 +803,8 @@ export default function App() {
                   onToggleModule={handleToggleCourseModule}
                   onQuizPassed={handleCourseQuizPassed}
                   onOpenCalculatorForIcon={handleOpenCalculatorFromCourse}
+                  eyeMode={eyeMode}
+                  onCycleEyeMode={handleCycleEyeMode}
                 />
               ) : (
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -840,8 +898,9 @@ export default function App() {
                   <div>
                     <div className="text-sm sm:text-base font-extrabold text-slate-900 flex flex-wrap items-center gap-2">
                       <span>{lang === 'ar' ? 'حاسبة الطاقة الشمسية للآبار الفلاحية' : 'Solar Pump Calculator for Wells'}</span>
-                      <span className="rounded-full bg-emerald-600 text-white text-[10px] px-2.5 py-0.5 font-bold shadow-2xs">
-                        {lang === 'ar' ? 'مع كورس الضخ الشمسي المدمج ☀️' : 'Includes Embedded Solar Course ☀️'}
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 border border-amber-300 text-slate-900 text-[11px] px-2.5 py-0.5 font-extrabold shadow-2xs">
+                        <GraduationCap className="size-4.5 text-slate-950 fill-slate-900 shrink-0" />
+                        <span>{lang === 'ar' ? 'مع كورس الضخ الشمسي المدمج ☀️' : 'Includes Embedded Solar Course ☀️'}</span>
                       </span>
                     </div>
                     <p className="text-xs text-slate-600 mt-1 leading-relaxed max-w-2xl">
@@ -969,6 +1028,8 @@ export default function App() {
           courseProgress={courseProgress}
           onToggleCourseModule={handleToggleCourseModule}
           onCourseQuizPassed={handleCourseQuizPassed}
+          eyeMode={eyeMode}
+          onCycleEyeMode={handleCycleEyeMode}
         />
       )}
       <ToastContainer toasts={toasts} onDismiss={dismissToast} />
