@@ -1,10 +1,9 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import {
   BookOpen,
   CheckCircle2,
   Circle,
   Clock,
-  ExternalLink,
   ChevronDown,
   ChevronUp,
   Calculator,
@@ -15,12 +14,12 @@ import {
   HelpCircle,
   Eye,
   Moon,
+  ArrowDownCircle,
 } from 'lucide-react';
 import { EyeComfortMode, Language } from '../types';
 import {
   ICON_COURSES,
   CourseProgressMap,
-  getLearnAnythingUrl,
   getCourseCompletionPercent,
 } from '../data/coursesData';
 
@@ -60,13 +59,13 @@ const UI_COPY: Record<
   }
 > = {
   ar: {
-    learnAnythingBadge: 'منهجية Learn Anything',
+    learnAnythingBadge: 'محتوى مدمج داخل التطبيق',
     minutes: 'دقيقة',
     modulesCount: 'وحدات',
     prereqs: 'المتطلبات الأساسية',
-    knowledgeMap: 'خريطة المفاهيم المترابطة (Learn Anything)',
-    knowledgeMapSub: 'مسار معرفي متسلسل — اضغط على أي عقدة لاستكشاف المرجع العلمي في Learn Anything',
-    openLearnAnything: 'فتح خريطة الموضوع في Learn Anything',
+    knowledgeMap: 'خريطة المفاهيم والدروس المترابطة',
+    knowledgeMapSub: 'مسار معرفي محمّل بالكامل داخل التطبيق — اضغط على أي محور لفتح درسه مباشرة أدناه',
+    openLearnAnything: 'محمّل داخل التطبيق بدون إنترنت ✓',
     curriculum: 'محتوى الكورس التدريبي',
     fieldExercise: 'تطبيق عملي في الحقل',
     applyInCalc: 'الانتقال مباشرة إلى الحاسبة',
@@ -81,13 +80,13 @@ const UI_COPY: Record<
     certified: 'مُتقَن ✓',
   },
   en: {
-    learnAnythingBadge: 'Learn Anything Roadmap',
+    learnAnythingBadge: 'Built-In App Course',
     minutes: 'min',
     modulesCount: 'modules',
     prereqs: 'Prerequisites',
-    knowledgeMap: 'Connected Knowledge Graph (Learn Anything)',
-    knowledgeMapSub: 'Tap any concept node to explore deep references on Learn Anything',
-    openLearnAnything: 'Explore topic on Learn Anything',
+    knowledgeMap: 'Connected Knowledge Roadmap',
+    knowledgeMapSub: 'Preloaded inside the app — tap any concept card to open its full lesson below',
+    openLearnAnything: 'Loaded Offline in App ✓',
     curriculum: 'Course Modules',
     fieldExercise: 'Practical Field Exercise',
     applyInCalc: 'Go Directly to Calculator',
@@ -102,13 +101,13 @@ const UI_COPY: Record<
     certified: 'Certified ✓',
   },
   fr: {
-    learnAnythingBadge: 'Méthode Learn Anything',
+    learnAnythingBadge: 'Cours Intégré',
     minutes: 'min',
     modulesCount: 'modules',
     prereqs: 'Prérequis',
-    knowledgeMap: 'Carte des Connaissances (Learn Anything)',
-    knowledgeMapSub: 'Appuyez sur un nœud pour explorer le sujet sur Learn Anything',
-    openLearnAnything: 'Ouvrir sur Learn Anything',
+    knowledgeMap: 'Carte des Connaissances',
+    knowledgeMapSub: 'Chargé directement dans l’application — appuyez pour ouvrir la leçon ci-dessous',
+    openLearnAnything: 'Disponible hors ligne ✓',
     curriculum: 'Programme de formation',
     fieldExercise: 'Exercice pratique',
     applyInCalc: 'Aller au calculateur',
@@ -123,13 +122,13 @@ const UI_COPY: Record<
     certified: 'Validé ✓',
   },
   es: {
-    learnAnythingBadge: 'Ruta Learn Anything',
+    learnAnythingBadge: 'Curso Integrado',
     minutes: 'min',
     modulesCount: 'módulos',
     prereqs: 'Requisitos previos',
-    knowledgeMap: 'Mapa de Conocimiento (Learn Anything)',
-    knowledgeMapSub: 'Toca un nodo para explorar recursos en Learn Anything',
-    openLearnAnything: 'Explorar en Learn Anything',
+    knowledgeMap: 'Mapa de Conocimiento',
+    knowledgeMapSub: 'Cargado en la app — toca cualquier nodo para abrir la lección abajo',
+    openLearnAnything: 'Cargado sin conexión ✓',
     curriculum: 'Módulos del curso',
     fieldExercise: 'Ejercicio práctico',
     applyInCalc: 'Ir a la calculadora',
@@ -144,13 +143,13 @@ const UI_COPY: Record<
     certified: 'Completado ✓',
   },
   de: {
-    learnAnythingBadge: 'Learn Anything Pfad',
+    learnAnythingBadge: 'Integrierter Kurs',
     minutes: 'Min.',
     modulesCount: 'Module',
     prereqs: 'Grundlagen',
-    knowledgeMap: 'Wissensgraph (Learn Anything)',
-    knowledgeMapSub: 'Tippen Sie auf einen Knoten für Learn-Anything-Themen',
-    openLearnAnything: 'Auf Learn Anything öffnen',
+    knowledgeMap: 'Wissensgraph',
+    knowledgeMapSub: 'Direkt in der App geladen — tippen Sie auf einen Punkt für die Lektion unten',
+    openLearnAnything: 'Offline verfügbar ✓',
     curriculum: 'Kursmodule',
     fieldExercise: 'Praxisübung',
     applyInCalc: 'Direkt zum Rechner',
@@ -165,13 +164,13 @@ const UI_COPY: Record<
     certified: 'Zertifiziert ✓',
   },
   zh: {
-    learnAnythingBadge: 'Learn Anything 路线图',
+    learnAnythingBadge: '应用内置课程',
     minutes: '分钟',
     modulesCount: '章节',
     prereqs: '前置基础',
-    knowledgeMap: '关联知识图谱 (Learn Anything)',
-    knowledgeMapSub: '点击节点即可在 Learn Anything 探索延伸学习资源',
-    openLearnAnything: '前往 Learn Anything 查看主题',
+    knowledgeMap: '关联知识路线图',
+    knowledgeMapSub: '课程已内置于应用中 — 点击任意节点即可直接展开下方对应课程',
+    openLearnAnything: '应用内离线可用 ✓',
     curriculum: '课程章节',
     fieldExercise: '实操练习',
     applyInCalc: '直接前往计算器',
@@ -210,6 +209,7 @@ export const CoursesAcademy: React.FC<CoursesAcademyProps> = ({
   );
   const [quizAnswers, setQuizAnswers] = useState<Record<number, number>>({});
   const [quizSubmitted, setQuizSubmitted] = useState(false);
+  const moduleRefs = useRef<Record<string, HTMLDivElement | null>>({});
 
   useEffect(() => {
     setQuizAnswers({});
@@ -227,6 +227,13 @@ export const CoursesAcademy: React.FC<CoursesAcademyProps> = ({
   const allAnswered = activeCourse.quiz.every((_, i) => typeof quizAnswers[i] === 'number');
   const quizAllCorrect =
     quizSubmitted && activeCourse.quiz.every((q, idx) => quizAnswers[idx] === q.correctIndex);
+
+  const handleJumpToModule = (modId: string) => {
+    setExpandedModuleId(modId);
+    setTimeout(() => {
+      moduleRefs.current[modId]?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 50);
+  };
 
   const handleSubmitQuiz = () => {
     setQuizSubmitted(true);
@@ -291,16 +298,10 @@ export const CoursesAcademy: React.FC<CoursesAcademyProps> = ({
               </button>
             )}
 
-            <a
-              href={getLearnAnythingUrl(activeCourse.learnAnythingSlug)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-violet-300 bg-white px-3 py-1.5 text-[11px] font-bold text-violet-800 hover:bg-violet-50 transition"
-            >
-              <Network className="size-3.5 text-violet-600" />
+            <span className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-300 bg-emerald-50 px-3 py-1.5 text-[11px] font-bold text-emerald-800">
+              <CheckCircle2 className="size-3.5 text-emerald-600" />
               <span>{copy.openLearnAnything}</span>
-              <ExternalLink className="size-3" />
-            </a>
+            </span>
           </div>
         </div>
 
@@ -373,31 +374,50 @@ export const CoursesAcademy: React.FC<CoursesAcademyProps> = ({
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
-          {activeCourse.conceptNodes.map((node, idx) => (
-            <a
-              key={node.id}
-              href={getLearnAnythingUrl(node.learnAnythingTopic)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group rounded-xl border border-violet-200/80 bg-violet-50/40 hover:bg-violet-50 hover:border-violet-400 p-3 transition flex flex-col justify-between gap-2"
-            >
-              <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center justify-center size-5 rounded-full bg-violet-600 text-white text-[10px] font-black">
-                  {idx + 1}
-                </span>
-                <span className="rounded-md bg-white border border-violet-200 px-1.5 py-0.5 text-[10px] font-bold text-violet-800">
-                  {isAr ? node.tagAr : node.tagEn}
-                </span>
-              </div>
-              <div className="text-xs font-extrabold text-slate-900 group-hover:text-violet-900">
-                {isAr ? node.labelAr : node.labelEn}
-              </div>
-              <div className="text-[10px] text-violet-700 font-semibold flex items-center gap-1">
-                <span>learn-anything.xyz/{node.learnAnythingTopic}</span>
-                <ExternalLink className="size-2.5" />
-              </div>
-            </a>
-          ))}
+          {activeCourse.conceptNodes.map((node, idx) => {
+            const targetMod = activeCourse.modules[idx] || activeCourse.modules[0];
+            const isNodeActive = Boolean(targetMod && expandedModuleId === targetMod.id);
+            const isNodeDone = Boolean(targetMod && completedIds.includes(targetMod.id));
+
+            return (
+              <button
+                key={node.id}
+                type="button"
+                onClick={() => targetMod && handleJumpToModule(targetMod.id)}
+                className={`group rounded-xl border p-3 text-start transition flex flex-col justify-between gap-2 cursor-pointer ${
+                  isNodeActive
+                    ? 'border-violet-500 bg-violet-100/70 ring-2 ring-violet-400/25 shadow-2xs'
+                    : isNodeDone
+                    ? 'border-emerald-300 bg-emerald-50/50 hover:border-emerald-400'
+                    : 'border-violet-200/80 bg-violet-50/40 hover:bg-violet-50 hover:border-violet-400'
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2 w-full">
+                  <span
+                    className={`inline-flex items-center justify-center size-5 rounded-full text-white text-[10px] font-black ${
+                      isNodeDone ? 'bg-emerald-600' : 'bg-violet-600'
+                    }`}
+                  >
+                    {isNodeDone ? <Check className="size-3" /> : idx + 1}
+                  </span>
+                  <span className="rounded-md bg-white border border-violet-200 px-1.5 py-0.5 text-[10px] font-bold text-violet-800">
+                    {isAr ? node.tagAr : node.tagEn}
+                  </span>
+                </div>
+                <div className="text-xs font-extrabold text-slate-900 group-hover:text-violet-900">
+                  {isAr ? node.labelAr : node.labelEn}
+                </div>
+                <div className="text-[10px] text-violet-700 font-bold flex items-center gap-1">
+                  <ArrowDownCircle className="size-3 shrink-0" />
+                  <span>
+                    {isAr
+                      ? `افتح الدرس ${idx + 1} أدناه`
+                      : `Open Lesson ${idx + 1} below`}
+                  </span>
+                </div>
+              </button>
+            );
+          })}
         </div>
       </div>
 
@@ -418,7 +438,10 @@ export const CoursesAcademy: React.FC<CoursesAcademyProps> = ({
             return (
               <div
                 key={mod.id}
-                className={`rounded-xl border transition ${
+                ref={(el) => {
+                  moduleRefs.current[mod.id] = el;
+                }}
+                className={`scroll-mt-20 rounded-xl border transition ${
                   isDone ? 'border-emerald-300 bg-emerald-50/25' : 'border-slate-200 bg-slate-50/40'
                 }`}
               >

@@ -14,11 +14,6 @@ export function getCourseByIconId(iconId: string): IconCourse | undefined {
   return ICON_COURSES.find((c) => c.iconId === iconId);
 }
 
-export function getLearnAnythingUrl(slug: string): string {
-  const clean = slug.trim().toLowerCase().replace(/\s+/g, '-');
-  return `https://learn-anything.xyz/${encodeURIComponent(clean)}`;
-}
-
 export interface CourseProgressMap {
   [iconId: string]: {
     completedModuleIds: string[];

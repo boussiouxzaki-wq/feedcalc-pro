@@ -62,7 +62,7 @@ export const COURSES_PART_1: IconCourse[] = [
     learnAnythingTitleEn: 'Biology & Poultry Nutrition',
     titleAr: 'دورة إدارة وتغذية دجاج التسمين (البرويلر)',
     titleEn: 'Broiler Chicken Nutrition & FCR Mastery',
-    summaryAr: 'مسار تدريبي عملي وفق منهجية Learn Anything يغطي التحضين الحراري، تدرج البروتين (البادئ/النامي/الناهي)، وضبط معامل التحويل FCR لتحقيق أعلى ربحية.',
+    summaryAr: 'مسار تدريبي عملي مدمج داخل التطبيق يغطي التحضين الحراري، تدرج البروتين (البادئ/النامي/الناهي)، وضبط معامل التحويل FCR لتحقيق أعلى ربحية.',
     summaryEn: 'Structured roadmap covering brooding thermal curves, 3-phase ration transitions, water sanitation, and FCR optimization.',
     prerequisitesAr: ['حساب الكتلة الحيوية للقطيع', 'فهم أساسيات البروتين والطاقة الأيضية (ME)'],
     prerequisitesEn: ['Flock biomass calculation', 'Protein & metabolizable energy (ME) fundamentals'],
