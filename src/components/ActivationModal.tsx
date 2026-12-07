@@ -49,7 +49,7 @@ export const ActivationModal: React.FC<ActivationModalProps> = ({
   // Admin generator mode (for Freelance Developer Zakarya)
   const [showAdminGenerator, setShowAdminGenerator] = useState(initialAdminMode);
   const [newClientName, setNewClientName] = useState('');
-  const [selectedDurationDays, setSelectedDurationDays] = useState<number>(30); // Default: 30 days monthly
+  const [selectedDurationDays, setSelectedDurationDays] = useState<number>(90); // Default: 90 days (3 months)
   const [generatedInfo, setGeneratedInfo] = useState<{
     key: string;
     expiryDate: Date;
@@ -147,7 +147,7 @@ export const ActivationModal: React.FC<ActivationModalProps> = ({
 ${name}،
 شكراً لاشتراكك في تطبيق حاسبة الأعلاف الذكية FeedCalc Pro 🌾
 
-🔑 كود التفعيل الشهري الخاص بك:
+🔑 كود التفعيل الخاص بك:
 ${generatedInfo.key}
 
 ⏳ مدة الاشتراك: ${generatedInfo.days} يوماً
@@ -183,7 +183,7 @@ ${generatedInfo.key}
             </div>
             <div>
               <h3 className="text-lg font-black tracking-tight flex items-center gap-2">
-                {lang === 'ar' ? 'نظام الاشتراكات والترخيص الشهري' : 'FeedCalc Pro Subscription & License'}
+                {lang === 'ar' ? 'نظام التفعيل والاشتراكات' : 'FeedCalc Pro Subscription & License'}
                 {licenseStatus.isActivated && (
                   <span className="bg-emerald-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">
                     PRO المفعل
@@ -191,7 +191,7 @@ ${generatedInfo.key}
                 )}
               </h3>
               <p className="text-xs text-emerald-100/90 mt-0.5">
-                {lang === 'ar' ? 'اشتراك شهري متجدد للدواجن والمواشي' : 'Recurring Monthly Commercial License'}
+                {lang === 'ar' ? '3 أشهر للأيقونة (3$) أو سنة كاملة VIP (15$)' : '3-Month Single Icon ($3) or Full-Year VIP ($15)'}
               </p>
             </div>
           </div>
@@ -220,8 +220,8 @@ ${generatedInfo.key}
                   {licenseStatus.isActivated 
                     ? (lang === 'ar' ? 'الاشتراك سارٍ ونشط ✅' : 'Active Subscription ✅')
                     : licenseStatus.isExpired
-                    ? (lang === 'ar' ? '⚠️ انتهت صلاحية اشتراكك الشهري!' : '⚠️ Monthly Subscription Expired!')
-                    : (lang === 'ar' ? 'نسخة تجريبية محدودة (Free Trial)' : 'Free Demo / Trial Mode')}
+                    ? (lang === 'ar' ? '⚠️ انتهت صلاحية اشتراكك!' : '⚠️ Subscription Expired!')
+                    : (lang === 'ar' ? 'النسخة الحرة الذكية (4 أنواع أساسية)' : 'Smart Free Mode (4 Core Species)')}
                 </span>
                 {licenseStatus.isActivated && (
                   <button 
@@ -255,22 +255,22 @@ ${generatedInfo.key}
                       : `Key: ${licenseStatus.licenseKey}`)
                   : licenseStatus.isExpired
                   ? (lang === 'ar' 
-                      ? 'انتهت فترة الـ 30 يوماً لهذا الشهر. لتجديد الاشتراك واستمرار حسابات الأعلاف لمزرعتك، تواصل مع مطور التطبيقات زكريا بسيود.'
-                      : 'Your 30-day subscription has ended. Contact Developer Zakarya to renew.')
+                      ? 'انتهت صلاحية اشتراكك السابق. لتجديد الاشتراك (3 أشهر بـ 3$ للأيقونة أو سنة VIP بـ 15$)، تواصل مع مطور التطبيقات زكريا بسيود أو فعّل فوراً بالأسفل.'
+                      : 'Your subscription has ended. Renew ($3 / 3 months per icon or $15 / year VIP) below.')
                   : (lang === 'ar' 
-                      ? 'لفتح حسابات كافة الـ 13 كائناً حياً (أغنام، أبقار، دواجن، أسماك) وتصدير التقارير، يرجى تفعيل اشتراكك الشهري.'
-                      : 'To unlock all 13 species and advanced PDF exports, please activate your monthly license.')}
+                      ? 'استمتع بـ 4 أنواع أساسية مجانية للأبد. لفتح الأيقونات المتخصصة الـ 18 (+16 مادة أولية وسجلات غير محدودة)، اختر تفعيل أيقونة بـ 3$ (3 أشهر) أو باقة VIP سنوية بـ 15$.'
+                      : '4 core species are free forever. Unlock any specialty icon ($3 / 3 months) or full VIP access ($15 / year).')}
               </p>
             </div>
           </div>
 
-          {/* Fast Automated Purchase & Key Generation Callout ($3 USD) */}
+          {/* Fast Automated Purchase & Key Generation Callout ($3 USD / $15 VIP) */}
           {onOpenAutoCheckout && (
             <div className="rounded-xl border-2 border-emerald-500 bg-gradient-to-r from-emerald-50 via-teal-50 to-white p-4 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-3">
               <div className="space-y-0.5 text-center sm:text-start">
                 <div className="flex items-center justify-center sm:justify-start gap-1.5 font-extrabold text-xs text-emerald-950">
                   <Sparkles className="size-4 text-emerald-600" />
-                  <span>{lang === 'ar' ? 'شراء وتفعيل فوري آلياً بـ 3$ فقط ($3 USD)' : 'Instant 1-Click Auto-Unlock for $3'}</span>
+                  <span>{lang === 'ar' ? 'تفعيل فوري: 3$ (3 أشهر) أو VIP 15$ (سنة)' : 'Instant Unlock: $3 (3 Mos) or $15 VIP (1 Yr)'}</span>
                 </div>
                 <p className="text-[11px] text-slate-600 leading-relaxed">
                   {lang === 'ar' 
@@ -287,7 +287,7 @@ ${generatedInfo.key}
                 className="shrink-0 flex items-center gap-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-black px-3.5 py-2 text-xs shadow-xs transition cursor-pointer"
               >
                 <Zap className="size-3.5 text-amber-300 fill-amber-300" />
-                <span>{lang === 'ar' ? 'دفع وتفعيل فوري 3$ ⚡' : 'Pay $3 & Activate ⚡'}</span>
+                <span>{lang === 'ar' ? 'شراء وتفعيل فوري ⚡' : 'Buy & Activate ⚡'}</span>
               </button>
             </div>
           )}
@@ -299,7 +299,7 @@ ${generatedInfo.key}
                 <label className="block text-xs font-bold text-slate-700 mb-1.5">
                   {showAdminGenerator 
                     ? 'إدخال كود ترخيص آخر أو كلمة السر:'
-                    : (lang === 'ar' ? 'كود الاشتراك الشهري (Activation Key):' : 'Activation / License Key:')
+                    : (lang === 'ar' ? 'كود التفعيل (Activation Key):' : 'Activation / License Key:')
                   }
                 </label>
                 <input
@@ -353,7 +353,7 @@ ${generatedInfo.key}
             <div className="flex items-center justify-between border-b border-slate-200 pb-2">
               <span className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
                 <Award className="size-4 text-emerald-700" />
-                {lang === 'ar' ? 'طلب كود التفعيل / تجديد الاشتراك الشهري:' : 'Request Monthly Key / Renewal:'}
+                {lang === 'ar' ? 'طلب كود التفعيل / تجديد الاشتراك:' : 'Request Activation Key / Renewal:'}
               </span>
               <span className="text-[10px] font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full">
                 مطور تطبيقات وبرامج حر: زكريا بسيود
@@ -362,13 +362,13 @@ ${generatedInfo.key}
 
             <p className="text-xs text-slate-600 leading-relaxed">
               {lang === 'ar' 
-                ? 'للحصول على كود الاشتراك الشهري أو تجديد باقتك، تواصل مباشرة مع مطور التطبيق زكريا عبر الهاتف أو واتساب:'
-                : 'To get your monthly activation key or renew your subscription, contact the developer directly:'}
+                ? 'للحصول على كود التفعيل (3 أشهر بـ 3$ للأيقونة أو سنة VIP بـ 15$) أو تجديد باقتك، تواصل مباشرة مع مطور التطبيق زكريا عبر الهاتف أو واتساب:'
+                : 'To get your activation key (3 months $3 per icon or 1-year VIP $15) or renew, contact the developer directly:'}
             </p>
 
             <div className="grid grid-cols-2 gap-2.5 pt-1">
               <a
-                href="https://wa.me/213655870392?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D8%B2%D9%83%D8%B1%D9%8A%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D8%A7%D9%84%D8%B4%D9%87%D8%B1%D9%8A%20%D9%81%D9%8A%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20FeedCalc%20Pro"
+                href="https://wa.me/213655870392?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D8%B2%D9%83%D8%B1%D9%8A%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D9%81%D8%B9%D9%8A%D9%84%20%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20FeedCalc%20Pro"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white p-2.5 text-xs font-bold transition shadow-xs cursor-pointer"
@@ -422,11 +422,11 @@ ${generatedInfo.key}
                     onChange={(e) => setSelectedDurationDays(parseInt(e.target.value, 10))}
                     className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white font-bold text-emerald-900 focus:border-emerald-600"
                   >
-                    <option value={30}>⭐ اشتراك شهري (30 يوماً - المعتاد)</option>
+                    <option value={90}>⭐ اشتراك فصلي - دورة كاملة (3 أشهر / 90 يوماً - $3)</option>
+                    <option value={365}>👑 اشتراك VIP سنوي شامل (365 يوماً - $15)</option>
+                    <option value={180}>اشتراك نصف سنوي (6 أشهر / 180 يوماً)</option>
+                    <option value={30}>اشتراك شهري قصير (30 يوماً)</option>
                     <option value={60}>اشتراك شهرين (60 يوماً)</option>
-                    <option value={90}>اشتراك فصلي (3 أشهر / 90 يوماً)</option>
-                    <option value={180}>اشتراك نصف سنوي (6 أشهر)</option>
-                    <option value={365}>اشتراك سنوي كامل (365 يوماً)</option>
                     <option value={7}>تجربة مجانية للزبون (7 أيام فقط)</option>
                   </select>
                 </div>
@@ -438,7 +438,7 @@ ${generatedInfo.key}
                 className="w-full py-2 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs rounded-lg transition flex items-center justify-center gap-1.5 shadow-xs cursor-pointer"
               >
                 <RefreshCw className="size-3.5" />
-                <span>توليد كود الاشتراك الشهري المحدد</span>
+                <span>توليد كود الاشتراك المحدد</span>
               </button>
 
               {/* Generated Result Box */}
@@ -446,7 +446,7 @@ ${generatedInfo.key}
                 <div className="p-3.5 bg-white rounded-xl border border-emerald-300 space-y-2.5 shadow-xs">
                   <div className="flex items-center justify-between">
                     <div>
-                      <span className="text-[10px] text-slate-500 font-bold block">كود التفعيل الشهري:</span>
+                      <span className="text-[10px] text-slate-500 font-bold block">كود التفعيل:</span>
                       <span className="font-mono font-black text-sm text-emerald-800 tracking-wider">
                         {generatedInfo.key}
                       </span>

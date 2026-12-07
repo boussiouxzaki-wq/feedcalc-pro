@@ -249,15 +249,19 @@ export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
                   : 'border-slate-200 bg-white hover:border-emerald-400 hover:bg-slate-50/70'
               }`}
             >
-              {isLocked && (
+              {isLocked ? (
                 <div
-                  title="3$ تفعيل فوري مع توليد الكود آلياً"
+                  title="3$ تفعيل فوري لمدة 3 أشهر (90 يوماً)"
                   className="absolute top-2.5 end-2.5 flex items-center gap-1 rounded-md bg-amber-400 text-slate-950 px-1.5 py-0.5 text-[10px] font-black shadow-2xs"
                 >
                   <Lock className="size-2.5 text-slate-950" />
-                  <span>3$ تفعيل</span>
+                  <span>3$ / 3 أشهر</span>
                 </div>
-              )}
+              ) : !isActivated ? (
+                <div className="absolute top-2.5 end-2.5 rounded-md bg-emerald-600 text-white px-1.5 py-0.5 text-[10px] font-black shadow-2xs">
+                  {lang === 'ar' ? 'مجاني' : 'FREE'}
+                </div>
+              ) : null}
 
               <div className="flex w-full items-center justify-between mb-2">
                 <div

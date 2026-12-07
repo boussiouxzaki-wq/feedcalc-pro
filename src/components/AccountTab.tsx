@@ -72,17 +72,17 @@ export const AccountTab: React.FC<AccountTabProps> = ({
                     ? 'الترخيص الاحترافي مفعّل'
                     : 'Pro License Active'
                   : isAr
-                  ? 'وضع التجربة المجاني (البلطي)'
-                  : 'Visitor Demo Mode (Tilapia)'}
+                  ? 'النسخة المجانية الذكية (4 أنواع أساسية)'
+                  : 'Smart Free Mode (4 Core Species)'}
               </h2>
               <p className="text-xs text-slate-500 mt-0.5">
                 {isActivated
                   ? isAr
-                    ? 'جميع الحيوانات والأسماك والحسابات مفتوحة بالكامل.'
-                    : 'All livestock, poultry, aquaculture & feed formulas unlocked.'
+                    ? 'جميع الأيقونات والخلطات العلفية الـ16 والدفعات غير المحدودة مفتوحة بالكامل.'
+                    : 'All specialty species, 16-ingredient ration formulation & unlimited batches unlocked.'
                   : isAr
-                  ? 'يمكنك تفعيل أي سلالة بـ 3$ أو الباقة الشاملة VIP.'
-                  : 'Unlock individual species ($3) or the VIP bundle anytime.'}
+                  ? 'دجاج اللحم والبياض والأغنام والبلطي مجانية. فعّل التخصصات والخلطات المتقدمة بـ 3$ أو 15$ VIP.'
+                  : 'Broiler, Layer, Sheep & Tilapia are free. Unlock 18 specialty projects & full Pro tools for $3 / $15 VIP.'}
               </p>
             </div>
           </div>

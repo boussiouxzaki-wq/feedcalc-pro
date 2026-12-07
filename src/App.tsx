@@ -1,5 +1,5 @@
 import { useState, useMemo, useEffect } from 'react';
-import { Lock, KeyRound, Sun, Zap, ArrowRight, ArrowLeft, Calculator, BarChart3, GraduationCap, Grid2x2 } from 'lucide-react';
+import { Lock, KeyRound, Sun, Zap, ArrowRight, ArrowLeft, Calculator, BarChart3, GraduationCap, Grid2x2, FlaskConical, ClipboardList } from 'lucide-react';
 import { CalculationInput, EyeComfortMode, Language, FeedType } from './types';
 import { SPECIES_LIST, FEEDS_BY_SPECIES, QuickPreset } from './data/speciesData';
 import { calculateFeed } from './utils/calculator';
@@ -9,6 +9,8 @@ import { BottomNav } from './components/BottomNav';
 import { AccountTab } from './components/AccountTab';
 import { OfflineScreen } from './components/OfflineScreen';
 import { CoursesAcademy } from './components/CoursesAcademy';
+import { RationFormulator } from './components/RationFormulator';
+import { BatchTracker } from './components/BatchTracker';
 import { SpeciesSelector } from './components/SpeciesSelector';
 import { InputForm } from './components/InputForm';
 import { ResultsView } from './components/ResultsView';
@@ -23,7 +25,7 @@ import { AdminDashboard } from './components/AdminDashboard';
 import { AdminModal } from './components/AdminModal';
 import { SolarPumpCalculator } from './components/SolarPumpCalculator';
 import { SolarReportPage } from './components/SolarReportPage';
-import { getLicenseStatus, resetToVisitorMode, isSpeciesUnlocked } from './utils/license';
+import { getLicenseStatus, resetToVisitorMode, isSpeciesUnlocked, FREE_CORE_SPECIES_IDS } from './utils/license';
 import { isMasterAdminUrl } from './utils/adminSecret';
 import { useAppEnvironment } from './hooks/useAppEnvironment';
 import {
@@ -64,7 +66,7 @@ export default function App() {
     loadCourseProgress()
   );
   const [isIconWorkspaceOpen, setIsIconWorkspaceOpen] = useState(false);
-  const [iconSubTab, setIconSubTab] = useState<'inputs' | 'results' | 'course'>('inputs');
+  const [iconSubTab, setIconSubTab] = useState<'inputs' | 'results' | 'ration' | 'batch' | 'course'>('inputs');
   const [eyeMode, setEyeMode] = useState<EyeComfortMode>(() => {
     try {
       const saved = localStorage.getItem('feedcalc_eye_comfort') as EyeComfortMode;
@@ -92,6 +94,8 @@ export default function App() {
     costPerKg: '0.85',
     currency: 'USD',
     weightUnit: 'kg',
+    ambientTemp: '24',
+    productionYield: '',
     isCustomFeed: false,
     customFeedName: '',
     customProtein: '20.0',
@@ -173,7 +177,7 @@ export default function App() {
   };
 
   // Handle species selection & jump straight into that icon's workspace
-  const handleSelectSpecies = (speciesId: string, initialSubTab: 'inputs' | 'results' | 'course' = 'inputs') => {
+  const handleSelectSpecies = (speciesId: string, initialSubTab: 'inputs' | 'results' | 'ration' | 'batch' | 'course' = 'inputs') => {
     const feeds = FEEDS_BY_SPECIES[speciesId] || [];
     const firstFeed = feeds.length > 0 ? feeds[0] : null;
     setInput((prev) => ({
@@ -182,6 +186,8 @@ export default function App() {
       feedTypeId: firstFeed ? firstFeed.id : '',
       customFcr: '',
       useCustomFcr: false,
+      ambientTemp: prev.ambientTemp || '24',
+      productionYield: '',
       isCustomFeed: false,
       customFeedName: '',
       customProtein: firstFeed ? String(firstFeed.protein) : '20.0',
@@ -198,8 +204,12 @@ export default function App() {
   };
 
   const openCheckoutForSpecies = (speciesId?: string) => {
-    if (speciesId && speciesId !== 'tilapia') {
+    if (speciesId && !FREE_CORE_SPECIES_IDS.includes(speciesId)) {
       setAutoCheckoutSpeciesId(speciesId);
+    } else if (!speciesId) {
+      setAutoCheckoutSpeciesId('all');
+    } else {
+      setAutoCheckoutSpeciesId('all');
     }
     setIsAutoCheckoutOpen(true);
   };
@@ -335,6 +345,8 @@ export default function App() {
       customFcr: '',
       useCustomFcr: false,
       costPerKg: '',
+      ambientTemp: '24',
+      productionYield: '',
       currency: prev.currency || 'USD',
       weightUnit: prev.weightUnit || 'kg',
       isCustomFeed: false,
@@ -352,6 +364,34 @@ export default function App() {
         ? 'Form reset for new calculation'
         : 'تم مسح البيانات والبدء بحساب جديد';
     showToast(resetMsg, 'info');
+  };
+
+  const handleApplyRationMix = (params: {
+    mixName: string;
+    protein: string;
+    energy: string;
+    fiber: string;
+    fat: string;
+    costPerKg: string;
+  }) => {
+    setInput((prev) => ({
+      ...prev,
+      isCustomFeed: true,
+      customFeedName: params.mixName,
+      customProtein: params.protein,
+      customEnergy: params.energy,
+      customFiber: params.fiber,
+      customFat: params.fat,
+      costPerKg: params.costPerKg,
+    }));
+    setIconSubTab('results');
+    scrollToTopImmediate();
+    showToast(
+      lang === 'ar'
+        ? 'تم تطبيق الخلطة الاقتصادية وسعرها على الحاسبة بنجاح!'
+        : 'Least-cost ration mix & price applied to calculator!',
+      'success'
+    );
   };
 
   const effectiveFeedType = useMemo<FeedType | null>(() => {
@@ -407,8 +447,8 @@ export default function App() {
     setIsActivated(false);
     showToast(
       lang === 'ar'
-        ? '🔒 تم التحويل إلى وضع الزائر (المعاينة): سمك البلطي متاح للتجربة مجاناً، ودجاج اللحم وباقي السلالات تتطلب كود تفعيل بـ 3$.'
-        : 'Switched to Visitor Trial Mode: Tilapia is free, Broiler and other species require $3 license.',
+        ? 'تم التحويل إلى وضع الزائر: دجاج اللحم والبياض والأغنام والبلطي مجاناً مع معاينة الخلطات والدفعة.'
+        : 'Switched to Visitor Mode: Broiler, Layer, Sheep & Tilapia are free.',
       'info'
     );
   };
@@ -684,22 +724,54 @@ export default function App() {
                     </div>
                   </div>
 
-                  {/* Desktop instant toggle between Calculator+Results and Embedded Course */}
-                  <div className="hidden lg:flex items-center gap-1.5 rounded-xl bg-slate-100 p-1 text-xs font-extrabold">
+                  {/* Desktop instant toggle: Calculator+Results | Ration Formulator | Batch Tracker | Embedded Course */}
+                  <div className="hidden lg:flex flex-wrap items-center gap-1 rounded-xl bg-slate-100 p-1 text-xs font-extrabold">
                     <button
                       type="button"
                       onClick={() => {
                         setIconSubTab('inputs');
                         window.scrollTo(0, 0);
                       }}
-                      className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 transition cursor-pointer ${
-                        iconSubTab !== 'course'
+                      className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 transition cursor-pointer ${
+                        iconSubTab === 'inputs' || iconSubTab === 'results'
                           ? 'bg-emerald-600 text-white shadow-xs'
                           : 'text-slate-600 hover:text-slate-900'
                       }`}
                     >
                       <Calculator className="size-3.5" />
-                      <span>{lang === 'ar' ? 'الحاسبة والنتائج' : 'Calculator & Results'}</span>
+                      <span>{lang === 'ar' ? 'الحاسبة والنتائج' : 'Calculator'}</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIconSubTab('ration');
+                        window.scrollTo(0, 0);
+                      }}
+                      className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 transition cursor-pointer ${
+                        iconSubTab === 'ration'
+                          ? 'bg-amber-500 text-slate-950 shadow-xs'
+                          : 'text-slate-700 hover:text-slate-900'
+                      }`}
+                    >
+                      <FlaskConical className="size-3.5" />
+                      <span>{lang === 'ar' ? 'خلطة الأعلاف' : 'Ration Mix'}</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIconSubTab('batch');
+                        window.scrollTo(0, 0);
+                      }}
+                      className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 transition cursor-pointer ${
+                        iconSubTab === 'batch'
+                          ? 'bg-sky-600 text-white shadow-xs'
+                          : 'text-slate-700 hover:text-slate-900'
+                      }`}
+                    >
+                      <ClipboardList className="size-3.5" />
+                      <span>{lang === 'ar' ? 'دفتر الدفعة' : 'Batch Profit'}</span>
                     </button>
 
                     {currentSpeciesCourse && (
@@ -709,16 +781,16 @@ export default function App() {
                           setIconSubTab('course');
                           window.scrollTo(0, 0);
                         }}
-                        className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 transition cursor-pointer ${
+                        className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 transition cursor-pointer ${
                           iconSubTab === 'course'
                             ? 'bg-violet-600 text-white shadow-xs'
                             : 'text-violet-800 hover:bg-violet-50'
                         }`}
                       >
                         <span className={`inline-flex items-center justify-center rounded-md p-0.5 ${iconSubTab === 'course' ? 'bg-white' : ''}`}>
-                          <GraduationCap className="size-5 text-slate-950 fill-slate-900" />
+                          <GraduationCap className="size-4.5 text-slate-950 fill-slate-900" />
                         </span>
-                        <span>{lang === 'ar' ? 'الكورس التدريبي المدمج' : 'Embedded Course'}</span>
+                        <span>{lang === 'ar' ? 'الكورس' : 'Course'}</span>
                         {currentCoursePct > 0 && (
                           <span
                             className={`rounded-full px-1.5 py-0.5 text-[10px] ${
@@ -735,15 +807,15 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* Mobile & Tablet 3-way Instant Sub-Tabs (Zero Scrolling Needed) */}
-                <div className="grid grid-cols-3 gap-1.5 lg:hidden p-1 rounded-xl bg-slate-100 text-[11px] font-extrabold">
+                {/* Mobile & Tablet 5-way Instant Sub-Tabs (Zero Scrolling Needed) */}
+                <div className="grid grid-cols-5 gap-1 lg:hidden p-1 rounded-xl bg-slate-100 text-[10px] font-extrabold">
                   <button
                     type="button"
                     onClick={() => {
                       setIconSubTab('inputs');
                       window.scrollTo(0, 0);
                     }}
-                    className={`flex items-center justify-center gap-1 rounded-lg py-2 px-1.5 transition cursor-pointer ${
+                    className={`flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 rounded-lg py-1.5 px-1 transition cursor-pointer ${
                       iconSubTab === 'inputs'
                         ? 'bg-emerald-600 text-white shadow-xs'
                         : 'text-slate-600 hover:text-slate-900'
@@ -759,14 +831,46 @@ export default function App() {
                       setIconSubTab('results');
                       window.scrollTo(0, 0);
                     }}
-                    className={`flex items-center justify-center gap-1 rounded-lg py-2 px-1.5 transition cursor-pointer ${
+                    className={`flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 rounded-lg py-1.5 px-1 transition cursor-pointer ${
                       iconSubTab === 'results'
-                        ? 'bg-sky-600 text-white shadow-xs'
+                        ? 'bg-emerald-700 text-white shadow-xs'
                         : 'text-slate-600 hover:text-slate-900'
                     }`}
                   >
                     <BarChart3 className="size-3.5 shrink-0" />
                     <span className="truncate">{lang === 'ar' ? 'النتائج' : 'Results'}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIconSubTab('ration');
+                      window.scrollTo(0, 0);
+                    }}
+                    className={`flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 rounded-lg py-1.5 px-1 transition cursor-pointer ${
+                      iconSubTab === 'ration'
+                        ? 'bg-amber-500 text-slate-950 shadow-xs'
+                        : 'text-slate-700 hover:text-slate-900'
+                    }`}
+                  >
+                    <FlaskConical className="size-3.5 shrink-0" />
+                    <span className="truncate">{lang === 'ar' ? 'خلطة' : 'Mix'}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIconSubTab('batch');
+                      window.scrollTo(0, 0);
+                    }}
+                    className={`flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 rounded-lg py-1.5 px-1 transition cursor-pointer ${
+                      iconSubTab === 'batch'
+                        ? 'bg-sky-600 text-white shadow-xs'
+                        : 'text-slate-700 hover:text-slate-900'
+                    }`}
+                  >
+                    <ClipboardList className="size-3.5 shrink-0" />
+                    <span className="truncate">{lang === 'ar' ? 'الأرباح' : 'Batch'}</span>
                   </button>
 
                   {currentSpeciesCourse && (
@@ -776,18 +880,17 @@ export default function App() {
                         setIconSubTab('course');
                         window.scrollTo(0, 0);
                       }}
-                      className={`flex items-center justify-center gap-1.5 rounded-lg py-2 px-1.5 transition cursor-pointer ${
+                      className={`flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 rounded-lg py-1.5 px-1 transition cursor-pointer ${
                         iconSubTab === 'course'
                           ? 'bg-violet-600 text-white shadow-xs'
                           : 'text-violet-800 hover:bg-violet-50'
                       }`}
                     >
                       <span className={`inline-flex items-center justify-center rounded p-0.5 shrink-0 ${iconSubTab === 'course' ? 'bg-white' : ''}`}>
-                        <GraduationCap className="size-4.5 text-slate-950 fill-slate-900" />
+                        <GraduationCap className="size-4 text-slate-950 fill-slate-900" />
                       </span>
                       <span className="truncate">
                         {lang === 'ar' ? 'الكورس' : 'Course'}
-                        {currentCoursePct > 0 ? ` ${currentCoursePct}%` : ''}
                       </span>
                     </button>
                   )}
@@ -805,6 +908,24 @@ export default function App() {
                   onOpenCalculatorForIcon={handleOpenCalculatorFromCourse}
                   eyeMode={eyeMode}
                   onCycleEyeMode={handleCycleEyeMode}
+                />
+              ) : iconSubTab === 'ration' ? (
+                <RationFormulator
+                  species={selectedSpecies}
+                  feedType={effectiveFeedType}
+                  input={input}
+                  lang={lang}
+                  onApplyToCalculator={handleApplyRationMix}
+                  onRequirePro={(speciesId) => openCheckoutForSpecies(speciesId)}
+                  onToast={showToast}
+                />
+              ) : iconSubTab === 'batch' ? (
+                <BatchTracker
+                  species={selectedSpecies}
+                  input={input}
+                  lang={lang}
+                  onRequirePro={(speciesId) => openCheckoutForSpecies(speciesId)}
+                  onToast={showToast}
                 />
               ) : (
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -835,6 +956,14 @@ export default function App() {
                       onReset={handleReset}
                       lang={lang}
                       onToast={showToast}
+                      onOpenRation={() => {
+                        setIconSubTab('ration');
+                        window.scrollTo(0, 0);
+                      }}
+                      onOpenBatchTracker={() => {
+                        setIconSubTab('batch');
+                        window.scrollTo(0, 0);
+                      }}
                       onOpenCourse={() => {
                         setIconSubTab('course');
                         window.scrollTo(0, 0);
@@ -855,16 +984,16 @@ export default function App() {
                       <Lock className="size-4" />
                     </div>
                     <div>
-                      <div className="text-xs sm:text-sm font-bold flex items-center gap-2">
-                        <span>{lang === 'ar' ? 'وضع الزائر (معاينة تجريبية مجانية)' : 'Visitor Trial Mode'}</span>
+                      <div className="text-xs sm:text-sm font-bold flex flex-wrap items-center gap-2">
+                        <span>{lang === 'ar' ? 'النسخة الحرة الذكية' : 'Smart Free Edition'}</span>
                         <span className="rounded-full bg-emerald-600 text-white text-[10px] px-2 py-0.5 font-bold">
-                          {lang === 'ar' ? 'سمك البلطي متاح مجاناً للتجربة' : 'Tilapia Free Demo'}
+                          {lang === 'ar' ? 'دجاج اللحم، البياض، الأغنام والبلطي مجاناً' : 'Broiler, Layer, Sheep & Tilapia Free'}
                         </span>
                       </div>
                       <p className="text-[11px] sm:text-xs text-amber-800/85 mt-0.5">
                         {lang === 'ar'
-                          ? 'سمك البلطي متاح للتجربة الحرة مجاناً مع كورسه التدريبي. باقي الأيقونات تتضمن حاسبة + كورس تدريبي حصري عند التفعيل بـ 3$.'
-                          : 'Tilapia is 100% free with its course. Every other icon unlocks its calculator + exclusive course for $3.'}
+                          ? 'الأنواع الأربعة الأساسية متاحة مجاناً مع حاسبة العمر والحرارة وكورسها. التفعيل (3$ أو 15$ VIP) يفتح 18 مشروعاً متخصصاً، الـ 16 خامة للخلطات، والدفعات غير المحدودة.'
+                          : '4 core species + smart curve & courses are 100% free. Pro ($3 / $15 VIP) unlocks 18 specialty species, all 16 ration ingredients & unlimited batch tracking.'}
                       </p>
                     </div>
                   </div>
@@ -875,7 +1004,7 @@ export default function App() {
                       className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black px-3.5 py-2 text-xs shadow-xs transition cursor-pointer"
                     >
                       <Zap className="size-3.5 text-amber-300 fill-amber-300" />
-                      <span>{lang === 'ar' ? 'تفعيل فوري بـ 3$ ⚡' : 'Instant Unlock ($3) ⚡'}</span>
+                      <span>{lang === 'ar' ? 'ترقية Pro بـ 3$ ⚡' : 'Upgrade Pro ($3) ⚡'}</span>
                     </button>
                     <button
                       type="button"

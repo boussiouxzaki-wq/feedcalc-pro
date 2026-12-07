@@ -20,13 +20,15 @@ import {
 import { Language } from '../types';
 import { 
   LOCKABLE_SERVICES, 
+  FREE_CORE_SPECIES_IDS,
   SINGLE_SERVICE_PRICE_USD, 
   SINGLE_SERVICE_PRICE_DZD, 
+  SINGLE_SERVICE_DURATION_DAYS,
   ALL_SERVICES_BUNDLE_PRICE_USD, 
   ALL_SERVICES_BUNDLE_PRICE_DZD, 
+  ALL_SERVICES_BUNDLE_DURATION_DAYS,
   activateApp, 
   autoPurchaseAndActivate,
-  getServiceById 
 } from '../utils/license';
 import { getPaymentSettings, hasConfiguredPayment, hasBankOrCcp, PaymentSettings } from '../utils/paymentSettings';
 
@@ -45,7 +47,7 @@ export const AutoCheckoutModal: React.FC<AutoCheckoutModalProps> = ({
   initialSpeciesId,
   onSuccess
 }) => {
-  const [selectedServiceId, setSelectedServiceId] = useState<string>(initialSpeciesId || 'broiler');
+  const [selectedServiceId, setSelectedServiceId] = useState<string>(initialSpeciesId || 'all');
   const [clientName, setClientName] = useState<string>('');
   const [clientPhone, setClientPhone] = useState<string>('');
   const [receiptRef, setReceiptRef] = useState<string>('');
@@ -58,8 +60,10 @@ export const AutoCheckoutModal: React.FC<AutoCheckoutModalProps> = ({
   const [generatedKeyResult, setGeneratedKeyResult] = useState<string>('');
 
   useEffect(() => {
-    if (initialSpeciesId && initialSpeciesId !== 'tilapia') {
+    if (initialSpeciesId && !['tilapia', 'broiler', 'layer', 'sheep'].includes(initialSpeciesId)) {
       setSelectedServiceId(initialSpeciesId);
+    } else if (isOpen && (!initialSpeciesId || ['tilapia', 'broiler', 'layer', 'sheep'].includes(initialSpeciesId))) {
+      setSelectedServiceId('all');
     }
     if (isOpen) {
       setActivationError('');
@@ -76,8 +80,12 @@ export const AutoCheckoutModal: React.FC<AutoCheckoutModalProps> = ({
   const isBundle = selectedServiceId === 'all';
   const priceUsd = isBundle ? ALL_SERVICES_BUNDLE_PRICE_USD : SINGLE_SERVICE_PRICE_USD;
   const priceDzd = isBundle ? ALL_SERVICES_BUNDLE_PRICE_DZD : SINGLE_SERVICE_PRICE_DZD;
+  const durationDays = isBundle ? ALL_SERVICES_BUNDLE_DURATION_DAYS : SINGLE_SERVICE_DURATION_DAYS;
 
-  const currentService = LOCKABLE_SERVICES.find(s => s.id === selectedServiceId) || LOCKABLE_SERVICES[0];
+  const purchasableServices = LOCKABLE_SERVICES.filter(
+    (s) => !FREE_CORE_SPECIES_IDS.includes(s.id)
+  );
+  const currentService = LOCKABLE_SERVICES.find(s => s.id === selectedServiceId) || LOCKABLE_SERVICES[LOCKABLE_SERVICES.length - 1];
   const isRtl = lang === 'ar';
 
   const handleAutoVerifyAndActivate = (e: React.FormEvent) => {
@@ -97,7 +105,7 @@ export const AutoCheckoutModal: React.FC<AutoCheckoutModalProps> = ({
         clientPhone: clientPhone.trim() || undefined,
         paymentMethod: 'baridimob',
         referenceNumber: receiptRef.trim(),
-        durationDays: 30
+        durationDays
       });
 
       setIsVerifying(false);
@@ -178,7 +186,7 @@ Please verify payment and provide my activation key.`;
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="text-base sm:text-lg font-black tracking-tight">
-                  {lang === 'ar' ? 'طلب اشتراك شهري وتأكيد الدفع' : 'Monthly Subscription & Activation'}
+                  {lang === 'ar' ? 'ترقية وتفعيل الاشتراك الاحترافي' : 'Pro Subscription & Activation'}
                 </h3>
                 <span className="rounded-full bg-amber-400 text-slate-950 px-2 py-0.5 text-[10px] font-black uppercase">
                   ${priceUsd} USD
@@ -186,8 +194,8 @@ Please verify payment and provide my activation key.`;
               </div>
               <p className="text-xs text-emerald-100/90 mt-0.5">
                 {lang === 'ar' 
-                  ? 'الدفع المعتمد عبر بريدي موب / CCP وتأكيد التفعيل مع المطور زكريا بسيود'
-                  : 'Official payment via BaridiMob / CCP and activation with Developer Zakarya'}
+                  ? '3$ لمدة 3 أشهر للأيقونة أو 15$ لسنة كاملة VIP — الدفع عبر بريدي موب / CCP أو البطاقة'
+                  : '$3 / 3 months per specialty icon or $15 / full year VIP — BaridiMob, CCP & Card'}
               </p>
             </div>
           </div>
@@ -226,15 +234,15 @@ Please verify payment and provide my activation key.`;
                 <label className="block text-xs font-bold text-slate-800 mb-2 flex items-center justify-between">
                   <span className="flex items-center gap-1.5">
                     <Layers className="size-4 text-emerald-600" />
-                    <span>{isRtl ? '1. اختر الخدمة أو السلالة المراد فتحها:' : '1. Select Species / Service to Unlock:'}</span>
+                    <span>{isRtl ? '1. اختر الباقة أو الأيقونة المطلوبة:' : '1. Select Plan or Specialty Icon:'}</span>
                   </span>
                   <span className="text-[11px] font-extrabold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">
-                    {isBundle ? '$15 VIP (كافة الأيقونات)' : '$3 فقط شهرياً'}
+                    {isBundle ? '$15 VIP (سنة كاملة)' : '$3 (3 أشهر / 90 يوماً)'}
                   </span>
                 </label>
 
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                  {LOCKABLE_SERVICES.map((s) => {
+                  {purchasableServices.map((s) => {
                     const isSelected = s.id === selectedServiceId;
                     const isVip = s.id === 'all';
                     return (
@@ -257,7 +265,7 @@ Please verify payment and provide my activation key.`;
                               ? 'bg-amber-400 text-slate-950' 
                               : 'bg-emerald-100 text-emerald-800'
                           }`}>
-                            {isVip ? '$15' : '$3'}
+                            {isVip ? '$15 / سنة' : '$3 / 3 أشهر'}
                           </span>
                         </div>
                         <div className="text-xs font-bold text-slate-900 mt-1 line-clamp-1">
@@ -286,7 +294,9 @@ Please verify payment and provide my activation key.`;
                     <span className="text-xs font-bold text-slate-500">USD</span>
                   </div>
                   <span className="text-[11px] font-bold text-emerald-700 block">
-                    ({priceDzd} دج جزائري شهرياً)
+                    {isBundle
+                      ? `(${priceDzd} دج لسنة كاملة — 365 يوماً)`
+                      : `(${priceDzd} دج لـ 3 أشهر — 90 يوماً)`}
                   </span>
                 </div>
               </div>
@@ -527,7 +537,7 @@ Please verify payment and provide my activation key.`;
               <div className="flex items-center justify-center gap-4 text-[11px] text-slate-500 pt-1">
                 <span className="flex items-center gap-1">
                   <ShieldCheck className="size-3.5 text-emerald-600" />
-                  <span>تفعيل معتمد وصالح لمدة 30 يوماً</span>
+                  <span>{isBundle ? 'تفعيل معتمد وصالح لسنة كاملة (365 يوماً)' : 'تفعيل معتمد وصالح لمدة 3 أشهر (90 يوماً)'}</span>
                 </span>
                 <span className="flex items-center gap-1">
                   <Lock className="size-3.5 text-slate-400" />

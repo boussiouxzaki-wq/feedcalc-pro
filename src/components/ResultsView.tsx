@@ -44,6 +44,8 @@ interface ResultsViewProps {
   lang: Language;
   onToast?: (message: string, type?: 'success' | 'error' | 'info') => void;
   onOpenCourse?: (iconId: string) => void;
+  onOpenRation?: () => void;
+  onOpenBatchTracker?: () => void;
 }
 
 export const ResultsView: React.FC<ResultsViewProps> = ({
@@ -55,6 +57,8 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
   lang,
   onToast,
   onOpenCourse,
+  onOpenRation,
+  onOpenBatchTracker,
 }) => {
   const [copied, setCopied] = useState(false);
   const [isGeneratingPdf, setIsGeneratingPdf] = useState(false);
@@ -592,10 +596,16 @@ ${devLine}`;
           <div className="flex flex-col items-center gap-1 rounded-xl border border-slate-200 bg-white p-3 text-center shadow-2xs">
             <Droplets className="size-4 text-sky-600 mb-0.5" />
             <span className="text-[11px] font-medium text-slate-500">
-              {t.dailyEnergy}
+              {result.dailyWaterLiters !== undefined
+                ? lang === 'ar'
+                  ? 'احتياج الماء اليومي'
+                  : 'Daily Water'
+                : t.dailyEnergy}
             </span>
             <span className="text-sm font-bold text-slate-900 tabular-nums">
-              {formatNum(result.dailyEnergy, 2)} {t.energyUnit}
+              {result.dailyWaterLiters !== undefined
+                ? `${formatNum(result.dailyWaterLiters, 1)} L`
+                : `${formatNum(result.dailyEnergy, 2)} ${t.energyUnit}`}
             </span>
           </div>
 
@@ -619,6 +629,62 @@ ${devLine}`;
             </span>
           </div>
         </div>
+
+        {/* Smart Multi-Factor Calibration Notes (Age, Temperature, Yield, Energy) */}
+        {((result.engineNotes && result.engineNotes.length > 0) || result.dailyWaterLiters !== undefined) && (
+          <div className="mt-4 rounded-xl border border-sky-200 bg-sky-50/70 p-3.5 space-y-1.5 text-xs text-slate-800">
+            <div className="flex flex-wrap items-center justify-between gap-2 font-bold text-sky-950">
+              <span>
+                {lang === 'ar' ? 'معايرة المحرك الذكي:' : 'Smart Engine Calibration:'}{' '}
+                <span className="text-emerald-700">{result.stageLabel}</span>
+              </span>
+              <span className="text-[11px] font-bold text-slate-600 tabular-nums">
+                {t.dailyEnergy}: {formatNum(result.dailyEnergy, 2)} {t.energyUnit}
+                {result.waterPerUnitLiters !== undefined && (
+                  <>
+                    {' · '}
+                    {lang === 'ar'
+                      ? `${formatNum(result.waterPerUnitLiters, 2)} لتر ماء/${speciesUnit}`
+                      : `${formatNum(result.waterPerUnitLiters, 2)} L water/${speciesUnit}`}
+                  </>
+                )}
+              </span>
+            </div>
+            {result.engineNotes && result.engineNotes.length > 0 && (
+              <ul className="space-y-1 text-[11px] text-slate-700 leading-snug">
+                {result.engineNotes.map((note) => (
+                  <li key={note}>• {note}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+        )}
+
+        {/* Quick Jump to Ration Formulator & Batch Profit Tracker */}
+        {(onOpenRation || onOpenBatchTracker) && (
+          <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5 no-print">
+            {onOpenRation && (
+              <button
+                type="button"
+                onClick={onOpenRation}
+                className="flex items-center justify-center gap-2 rounded-xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 px-3.5 py-2.5 text-xs font-extrabold text-emerald-900 transition cursor-pointer"
+              >
+                <FlaskConical className="size-4 text-emerald-700" />
+                <span>{lang === 'ar' ? 'كوّن خلطة بأرخص سعر لهذه المرحلة' : 'Formulate Least-Cost Ration Mix'}</span>
+              </button>
+            )}
+            {onOpenBatchTracker && (
+              <button
+                type="button"
+                onClick={onOpenBatchTracker}
+                className="flex items-center justify-center gap-2 rounded-xl border border-sky-300 bg-sky-50 hover:bg-sky-100 px-3.5 py-2.5 text-xs font-extrabold text-sky-900 transition cursor-pointer"
+              >
+                <TrendingUp className="size-4 text-sky-700" />
+                <span>{lang === 'ar' ? 'سجّل في دفتر الدفعة والأرباح' : 'Track in Batch Profit Logbook'}</span>
+              </button>
+            )}
+          </div>
+        )}
 
         {/* Cost Projection (if costPerKg provided) */}
         {result.dailyCost !== undefined && (

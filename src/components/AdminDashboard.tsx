@@ -70,8 +70,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToApp, onS
 
   // Key generation form
   const [clientName, setClientName] = useState('');
-  const [durationMonths, setDurationMonths] = useState<number>(1);
-  const [selectedServiceCode, setSelectedServiceCode] = useState<string>('BRL');
+  const [durationMonths, setDurationMonths] = useState<number>(3);
+  const [selectedServiceCode, setSelectedServiceCode] = useState<string>('ALL');
   const [clientPhone, setClientPhone] = useState('');
   const [lastGeneratedKey, setLastGeneratedKey] = useState<string | null>(null);
   const [lastGeneratedExpiry, setLastGeneratedExpiry] = useState<string | null>(null);
@@ -97,8 +97,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToApp, onS
 
   // Bulk Keys Generator State
   const [bulkCount, setBulkCount] = useState<number>(50);
-  const [bulkServiceCode, setBulkServiceCode] = useState<string>('BRL');
-  const [bulkDurationMonths, setBulkDurationMonths] = useState<number>(1);
+  const [bulkServiceCode, setBulkServiceCode] = useState<string>('ALL');
+  const [bulkDurationMonths, setBulkDurationMonths] = useState<number>(12);
   const [bulkBatchTag, setBulkBatchTag] = useState<string>('Batch-1');
   const [bulkResult, setBulkResult] = useState<{ keys: string[]; csvContent: string; formattedList: string } | null>(null);
 
@@ -171,7 +171,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToApp, onS
   const handleGenerate = (e: React.FormEvent) => {
     e.preventDefault();
     const name = clientName.trim() || 'مشترك جديد';
-    const totalDays = durationMonths * 30;
+    const totalDays = durationMonths === 12 ? 365 : durationMonths * 30;
     const service = getServiceByCode(selectedServiceCode);
     const serviceName = service ? service.nameAr : 'الخدمة';
 
@@ -258,7 +258,7 @@ ${currentUrl}
   };
 
   const handleTestVisitorMode = () => {
-    if (confirm('هل تريد قفل التفعيل والتحويل فوراً لوضع الزائر (دجاج اللحم فقط مفتوح وباقي السلالات مقفلة للتجربة)؟')) {
+    if (confirm('هل تريد قفل التفعيل والتحويل فوراً لوضع الزائر (4 أنواع أساسية مجانية وباقي الـ 18 تخصصاً مقفلة للتجربة)؟')) {
       resetToVisitorMode();
       if (onSwitchToVisitor) {
         onSwitchToVisitor();
@@ -361,7 +361,7 @@ ${currentUrl}
                   مطور تطبيقات وبرامج حر: زكريا
                 </span>
               </h1>
-              <p className="text-xs text-slate-400">توليد أكواد الاشتراكات الشهرية وتصدير رسائل الواتساب للزبائن</p>
+              <p className="text-xs text-slate-400">توليد أكواد الاشتراكات (3 أشهر بـ 3$ للأيقونة / سنة VIP بـ 15$) وتصدير رسائل الواتساب للزبائن</p>
             </div>
           </div>
 
@@ -370,7 +370,7 @@ ${currentUrl}
               type="button"
               onClick={handleTestVisitorMode}
               className="inline-flex items-center gap-1.5 rounded-xl border border-amber-500/40 bg-amber-500/15 px-3 py-2 text-xs font-bold text-amber-300 hover:bg-amber-500/25 transition cursor-pointer"
-              title="تجربة التطبيق كزائر بدون أي تفعيل (دجاج اللحم فقط والباقي مقفل)"
+              title="تجربة التطبيق كزائر (4 أنواع مجانية والباقي مقفل)"
             >
               <Lock className="size-3.5 text-amber-400" />
               <span>🔒 تجربة وضع الزائر</span>
@@ -405,7 +405,7 @@ ${currentUrl}
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="text-sm sm:text-base font-extrabold text-white">
-                  بوابة إصدار وتوليد أكواد الاشتراكات للزبائن (3$ / 650 دج) 🔑
+                  بوابة إصدار أكواد الاشتراكات (أيقونة 3$ / 3 أشهر — VIP 15$ / سنة) 🔑
                 </h3>
                 <span className="bg-emerald-500 text-slate-950 font-black text-[10px] px-2 py-0.5 rounded-full uppercase">
                   تحكم يدوي آمن 100%
@@ -417,8 +417,8 @@ ${currentUrl}
             </div>
           </div>
           <div className="flex items-center gap-2 shrink-0 bg-slate-950/80 px-3 py-2 rounded-xl border border-slate-800 text-xs">
-            <span className="text-slate-400">سعر الأيقونة:</span>
-            <span className="font-extrabold text-emerald-400 text-sm">$3.00 USD (650 دج)</span>
+            <span className="text-slate-400">الباقات:</span>
+            <span className="font-extrabold text-emerald-400 text-xs">$3 (3 أشهر) / $15 (سنة VIP)</span>
           </div>
         </div>
 
@@ -681,11 +681,11 @@ ${currentUrl}
                   onChange={(e) => setBulkDurationMonths(Number(e.target.value))}
                   className="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-xs text-white focus:border-emerald-400 focus:outline-none cursor-pointer"
                 >
+                  <option value={3}>⭐ 3 أشهر / دورة كاملة (90 يوماً - $3)</option>
+                  <option value={12}>👑 سنة كاملة VIP (365 يوماً - $15)</option>
+                  <option value={6}>6 أشهر (180 يوماً)</option>
                   <option value={1}>شهر واحد (30 يوماً)</option>
                   <option value={2}>شهران (60 يوماً)</option>
-                  <option value={3}>3 أشهر (فصلي)</option>
-                  <option value={6}>6 أشهر</option>
-                  <option value={12}>سنة كاملة (12 شهر)</option>
                 </select>
               </div>
 
@@ -817,11 +817,11 @@ ${currentUrl}
                     onChange={(e) => setDurationMonths(Number(e.target.value))}
                     className="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-sm text-white focus:border-emerald-500 focus:outline-none cursor-pointer"
                   >
-                    <option value={1}>شهر واحد (1 شهر)</option>
-                    <option value={2}>شهران (2 شهر)</option>
-                    <option value={3}>3 أشهر (فصلي)</option>
+                    <option value={3}>⭐ 3 أشهر / دورة كاملة (90 يوماً - $3)</option>
+                    <option value={12}>👑 سنة كاملة VIP (365 يوماً - $15)</option>
                     <option value={6}>6 أشهر (نصف سنوي)</option>
-                    <option value={12}>سنة كاملة (12 شهر - VIP)</option>
+                    <option value={1}>شهر واحد (30 يوماً)</option>
+                    <option value={2}>شهران (60 يوماً)</option>
                   </select>
                 </div>
 

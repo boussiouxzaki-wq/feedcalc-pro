@@ -52,8 +52,8 @@ export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose, onSwitc
 
   // Key generation form
   const [clientName, setClientName] = useState('');
-  const [durationMonths, setDurationMonths] = useState<number>(1);
-  const [selectedServiceCode, setSelectedServiceCode] = useState<string>('LAY');
+  const [durationMonths, setDurationMonths] = useState<number>(3);
+  const [selectedServiceCode, setSelectedServiceCode] = useState<string>('COW');
   const [clientPhone, setClientPhone] = useState('');
   const [lastGeneratedKey, setLastGeneratedKey] = useState<string | null>(null);
   const [lastGeneratedExpiry, setLastGeneratedExpiry] = useState<string | null>(null);
@@ -119,7 +119,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose, onSwitc
   const handleGenerate = (e: React.FormEvent) => {
     e.preventDefault();
     const name = clientName.trim() || 'مشترك جديد';
-    const totalDays = durationMonths * 30;
+    const totalDays = durationMonths === 12 ? 365 : durationMonths * 30;
     const service = getServiceByCode(selectedServiceCode);
     const serviceName = service ? service.nameAr : 'الخدمة';
 
@@ -540,11 +540,11 @@ ${currentUrl}
                     onChange={(e) => setDurationMonths(Number(e.target.value))}
                     className="w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-xs text-white focus:border-emerald-500 focus:outline-none cursor-pointer"
                   >
+                    <option value={3}>⭐ 3 أشهر / دورة كاملة (90 يوماً - $3)</option>
+                    <option value={12}>👑 سنة كاملة VIP (365 يوماً - $15)</option>
+                    <option value={6}>6 أشهر (نصف سنوي)</option>
                     <option value={1}>شهر واحد (30 يوماً)</option>
                     <option value={2}>شهران (60 يوماً)</option>
-                    <option value={3}>3 أشهر (90 يوماً)</option>
-                    <option value={6}>6 أشهر (نصف سنوي)</option>
-                    <option value={12}>سنة كاملة (365 يوماً - VIP)</option>
                   </select>
                 </div>
               </div>
@@ -648,7 +648,7 @@ ${currentUrl}
                 <button
                   type="button"
                   onClick={() => {
-                    if (confirm('هل تريد قفل التفعيل والتحويل فوراً لوضع الزائر (دجاج اللحم فقط مفتوح وباقي السلالات مقفلة للتجربة)؟')) {
+                    if (confirm('هل تريد قفل التفعيل والتحويل فوراً لوضع الزائر (4 أنواع أساسية مجانية وباقي الـ 18 تخصصاً مقفلة للتجربة)؟')) {
                       resetToVisitorMode();
                       onClose();
                       if (onSwitchToVisitor) {

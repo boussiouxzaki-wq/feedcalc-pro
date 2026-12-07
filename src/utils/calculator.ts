@@ -289,38 +289,214 @@ export function getFeedingSchedule(species: Species, lang: Language = 'ar'): {
   };
 }
 
+function getLocalizedNote(lang: Language, ar: string, en: string, fr?: string, es?: string, de?: string, zh?: string): string {
+  switch (lang) {
+    case 'ar':
+      return ar;
+    case 'fr':
+      return fr || en;
+    case 'es':
+      return es || en;
+    case 'de':
+      return de || en;
+    case 'zh':
+      return zh || en;
+    case 'en':
+    default:
+      return en;
+  }
+}
+
 export function calculateFeed(
   species: Species,
   feedType: FeedType,
   input: CalculationInput,
   lang: Language = 'ar'
 ): CalculationResult | null {
-  const weight = parseFloat(normalizeDigits(input.weight));
+  const rawWeight = parseFloat(normalizeDigits(input.weight));
   const count = parseInt(normalizeDigits(input.count), 10) || 1;
+  const ageDays = parseFloat(normalizeDigits(input.age));
+  const tempC = input.ambientTemp ? parseFloat(normalizeDigits(input.ambientTemp)) : NaN;
+  const prodYield = input.productionYield ? parseFloat(normalizeDigits(input.productionYield)) : NaN;
+
   const rawCustomFcr = normalizeDigits(input.customFcr);
   const fcr = input.useCustomFcr && rawCustomFcr
     ? parseFloat(rawCustomFcr)
     : species.defaultFcr;
 
-  if (isNaN(weight) || weight <= 0 || isNaN(fcr) || fcr <= 0) {
+  if (isNaN(rawWeight) || rawWeight <= 0 || isNaN(fcr) || fcr <= 0) {
     return null;
   }
 
-  // dailyFeedPerUnit in selected unit (kg or lb)
-  const dailyFeedPerUnit = weight * species.feedingRate;
-  // dailyFeedTotal in selected unit (kg or lb)
+  // Convert weight to kg internally for thermal/production/water physiology, keep output in selected weightUnit
+  const isLb = input.weightUnit === 'lb';
+  const weightKg = isLb ? rawWeight * 0.45359237 : rawWeight;
+
+  // 1. Age-Stage Multiplier & Growth Phase
+  let ageFactor = 1.0;
+  let stageLabel = getLocalizedNote(lang, 'المرحلة القياسية', 'Standard Phase', 'Phase standard', 'Fase estándar', 'Standardphase', '标准阶段');
+  const notes: string[] = [];
+
+  if (!isNaN(ageDays) && ageDays > 0) {
+    if (species.id === 'broiler') {
+      if (ageDays <= 10) {
+        ageFactor = 1.32;
+        stageLabel = getLocalizedNote(lang, 'بادي (0–10 يوم)', 'Starter (0–10d)', 'Démarrage (0–10j)', 'Inicio (0–10d)', 'Starter (0–10T)', '育雏期 (0–10天)');
+      } else if (ageDays <= 24) {
+        ageFactor = 1.12;
+        stageLabel = getLocalizedNote(lang, 'نامي (11–24 يوم)', 'Grower (11–24d)', 'Croissance (11–24j)', 'Crecimiento (11–24d)', 'Grower (11–24T)', '生长期 (11–24天)');
+      } else {
+        ageFactor = 0.96;
+        stageLabel = getLocalizedNote(lang, 'ناهي (25+ يوم)', 'Finisher (25+d)', 'Finition (25+j)', 'Finalizador (25+d)', 'Finisher (25+T)', '育肥期 (25+天)');
+      }
+    } else if (species.id === 'layer') {
+      if (ageDays < 126) {
+        ageFactor = 0.85;
+        stageLabel = getLocalizedNote(lang, 'رعاية قبل البيض', 'Pullet Rearing', 'Poulette', 'Levante', 'Junghenne', '育成期');
+      } else if (ageDays <= 320) {
+        ageFactor = 1.05;
+        stageLabel = getLocalizedNote(lang, 'ذروة إنتاج البيض', 'Peak Lay Phase', 'Pic de ponte', 'Pico de postura', 'Legehochphase', '产蛋高峰期');
+      } else {
+        ageFactor = 0.97;
+        stageLabel = getLocalizedNote(lang, 'إنتاج متأخر', 'Late Lay Phase', 'Fin de ponte', 'Postura tardía', 'Spätphase', '产蛋后期');
+      }
+    } else if (species.category === 'aquatic') {
+      if (ageDays <= 45 || weightKg < 0.05) {
+        ageFactor = 1.38;
+        stageLabel = getLocalizedNote(lang, 'إصبعيات سريعة النمو', 'Fingerlings', 'Alevins', 'Alevines', 'Jungfische', '鱼苗期');
+      } else if (ageDays <= 120 || weightKg < 0.25) {
+        ageFactor = 1.08;
+        stageLabel = getLocalizedNote(lang, 'مرحلة التسمين الوسطى', 'Grow-out', 'Grossissement', 'Engorde medio', 'Wachstumsphase', '中鱼育肥期');
+      } else {
+        ageFactor = 0.86;
+        stageLabel = getLocalizedNote(lang, 'تسمين نهائي قبل التسويق', 'Market Finish', 'Finition', 'Cosecha', 'Endmast', '上市育肥期');
+      }
+    } else if (species.id === 'sheep' || species.id === 'beef_cow' || species.id === 'rabbit') {
+      if (ageDays <= 60) {
+        ageFactor = 1.18;
+        stageLabel = getLocalizedNote(lang, 'فطام ونمو مبكر', 'Early Grower', 'Post-sevrage', 'Recría temprana', 'Frühmast', '断奶幼畜期');
+      } else if (ageDays <= 180) {
+        ageFactor = 1.04;
+        stageLabel = getLocalizedNote(lang, 'تسمين مكثف', 'Intensive Fattening', 'Engraissement', 'Engorde intensivo', 'Intensivmast', '快速育肥期');
+      } else {
+        ageFactor = 0.94;
+        stageLabel = getLocalizedNote(lang, 'تشطيب وتسويق', 'Finisher Stage', 'Finition', 'Acabado', 'Endmast', '出栏育肥期');
+      }
+    }
+    notes.push(
+      getLocalizedNote(
+        lang,
+        `ضبط العمر (${ageDays} يوم): تم تكييف معدل التغذية لمرحلة "${stageLabel}"`,
+        `Age-adjusted (${ageDays}d): feeding curve calibrated for "${stageLabel}"`,
+        `Ajusté selon l'âge (${ageDays}j) : phase "${stageLabel}"`,
+        `Ajustado por edad (${ageDays}d): fase "${stageLabel}"`,
+        `Alterskorrektur (${ageDays}T): Phase "${stageLabel}"`,
+        `日龄校准 (${ageDays}天)：按"${stageLabel}"营养曲线调整`
+      )
+    );
+  }
+
+  // 2. Ambient / Water Temperature Factor
+  let tempFactor = 1.0;
+  let tempAdjustmentPct = 0;
+  let waterTempMultiplier = 1.0;
+
+  if (!isNaN(tempC)) {
+    if (species.category === 'aquatic') {
+      if (tempC < 16) {
+        tempFactor = 0.45;
+        notes.push(getLocalizedNote(lang, `⚠️ حرارة الماء منخفضة (${tempC}°م): خفض العلف لـ 45% لتفادي تعفن الأعلاف`, `⚠️ Cold water (${tempC}°C): ration reduced to 45% to prevent feed waste`));
+      } else if (tempC < 22) {
+        tempFactor = 0.78;
+        notes.push(getLocalizedNote(lang, `حرارة الماء معتدلة-باردة (${tempC}°م): تقليل الحصة 22%`, `Cool water (${tempC}°C): intake adjusted -22%`));
+      } else if (tempC <= 30) {
+        tempFactor = 1.0;
+        notes.push(getLocalizedNote(lang, `✅ حرارة الماء مثالية (${tempC}°م): أقصى كفاءة تحويل غذائي`, `✅ Optimal water temp (${tempC}°C): peak metabolic conversion`));
+      } else {
+        tempFactor = 0.80;
+        notes.push(getLocalizedNote(lang, `🔥 إجهاد حراري مائي (${tempC}°م): خفّض العلف 20% وشغّل الهوايات (الأكسجين الذائب)`, `🔥 Warm water stress (${tempC}°C): cut feed 20% & run aerators`));
+      }
+    } else if (species.category === 'land' || species.category === 'specialty') {
+      if (tempC < 10) {
+        tempFactor = 1.10;
+        notes.push(getLocalizedNote(lang, `❄️ طقس بارد (${tempC}°م): +10% طاقة إضافية للتدفئة والبقاء`, `❄️ Cold weather (${tempC}°C): +10% maintenance energy ration`));
+      } else if (tempC > 34) {
+        tempFactor = 0.86;
+        waterTempMultiplier = 1.65;
+        notes.push(getLocalizedNote(lang, `🔥 إجهاد حراري شديد (${tempC}°م): خفض العلف 14% نهاراً مع تقديم وجبة ليلية وماء بارد +65%`, `🔥 Severe heat stress (${tempC}°C): -14% daytime feed, feed at night & +65% cool water`));
+      } else if (tempC > 28) {
+        tempFactor = 0.93;
+        waterTempMultiplier = 1.35;
+        notes.push(getLocalizedNote(lang, `☀️ حرارة مرتفعة (${tempC}°م): خفض الحصة 7% وزيادة مياه الشرب 35%`, `☀️ Warm weather (${tempC}°C): -7% feed & +35% drinking water`));
+      } else {
+        notes.push(getLocalizedNote(lang, `✅ درجة حرارة مريحة (${tempC}°م): شهية وتحويل مثاليان`, `✅ Thermal comfort zone (${tempC}°C): optimal intake & FCR`));
+      }
+    }
+    tempAdjustmentPct = Math.round((tempFactor - 1) * 100);
+  }
+
+  // 3. Production Yield Factor (Milk L/day or Egg Lay %)
+  let productionSupplementKg = 0;
+  let productionMultiplier = 1.0;
+
+  if (!isNaN(prodYield) && prodYield > 0) {
+    if (species.id === 'dairy_cow' || species.id === 'dairy_goat') {
+      // ~0.40 kg DM concentrate equivalent per liter milk above 5L baseline (cow) or 1L (goat)
+      const baseMilk = species.id === 'dairy_cow' ? 8 : 1.2;
+      const extraLiters = Math.max(0, prodYield - baseMilk);
+      productionSupplementKg = extraLiters * 0.42;
+      notes.push(
+        getLocalizedNote(
+          lang,
+          `🥛 دعم إنتاج الحليب (${prodYield} لتر/يوم): +${productionSupplementKg.toFixed(2)} كجم مركز لكل رأس`,
+          `🥛 Milk yield ration (${prodYield} L/day): +${productionSupplementKg.toFixed(2)} kg DM/head`
+        )
+      );
+    } else if (species.id === 'layer') {
+      // Scale around 85% baseline lay rate
+      const layClamped = Math.min(100, Math.max(20, prodYield));
+      productionMultiplier = 0.86 + (layClamped / 100) * 0.20;
+      notes.push(
+        getLocalizedNote(
+          lang,
+          `🥚 ضبط نسبة البيض (${layClamped}%): معايرة البروتين والطاقة للإنتاج الفعلي`,
+          `🥚 Egg production calibration (${layClamped}% lay rate)`
+        )
+      );
+    }
+  }
+
+  const supplementInSelectedUnit = isLb ? productionSupplementKg / 0.45359237 : productionSupplementKg;
+
+  // Compute dailyFeedPerUnit in selected unit (kg or lb)
+  const effectiveRate = species.feedingRate * ageFactor * tempFactor * productionMultiplier;
+  const dailyFeedPerUnit = rawWeight * effectiveRate + supplementInSelectedUnit;
   const dailyFeedTotal = dailyFeedPerUnit * count;
-  // totalFeedNeeded for target lifecycle/growth (weight * FCR)
-  const totalFeedNeeded = weight * fcr;
-  // daily protein in selected unit
+  const totalFeedNeeded = rawWeight * fcr;
+
+  // Protein & Energy
   const dailyProtein = dailyFeedTotal * (feedType.protein / 100);
-  
-  // daily energy in Mcal (MegaCalories) based on metric kg equivalent
-  const dailyFeedTotalKg = input.weightUnit === 'lb' ? dailyFeedTotal * 0.45359237 : dailyFeedTotal;
+  const dailyFeedTotalKg = isLb ? dailyFeedTotal * 0.45359237 : dailyFeedTotal;
   const dailyEnergy = dailyFeedTotalKg * (feedType.energy / 1000);
-  
-  // Feed conversion efficiency percentage (1 / FCR * 100)
   const feedConversionEfficiency = (1 / fcr) * 100;
+
+  // 4. Daily Drinking / Process Water Requirement (Liters)
+  let waterRatioPerKgDm = 2.4;
+  if (species.id === 'broiler' || species.id === 'layer') waterRatioPerKgDm = 2.0;
+  else if (species.id === 'dairy_cow' || species.id === 'dairy_goat') waterRatioPerKgDm = 3.8;
+  else if (species.category === 'aquatic') waterRatioPerKgDm = 0; // fish live in water
+  else if (species.category === 'crops') waterRatioPerKgDm = 1.8;
+
+  const milkWaterExtraLiters =
+    (species.id === 'dairy_cow' || species.id === 'dairy_goat') && !isNaN(prodYield) && prodYield > 0
+      ? prodYield * 3.0 * count
+      : 0;
+
+  const dailyWaterLiters =
+    waterRatioPerKgDm > 0
+      ? Math.round((dailyFeedTotalKg * waterRatioPerKgDm * waterTempMultiplier + milkWaterExtraLiters) * 10) / 10
+      : undefined;
+  const waterPerUnitLiters = dailyWaterLiters !== undefined ? Math.round((dailyWaterLiters / count) * 100) / 100 : undefined;
 
   const schedule = getFeedingSchedule(species, lang);
   const feedPerMealTotal = dailyFeedTotal / schedule.feedingFrequency;
@@ -329,7 +505,7 @@ export function calculateFeed(
   let dailyCost: number | undefined;
   let monthlyCost: number | undefined;
   if (input.costPerKg) {
-    const costKg = parseFloat(input.costPerKg);
+    const costKg = parseFloat(normalizeDigits(input.costPerKg));
     if (!isNaN(costKg) && costKg > 0) {
       dailyCost = Math.round(dailyFeedTotal * costKg * 100) / 100;
       monthlyCost = Math.round(dailyCost * 30 * 100) / 100;
@@ -350,5 +526,13 @@ export function calculateFeed(
     feedPerMealPerUnit: Math.round(feedPerMealPerUnit * 1000) / 1000,
     dailyCost,
     monthlyCost,
+    dailyWaterLiters,
+    waterPerUnitLiters,
+    effectiveFeedingRatePct: Math.round(effectiveRate * 10000) / 100,
+    stageLabel,
+    tempAdjustmentPct,
+    productionSupplementKg: productionSupplementKg > 0 ? Math.round(productionSupplementKg * 100) / 100 : undefined,
+    engineNotes: notes,
   };
 }
+

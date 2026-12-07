@@ -306,11 +306,20 @@ export function isMasterAdminActive(): boolean {
 }
 
 /**
+ * Smart Freemium Core Staples (100% Free Forever for Basic Calculator + Embedded Course):
+ * - Broiler Chickens (دجاج التسمين)
+ * - Layer Hens (دجاج البيض)
+ * - Sheep & Lambs (الأغنام)
+ * - Tilapia Fish (سمك البلطي)
+ */
+export const FREE_CORE_SPECIES_IDS = ['tilapia', 'broiler', 'layer', 'sheep'];
+
+/**
  * Check if a specific animal/species icon is unlocked and active
  */
 export function isSpeciesUnlocked(speciesId: string): boolean {
-  // 1. Tilapia (سمك البلطي) is free for visitors/clients to test the app
-  if (speciesId === 'tilapia') return true;
+  // 1. Core staple species are free for all farmers to attract & prove accuracy
+  if (FREE_CORE_SPECIES_IDS.includes(speciesId)) return true;
 
   // 2. Master Admin Developer VIP mode
   if (isMasterAdminActive()) return true;
@@ -321,26 +330,37 @@ export function isSpeciesUnlocked(speciesId: string): boolean {
   // If client purchased 'all' VIP package
   if (activeMap['all']) return true;
 
-  // If client purchased this specific icon (including broiler)
+  // If client purchased this specific icon
   if (activeMap[speciesId]) return true;
 
   return false;
 }
 
 /**
+ * Check if Pro tools (Full 16-ingredient Least-Cost Formulation, Unlimited Batches,
+ * Commercial PDF Export) are unlocked for the user or current species.
+ */
+export function isProToolsUnlocked(speciesId?: string): boolean {
+  if (isMasterAdminActive()) return true;
+  const activeMap = getActivatedServicesMap();
+  if (activeMap['all']) return true;
+  if (speciesId && activeMap[speciesId]) return true;
+  return Object.keys(activeMap).length > 0;
+}
+
+/**
  * Returns a list of all unlocked species IDs for the current user
  */
 export function getUnlockedSpeciesIds(): string[] {
-  // Tilapia is free for visitor preview
-  const unlocked = ['tilapia'];
+  const unlocked = [...FREE_CORE_SPECIES_IDS];
 
   if (isMasterAdminActive()) {
-    return LOCKABLE_SERVICES.map(s => s.id).concat(['tilapia']);
+    return Array.from(new Set(LOCKABLE_SERVICES.map(s => s.id).concat(unlocked)));
   }
 
   const activeMap = getActivatedServicesMap();
   if (activeMap['all']) {
-    return LOCKABLE_SERVICES.map(s => s.id).concat(['tilapia']);
+    return Array.from(new Set(LOCKABLE_SERVICES.map(s => s.id).concat(unlocked)));
   }
 
   for (const serviceId of Object.keys(activeMap)) {
@@ -541,10 +561,12 @@ export function generateClientKey(
   };
 }
 
-export const SINGLE_SERVICE_PRICE_USD = 3; // $3 per animal species / service
-export const SINGLE_SERVICE_PRICE_DZD = 650; // ~650 DZD (approx. 3 USD equivalent)
-export const ALL_SERVICES_BUNDLE_PRICE_USD = 15; // VIP all 11 lockable species
+export const SINGLE_SERVICE_PRICE_USD = 3; // $3 per animal species / service (90 days / 3 months)
+export const SINGLE_SERVICE_PRICE_DZD = 650; // ~650 DZD
+export const SINGLE_SERVICE_DURATION_DAYS = 90; // 3 months / full production cycle
+export const ALL_SERVICES_BUNDLE_PRICE_USD = 15; // VIP all icons & full Pro tools (365 days / 1 year)
 export const ALL_SERVICES_BUNDLE_PRICE_DZD = 3200;
+export const ALL_SERVICES_BUNDLE_DURATION_DAYS = 365; // Full 1-year VIP access
 
 export const AUTO_ORDERS_STORAGE_KEY = 'fc_auto_orders_history_v4';
 
@@ -613,7 +635,7 @@ export function autoPurchaseAndActivate(params: {
     clientPhone,
     paymentMethod = 'baridimob',
     referenceNumber,
-    durationDays = 30
+    durationDays
   } = params;
 
   const cleanRef = referenceNumber.trim().toUpperCase();
@@ -644,14 +666,17 @@ export function autoPurchaseAndActivate(params: {
     }
   }
 
+  const isBundle = service.code === 'ALL';
+  const effectiveDurationDays =
+    durationDays ?? (isBundle ? ALL_SERVICES_BUNDLE_DURATION_DAYS : SINGLE_SERVICE_DURATION_DAYS);
+
   // 1. Generate real cryptographic key
-  const keyInfo = generateClientKey(clientName, durationDays, service.code);
+  const keyInfo = generateClientKey(clientName, effectiveDurationDays, service.code);
 
   // 2. Automatically activate key in current session / localStorage
   const activationRes = activateApp(keyInfo.key, clientName);
 
   // 3. Create completed order record with anti-replay stamp
-  const isBundle = service.code === 'ALL';
   const orderRecord: AutoOrderRecord = {
     id: `ORD-${Date.now().toString(36).toUpperCase()}-${Math.floor(Math.random() * 900 + 100)}`,
     serviceId: service.id,
@@ -679,7 +704,7 @@ export function autoPurchaseAndActivate(params: {
   return {
     success: true,
     order: orderRecord,
-    message: activationRes.message || `🎉 تم التحقق وتوليد الكود (${keyInfo.key}) وتفعيل [${service.nameAr}] بنجاح لمدة ${durationDays} يوماً!`
+    message: activationRes.message || `🎉 تم التحقق وتوليد الكود (${keyInfo.key}) وتفعيل [${service.nameAr}] بنجاح لمدة ${effectiveDurationDays} يوماً!`
   };
 }
 
@@ -694,7 +719,7 @@ export function generateBulkKeys(params: {
   batchTag: string;
 }): { keys: string[]; csvContent: string; formattedList: string } {
   const { count, serviceCode, durationMonths, batchTag } = params;
-  const days = durationMonths * 30;
+  const days = durationMonths === 12 ? 365 : durationMonths * 30;
   const keys: string[] = [];
   const lines = ['Index,ServiceCode,DurationMonths,Key,BatchTag,CreatedAt'];
   const formattedLines: string[] = [];

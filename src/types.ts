@@ -106,6 +106,8 @@ export interface CalculationInput {
   costPerKg: string;
   currency?: string;
   weightUnit?: WeightUnit;
+  ambientTemp?: string; // °C (air temp for land/specialty, water temp for aquatic)
+  productionYield?: string; // L milk/day (dairy) or lay % (layers)
   // Custom Feed Nutrients Override
   isCustomFeed: boolean;
   customFeedName: string;
@@ -131,4 +133,12 @@ export interface CalculationResult {
   feedPerMealPerUnit: number; // kg
   dailyCost?: number;
   monthlyCost?: number;
+  // Smart multi-factor engine outputs
+  dailyWaterLiters?: number;
+  waterPerUnitLiters?: number;
+  effectiveFeedingRatePct?: number;
+  stageLabel?: string;
+  tempAdjustmentPct?: number;
+  productionSupplementKg?: number;
+  engineNotes?: string[];
 }

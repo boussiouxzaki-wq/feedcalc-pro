@@ -244,7 +244,7 @@ export const InputForm: React.FC<InputFormProps> = ({
           />
         </div>
 
-        {/* Age input (Optional) */}
+        {/* Age input */}
         <div className="space-y-1.5">
           <label
             htmlFor="input-age"
@@ -255,7 +255,7 @@ export const InputForm: React.FC<InputFormProps> = ({
               {t.ageLabel}
             </span>
             <span className="text-[10px] text-slate-400">
-              {t.optional}
+              {lang === 'ar' ? 'يضبط مرحلة النمو' : 'Stage curve'}
             </span>
           </label>
           <input
@@ -268,6 +268,71 @@ export const InputForm: React.FC<InputFormProps> = ({
             className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-3 focus:ring-emerald-500/15 transition-all"
           />
         </div>
+
+        {/* Ambient or Water Temperature (°C) */}
+        <div className="space-y-1.5">
+          <label
+            htmlFor="input-ambient-temp"
+            className="flex items-center justify-between text-xs font-semibold text-slate-800"
+          >
+            <span>
+              {species.category === 'aquatic'
+                ? lang === 'ar'
+                  ? 'حرارة الماء (°م)'
+                  : 'Water Temp (°C)'
+                : lang === 'ar'
+                ? 'حرارة الجو/الحظيرة (°م)'
+                : 'Ambient Temp (°C)'}
+            </span>
+            <span className="text-[10px] text-slate-400">{t.optional}</span>
+          </label>
+          <div className="relative">
+            <input
+              id="input-ambient-temp"
+              type="text"
+              inputMode="decimal"
+              placeholder={species.category === 'aquatic' ? '26' : '24'}
+              value={input.ambientTemp || ''}
+              onChange={(e) => onChange('ambientTemp', normalizeDigits(e.target.value))}
+              className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-3 focus:ring-emerald-500/15 transition-all"
+            />
+            <span className="pointer-events-none absolute inset-y-0 ltr:right-3 rtl:left-3 flex items-center text-xs font-bold text-slate-400">
+              °C
+            </span>
+          </div>
+        </div>
+
+        {/* Contextual Production Yield (Milk L/day or Egg Lay %) */}
+        {(species.id === 'dairy_cow' || species.id === 'dairy_goat' || species.id === 'layer') && (
+          <div className="space-y-1.5 sm:col-span-2">
+            <label
+              htmlFor="input-production-yield"
+              className="flex items-center justify-between text-xs font-semibold text-slate-800"
+            >
+              <span>
+                {species.id === 'layer'
+                  ? lang === 'ar'
+                    ? 'نسبة وضع البيض الحالية (%)'
+                    : 'Current Egg Laying Rate (%)'
+                  : lang === 'ar'
+                  ? 'معدل إنتاج الحليب اليومي للرأس (لتر/يوم)'
+                  : 'Daily Milk Yield per Head (L/day)'}
+              </span>
+              <span className="text-[10px] text-emerald-700 font-bold">
+                {lang === 'ar' ? 'معايرة الإنتاج' : 'Yield Calibration'}
+              </span>
+            </label>
+            <input
+              id="input-production-yield"
+              type="text"
+              inputMode="decimal"
+              placeholder={species.id === 'layer' ? '88' : species.id === 'dairy_cow' ? '25' : '3.5'}
+              value={input.productionYield || ''}
+              onChange={(e) => onChange('productionYield', normalizeDigits(e.target.value))}
+              className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-3 focus:ring-emerald-500/15 transition-all"
+            />
+          </div>
+        )}
 
         {/* Feed Type Selection */}
         <div className="space-y-2.5 sm:col-span-2">

@@ -102,8 +102,8 @@ export const GlobalPricingModal: React.FC<GlobalPricingModalProps> = ({
                 </div>
                 <p className="mt-2 text-xs text-slate-600">
                   {lang === 'ar'
-                    ? 'الحسابات الأساسية لسمك البلطي ومعاينة الجداول القياسية'
-                    : 'Standard demo calculations for aquaculture with default FCR tables.'}
+                    ? 'دجاج اللحم، البياض، الأغنام والبلطي مجاناً مع حاسبة العمر والحرارة وكورسها + تجربة الخلطة والدفعة'
+                    : 'Broiler, Layer, Sheep & Tilapia free forever with smart curve, courses & demo ration/batch.'}
                 </p>
 
                 <ul className="mt-4 space-y-2 text-xs text-slate-600 border-t border-slate-100 pt-3">
@@ -113,7 +113,7 @@ export const GlobalPricingModal: React.FC<GlobalPricingModalProps> = ({
                   </li>
                   <li className="flex items-center gap-2">
                     <Check className="size-3.5 text-emerald-600 shrink-0" />
-                    <span>{lang === 'ar' ? 'دواجن، مواشي وأسماك' : 'Core livestock formulas'}</span>
+                    <span>{lang === 'ar' ? '4 حاسبات أساسية مجانية' : '4 Core species calculators free'}</span>
                   </li>
                   <li className="flex items-center gap-2">
                     <Check className="size-3.5 text-emerald-600 shrink-0" />
@@ -138,36 +138,36 @@ export const GlobalPricingModal: React.FC<GlobalPricingModalProps> = ({
               <div>
                 <span className="text-xs font-bold text-emerald-800 uppercase tracking-wider flex items-center gap-1">
                   <Sparkles className="size-3 text-emerald-600" />
-                  {lang === 'ar' ? 'ترخيص أيقونة / سلالة محددة' : 'Single Species License'}
+                  {lang === 'ar' ? 'النسخة الاحترافية (3$ أو 15$ VIP)' : 'Pro Species / VIP Tools'}
                 </span>
                 <div className="mt-1 flex items-baseline gap-1">
                   <span className="text-3xl font-black text-slate-900">$3.00</span>
                   <span className="text-xs font-bold text-emerald-700">
-                    {lang === 'ar' ? 'لكل حيوان (30 يوماً)' : 'per species (30 days)'}
+                    {lang === 'ar' ? 'لـ 3 أشهر (أو 15$ VIP لسنة كاملة)' : '/ 3 months (or $15 / year VIP)'}
                   </span>
                 </div>
                 <p className="mt-2 text-xs text-slate-600">
                   {lang === 'ar'
-                    ? 'يتم تزويدك بكود التفعيل المعتمد بمجرد تأكيد التحويل المالي (3 دولار فقط أو 650 دج عبر بريدي موب / CCP).'
-                    : 'Official activation key provided upon transfer confirmation ($3 USD or 650 DZD).'}
+                    ? 'يفتح الأيقونات المتخصصة لمدة 90 يوماً (650 دج)، أو الباقة الشاملة VIP لسنة كاملة 365 يوماً (3200 دج) مع كل الميزات.'
+                    : 'Unlocks specialty icons for 90 days ($3), or All-Access VIP for a full 365 days ($15) with all 16 ingredients & unlimited batches.'}
                 </p>
 
                 <ul className="mt-4 space-y-2 text-xs text-slate-700 border-t border-emerald-100 pt-3">
                   <li className="flex items-center gap-2 font-medium">
                     <Check className="size-3.5 text-emerald-600 shrink-0" />
-                    <span>{lang === 'ar' ? 'تحويل آمن عبر بريدي موب / CCP' : 'Secure payment via BaridiMob / CCP'}</span>
+                    <span>{lang === 'ar' ? 'مكوّن خلطات 16 خامة بأرخص سعر' : 'Full 16-ingredient least-cost ration'}</span>
                   </li>
                   <li className="flex items-center gap-2 font-medium">
                     <Check className="size-3.5 text-emerald-600 shrink-0" />
-                    <span>{lang === 'ar' ? 'كود تفعيل مشفر من المطور زكريا' : 'Encrypted key directly from Zakarya'}</span>
+                    <span>{lang === 'ar' ? 'دفعات أرباح ومعامل FCR بلا حدود' : 'Unlimited batch profit & FCR logs'}</span>
                   </li>
                   <li className="flex items-center gap-2 font-medium">
                     <Check className="size-3.5 text-emerald-600 shrink-0" />
-                    <span>{lang === 'ar' ? 'صلاحية كاملة لمدة شهر (30 يوماً)' : 'Full 30-day active license'}</span>
+                    <span>{lang === 'ar' ? 'فتح 18 مشروعاً متخصصاً وكورساتها' : '18 specialty projects + courses'}</span>
                   </li>
                   <li className="flex items-center gap-2 font-medium">
                     <Check className="size-3.5 text-emerald-600 shrink-0" />
-                    <span>{lang === 'ar' ? 'تقارير PDF علمية دقيقة' : 'Comprehensive PDF exports'}</span>
+                    <span>{lang === 'ar' ? 'تحويل آمن عبر بريدي موب / CCP' : 'Secure BaridiMob / CCP / Card'}</span>
                   </li>
                 </ul>
               </div>
