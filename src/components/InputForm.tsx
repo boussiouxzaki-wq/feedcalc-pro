@@ -648,7 +648,7 @@ export const InputForm: React.FC<InputFormProps> = ({
                 >
                   {CURRENCIES.map((c) => (
                     <option key={c.code} value={c.code}>
-                      {c.symbol} ({c.code})
+                      {c.code === 'DZD' && lang !== 'ar' ? 'DA' : c.symbol} ({c.code})
                     </option>
                   ))}
                 </select>

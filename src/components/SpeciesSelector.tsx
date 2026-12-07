@@ -5,11 +5,13 @@ import { SPECIES_LIST } from '../data/speciesData';
 import { TRANSLATIONS } from '../utils/translations';
 import { isSpeciesUnlocked } from '../utils/license';
 import { CourseProgressMap, getCourseByIconId, getCourseCompletionPercent } from '../data/coursesData';
+import { getLocalizedPlanPricing } from '../data/currencies';
 
 interface SpeciesSelectorProps {
   selectedSpeciesId: string;
   onSelectSpecies: (speciesId: string) => void;
   lang: Language;
+  currency?: string;
   isActivated?: boolean;
   onRequireActivation?: (speciesId?: string) => void;
   onOpenCourse?: (iconId: string) => void;
@@ -20,6 +22,7 @@ export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
   selectedSpeciesId,
   onSelectSpecies,
   lang,
+  currency,
   isActivated = false,
   onRequireActivation,
   onOpenCourse,
@@ -27,6 +30,7 @@ export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
 }) => {
   const [filter, setFilter] = useState<'all' | 'land' | 'aquatic' | 'specialty' | 'crops'>('all');
   const t = TRANSLATIONS[lang];
+  const planPricing = getLocalizedPlanPricing(lang, undefined, currency);
 
   const filteredSpecies = SPECIES_LIST.filter((s) => {
     if (filter === 'all') return true;
@@ -251,15 +255,25 @@ export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
             >
               {isLocked ? (
                 <div
-                  title="3$ تفعيل فوري لمدة 3 أشهر (90 يوماً)"
+                  title={planPricing.singleBadge}
                   className="absolute top-2.5 end-2.5 flex items-center gap-1 rounded-md bg-amber-400 text-slate-950 px-1.5 py-0.5 text-[10px] font-black shadow-2xs"
                 >
                   <Lock className="size-2.5 text-slate-950" />
-                  <span>3$ / 3 أشهر</span>
+                  <span>{planPricing.singleBadge}</span>
                 </div>
               ) : !isActivated ? (
                 <div className="absolute top-2.5 end-2.5 rounded-md bg-emerald-600 text-white px-1.5 py-0.5 text-[10px] font-black shadow-2xs">
-                  {lang === 'ar' ? 'مجاني' : 'FREE'}
+                  {lang === 'ar'
+                    ? 'مجاني'
+                    : lang === 'zh'
+                    ? '免费'
+                    : lang === 'fr'
+                    ? 'GRATUIT'
+                    : lang === 'es'
+                    ? 'GRATIS'
+                    : lang === 'de'
+                    ? 'FREI'
+                    : 'FREE'}
                 </div>
               ) : null}
 
@@ -301,7 +315,7 @@ export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
                     <span className="inline-flex items-center gap-1.5 truncate">
                       <GraduationCap className="size-5 text-slate-950 fill-slate-900 shrink-0" />
                       <span className="truncate">
-                        {lang === 'ar' ? 'يشمل كورس تدريبي' : 'Includes Course'}
+                        {lang === 'ar' ? 'يشمل كورس تدريبي' : lang === 'zh' ? '含配套培训课程' : 'Includes Course'}
                       </span>
                     </span>
                     <Lock className="size-3 text-amber-700 shrink-0" />
@@ -322,7 +336,7 @@ export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
                     <span className="inline-flex items-center gap-1.5 truncate">
                       <GraduationCap className="size-5 text-slate-950 fill-slate-900 shrink-0" />
                       <span className="truncate">
-                        {lang === 'ar' ? 'الكورس المدمج' : 'Icon Course'}
+                        {lang === 'ar' ? 'الكورس المدمج' : lang === 'zh' ? '内置专业课程' : 'Icon Course'}
                       </span>
                     </span>
                     {coursePct === 100 ? (
@@ -331,7 +345,7 @@ export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
                       <span className="text-violet-800 font-extrabold shrink-0">{coursePct}%</span>
                     ) : (
                       <span className="text-[10px] font-extrabold text-violet-700 shrink-0">
-                        {lang === 'ar' ? 'افتح' : 'Open'}
+                        {lang === 'ar' ? 'افتح' : lang === 'zh' ? '打开' : 'Open'}
                       </span>
                     )}
                   </button>

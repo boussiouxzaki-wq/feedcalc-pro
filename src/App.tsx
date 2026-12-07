@@ -35,6 +35,11 @@ import {
   loadCourseProgress,
   saveCourseProgress,
 } from './data/coursesData';
+import {
+  getDefaultCurrencyForLang,
+  getDefaultFeedCostForCurrency,
+  getLocalizedPlanPricing,
+} from './data/currencies';
 
 export default function App() {
   const isSolarReportMode = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('solar_report') === '1';
@@ -82,29 +87,53 @@ export default function App() {
     }
   }, [isOnline]);
 
-  // Default state initialized with an illustrative broiler setup
-  const [input, setInput] = useState<CalculationInput>({
-    speciesId: 'broiler',
-    age: '35',
-    weight: '2.0',
-    count: '1000',
-    feedTypeId: 'grower',
-    customFcr: '',
-    useCustomFcr: false,
-    costPerKg: '0.85',
-    currency: 'USD',
-    weightUnit: 'kg',
-    ambientTemp: '24',
-    productionYield: '',
-    isCustomFeed: false,
-    customFeedName: '',
-    customProtein: '20.0',
-    customEnergy: '3100',
-    customFiber: '3.8',
-    customFat: '4.5',
-    customMoisture: '12.0',
-    customAsh: '6.0',
+  // Default state initialized with an illustrative broiler setup & regional currency
+  const [input, setInput] = useState<CalculationInput>(() => {
+    const defaultCurr = getDefaultCurrencyForLang(lang);
+    return {
+      speciesId: 'broiler',
+      age: '35',
+      weight: '2.0',
+      count: '1000',
+      feedTypeId: 'grower',
+      customFcr: '',
+      useCustomFcr: false,
+      costPerKg: getDefaultFeedCostForCurrency(defaultCurr),
+      currency: defaultCurr,
+      weightUnit: 'kg',
+      ambientTemp: '24',
+      productionYield: '',
+      isCustomFeed: false,
+      customFeedName: '',
+      customProtein: '20.0',
+      customEnergy: '3100',
+      customFiber: '3.8',
+      customFat: '4.5',
+      customMoisture: '12.0',
+      customAsh: '6.0',
+    };
   });
+
+  const handleSelectLang = (nextLang: Language) => {
+    const prevDefaultCurr = getDefaultCurrencyForLang(lang);
+    const prevDefaultCost = getDefaultFeedCostForCurrency(prevDefaultCurr);
+    const nextDefaultCurr = getDefaultCurrencyForLang(nextLang);
+    const nextDefaultCost = getDefaultFeedCostForCurrency(nextDefaultCurr);
+
+    setLang(nextLang);
+    setInput((prev) => {
+      const shouldSyncCurrency = !prev.currency || prev.currency === prevDefaultCurr;
+      const shouldSyncCost = !prev.costPerKg || prev.costPerKg === prevDefaultCost;
+      if (!shouldSyncCurrency && !shouldSyncCost) return prev;
+      return {
+        ...prev,
+        currency: shouldSyncCurrency ? nextDefaultCurr : prev.currency,
+        costPerKg: shouldSyncCurrency && shouldSyncCost ? nextDefaultCost : prev.costPerKg,
+      };
+    });
+  };
+
+  const planPricing = getLocalizedPlanPricing(lang, undefined, input.currency);
 
   // Keep dir and lang synced with DOM
   useEffect(() => {
@@ -247,7 +276,7 @@ export default function App() {
       feedTypeId: preset.feedTypeId,
       customFcr: '',
       useCustomFcr: false,
-      costPerKg: prev.costPerKg || '0.85',
+      costPerKg: prev.costPerKg || getDefaultFeedCostForCurrency(prev.currency || getDefaultCurrencyForLang(lang)),
       isCustomFeed: false,
       customFeedName: '',
       customProtein: matchedFeed ? String(matchedFeed.protein) : '20.0',
@@ -347,7 +376,7 @@ export default function App() {
       costPerKg: '',
       ambientTemp: '24',
       productionYield: '',
-      currency: prev.currency || 'USD',
+      currency: prev.currency || getDefaultCurrencyForLang(lang),
       weightUnit: prev.weightUnit || 'kg',
       isCustomFeed: false,
       customFeedName: '',
@@ -628,7 +657,7 @@ export default function App() {
         <div className={isStandaloneApp ? 'block' : 'md:hidden'}>
           <AppTopBar
             lang={lang}
-            onSelectLang={setLang}
+            onSelectLang={handleSelectLang}
             onSelectPreset={handleSelectPreset}
             onOpenAdmin={() => setIsAdminModalOpen(true)}
             onGoToAccountTab={() => handleSwitchBottomTab('account')}
@@ -644,7 +673,7 @@ export default function App() {
           <div className="hidden md:block">
             <Header
               lang={lang}
-              onSelectLang={setLang}
+              onSelectLang={handleSelectLang}
               onSelectPreset={handleSelectPreset}
               onOpenExportModal={() => setIsExportModalOpen(true)}
               onOpenPricingModal={() => setIsPricingModalOpen(true)}
@@ -677,6 +706,7 @@ export default function App() {
           ) : activeTab === 'account' ? (
             <AccountTab
               lang={lang}
+              currency={input.currency}
               isActivated={isActivated}
               isOnline={isOnline}
               onOpenActivation={() => {
@@ -985,15 +1015,27 @@ export default function App() {
                     </div>
                     <div>
                       <div className="text-xs sm:text-sm font-bold flex flex-wrap items-center gap-2">
-                        <span>{lang === 'ar' ? 'النسخة الحرة الذكية' : 'Smart Free Edition'}</span>
+                        <span>
+                          {lang === 'ar'
+                            ? 'النسخة الحرة الذكية'
+                            : lang === 'zh'
+                            ? '智能免费版'
+                            : 'Smart Free Edition'}
+                        </span>
                         <span className="rounded-full bg-emerald-600 text-white text-[10px] px-2 py-0.5 font-bold">
-                          {lang === 'ar' ? 'دجاج اللحم، البياض، الأغنام والبلطي مجاناً' : 'Broiler, Layer, Sheep & Tilapia Free'}
+                          {lang === 'ar'
+                            ? 'دجاج اللحم، البياض، الأغنام والبلطي مجاناً'
+                            : lang === 'zh'
+                            ? '肉鸡、蛋鸡、绵羊与罗非鱼永久免费'
+                            : 'Broiler, Layer, Sheep & Tilapia Free'}
                         </span>
                       </div>
                       <p className="text-[11px] sm:text-xs text-amber-800/85 mt-0.5">
                         {lang === 'ar'
-                          ? 'الأنواع الأربعة الأساسية متاحة مجاناً مع حاسبة العمر والحرارة وكورسها. التفعيل (3$ أو 15$ VIP) يفتح 18 مشروعاً متخصصاً، الـ 16 خامة للخلطات، والدفعات غير المحدودة.'
-                          : '4 core species + smart curve & courses are 100% free. Pro ($3 / $15 VIP) unlocks 18 specialty species, all 16 ration ingredients & unlimited batch tracking.'}
+                          ? `الأنواع الأربعة الأساسية متاحة مجاناً مع حاسبة العمر والحرارة وكورسها. التفعيل (${planPricing.singleBadge} أو ${planPricing.vipBadge} VIP) يفتح 18 مشروعاً متخصصاً، الـ 16 خامة للخلطات، والدفعات غير المحدودة.`
+                          : lang === 'zh'
+                          ? `4个核心品种、生长曲线及课程永久免费。开通专业版（${planPricing.singleBadge} 或 ${planPricing.vipBadge} VIP）即可解锁18项专业养殖项目、16种原料配方及无限批次记录。`
+                          : `4 core species + smart curve & courses are 100% free. Pro (${planPricing.singleBadge} / ${planPricing.vipBadge} VIP) unlocks 18 specialty species, all 16 ration ingredients & unlimited batch tracking.`}
                       </p>
                     </div>
                   </div>
@@ -1004,7 +1046,13 @@ export default function App() {
                       className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black px-3.5 py-2 text-xs shadow-xs transition cursor-pointer"
                     >
                       <Zap className="size-3.5 text-amber-300 fill-amber-300" />
-                      <span>{lang === 'ar' ? 'ترقية Pro بـ 3$ ⚡' : 'Upgrade Pro ($3) ⚡'}</span>
+                      <span>
+                        {lang === 'ar'
+                          ? `ترقية Pro بـ ${planPricing.singlePriceText} ⚡`
+                          : lang === 'zh'
+                          ? `升级 Pro (${planPricing.singlePriceText}) ⚡`
+                          : `Upgrade Pro (${planPricing.singlePriceText}) ⚡`}
+                      </span>
                     </button>
                     <button
                       type="button"
@@ -1012,7 +1060,13 @@ export default function App() {
                       className="inline-flex items-center gap-1.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold px-3 py-2 text-xs shadow-xs transition cursor-pointer"
                     >
                       <KeyRound className="size-3.5" />
-                      <span>{lang === 'ar' ? 'إدخال كود 🔑' : 'Enter Key 🔑'}</span>
+                      <span>
+                        {lang === 'ar'
+                          ? 'إدخال كود 🔑'
+                          : lang === 'zh'
+                          ? '输入激活码 🔑'
+                          : 'Enter Key 🔑'}
+                      </span>
                     </button>
                   </div>
                 </div>
@@ -1060,6 +1114,7 @@ export default function App() {
                 selectedSpeciesId={isIconWorkspaceOpen ? input.speciesId : ''}
                 onSelectSpecies={(speciesId) => handleSelectSpecies(speciesId, 'inputs')}
                 lang={lang}
+                currency={input.currency}
                 isActivated={isActivated}
                 onRequireActivation={(speciesId) => openCheckoutForSpecies(speciesId)}
                 onOpenCourse={handleOpenIconCourse}
@@ -1100,6 +1155,7 @@ export default function App() {
         isOpen={isPricingModalOpen}
         onClose={() => setIsPricingModalOpen(false)}
         lang={lang}
+        currency={input.currency}
         onOpenCheckout={(speciesId) => openCheckoutForSpecies(speciesId)}
       />
       <IntellectualPropertyModal
@@ -1115,6 +1171,7 @@ export default function App() {
           setIsActivated(getLicenseStatus().isActivated);
         }}
         lang={lang}
+        currency={input.currency}
         initialAdminMode={isAdminDirectMode}
         onOpenAutoCheckout={(speciesId) => openCheckoutForSpecies(speciesId)}
         onActivationSuccess={() => {
@@ -1133,6 +1190,7 @@ export default function App() {
           setIsActivated(getLicenseStatus().isActivated);
         }}
         lang={lang}
+        currency={input.currency}
         initialSpeciesId={autoCheckoutSpeciesId}
         onSuccess={handleAutoCheckoutSuccess}
       />

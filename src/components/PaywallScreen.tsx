@@ -16,6 +16,7 @@ import {
 import { Language } from '../types';
 import { activateApp, getLicenseStatus } from '../utils/license';
 import { isMasterAdminPassword } from '../utils/adminSecret';
+import { getLocalizedPlanPricing } from '../data/currencies';
 
 interface PaywallScreenProps {
   lang: Language;
@@ -98,7 +99,13 @@ export const PaywallScreen: React.FC<PaywallScreenProps> = ({
                 className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-amber-400 via-amber-300 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-slate-950 font-black text-sm shadow-lg shadow-amber-500/20 transition cursor-pointer flex items-center justify-center gap-2"
               >
                 <Zap className="w-4 h-4 text-slate-950 fill-slate-950" />
-                <span>{lang === 'ar' ? '⚡ شراء وتفعيل فوري بـ 3$ (توليد الكود آلياً)' : '⚡ Instant Buy & Auto-Activate for $3'}</span>
+                <span>
+                  {lang === 'ar'
+                    ? `⚡ شراء وتفعيل فوري بـ ${getLocalizedPlanPricing(lang).singlePriceText} (توليد الكود آلياً)`
+                    : lang === 'zh'
+                    ? `⚡ 立即购买激活 ${getLocalizedPlanPricing(lang).singlePriceText}`
+                    : `⚡ Instant Buy & Auto-Activate for ${getLocalizedPlanPricing(lang).singlePriceText}`}
+                </span>
               </button>
               <div className="text-[11px] text-amber-200/90 text-center mt-1.5 font-medium">
                 {lang === 'ar' ? 'توليد الكود المشفر وتنشيط التطبيق فوراً بدون انتظار' : 'Instant key generation & direct activation'}

@@ -540,8 +540,8 @@ ${currentUrl}
                     onChange={(e) => setDurationMonths(Number(e.target.value))}
                     className="w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-xs text-white focus:border-emerald-500 focus:outline-none cursor-pointer"
                   >
-                    <option value={3}>⭐ 3 أشهر / دورة كاملة (90 يوماً - $3)</option>
-                    <option value={12}>👑 سنة كاملة VIP (365 يوماً - $15)</option>
+                    <option value={3}>⭐ 3 أشهر / دورة كاملة (90 يوماً - 650 دج / $3)</option>
+                    <option value={12}>👑 سنة كاملة VIP (365 يوماً - 3,200 دج / $15)</option>
                     <option value={6}>6 أشهر (نصف سنوي)</option>
                     <option value={1}>شهر واحد (30 يوماً)</option>
                     <option value={2}>شهران (60 يوماً)</option>

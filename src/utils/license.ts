@@ -563,9 +563,13 @@ export function generateClientKey(
 
 export const SINGLE_SERVICE_PRICE_USD = 3; // $3 per animal species / service (90 days / 3 months)
 export const SINGLE_SERVICE_PRICE_DZD = 650; // ~650 DZD
+export const SINGLE_SERVICE_PRICE_CNY = 22; // ¥22 RMB
+export const SINGLE_SERVICE_PRICE_EUR = 3; // €3 EUR
 export const SINGLE_SERVICE_DURATION_DAYS = 90; // 3 months / full production cycle
 export const ALL_SERVICES_BUNDLE_PRICE_USD = 15; // VIP all icons & full Pro tools (365 days / 1 year)
 export const ALL_SERVICES_BUNDLE_PRICE_DZD = 3200;
+export const ALL_SERVICES_BUNDLE_PRICE_CNY = 108; // ¥108 RMB
+export const ALL_SERVICES_BUNDLE_PRICE_EUR = 14; // €14 EUR
 export const ALL_SERVICES_BUNDLE_DURATION_DAYS = 365; // Full 1-year VIP access
 
 export const AUTO_ORDERS_STORAGE_KEY = 'fc_auto_orders_history_v4';
@@ -577,6 +581,8 @@ export interface AutoOrderRecord {
   serviceNameAr: string;
   amountUsd: number;
   amountDzd: number;
+  currency?: string;
+  amountLocal?: number;
   paymentMethod: 'chargily' | 'stripe' | 'card' | 'paypal' | 'baridimob' | 'instant';
   clientName: string;
   clientEmail?: string;
@@ -623,6 +629,8 @@ export function autoPurchaseAndActivate(params: {
   paymentMethod?: 'chargily' | 'stripe' | 'paypal' | 'baridimob' | 'instant';
   referenceNumber: string;
   durationDays?: number;
+  currency?: string;
+  amountLocal?: number;
 }): {
   success: boolean;
   order?: AutoOrderRecord;
@@ -635,7 +643,9 @@ export function autoPurchaseAndActivate(params: {
     clientPhone,
     paymentMethod = 'baridimob',
     referenceNumber,
-    durationDays
+    durationDays,
+    currency,
+    amountLocal
   } = params;
 
   const cleanRef = referenceNumber.trim().toUpperCase();
@@ -684,6 +694,8 @@ export function autoPurchaseAndActivate(params: {
     serviceNameAr: service.nameAr,
     amountUsd: isBundle ? ALL_SERVICES_BUNDLE_PRICE_USD : SINGLE_SERVICE_PRICE_USD,
     amountDzd: isBundle ? ALL_SERVICES_BUNDLE_PRICE_DZD : SINGLE_SERVICE_PRICE_DZD,
+    currency: currency || 'DZD',
+    amountLocal: amountLocal ?? (isBundle ? ALL_SERVICES_BUNDLE_PRICE_DZD : SINGLE_SERVICE_PRICE_DZD),
     paymentMethod,
     clientName: clientName.trim() || 'مشترك معتمد',
     clientEmail: clientEmail?.trim(),

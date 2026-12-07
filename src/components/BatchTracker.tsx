@@ -18,7 +18,7 @@ import {
   saveFarmBatches,
   computeBatchMetrics,
 } from '../utils/batchTracker';
-import { getCurrencySymbol } from '../data/currencies';
+import { getCurrencySymbol, convertUsdToLocalApprox, getDefaultCurrencyForLang } from '../data/currencies';
 import { isProToolsUnlocked } from '../utils/license';
 import { formatNum, normalizeDigits } from '../utils/translations';
 
@@ -54,13 +54,15 @@ export const BatchTracker: React.FC<BatchTrackerProps> = ({
 
   const [showNewForm, setShowNewForm] = useState(false);
 
+  const activeCurrency = input.currency || getDefaultCurrencyForLang(lang);
+
   // New batch fields
   const [title, setTitle] = useState('');
   const [initialCount, setInitialCount] = useState(() => input.count || '500');
-  const [stockCost, setStockCost] = useState('350');
-  const [otherCosts, setOtherCosts] = useState('120');
-  const [feedCostKg, setFeedCostKg] = useState(() => input.costPerKg || '0.65');
-  const [salePriceKg, setSalePriceKg] = useState('2.8');
+  const [stockCost, setStockCost] = useState(() => String(convertUsdToLocalApprox(350, activeCurrency)));
+  const [otherCosts, setOtherCosts] = useState(() => String(convertUsdToLocalApprox(120, activeCurrency)));
+  const [feedCostKg, setFeedCostKg] = useState(() => input.costPerKg || String(convertUsdToLocalApprox(0.65, activeCurrency)));
+  const [salePriceKg, setSalePriceKg] = useState(() => String(convertUsdToLocalApprox(2.8, activeCurrency)));
 
   // Daily log fields
   const [logDay, setLogDay] = useState('');
@@ -86,7 +88,10 @@ export const BatchTracker: React.FC<BatchTrackerProps> = ({
         : `${species.nameEn} Batch — ${new Date().toLocaleDateString('en-US')}`
     );
     setInitialCount(input.count || '500');
-    setFeedCostKg(input.costPerKg || '0.65');
+    setStockCost(String(convertUsdToLocalApprox(350, activeCurrency)));
+    setOtherCosts(String(convertUsdToLocalApprox(120, activeCurrency)));
+    setFeedCostKg(input.costPerKg || String(convertUsdToLocalApprox(0.65, activeCurrency)));
+    setSalePriceKg(String(convertUsdToLocalApprox(2.8, activeCurrency)));
     setShowNewForm(true);
   };
 
@@ -113,7 +118,7 @@ export const BatchTracker: React.FC<BatchTrackerProps> = ({
       otherCosts: oCost,
       feedCostPerKg: fCost,
       expectedSalePricePerKg: sPrice,
-      currency: input.currency || 'USD',
+      currency: activeCurrency,
       targetFcr: species.defaultFcr,
       logs: [],
     };
@@ -180,7 +185,7 @@ export const BatchTracker: React.FC<BatchTrackerProps> = ({
   };
 
   const metrics = useMemo(() => (activeBatch ? computeBatchMetrics(activeBatch) : null), [activeBatch]);
-  const currencySymbol = getCurrencySymbol(activeBatch?.currency || input.currency || 'USD');
+  const currencySymbol = getCurrencySymbol(activeBatch?.currency || activeCurrency, lang);
 
   return (
     <div className="space-y-5">

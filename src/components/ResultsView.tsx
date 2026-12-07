@@ -163,7 +163,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
   const speciesName = getSpeciesName(species);
   const speciesUnit = getSpeciesUnit(species);
   const feedName = getFeedName(feedType);
-  const currencySymbol = getCurrencySymbol(input.currency || 'USD');
+  const currencySymbol = getCurrencySymbol(input.currency, lang);
   const weightUnitStr = input.weightUnit === 'lb' ? 'lb' : 'kg';
   const feedRateUnitStr = input.weightUnit === 'lb' ? 'lb / day' : t.feedPerDayUnit;
 

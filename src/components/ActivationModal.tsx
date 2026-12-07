@@ -20,11 +20,13 @@ import {
 import { Language } from '../types';
 import { getLicenseStatus, activateApp, deactivateApp, resetToVisitorMode, generateClientKey } from '../utils/license';
 import { isMasterAdminPassword } from '../utils/adminSecret';
+import { getLocalizedPlanPricing } from '../data/currencies';
 
 interface ActivationModalProps {
   isOpen: boolean;
   onClose: () => void;
   lang: Language;
+  currency?: string;
   onActivationSuccess?: () => void;
   onDeactivate?: () => void;
   initialAdminMode?: boolean;
@@ -35,11 +37,13 @@ export const ActivationModal: React.FC<ActivationModalProps> = ({
   isOpen,
   onClose,
   lang,
+  currency,
   onActivationSuccess,
   onDeactivate,
   initialAdminMode = false,
   onOpenAutoCheckout
 }) => {
+  const planPricing = getLocalizedPlanPricing(lang, undefined, currency);
   const [licenseStatus, setLicenseStatus] = useState(getLicenseStatus());
   const [inputKey, setInputKey] = useState('');
   const [clientName, setClientName] = useState('');
@@ -191,7 +195,11 @@ ${generatedInfo.key}
                 )}
               </h3>
               <p className="text-xs text-emerald-100/90 mt-0.5">
-                {lang === 'ar' ? '3 أشهر للأيقونة (3$) أو سنة كاملة VIP (15$)' : '3-Month Single Icon ($3) or Full-Year VIP ($15)'}
+                {lang === 'ar'
+                  ? `3 أشهر للأيقونة (${planPricing.singlePriceText}) أو سنة كاملة VIP (${planPricing.vipPriceText})`
+                  : lang === 'zh'
+                  ? `单项3个月 (${planPricing.singlePriceText}) 或全年VIP (${planPricing.vipPriceText})`
+                  : `3-Month Single Icon (${planPricing.singlePriceText}) or Full-Year VIP (${planPricing.vipPriceText})`}
               </p>
             </div>
           </div>
@@ -255,22 +263,32 @@ ${generatedInfo.key}
                       : `Key: ${licenseStatus.licenseKey}`)
                   : licenseStatus.isExpired
                   ? (lang === 'ar' 
-                      ? 'انتهت صلاحية اشتراكك السابق. لتجديد الاشتراك (3 أشهر بـ 3$ للأيقونة أو سنة VIP بـ 15$)، تواصل مع مطور التطبيقات زكريا بسيود أو فعّل فوراً بالأسفل.'
-                      : 'Your subscription has ended. Renew ($3 / 3 months per icon or $15 / year VIP) below.')
+                      ? `انتهت صلاحية اشتراكك السابق. لتجديد الاشتراك (${planPricing.singleBadge} للأيقونة أو ${planPricing.vipBadge} VIP)، تواصل مع مطور التطبيقات زكريا بسيود أو فعّل فوراً بالأسفل.`
+                      : lang === 'zh'
+                      ? `您的订阅已到期。续费方案：单项 ${planPricing.singleBadge} 或全年VIP ${planPricing.vipBadge}。`
+                      : `Your subscription has ended. Renew (${planPricing.singleBadge} per icon or ${planPricing.vipBadge} VIP) below.`)
                   : (lang === 'ar' 
-                      ? 'استمتع بـ 4 أنواع أساسية مجانية للأبد. لفتح الأيقونات المتخصصة الـ 18 (+16 مادة أولية وسجلات غير محدودة)، اختر تفعيل أيقونة بـ 3$ (3 أشهر) أو باقة VIP سنوية بـ 15$.'
-                      : '4 core species are free forever. Unlock any specialty icon ($3 / 3 months) or full VIP access ($15 / year).')}
+                      ? `استمتع بـ 4 أنواع أساسية مجانية للأبد. لفتح الأيقونات المتخصصة الـ 18 (+16 مادة أولية وسجلات غير محدودة)، اختر تفعيل أيقونة بـ ${planPricing.singleBadge} أو باقة VIP بـ ${planPricing.vipBadge}.`
+                      : lang === 'zh'
+                      ? `4个核心品种永久免费。开通18个专业品种及全部高级工具：单项 ${planPricing.singleBadge} 或全年VIP ${planPricing.vipBadge}。`
+                      : `4 core species are free forever. Unlock any specialty icon (${planPricing.singleBadge}) or full VIP access (${planPricing.vipBadge}).`)}
               </p>
             </div>
           </div>
 
-          {/* Fast Automated Purchase & Key Generation Callout ($3 USD / $15 VIP) */}
+          {/* Fast Automated Purchase & Key Generation Callout */}
           {onOpenAutoCheckout && (
             <div className="rounded-xl border-2 border-emerald-500 bg-gradient-to-r from-emerald-50 via-teal-50 to-white p-4 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-3">
               <div className="space-y-0.5 text-center sm:text-start">
                 <div className="flex items-center justify-center sm:justify-start gap-1.5 font-extrabold text-xs text-emerald-950">
                   <Sparkles className="size-4 text-emerald-600" />
-                  <span>{lang === 'ar' ? 'تفعيل فوري: 3$ (3 أشهر) أو VIP 15$ (سنة)' : 'Instant Unlock: $3 (3 Mos) or $15 VIP (1 Yr)'}</span>
+                  <span>
+                    {lang === 'ar'
+                      ? `تفعيل فوري: ${planPricing.singleBadge} أو VIP ${planPricing.vipBadge}`
+                      : lang === 'zh'
+                      ? `极速激活：${planPricing.singleBadge} 或 VIP ${planPricing.vipBadge}`
+                      : `Instant Unlock: ${planPricing.singleBadge} or VIP ${planPricing.vipBadge}`}
+                  </span>
                 </div>
                 <p className="text-[11px] text-slate-600 leading-relaxed">
                   {lang === 'ar' 
@@ -362,8 +380,10 @@ ${generatedInfo.key}
 
             <p className="text-xs text-slate-600 leading-relaxed">
               {lang === 'ar' 
-                ? 'للحصول على كود التفعيل (3 أشهر بـ 3$ للأيقونة أو سنة VIP بـ 15$) أو تجديد باقتك، تواصل مباشرة مع مطور التطبيق زكريا عبر الهاتف أو واتساب:'
-                : 'To get your activation key (3 months $3 per icon or 1-year VIP $15) or renew, contact the developer directly:'}
+                ? `للحصول على كود التفعيل (${planPricing.singleBadge} للأيقونة أو ${planPricing.vipBadge} VIP) أو تجديد باقتك، تواصل مباشرة مع مطور التطبيق زكريا عبر الهاتف أو واتساب:`
+                : lang === 'zh'
+                ? `如需获取激活码（${planPricing.singleBadge} 或 ${planPricing.vipBadge} VIP）或续费，请直接联系开发者：`
+                : `To get your activation key (${planPricing.singleBadge} per icon or ${planPricing.vipBadge} VIP) or renew, contact the developer directly:`}
             </p>
 
             <div className="grid grid-cols-2 gap-2.5 pt-1">
@@ -422,8 +442,8 @@ ${generatedInfo.key}
                     onChange={(e) => setSelectedDurationDays(parseInt(e.target.value, 10))}
                     className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white font-bold text-emerald-900 focus:border-emerald-600"
                   >
-                    <option value={90}>⭐ اشتراك فصلي - دورة كاملة (3 أشهر / 90 يوماً - $3)</option>
-                    <option value={365}>👑 اشتراك VIP سنوي شامل (365 يوماً - $15)</option>
+                    <option value={90}>⭐ اشتراك فصلي - دورة كاملة (3 أشهر / 90 يوماً - 650 دج / 3$)</option>
+                    <option value={365}>👑 اشتراك VIP سنوي شامل (365 يوماً - 3,200 دج / 15$)</option>
                     <option value={180}>اشتراك نصف سنوي (6 أشهر / 180 يوماً)</option>
                     <option value={30}>اشتراك شهري قصير (30 يوماً)</option>
                     <option value={60}>اشتراك شهرين (60 يوماً)</option>

@@ -14,7 +14,7 @@ import {
 import { Species, FeedType, Language, CalculationInput } from '../types';
 import { RAW_INGREDIENTS } from '../data/ingredientsData';
 import { solveLeastCostRation, IngredientUserConfig } from '../utils/rationFormulator';
-import { getCurrencySymbol } from '../data/currencies';
+import { getCurrencySymbol, convertUsdToLocalApprox, getDefaultCurrencyForLang, getLocalizedPlanPricing } from '../data/currencies';
 import { isProToolsUnlocked } from '../utils/license';
 import { formatNum, normalizeDigits } from '../utils/translations';
 
@@ -35,7 +35,19 @@ interface RationFormulatorProps {
   onToast: (msg: string, type?: 'success' | 'error' | 'info') => void;
 }
 
-const PRICES_STORAGE_KEY = 'feedcalc_ingredient_prices_v1';
+const PRICES_STORAGE_PREFIX = 'feedcalc_ingredient_prices_v2_';
+
+function loadPricesForCurrency(currency: string): Record<string, string> {
+  try {
+    const saved = localStorage.getItem(`${PRICES_STORAGE_PREFIX}${currency}`);
+    if (saved) return JSON.parse(saved);
+  } catch {}
+  const init: Record<string, string> = {};
+  RAW_INGREDIENTS.forEach((ing) => {
+    init[ing.id] = String(convertUsdToLocalApprox(ing.defaultPriceUsd, currency));
+  });
+  return init;
+}
 
 export const RationFormulator: React.FC<RationFormulatorProps> = ({
   species,
@@ -47,7 +59,9 @@ export const RationFormulator: React.FC<RationFormulatorProps> = ({
   onToast,
 }) => {
   const isAr = lang === 'ar';
-  const currencySymbol = getCurrencySymbol(input.currency || 'USD');
+  const activeCurrency = input.currency || getDefaultCurrencyForLang(lang);
+  const currencySymbol = getCurrencySymbol(activeCurrency, lang);
+  const planPricing = getLocalizedPlanPricing(lang, undefined, activeCurrency);
   const proUnlocked = isProToolsUnlocked(species.id);
 
   const [batchSizeKg, setBatchSizeKg] = useState<number>(1000);
@@ -69,18 +83,14 @@ export const RationFormulator: React.FC<RationFormulatorProps> = ({
     }
   }, [species.id, feedType?.id]);
 
-  // Saved local ingredient prices + enabled states
-  const [priceMap, setPriceMap] = useState<Record<string, string>>(() => {
-    try {
-      const saved = localStorage.getItem(PRICES_STORAGE_KEY);
-      if (saved) return JSON.parse(saved);
-    } catch {}
-    const init: Record<string, string> = {};
-    RAW_INGREDIENTS.forEach((ing) => {
-      init[ing.id] = String(ing.defaultPriceUsd);
-    });
-    return init;
-  });
+  // Saved local ingredient prices per currency + enabled states
+  const [priceMap, setPriceMap] = useState<Record<string, string>>(() =>
+    loadPricesForCurrency(activeCurrency)
+  );
+
+  useEffect(() => {
+    setPriceMap(loadPricesForCurrency(activeCurrency));
+  }, [activeCurrency]);
 
   const [enabledMap, setEnabledMap] = useState<Record<string, boolean>>(() => {
     const init: Record<string, boolean> = {};
@@ -102,7 +112,7 @@ export const RationFormulator: React.FC<RationFormulatorProps> = ({
     setPriceMap((prev) => {
       const next = { ...prev, [id]: clean };
       try {
-        localStorage.setItem(PRICES_STORAGE_KEY, JSON.stringify(next));
+        localStorage.setItem(`${PRICES_STORAGE_PREFIX}${activeCurrency}`, JSON.stringify(next));
       } catch {}
       return next;
     });
@@ -122,11 +132,11 @@ export const RationFormulator: React.FC<RationFormulatorProps> = ({
   const resetPricesToDefaults = () => {
     const init: Record<string, string> = {};
     RAW_INGREDIENTS.forEach((ing) => {
-      init[ing.id] = String(ing.defaultPriceUsd);
+      init[ing.id] = String(convertUsdToLocalApprox(ing.defaultPriceUsd, activeCurrency));
     });
     setPriceMap(init);
     try {
-      localStorage.setItem(PRICES_STORAGE_KEY, JSON.stringify(init));
+      localStorage.setItem(`${PRICES_STORAGE_PREFIX}${activeCurrency}`, JSON.stringify(init));
     } catch {}
     onToast(isAr ? 'تمت استعادة الأسعار المرجعية الافتراضية' : 'Default prices restored', 'info');
   };
@@ -135,14 +145,15 @@ export const RationFormulator: React.FC<RationFormulatorProps> = ({
     return RAW_INGREDIENTS.map((ing) => {
       const allowed = proUnlocked || Boolean(ing.isCoreFree);
       const isEnabled = allowed && Boolean(enabledMap[ing.id]);
-      const parsedPrice = parseFloat(priceMap[ing.id] ?? String(ing.defaultPriceUsd));
+      const fallbackPrice = convertUsdToLocalApprox(ing.defaultPriceUsd, activeCurrency);
+      const parsedPrice = parseFloat(priceMap[ing.id] ?? String(fallbackPrice));
       return {
         ingredient: ing,
         enabled: isEnabled,
-        pricePerKg: !isNaN(parsedPrice) && parsedPrice >= 0 ? parsedPrice : ing.defaultPriceUsd,
+        pricePerKg: !isNaN(parsedPrice) && parsedPrice >= 0 ? parsedPrice : fallbackPrice,
       };
     });
-  }, [enabledMap, priceMap, proUnlocked]);
+  }, [enabledMap, priceMap, proUnlocked, activeCurrency]);
 
   const solution = useMemo(() => {
     const tProt = Math.max(8, Math.min(55, parseFloat(targetProtein) || 18));
@@ -300,7 +311,13 @@ export const RationFormulator: React.FC<RationFormulatorProps> = ({
                 className="inline-flex items-center gap-1 rounded-lg bg-amber-400 hover:bg-amber-500 px-2.5 py-1 text-[11px] font-black text-slate-950 transition cursor-pointer"
               >
                 <Lock className="size-3" />
-                <span>{isAr ? 'فتح 16 خامة (3$)' : 'Unlock All 16 ($3)'}</span>
+                <span>
+                  {isAr
+                    ? `فتح 16 خامة (${planPricing.singlePriceText})`
+                    : lang === 'zh'
+                    ? `解锁16种原料 (${planPricing.singlePriceText})`
+                    : `Unlock All 16 (${planPricing.singlePriceText})`}
+                </span>
               </button>
             )}
           </div>

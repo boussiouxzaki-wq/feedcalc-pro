@@ -17,9 +17,11 @@ import {
 } from 'lucide-react';
 import { EyeComfortMode, Language } from '../types';
 import { TRANSLATIONS } from '../utils/translations';
+import { getLocalizedPlanPricing } from '../data/currencies';
 
 interface AccountTabProps {
   lang: Language;
+  currency?: string;
   isActivated: boolean;
   isOnline: boolean;
   onOpenActivation: () => void;
@@ -33,6 +35,7 @@ interface AccountTabProps {
 
 export const AccountTab: React.FC<AccountTabProps> = ({
   lang,
+  currency,
   isActivated,
   isOnline,
   onOpenActivation,
@@ -45,6 +48,8 @@ export const AccountTab: React.FC<AccountTabProps> = ({
 }) => {
   const t = TRANSLATIONS[lang];
   const isAr = lang === 'ar';
+  const isZh = lang === 'zh';
+  const planPricing = getLocalizedPlanPricing(lang, undefined, currency);
 
   return (
     <div className="mx-auto max-w-2xl space-y-4">
@@ -79,10 +84,14 @@ export const AccountTab: React.FC<AccountTabProps> = ({
                 {isActivated
                   ? isAr
                     ? 'جميع الأيقونات والخلطات العلفية الـ16 والدفعات غير المحدودة مفتوحة بالكامل.'
+                    : isZh
+                    ? '所有养殖品类、16种原料最低成本配方及无限批次记录均已全面解锁。'
                     : 'All specialty species, 16-ingredient ration formulation & unlimited batches unlocked.'
                   : isAr
-                  ? 'دجاج اللحم والبياض والأغنام والبلطي مجانية. فعّل التخصصات والخلطات المتقدمة بـ 3$ أو 15$ VIP.'
-                  : 'Broiler, Layer, Sheep & Tilapia are free. Unlock 18 specialty projects & full Pro tools for $3 / $15 VIP.'}
+                  ? `دجاج اللحم والبياض والأغنام والبلطي مجانية. فعّل التخصصات والخلطات المتقدمة بـ ${planPricing.singleBadge} أو ${planPricing.vipBadge} VIP.`
+                  : isZh
+                  ? `肉鸡、蛋鸡、绵羊与罗非鱼永久免费。开通专业版仅需 ${planPricing.singleBadge} 或全年VIP ${planPricing.vipBadge}。`
+                  : `Broiler, Layer, Sheep & Tilapia are free. Unlock 18 specialty projects & full Pro tools for ${planPricing.singleBadge} or ${planPricing.vipBadge} VIP.`}
               </p>
             </div>
           </div>
@@ -94,7 +103,7 @@ export const AccountTab: React.FC<AccountTabProps> = ({
                 : 'bg-amber-400 text-slate-950'
             }`}
           >
-            {isActivated ? 'PRO' : 'DEMO'}
+            {isActivated ? 'PRO' : 'FREE'}
           </span>
         </div>
 
@@ -106,7 +115,13 @@ export const AccountTab: React.FC<AccountTabProps> = ({
               className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-3 text-xs shadow-xs transition cursor-pointer"
             >
               <Zap className="size-4 text-amber-300 fill-amber-300" />
-              <span>{isAr ? 'تفعيل فوري بـ 3$' : 'Instant Unlock ($3)'}</span>
+              <span>
+                {isAr
+                  ? `تفعيل فوري بـ ${planPricing.singlePriceText}`
+                  : isZh
+                  ? `立即开通 (${planPricing.singlePriceText})`
+                  : `Instant Unlock (${planPricing.singlePriceText})`}
+              </span>
             </button>
           )}
 

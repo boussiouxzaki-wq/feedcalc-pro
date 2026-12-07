@@ -2,11 +2,13 @@ import React from 'react';
 import { X, Check, Star, ShieldCheck, Sparkles, Phone, Mail, Globe, ArrowRight, Building2 } from 'lucide-react';
 import { Language } from '../types';
 import { TRANSLATIONS } from '../utils/translations';
+import { getLocalizedPlanPricing } from '../data/currencies';
 
 interface GlobalPricingModalProps {
   isOpen: boolean;
   onClose: () => void;
   lang: Language;
+  currency?: string;
   onOpenCheckout?: (speciesId?: string) => void;
 }
 
@@ -14,9 +16,11 @@ export const GlobalPricingModal: React.FC<GlobalPricingModalProps> = ({
   isOpen, 
   onClose, 
   lang,
+  currency,
   onOpenCheckout 
 }) => {
   const t = TRANSLATIONS[lang];
+  const planPricing = getLocalizedPlanPricing(lang, undefined, currency);
 
   if (!isOpen) return null;
 
@@ -92,82 +96,94 @@ export const GlobalPricingModal: React.FC<GlobalPricingModalProps> = ({
             <div className="rounded-xl border border-slate-200 bg-white p-4 flex flex-col justify-between space-y-4 hover:border-slate-300 transition shadow-2xs">
               <div>
                 <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
-                  {lang === 'ar' ? 'النسخة الحرة' : 'Community'}
+                  {lang === 'ar' ? 'النسخة الحرة' : lang === 'zh' ? '免费版' : 'Community'}
                 </span>
                 <div className="mt-1 flex items-baseline gap-1">
-                  <span className="text-2xl font-black text-slate-900">$0</span>
+                  <span className="text-2xl font-black text-slate-900">{planPricing.freePriceText}</span>
                   <span className="text-xs text-slate-500">
-                    {lang === 'ar' ? 'مجاناً مدى الحياة' : 'Free Forever'}
+                    {lang === 'ar' ? 'مجاناً مدى الحياة' : lang === 'zh' ? '永久免费' : 'Free Forever'}
                   </span>
                 </div>
                 <p className="mt-2 text-xs text-slate-600">
                   {lang === 'ar'
                     ? 'دجاج اللحم، البياض، الأغنام والبلطي مجاناً مع حاسبة العمر والحرارة وكورسها + تجربة الخلطة والدفعة'
+                    : lang === 'zh'
+                    ? '肉鸡、蛋鸡、绵羊及罗非鱼永久免费使用，含智能日龄/温度曲线及内置课程'
                     : 'Broiler, Layer, Sheep & Tilapia free forever with smart curve, courses & demo ration/batch.'}
                 </p>
 
                 <ul className="mt-4 space-y-2 text-xs text-slate-600 border-t border-slate-100 pt-3">
                   <li className="flex items-center gap-2">
                     <Check className="size-3.5 text-emerald-600 shrink-0" />
-                    <span>{lang === 'ar' ? 'تشغيل 100% بدون إنترنت' : '100% Offline operation'}</span>
+                    <span>{lang === 'ar' ? 'تشغيل 100% بدون إنترنت' : lang === 'zh' ? '100% 离线运行' : '100% Offline operation'}</span>
                   </li>
                   <li className="flex items-center gap-2">
                     <Check className="size-3.5 text-emerald-600 shrink-0" />
-                    <span>{lang === 'ar' ? '4 حاسبات أساسية مجانية' : '4 Core species calculators free'}</span>
+                    <span>{lang === 'ar' ? '4 حاسبات أساسية مجانية' : lang === 'zh' ? '4个核心品种免费计算' : '4 Core species calculators free'}</span>
                   </li>
                   <li className="flex items-center gap-2">
                     <Check className="size-3.5 text-emerald-600 shrink-0" />
-                    <span>{lang === 'ar' ? 'تصدير تقرير PDF علمي' : 'Standard PDF exports'}</span>
+                    <span>{lang === 'ar' ? 'تصدير تقرير PDF علمي' : lang === 'zh' ? '标准 PDF 报告导出' : 'Standard PDF exports'}</span>
                   </li>
                 </ul>
               </div>
 
               <div className="rounded-lg bg-slate-100 py-2 text-center text-xs font-bold text-slate-700">
-                {lang === 'ar' ? 'مفعّل حالياً' : 'Current Active Plan'}
+                {lang === 'ar' ? 'مفعّل حالياً' : lang === 'zh' ? '当前已启用' : 'Current Active Plan'}
               </div>
             </div>
 
-            {/* Tier 2: Pro Single Species ($3 Instant Auto-Activation) */}
+            {/* Tier 2: Pro Single Species / VIP */}
             <div className="relative rounded-xl border-2 border-emerald-500 bg-gradient-to-b from-emerald-50/50 via-white to-white p-4 flex flex-col justify-between space-y-4 shadow-md">
               <div className="absolute -top-2.5 end-4">
                 <span className="rounded-full bg-emerald-600 px-2.5 py-0.5 text-[10px] font-black text-white uppercase tracking-wide shadow-xs">
-                  {lang === 'ar' ? 'توليد الكود آلياً ⚡' : 'Auto Generated ⚡'}
+                  {lang === 'ar' ? 'توليد الكود آلياً ⚡' : lang === 'zh' ? '自动发码激活 ⚡' : 'Auto Generated ⚡'}
                 </span>
               </div>
 
               <div>
                 <span className="text-xs font-bold text-emerald-800 uppercase tracking-wider flex items-center gap-1">
                   <Sparkles className="size-3 text-emerald-600" />
-                  {lang === 'ar' ? 'النسخة الاحترافية (3$ أو 15$ VIP)' : 'Pro Species / VIP Tools'}
+                  {lang === 'ar'
+                    ? `النسخة الاحترافية (${planPricing.singlePriceText} أو ${planPricing.vipPriceText} VIP)`
+                    : lang === 'zh'
+                    ? `专业版 (${planPricing.singlePriceText} / ${planPricing.vipPriceText} VIP)`
+                    : `Pro Species (${planPricing.singlePriceText} / ${planPricing.vipPriceText} VIP)`}
                 </span>
-                <div className="mt-1 flex items-baseline gap-1">
-                  <span className="text-3xl font-black text-slate-900">$3.00</span>
+                <div className="mt-1 flex items-baseline gap-1.5 flex-wrap">
+                  <span className="text-3xl font-black text-slate-900">{planPricing.singlePriceText}</span>
                   <span className="text-xs font-bold text-emerald-700">
-                    {lang === 'ar' ? 'لـ 3 أشهر (أو 15$ VIP لسنة كاملة)' : '/ 3 months (or $15 / year VIP)'}
+                    {lang === 'ar'
+                      ? `/ 3 أشهر (أو ${planPricing.vipPriceText} VIP لسنة كاملة)`
+                      : lang === 'zh'
+                      ? `/ 3个月（或 ${planPricing.vipPriceText} 全年VIP）`
+                      : `/ ${planPricing.singlePeriodShort} (or ${planPricing.vipBadge} VIP)`}
                   </span>
                 </div>
                 <p className="mt-2 text-xs text-slate-600">
                   {lang === 'ar'
-                    ? 'يفتح الأيقونات المتخصصة لمدة 90 يوماً (650 دج)، أو الباقة الشاملة VIP لسنة كاملة 365 يوماً (3200 دج) مع كل الميزات.'
-                    : 'Unlocks specialty icons for 90 days ($3), or All-Access VIP for a full 365 days ($15) with all 16 ingredients & unlimited batches.'}
+                    ? `يفتح أي أيقونة متخصصة لمدة 90 يوماً بـ ${planPricing.singlePriceText}، أو الباقة الشاملة VIP لسنة كاملة 365 يوماً بـ ${planPricing.vipPriceText} مع كل الميزات.`
+                    : lang === 'zh'
+                    ? `单品类授权90天仅需 ${planPricing.singlePriceText}，或 ${planPricing.vipPriceText} 开通365天全年VIP，解锁全部18个项目、16种原料及无限批次记录。`
+                    : `Unlocks specialty icons for 90 days (${planPricing.singlePriceText}), or All-Access VIP for 365 days (${planPricing.vipPriceText}) with all 16 ingredients & unlimited batches.`}
                 </p>
 
                 <ul className="mt-4 space-y-2 text-xs text-slate-700 border-t border-emerald-100 pt-3">
                   <li className="flex items-center gap-2 font-medium">
                     <Check className="size-3.5 text-emerald-600 shrink-0" />
-                    <span>{lang === 'ar' ? 'مكوّن خلطات 16 خامة بأرخص سعر' : 'Full 16-ingredient least-cost ration'}</span>
+                    <span>{lang === 'ar' ? 'مكوّن خلطات 16 خامة بأرخص سعر' : lang === 'zh' ? '16种原料最低成本配方优化器' : 'Full 16-ingredient least-cost ration'}</span>
                   </li>
                   <li className="flex items-center gap-2 font-medium">
                     <Check className="size-3.5 text-emerald-600 shrink-0" />
-                    <span>{lang === 'ar' ? 'دفعات أرباح ومعامل FCR بلا حدود' : 'Unlimited batch profit & FCR logs'}</span>
+                    <span>{lang === 'ar' ? 'دفعات أرباح ومعامل FCR بلا حدود' : lang === 'zh' ? '无限批次利润与料肉比 FCR 追踪' : 'Unlimited batch profit & FCR logs'}</span>
                   </li>
                   <li className="flex items-center gap-2 font-medium">
                     <Check className="size-3.5 text-emerald-600 shrink-0" />
-                    <span>{lang === 'ar' ? 'فتح 18 مشروعاً متخصصاً وكورساتها' : '18 specialty projects + courses'}</span>
+                    <span>{lang === 'ar' ? 'فتح 18 مشروعاً متخصصاً وكورساتها' : lang === 'zh' ? '解锁18项专业养殖项目及配套课程' : '18 specialty projects + courses'}</span>
                   </li>
                   <li className="flex items-center gap-2 font-medium">
                     <Check className="size-3.5 text-emerald-600 shrink-0" />
-                    <span>{lang === 'ar' ? 'تحويل آمن عبر بريدي موب / CCP' : 'Secure BaridiMob / CCP / Card'}</span>
+                    <span>{planPricing.paymentMethodsLabel}</span>
                   </li>
                 </ul>
               </div>
@@ -182,7 +198,13 @@ export const GlobalPricingModal: React.FC<GlobalPricingModalProps> = ({
                 }}
                 className="w-full flex items-center justify-center gap-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 px-3 py-2.5 text-xs font-bold text-white shadow-xs transition cursor-pointer"
               >
-                <span>{lang === 'ar' ? 'طلب كود الاشتراك (3$ / 650 دج) 🔑' : 'Request $3 License Key 🔑'}</span>
+                <span>
+                  {lang === 'ar'
+                    ? `طلب كود التفعيل (${planPricing.singlePriceText}) 🔑`
+                    : lang === 'zh'
+                    ? `立即激活 (${planPricing.singlePriceText}) 🔑`
+                    : `Activate (${planPricing.singlePriceText}) 🔑`}
+                </span>
                 <ArrowRight className={`size-3.5 ${isRtl ? 'rotate-180' : ''}`} />
               </button>
             </div>
@@ -192,17 +214,19 @@ export const GlobalPricingModal: React.FC<GlobalPricingModalProps> = ({
               <div>
                 <span className="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1">
                   <Building2 className="size-3 text-slate-500" />
-                  {lang === 'ar' ? 'المصانع والشركات' : 'Feed Mills (B2B)'}
+                  {lang === 'ar' ? 'المصانع والشركات' : lang === 'zh' ? '饲料厂企业版 (B2B)' : 'Feed Mills (B2B)'}
                 </span>
                 <div className="mt-1 flex items-baseline gap-1">
-                  <span className="text-2xl font-black text-slate-900">$299</span>
+                  <span className="text-2xl font-black text-slate-900">{planPricing.enterprisePriceText}</span>
                   <span className="text-xs text-slate-500">
-                    {lang === 'ar' ? 'ترخيص كامل لمرة واحدة' : 'One-time fee'}
+                    {lang === 'ar' ? 'ترخيص كامل لمرة واحدة' : lang === 'zh' ? '一次性买断授权' : 'One-time fee'}
                   </span>
                 </div>
                 <p className="mt-2 text-xs text-slate-600">
                   {lang === 'ar'
                     ? 'نسخة خاصة باسم مصنعك وشعارك وعلامتك التجارية مع قاعدة بيانات أعلافك الخاصة.'
+                    : lang === 'zh'
+                    ? '为您的饲料品牌或养殖集团定制专属标志、名称与自有配方数据库。'
                     : 'White-label custom app branded for your feed brand or veterinary group.'}
                 </p>
 

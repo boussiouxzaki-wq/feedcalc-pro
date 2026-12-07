@@ -361,7 +361,7 @@ ${currentUrl}
                   مطور تطبيقات وبرامج حر: زكريا
                 </span>
               </h1>
-              <p className="text-xs text-slate-400">توليد أكواد الاشتراكات (3 أشهر بـ 3$ للأيقونة / سنة VIP بـ 15$) وتصدير رسائل الواتساب للزبائن</p>
+              <p className="text-xs text-slate-400">توليد أكواد الاشتراكات (650 دج / 3 أشهر للأيقونة — 3,200 دج / سنة VIP) وتصدير رسائل الواتساب</p>
             </div>
           </div>
 
@@ -405,7 +405,7 @@ ${currentUrl}
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="text-sm sm:text-base font-extrabold text-white">
-                  بوابة إصدار أكواد الاشتراكات (أيقونة 3$ / 3 أشهر — VIP 15$ / سنة) 🔑
+                  بوابة إصدار أكواد الاشتراكات (650 دج / 3 أشهر — VIP 3,200 دج / سنة) 🔑
                 </h3>
                 <span className="bg-emerald-500 text-slate-950 font-black text-[10px] px-2 py-0.5 rounded-full uppercase">
                   تحكم يدوي آمن 100%
@@ -418,7 +418,7 @@ ${currentUrl}
           </div>
           <div className="flex items-center gap-2 shrink-0 bg-slate-950/80 px-3 py-2 rounded-xl border border-slate-800 text-xs">
             <span className="text-slate-400">الباقات:</span>
-            <span className="font-extrabold text-emerald-400 text-xs">$3 (3 أشهر) / $15 (سنة VIP)</span>
+            <span className="font-extrabold text-emerald-400 text-xs">650 دج (3 أشهر) / 3,200 دج (سنة VIP)</span>
           </div>
         </div>
 
@@ -681,8 +681,8 @@ ${currentUrl}
                   onChange={(e) => setBulkDurationMonths(Number(e.target.value))}
                   className="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-xs text-white focus:border-emerald-400 focus:outline-none cursor-pointer"
                 >
-                  <option value={3}>⭐ 3 أشهر / دورة كاملة (90 يوماً - $3)</option>
-                  <option value={12}>👑 سنة كاملة VIP (365 يوماً - $15)</option>
+                  <option value={3}>⭐ 3 أشهر / دورة كاملة (90 يوماً - 650 دج / $3)</option>
+                  <option value={12}>👑 سنة كاملة VIP (365 يوماً - 3,200 دج / $15)</option>
                   <option value={6}>6 أشهر (180 يوماً)</option>
                   <option value={1}>شهر واحد (30 يوماً)</option>
                   <option value={2}>شهران (60 يوماً)</option>
@@ -817,8 +817,8 @@ ${currentUrl}
                     onChange={(e) => setDurationMonths(Number(e.target.value))}
                     className="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-sm text-white focus:border-emerald-500 focus:outline-none cursor-pointer"
                   >
-                    <option value={3}>⭐ 3 أشهر / دورة كاملة (90 يوماً - $3)</option>
-                    <option value={12}>👑 سنة كاملة VIP (365 يوماً - $15)</option>
+                    <option value={3}>⭐ 3 أشهر / دورة كاملة (90 يوماً - 650 دج / $3)</option>
+                    <option value={12}>👑 سنة كاملة VIP (365 يوماً - 3,200 دج / $15)</option>
                     <option value={6}>6 أشهر (نصف سنوي)</option>
                     <option value={1}>شهر واحد (30 يوماً)</option>
                     <option value={2}>شهران (60 يوماً)</option>

@@ -21,21 +21,19 @@ import { Language } from '../types';
 import { 
   LOCKABLE_SERVICES, 
   FREE_CORE_SPECIES_IDS,
-  SINGLE_SERVICE_PRICE_USD, 
-  SINGLE_SERVICE_PRICE_DZD, 
   SINGLE_SERVICE_DURATION_DAYS,
-  ALL_SERVICES_BUNDLE_PRICE_USD, 
-  ALL_SERVICES_BUNDLE_PRICE_DZD, 
   ALL_SERVICES_BUNDLE_DURATION_DAYS,
   activateApp, 
   autoPurchaseAndActivate,
 } from '../utils/license';
-import { getPaymentSettings, hasConfiguredPayment, hasBankOrCcp, PaymentSettings } from '../utils/paymentSettings';
+import { getPaymentSettings, hasBankOrCcp, PaymentSettings } from '../utils/paymentSettings';
+import { BillingRegion, getDefaultBillingRegion, getLocalizedPlanPricing } from '../data/currencies';
 
 interface AutoCheckoutModalProps {
   isOpen: boolean;
   onClose: () => void;
   lang: Language;
+  currency?: string;
   initialSpeciesId?: string;
   onSuccess?: (serviceId: string) => void;
 }
@@ -44,6 +42,7 @@ export const AutoCheckoutModal: React.FC<AutoCheckoutModalProps> = ({
   isOpen,
   onClose,
   lang,
+  currency,
   initialSpeciesId,
   onSuccess
 }) => {
@@ -56,6 +55,9 @@ export const AutoCheckoutModal: React.FC<AutoCheckoutModalProps> = ({
   const [activationSuccessMsg, setActivationSuccessMsg] = useState<string>('');
   const [paymentSettings, setPaymentSettings] = useState<PaymentSettings>(getPaymentSettings);
 
+  const [billingRegion, setBillingRegion] = useState<BillingRegion>(() =>
+    getDefaultBillingRegion(lang, currency)
+  );
   const [isVerifying, setIsVerifying] = useState<boolean>(false);
   const [generatedKeyResult, setGeneratedKeyResult] = useState<string>('');
 
@@ -66,6 +68,7 @@ export const AutoCheckoutModal: React.FC<AutoCheckoutModalProps> = ({
       setSelectedServiceId('all');
     }
     if (isOpen) {
+      setBillingRegion(getDefaultBillingRegion(lang, currency));
       setActivationError('');
       setActivationSuccessMsg('');
       setActivationKeyInput('');
@@ -73,27 +76,36 @@ export const AutoCheckoutModal: React.FC<AutoCheckoutModalProps> = ({
       setIsVerifying(false);
       setPaymentSettings(getPaymentSettings());
     }
-  }, [isOpen, initialSpeciesId]);
+  }, [isOpen, initialSpeciesId, lang, currency]);
 
   if (!isOpen) return null;
 
   const isBundle = selectedServiceId === 'all';
-  const priceUsd = isBundle ? ALL_SERVICES_BUNDLE_PRICE_USD : SINGLE_SERVICE_PRICE_USD;
-  const priceDzd = isBundle ? ALL_SERVICES_BUNDLE_PRICE_DZD : SINGLE_SERVICE_PRICE_DZD;
   const durationDays = isBundle ? ALL_SERVICES_BUNDLE_DURATION_DAYS : SINGLE_SERVICE_DURATION_DAYS;
+  const planPricing = getLocalizedPlanPricing(lang, billingRegion);
+  const activePriceText = isBundle ? planPricing.vipPriceText : planPricing.singlePriceText;
+  const activeNumericAmount = isBundle ? planPricing.vipAmount : planPricing.singleAmount;
+  const activeBadge = isBundle ? planPricing.vipBadge : planPricing.singleBadge;
 
   const purchasableServices = LOCKABLE_SERVICES.filter(
     (s) => !FREE_CORE_SPECIES_IDS.includes(s.id)
   );
   const currentService = LOCKABLE_SERVICES.find(s => s.id === selectedServiceId) || LOCKABLE_SERVICES[LOCKABLE_SERVICES.length - 1];
   const isRtl = lang === 'ar';
+  const isZh = lang === 'zh';
 
   const handleAutoVerifyAndActivate = (e: React.FormEvent) => {
     e.preventDefault();
     setActivationError('');
 
     if (!receiptRef.trim()) {
-      setActivationError(isRtl ? 'يرجى كتابة رقم العملية المطبوع على وصل بريدي موب (المرجع / Numéro de transaction)' : 'Please enter receipt transaction number');
+      setActivationError(
+        isRtl
+          ? 'يرجى كتابة رقم العملية المطبوع على الوصل (المرجع / Numéro de transaction)'
+          : isZh
+          ? '请输入付款回执或交易流水号'
+          : 'Please enter receipt transaction number'
+      );
       return;
     }
 
@@ -101,11 +113,13 @@ export const AutoCheckoutModal: React.FC<AutoCheckoutModalProps> = ({
     setTimeout(() => {
       const res = autoPurchaseAndActivate({
         serviceIdOrCode: selectedServiceId,
-        clientName: clientName.trim() || 'مشترك بريدي موب',
+        clientName: clientName.trim() || (isZh ? '微信/支付宝会员' : 'مشترك معتمد'),
         clientPhone: clientPhone.trim() || undefined,
-        paymentMethod: 'baridimob',
+        paymentMethod: billingRegion === 'DZD' ? 'baridimob' : 'instant',
         referenceNumber: receiptRef.trim(),
-        durationDays
+        durationDays,
+        currency: planPricing.currencyCode,
+        amountLocal: activeNumericAmount,
       });
 
       setIsVerifying(false);
@@ -156,13 +170,21 @@ export const AutoCheckoutModal: React.FC<AutoCheckoutModalProps> = ({
 الهاتف: ${phoneStr}
 أريد تفعيل اشتراك في تطبيق FeedCalc Pro:
 📌 الخدمة المطلوبة: ${serviceName}
-💰 المبلغ: ${priceDzd} دج (${priceUsd}$ دولار)
+💰 المبلغ: ${activePriceText} (${durationDays === 365 ? 'سنة كاملة VIP' : '3 أشهر / 90 يوماً'})
 🧾 رقم عملية التحويل / الوصل: ${refStr}
 يرجى تأكيد الدفع وتزويدي بكود التفعيل.`
+      : isZh
+      ? `您好 Zakarya Bessioud，我想订阅 FeedCalc Pro：
+服务项目：${currentService?.nameEn || 'VIP'}
+金额：${activePriceText}（${durationDays === 365 ? '365天全年VIP' : '90天/3个月'}）
+姓名：${nameStr}
+电话：${phoneStr}
+交易号：${refStr}
+请确认收款并发送激活码。`
       : `Hello Zakarya Bessioud,
 I want to subscribe to FeedCalc Pro:
 Service: ${serviceName}
-Amount: $${priceUsd} USD (${priceDzd} DZD)
+Amount: ${activePriceText} (${planPricing.currencyCode} - ${durationDays} days)
 Name: ${nameStr}
 Phone: ${phoneStr}
 Ref: ${refStr}
@@ -186,16 +208,22 @@ Please verify payment and provide my activation key.`;
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="text-base sm:text-lg font-black tracking-tight">
-                  {lang === 'ar' ? 'ترقية وتفعيل الاشتراك الاحترافي' : 'Pro Subscription & Activation'}
+                  {isRtl
+                    ? 'ترقية وتفعيل الاشتراك الاحترافي'
+                    : isZh
+                    ? '升级专业版订阅与激活'
+                    : 'Pro Subscription & Activation'}
                 </h3>
                 <span className="rounded-full bg-amber-400 text-slate-950 px-2 py-0.5 text-[10px] font-black uppercase">
-                  ${priceUsd} USD
+                  {activePriceText}
                 </span>
               </div>
               <p className="text-xs text-emerald-100/90 mt-0.5">
-                {lang === 'ar' 
-                  ? '3$ لمدة 3 أشهر للأيقونة أو 15$ لسنة كاملة VIP — الدفع عبر بريدي موب / CCP أو البطاقة'
-                  : '$3 / 3 months per specialty icon or $15 / full year VIP — BaridiMob, CCP & Card'}
+                {isRtl
+                  ? `${planPricing.singleBadge} للأيقونة أو ${planPricing.vipBadge} VIP — ${planPricing.paymentMethodsLabel}`
+                  : isZh
+                  ? `单项 ${planPricing.singleBadge} 或全年VIP ${planPricing.vipBadge} — ${planPricing.paymentMethodsLabel}`
+                  : `${planPricing.singleBadge} per icon or ${planPricing.vipBadge} VIP — ${planPricing.paymentMethodsLabel}`}
               </p>
             </div>
           </div>
@@ -229,15 +257,51 @@ Please verify payment and provide my activation key.`;
             </div>
           ) : (
             <div className="space-y-5">
+              {/* Region / Local Currency Selector */}
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2">
+                <span className="text-[11px] font-bold text-slate-600">
+                  {isRtl ? 'عملة الدفع والبلد:' : isZh ? '支付地区与货币：' : 'Payment Currency:'}
+                </span>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {(
+                    [
+                      { code: 'DZD', label: isRtl ? '🇩🇿 دج (الجزائر)' : '🇩🇿 DZD' },
+                      { code: 'CNY', label: '🇨🇳 ¥ (人民币)' },
+                      { code: 'EUR', label: '🇪🇺 € EUR' },
+                      { code: 'USD', label: '🌍 $ USD' },
+                    ] as { code: BillingRegion; label: string }[]
+                  ).map((reg) => (
+                    <button
+                      key={reg.code}
+                      type="button"
+                      onClick={() => setBillingRegion(reg.code)}
+                      className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition cursor-pointer ${
+                        billingRegion === reg.code
+                          ? 'bg-emerald-600 text-white shadow-2xs'
+                          : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-100'
+                      }`}
+                    >
+                      {reg.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
               {/* Step 1: Select Species/Service */}
               <div>
                 <label className="block text-xs font-bold text-slate-800 mb-2 flex items-center justify-between">
                   <span className="flex items-center gap-1.5">
                     <Layers className="size-4 text-emerald-600" />
-                    <span>{isRtl ? '1. اختر الباقة أو الأيقونة المطلوبة:' : '1. Select Plan or Specialty Icon:'}</span>
+                    <span>
+                      {isRtl
+                        ? '1. اختر الباقة أو الأيقونة المطلوبة:'
+                        : isZh
+                        ? '1. 选择套餐或养殖品类：'
+                        : '1. Select Plan or Specialty Icon:'}
+                    </span>
                   </span>
                   <span className="text-[11px] font-extrabold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">
-                    {isBundle ? '$15 VIP (سنة كاملة)' : '$3 (3 أشهر / 90 يوماً)'}
+                    {activeBadge}
                   </span>
                 </label>
 
@@ -265,11 +329,11 @@ Please verify payment and provide my activation key.`;
                               ? 'bg-amber-400 text-slate-950' 
                               : 'bg-emerald-100 text-emerald-800'
                           }`}>
-                            {isVip ? '$15 / سنة' : '$3 / 3 أشهر'}
+                            {isVip ? planPricing.vipBadge : planPricing.singleBadge}
                           </span>
                         </div>
                         <div className="text-xs font-bold text-slate-900 mt-1 line-clamp-1">
-                          {s.nameAr}
+                          {isRtl ? s.nameAr : s.nameEn}
                         </div>
                       </button>
                     );
@@ -281,22 +345,30 @@ Please verify payment and provide my activation key.`;
               <div className="rounded-xl border border-emerald-200 bg-gradient-to-r from-emerald-50 via-teal-50 to-white p-3.5 flex items-center justify-between">
                 <div>
                   <span className="text-xs font-bold text-slate-600 block">
-                    {isRtl ? 'الخدمة المختارة:' : 'Selected Service:'}
+                    {isRtl ? 'الخدمة المختارة:' : isZh ? '已选方案：' : 'Selected Service:'}
                   </span>
                   <span className="text-sm font-extrabold text-emerald-950 flex items-center gap-1.5 mt-0.5">
                     <span>{currentService.emoji}</span>
-                    <span>{currentService.nameAr}</span>
+                    <span>{isRtl ? currentService.nameAr : currentService.nameEn}</span>
                   </span>
                 </div>
                 <div className="text-end">
                   <div className="flex items-baseline justify-end gap-1">
-                    <span className="text-2xl font-black text-slate-900">${priceUsd}</span>
-                    <span className="text-xs font-bold text-slate-500">USD</span>
+                    <span className="text-2xl font-black text-slate-900">{activePriceText}</span>
+                    <span className="text-xs font-bold text-slate-500">{planPricing.currencyCode}</span>
                   </div>
                   <span className="text-[11px] font-bold text-emerald-700 block">
-                    {isBundle
-                      ? `(${priceDzd} دج لسنة كاملة — 365 يوماً)`
-                      : `(${priceDzd} دج لـ 3 أشهر — 90 يوماً)`}
+                    {isRtl
+                      ? isBundle
+                        ? 'صالح لسنة كاملة (365 يوماً VIP)'
+                        : 'صالح لمدة 3 أشهر (90 يوماً)'
+                      : isZh
+                      ? isBundle
+                        ? '365天全年VIP全部解锁'
+                        : '90天（3个月）全周期授权'
+                      : isBundle
+                      ? 'Full 1-Year VIP (365 days)'
+                      : '3 Months / 90 days'}
                   </span>
                 </div>
               </div>
@@ -311,9 +383,9 @@ Please verify payment and provide my activation key.`;
 
                   <div className="rounded-xl border border-teal-200 bg-teal-50/70 p-3.5 space-y-2.5 text-xs text-slate-700">
                     <div className="font-bold text-teal-950 flex items-center justify-between">
-                      <span>حسابات التحويل المعتمدة:</span>
+                      <span>{isRtl ? 'حسابات التحويل المعتمدة:' : 'Official Transfer Accounts:'}</span>
                       <span className="text-[11px] font-bold text-emerald-700 bg-white px-2 py-0.5 rounded border border-teal-200">
-                        المبلغ المطلوب: {priceDzd} دج
+                        {isRtl ? `المبلغ المطلوب: ${activePriceText}` : `Amount: ${activePriceText}`}
                       </span>
                     </div>
 
@@ -428,7 +500,7 @@ Please verify payment and provide my activation key.`;
                           rel="noopener noreferrer"
                           className="flex items-center justify-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 px-3 text-xs shadow-sm transition"
                         >
-                          <span>💳 بطاقة دولية (Stripe $3)</span>
+                          <span>💳 {isRtl ? `بطاقة دولية (${activePriceText})` : `International Card (${activePriceText})`}</span>
                           <ExternalLink className="size-3" />
                         </a>
                       )}
