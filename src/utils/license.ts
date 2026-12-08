@@ -44,6 +44,26 @@ export const LOCKABLE_SERVICES: ServiceItem[] = [
   { id: 'hydroponics', code: 'HYD', nameAr: 'الزراعة المائية والشعير المستنبت', nameEn: 'Hydroponics & Sprouted Fodder', emoji: '💧' },
   { id: 'bsf_insects', code: 'BSF', nameAr: 'ذبابة الجندي الأسود والبروتين الحشري', nameEn: 'Black Soldier Fly & Insect Protein', emoji: '🪲' },
   { id: 'vermicompost', code: 'VRM', nameAr: 'تربية الديدان الحمراء والفيرمي كومبوست', nameEn: 'Vermicomposting & Bio-Fertilizer', emoji: '🪱' },
+  { id: 'cheese_making', code: 'CHZ', nameAr: 'صناعة الجبن بأنواعه (أبيض، موتزاريلا، فيتا ومعتق)', nameEn: 'Artisan & Commercial Cheese Making', emoji: '🧀' },
+  { id: 'olive_oil', code: 'OLV', nameAr: 'عصر زيت الزيتون البكر وتثمين الجفت', nameEn: 'Olive Oil Milling & Pomace Valorization', emoji: '🫒' },
+  { id: 'dairy_butter_ghee', code: 'GHE', nameAr: 'صناعة الزبدة الطبيعية والسمن البلدي والرائب', nameEn: 'Natural Butter, Ghee & Fermented Dairy', emoji: '🧈' },
+  { id: 'essential_oils', code: 'EOI', nameAr: 'تقطير الزيوت العطرية وماء الزهر والنباتات الطبية', nameEn: 'Essential Oils & Floral Hydrosol Distillation', emoji: '🌿' },
+  { id: 'agro_preserves', code: 'DRY', nameAr: 'التجفيف الشمسي والمربيات ومعجون الطماطم والمخللات', nameEn: 'Solar Drying, Jams, Olive Pickling & Preserves', emoji: '🍅' },
+  { id: 'feed_pelleting', code: 'PLT', nameAr: 'كبس الأعلاف الحبيبية والسيلاج وقوالب المولاس', nameEn: 'Feed Pelleting, Silage & UMMB Blocks', emoji: '🏭' },
+  { id: 'bee_products', code: 'BPR', nameAr: 'منتجات النحل التحويلية (العكبر، غذاء الملكات، اللقاح)', nameEn: 'Bee Products (Propolis, Royal Jelly & Pollen)', emoji: '💎' },
+  { id: 'date_palm_processing', code: 'DTP', nameAr: 'تحويل التمور والنخيل (دبس، عجينة وخل التمر)', nameEn: 'Date Palm Processing (Dibs Syrup, Paste & Vinegar)', emoji: '🌴' },
+  { id: 'botanical_perfumery', code: 'PRF', nameAr: 'صناعة العطور النباتية والمستخلصات العطرية الفاخرة', nameEn: 'Botanical Perfumery & Natural Fragrance Blending', emoji: '🌸' },
+  { id: 'natural_soap_cosmetics', code: 'SOP', nameAr: 'صناعة الصابون الطبيعي ومستحضرات التجميل الفلاحية', nameEn: 'Natural Soap & Farm Skincare Formulation', emoji: '🧼' },
+  { id: 'cold_oil_seeds', code: 'SED', nameAr: 'عصر البذور والزيوت التجميلية على البارد وتثمين الكسبة', nameEn: 'Cold-Pressed Seed Oils & Protein Cake Milling', emoji: '🌰' },
+  { id: 'biogas_biofertilizer', code: 'BIO', nameAr: 'إنتاج الغاز الحيوي (البيوغاز) والسماد السائل العضوي', nameEn: 'Farm Biogas Digester & Liquid Bio-Fertilizer', emoji: '🔥' },
+  { id: 'poultry_hatchery', code: 'HTC', nameAr: 'معمل التفقيس والفقاسات الآلية للبيض المخصب', nameEn: 'Precision Poultry Incubator & Hatchery Management', emoji: '🐣' },
+  { id: 'hydraulic_ram_pump', code: 'RAM', nameAr: 'مضخة الكبس الهيدروليكية (0 كهرباء)', nameEn: 'Hydraulic Ram Pump (Zero-Electricity)', emoji: '⚙️' },
+  { id: 'vortex_cold_room', code: 'VTX', nameAr: 'غرفة التبريد والثلاجة بأنابيب الفورتكس', nameEn: 'Vortex Tube Cold Room & Shock Chiller', emoji: '❄️' },
+  { id: 'evaporative_cooler', code: 'EVP', nameAr: 'البراد الصحراوي التبخيري بدون كهرباء (الطين والفحم)', nameEn: 'Zero-Power Evaporative Cooler (Zeer & Charcoal)', emoji: '🏺' },
+  { id: 'solar_chimney_dryer', code: 'SCD', nameAr: 'المجفف الشمسي الطبيعي بتيار المدخنة (0 مراوح)', nameEn: 'Passive Solar Chimney Dryer (0-Fan)', emoji: '☀️' },
+  { id: 'olla_coil_irrigation', code: 'OLL', nameAr: 'الناعورة الحلزونية والري الفخاري تحت التربة (0 كهرباء)', nameEn: 'Spiral Coil Pump & Subsurface Olla Irrigation', emoji: '🌀' },
+  { id: 'vortex_hybrid_plant', code: 'VHP', nameAr: 'منظومة الفورتكس الهجينة المستقلة (حصري وسري)', nameEn: 'Hybrid Vortex Plant (Exclusive Flagship)', emoji: '🛸' },
+  { id: 'animal_manure_fertilizer', code: 'MNF', nameAr: 'صناعة الأسمدة من المخلفات الحيوانية (كمبوست وNPK)', nameEn: 'Animal Manure Fertilizer & Composting', emoji: '🌱' },
   { id: 'all', code: 'ALL', nameAr: 'الباقة الشاملة VIP (كافة الأيقونات)', nameEn: 'All Species (VIP Full)', emoji: '👑' },
 ];
 
@@ -313,6 +333,11 @@ export function isMasterAdminActive(): boolean {
  * - Tilapia Fish (سمك البلطي)
  */
 export const FREE_CORE_SPECIES_IDS = ['tilapia', 'broiler', 'layer', 'sheep'];
+export const EXCLUSIVE_FLAGSHIP_SERVICE_IDS = ['vortex_hybrid_plant'];
+
+export function isExclusiveFlagshipService(speciesId: string): boolean {
+  return EXCLUSIVE_FLAGSHIP_SERVICE_IDS.includes(speciesId);
+}
 
 /**
  * Check if a specific animal/species icon is unlocked and active
@@ -326,6 +351,11 @@ export function isSpeciesUnlocked(speciesId: string): boolean {
 
   // 3. Check activated services map
   const activeMap = getActivatedServicesMap();
+
+  // Exclusive highest-priced flagship icons require dedicated activation key (or Master Key), never bypassed by standard bundle
+  if (isExclusiveFlagshipService(speciesId)) {
+    return Boolean(activeMap[speciesId]);
+  }
 
   // If client purchased 'all' VIP package
   if (activeMap['all']) return true;
@@ -343,6 +373,9 @@ export function isSpeciesUnlocked(speciesId: string): boolean {
 export function isProToolsUnlocked(speciesId?: string): boolean {
   if (isMasterAdminActive()) return true;
   const activeMap = getActivatedServicesMap();
+  if (speciesId && isExclusiveFlagshipService(speciesId)) {
+    return Boolean(activeMap[speciesId]);
+  }
   if (activeMap['all']) return true;
   if (speciesId && activeMap[speciesId]) return true;
   return Object.keys(activeMap).length > 0;
@@ -360,7 +393,14 @@ export function getUnlockedSpeciesIds(): string[] {
 
   const activeMap = getActivatedServicesMap();
   if (activeMap['all']) {
-    return Array.from(new Set(LOCKABLE_SERVICES.map(s => s.id).concat(unlocked)));
+    return Array.from(
+      new Set(
+        LOCKABLE_SERVICES
+          .filter(s => !isExclusiveFlagshipService(s.id) || Boolean(activeMap[s.id]))
+          .map(s => s.id)
+          .concat(unlocked)
+      )
+    );
   }
 
   for (const serviceId of Object.keys(activeMap)) {
@@ -566,6 +606,10 @@ export const SINGLE_SERVICE_PRICE_DZD = 650; // ~650 DZD
 export const SINGLE_SERVICE_PRICE_CNY = 22; // ¥22 RMB
 export const SINGLE_SERVICE_PRICE_EUR = 3; // €3 EUR
 export const SINGLE_SERVICE_DURATION_DAYS = 90; // 3 months / full production cycle
+export const FLAGSHIP_SERVICE_PRICE_USD = 29; // Highest-priced exclusive flagship icon
+export const FLAGSHIP_SERVICE_PRICE_DZD = 5900; // 5,900 DZD
+export const FLAGSHIP_SERVICE_PRICE_CNY = 208; // ¥208 RMB
+export const FLAGSHIP_SERVICE_PRICE_EUR = 27; // €27 EUR
 export const ALL_SERVICES_BUNDLE_PRICE_USD = 15; // VIP all icons & full Pro tools (365 days / 1 year)
 export const ALL_SERVICES_BUNDLE_PRICE_DZD = 3200;
 export const ALL_SERVICES_BUNDLE_PRICE_CNY = 108; // ¥108 RMB
@@ -677,6 +721,7 @@ export function autoPurchaseAndActivate(params: {
   }
 
   const isBundle = service.code === 'ALL';
+  const isFlagship = isExclusiveFlagshipService(service.id);
   const effectiveDurationDays =
     durationDays ?? (isBundle ? ALL_SERVICES_BUNDLE_DURATION_DAYS : SINGLE_SERVICE_DURATION_DAYS);
 
@@ -692,10 +737,10 @@ export function autoPurchaseAndActivate(params: {
     serviceId: service.id,
     serviceCode: service.code,
     serviceNameAr: service.nameAr,
-    amountUsd: isBundle ? ALL_SERVICES_BUNDLE_PRICE_USD : SINGLE_SERVICE_PRICE_USD,
-    amountDzd: isBundle ? ALL_SERVICES_BUNDLE_PRICE_DZD : SINGLE_SERVICE_PRICE_DZD,
+    amountUsd: isFlagship ? FLAGSHIP_SERVICE_PRICE_USD : isBundle ? ALL_SERVICES_BUNDLE_PRICE_USD : SINGLE_SERVICE_PRICE_USD,
+    amountDzd: isFlagship ? FLAGSHIP_SERVICE_PRICE_DZD : isBundle ? ALL_SERVICES_BUNDLE_PRICE_DZD : SINGLE_SERVICE_PRICE_DZD,
     currency: currency || 'DZD',
-    amountLocal: amountLocal ?? (isBundle ? ALL_SERVICES_BUNDLE_PRICE_DZD : SINGLE_SERVICE_PRICE_DZD),
+    amountLocal: amountLocal ?? (isFlagship ? FLAGSHIP_SERVICE_PRICE_DZD : isBundle ? ALL_SERVICES_BUNDLE_PRICE_DZD : SINGLE_SERVICE_PRICE_DZD),
     paymentMethod,
     clientName: clientName.trim() || 'مشترك معتمد',
     clientEmail: clientEmail?.trim(),

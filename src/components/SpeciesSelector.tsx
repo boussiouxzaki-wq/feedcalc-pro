@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
-import { Bird, Egg, Wheat, Milestone, TrendingUp, Fish, PiggyBank, Hexagon, Sparkles, Sun, Milk, Lock, Sprout, Leaf, Flower2, Snail, Waves, Trees, Dna, Droplets, Bug, Worm, GraduationCap, Check } from 'lucide-react';
+import { Bird, Egg, Wheat, Milestone, TrendingUp, Fish, PiggyBank, Hexagon, Sparkles, Sun, Milk, Lock, Sprout, Leaf, Flower2, Snail, Waves, Trees, Dna, Droplets, Bug, Worm, GraduationCap, Check, CookingPot, Citrus, GlassWater, FlaskConical, Apple, Factory, Gem, Palmtree, SprayCan, Bath, Nut, Flame, Thermometer, Gauge, Snowflake, Wind, SunMedium, Cog, Orbit, Recycle } from 'lucide-react';
 import { Species, Language } from '../types';
 import { SPECIES_LIST } from '../data/speciesData';
 import { TRANSLATIONS } from '../utils/translations';
 import { isSpeciesUnlocked } from '../utils/license';
 import { CourseProgressMap, getCourseByIconId, getCourseCompletionPercent } from '../data/coursesData';
-import { getLocalizedPlanPricing } from '../data/currencies';
+import { getLocalizedPlanPricing, getServicePlanPricing } from '../data/currencies';
 
 interface SpeciesSelectorProps {
   selectedSpeciesId: string;
@@ -28,7 +28,7 @@ export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
   onOpenCourse,
   courseProgress = {},
 }) => {
-  const [filter, setFilter] = useState<'all' | 'land' | 'aquatic' | 'specialty' | 'crops'>('all');
+  const [filter, setFilter] = useState<'all' | 'land' | 'aquatic' | 'specialty' | 'crops' | 'agro' | 'offgrid'>('all');
   const t = TRANSLATIONS[lang];
   const planPricing = getLocalizedPlanPricing(lang, undefined, currency);
 
@@ -135,6 +135,46 @@ export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
         return <Bug className={className} />;
       case 'vermicompost':
         return <Worm className={className} />;
+      case 'cheese_making':
+        return <CookingPot className={className} />;
+      case 'olive_oil':
+        return <Citrus className={className} />;
+      case 'dairy_butter_ghee':
+        return <GlassWater className={className} />;
+      case 'essential_oils':
+        return <FlaskConical className={className} />;
+      case 'agro_preserves':
+        return <Apple className={className} />;
+      case 'feed_pelleting':
+        return <Factory className={className} />;
+      case 'bee_products':
+        return <Gem className={className} />;
+      case 'date_palm_processing':
+        return <Palmtree className={className} />;
+      case 'botanical_perfumery':
+        return <SprayCan className={className} />;
+      case 'natural_soap_cosmetics':
+        return <Bath className={className} />;
+      case 'cold_oil_seeds':
+        return <Nut className={className} />;
+      case 'biogas_biofertilizer':
+        return <Flame className={className} />;
+      case 'poultry_hatchery':
+        return <Thermometer className={className} />;
+      case 'hydraulic_ram_pump':
+        return <Gauge className={className} />;
+      case 'vortex_cold_room':
+        return <Snowflake className={className} />;
+      case 'evaporative_cooler':
+        return <Wind className={className} />;
+      case 'solar_chimney_dryer':
+        return <SunMedium className={className} />;
+      case 'olla_coil_irrigation':
+        return <Cog className={className} />;
+      case 'vortex_hybrid_plant':
+        return <Orbit className={className} />;
+      case 'animal_manure_fertilizer':
+        return <Recycle className={className} />;
       default:
         return <Wheat className={className} />;
     }
@@ -210,6 +250,28 @@ export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
           >
             {t.filterCrops}
           </button>
+          <button
+            type="button"
+            onClick={() => setFilter('agro')}
+            className={`rounded-md px-2.5 py-1 font-semibold transition-all cursor-pointer ${
+              filter === 'agro'
+                ? 'bg-white text-amber-700 shadow-2xs'
+                : 'text-slate-600 hover:text-slate-900'
+            }`}
+          >
+            {t.filterAgro}
+          </button>
+          <button
+            type="button"
+            onClick={() => setFilter('offgrid')}
+            className={`rounded-md px-2.5 py-1 font-semibold transition-all cursor-pointer ${
+              filter === 'offgrid'
+                ? 'bg-white text-sky-700 shadow-2xs'
+                : 'text-slate-600 hover:text-slate-900'
+            }`}
+          >
+            {t.filterOffgrid}
+          </button>
         </div>
       </div>
 
@@ -231,6 +293,8 @@ export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
 
           const course = getCourseByIconId(species.id);
           const coursePct = course ? getCourseCompletionPercent(course, courseProgress) : 0;
+          const servicePricing = getServicePlanPricing(species.id, lang, undefined, currency);
+          const isFlagship = servicePricing.isExclusiveFlagship;
 
           return (
             <div
@@ -248,6 +312,8 @@ export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
               className={`group relative flex flex-col items-start rounded-xl border p-3 text-start transition-all cursor-pointer ${
                 isSelected
                   ? 'border-emerald-600 bg-emerald-50/50 shadow-xs ring-2 ring-emerald-600/20'
+                  : isFlagship && isLocked
+                  ? 'border-amber-400 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white hover:border-amber-300 shadow-sm'
                   : isLocked
                   ? 'border-slate-200 bg-slate-50/60 hover:border-amber-400 hover:bg-amber-50/20'
                   : 'border-slate-200 bg-white hover:border-emerald-400 hover:bg-slate-50/70'
@@ -255,11 +321,15 @@ export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
             >
               {isLocked ? (
                 <div
-                  title={planPricing.singleBadge}
-                  className="absolute top-2.5 end-2.5 flex items-center gap-1 rounded-md bg-amber-400 text-slate-950 px-1.5 py-0.5 text-[10px] font-black shadow-2xs"
+                  title={servicePricing.badge}
+                  className={`absolute top-2.5 end-2.5 flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[10px] font-black shadow-2xs ${
+                    isFlagship
+                      ? 'bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-300 text-slate-950 border border-amber-200'
+                      : 'bg-amber-400 text-slate-950'
+                  }`}
                 >
                   <Lock className="size-2.5 text-slate-950" />
-                  <span>{planPricing.singleBadge}</span>
+                  <span>{isFlagship ? `👑 ${servicePricing.badge}` : servicePricing.badge}</span>
                 </div>
               ) : !isActivated ? (
                 <div className="absolute top-2.5 end-2.5 rounded-md bg-emerald-600 text-white px-1.5 py-0.5 text-[10px] font-black shadow-2xs">
@@ -282,6 +352,8 @@ export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
                   className={`flex size-9 items-center justify-center rounded-lg transition-colors ${
                     isSelected
                       ? 'bg-emerald-600 text-white'
+                      : isFlagship && isLocked
+                      ? 'bg-amber-400/20 text-amber-300 border border-amber-400/40'
                       : isLocked
                       ? 'bg-slate-200/80 text-slate-500'
                       : 'bg-slate-100 text-slate-600 group-hover:bg-emerald-100 group-hover:text-emerald-700'
@@ -296,29 +368,35 @@ export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
                 )}
               </div>
 
-              <div className="font-bold text-sm text-slate-900 line-clamp-1">
+              <div className={`font-bold text-sm line-clamp-1 ${isFlagship && isLocked ? 'text-amber-300' : 'text-slate-900'}`}>
                 {getSpeciesName(species)}
               </div>
 
-              <div className="text-[11px] text-slate-500 line-clamp-1 mt-0.5">
+              <div className={`text-[11px] line-clamp-1 mt-0.5 ${isFlagship && isLocked ? 'text-slate-300' : 'text-slate-500'}`}>
                 {getSpeciesDesc(species)}
               </div>
 
-              <div className="mt-2.5 flex w-full items-center justify-between border-t border-slate-100/80 pt-1.5 text-[10px] text-slate-400">
-                <span>FCR: {species.defaultFcr}</span>
-                <span>{species.proteinRange[0]}-{species.proteinRange[1]}% P</span>
+              <div className={`mt-2.5 flex w-full items-center justify-between border-t pt-1.5 text-[10px] ${isFlagship && isLocked ? 'border-slate-700 text-amber-200/80' : 'border-slate-100/80 text-slate-400'}`}>
+                <span>{isFlagship && isLocked ? (lang === 'ar' ? 'حصري سري' : 'EXCLUSIVE') : `FCR: ${species.defaultFcr}`}</span>
+                <span>{isFlagship && isLocked ? servicePricing.priceText : `${species.proteinRange[0]}-${species.proteinRange[1]}% P`}</span>
               </div>
 
               {course && (
                 isLocked ? (
-                  <div className="mt-2 w-full inline-flex items-center justify-between gap-1.5 rounded-lg border border-amber-300/90 bg-amber-50/90 px-2 py-1.5 text-[11px] font-bold text-amber-950">
+                  <div className={`mt-2 w-full inline-flex items-center justify-between gap-1.5 rounded-lg border px-2 py-1.5 text-[11px] font-bold ${
+                    isFlagship
+                      ? 'border-amber-400/50 bg-slate-800 text-amber-200'
+                      : 'border-amber-300/90 bg-amber-50/90 text-amber-950'
+                  }`}>
                     <span className="inline-flex items-center gap-1.5 truncate">
-                      <GraduationCap className="size-5 text-slate-950 fill-slate-900 shrink-0" />
+                      <GraduationCap className={`size-5 shrink-0 ${isFlagship ? 'text-amber-300' : 'text-slate-950 fill-slate-900'}`} />
                       <span className="truncate">
-                        {lang === 'ar' ? 'يشمل كورس تدريبي' : lang === 'zh' ? '含配套培训课程' : 'Includes Course'}
+                        {isFlagship
+                          ? (lang === 'ar' ? 'المخطط السري الحصري' : lang === 'zh' ? '绝密旗舰工程方案' : 'Exclusive Secret Blueprint')
+                          : (lang === 'ar' ? 'يشمل كورس تدريبي' : lang === 'zh' ? '含配套培训课程' : 'Includes Course')}
                       </span>
                     </span>
-                    <Lock className="size-3 text-amber-700 shrink-0" />
+                    <Lock className={`size-3 shrink-0 ${isFlagship ? 'text-amber-300' : 'text-amber-700'}`} />
                   </div>
                 ) : onOpenCourse ? (
                   <button

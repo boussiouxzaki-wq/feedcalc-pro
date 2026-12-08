@@ -32,7 +32,7 @@ export interface CourseQuizQuestion {
 
 export interface IconCourse {
   iconId: string;
-  category: 'land' | 'aquatic' | 'specialty' | 'crops' | 'solar';
+  category: 'land' | 'aquatic' | 'specialty' | 'crops' | 'solar' | 'agro' | 'offgrid';
   emoji: string;
   levelAr: string;
   levelEn: string;

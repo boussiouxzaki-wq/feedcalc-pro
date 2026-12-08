@@ -247,3 +247,73 @@ export function getLocalizedPlanPricing(
     paymentMethodsLabel: 'Visa / Mastercard / PayPal (USD)',
   };
 }
+
+export interface ServicePlanPricing {
+  isExclusiveFlagship: boolean;
+  amount: number;
+  priceText: string;
+  badge: string;
+  currencyCode: BillingRegion;
+  periodShort: string;
+}
+
+export function getServicePlanPricing(
+  serviceId: string,
+  lang: Language,
+  regionOverride?: BillingRegion,
+  activeCurrency?: string
+): ServicePlanPricing {
+  const base = getLocalizedPlanPricing(lang, regionOverride, activeCurrency);
+  if (serviceId !== 'vortex_hybrid_plant') {
+    return {
+      isExclusiveFlagship: false,
+      amount: base.singleAmount,
+      priceText: base.singlePriceText,
+      badge: base.singleBadge,
+      currencyCode: base.currencyCode,
+      periodShort: base.singlePeriodShort,
+    };
+  }
+
+  const unitDzd = lang === 'ar' ? 'دج' : 'DA';
+  if (base.region === 'DZD') {
+    const priceText = `5,900 ${unitDzd}`;
+    return {
+      isExclusiveFlagship: true,
+      amount: 5900,
+      priceText,
+      badge: `${priceText} / ${base.singlePeriodShort}`,
+      currencyCode: 'DZD',
+      periodShort: base.singlePeriodShort,
+    };
+  }
+  if (base.region === 'CNY') {
+    return {
+      isExclusiveFlagship: true,
+      amount: 208,
+      priceText: '¥208',
+      badge: `¥208 / ${base.singlePeriodShort}`,
+      currencyCode: 'CNY',
+      periodShort: base.singlePeriodShort,
+    };
+  }
+  if (base.region === 'EUR') {
+    return {
+      isExclusiveFlagship: true,
+      amount: 27,
+      priceText: '€27',
+      badge: `€27 / ${base.singlePeriodShort}`,
+      currencyCode: 'EUR',
+      periodShort: base.singlePeriodShort,
+    };
+  }
+  return {
+    isExclusiveFlagship: true,
+    amount: 29,
+    priceText: '$29',
+    badge: `$29 / ${base.singlePeriodShort}`,
+    currencyCode: 'USD',
+    periodShort: base.singlePeriodShort,
+  };
+}
+

@@ -42,7 +42,7 @@ export function solveLeastCostRation(params: {
   targetProtein: number;
   targetEnergy: number;
   batchSizeKg: number;
-  speciesCategory: 'land' | 'aquatic' | 'specialty' | 'crops';
+  speciesCategory: 'land' | 'aquatic' | 'specialty' | 'crops' | 'agro';
 }): RationSolution | null {
   const { configs, targetProtein, targetEnergy, batchSizeKg, speciesCategory } = params;
 

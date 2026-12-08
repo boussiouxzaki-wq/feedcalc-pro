@@ -1,4 +1,4 @@
-export type AnimalCategory = 'land' | 'aquatic' | 'specialty' | 'crops';
+export type AnimalCategory = 'land' | 'aquatic' | 'specialty' | 'crops' | 'agro' | 'offgrid';
 
 export type Language = 'en' | 'ar' | 'fr' | 'es' | 'de' | 'zh';
 
@@ -43,7 +43,7 @@ export interface Species {
   nameEs: string;
   nameZh: string;
   nameDe?: string;
-  iconName: 'bird' | 'egg' | 'wheat' | 'cow' | 'trending-up' | 'fish' | 'pig' | 'bee' | 'rabbit' | 'camel' | 'goat' | 'mushroom' | 'azolla' | 'alfalfa' | 'snail' | 'mariculture' | 'fruit_trees' | 'spirulina' | 'hydroponics' | 'bsf_insects' | 'vermicompost';
+  iconName: 'bird' | 'egg' | 'wheat' | 'cow' | 'trending-up' | 'fish' | 'pig' | 'bee' | 'rabbit' | 'camel' | 'goat' | 'mushroom' | 'azolla' | 'alfalfa' | 'snail' | 'mariculture' | 'fruit_trees' | 'spirulina' | 'hydroponics' | 'bsf_insects' | 'vermicompost' | 'cheese_making' | 'olive_oil' | 'dairy_butter_ghee' | 'essential_oils' | 'agro_preserves' | 'feed_pelleting' | 'bee_products' | 'date_palm_processing' | 'botanical_perfumery' | 'natural_soap_cosmetics' | 'cold_oil_seeds' | 'biogas_biofertilizer' | 'poultry_hatchery' | 'hydraulic_ram_pump' | 'vortex_cold_room' | 'evaporative_cooler' | 'solar_chimney_dryer' | 'olla_coil_irrigation' | 'vortex_hybrid_plant' | 'animal_manure_fertilizer';
   unit: string;
   unitEn: string;
   unitFr: string;

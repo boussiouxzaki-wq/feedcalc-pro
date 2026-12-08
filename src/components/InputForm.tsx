@@ -170,41 +170,57 @@ export const InputForm: React.FC<InputFormProps> = ({
               className="flex items-center gap-1.5 text-xs font-semibold text-slate-800"
             >
               <Weight className="size-3.5 text-emerald-600" />
-              <span>{t.weightLabel}</span>
+              <span>
+                {species.id === 'hydraulic_ram_pump'
+                  ? lang === 'ar' ? 'تدفق المصدر المائي المتاح (لتر/ثا)' : 'Source Water Flow (L/s)'
+                  : species.id === 'vortex_cold_room' || species.id === 'vortex_hybrid_plant'
+                  ? lang === 'ar' ? 'حجم غرفة التبريد المعزولة (م³)' : 'Cold Room Volume (m³)'
+                  : species.id === 'evaporative_cooler'
+                  ? lang === 'ar' ? 'حجم غرفة/صندوق التبريد (م³)' : 'Cooler Chamber Volume (m³)'
+                  : species.id === 'solar_chimney_dryer'
+                  ? lang === 'ar' ? 'كمية المحصول الطازج للتجفيف (كجم)' : 'Fresh Crop Load (kg)'
+                  : species.id === 'olla_coil_irrigation'
+                  ? lang === 'ar' ? 'عدد الأشجار / نقاط الري المستهدفة' : 'Target Trees / Irrigation Points'
+                  : species.id === 'animal_manure_fertilizer'
+                  ? lang === 'ar' ? 'كمية الروث والمخلفات الحيوانية (كجم)' : 'Raw Animal Manure Batch (kg)'
+                  : t.weightLabel}
+              </span>
               <span className="text-rose-600">*</span>
             </label>
 
             {/* Metric / Imperial Unit Switcher */}
             <div className="flex items-center gap-1.5">
               <span className="text-[11px] text-slate-400 font-normal hidden sm:inline">
-                {t.weightSub(speciesUnit)}
+                {species.category === 'offgrid' ? speciesUnit : t.weightSub(speciesUnit)}
               </span>
-              <div className="flex items-center rounded-lg border border-slate-200 bg-slate-100 p-0.5 text-[10px] font-bold">
-                <button
-                  type="button"
-                  id="btn-unit-kg"
-                  onClick={() => onChange('weightUnit', 'kg')}
-                  className={`px-2 py-0.5 rounded-md transition cursor-pointer ${
-                    input.weightUnit !== 'lb'
-                      ? 'bg-white text-emerald-700 shadow-2xs'
-                      : 'text-slate-500 hover:text-slate-700'
-                  }`}
-                >
-                  kg
-                </button>
-                <button
-                  type="button"
-                  id="btn-unit-lb"
-                  onClick={() => onChange('weightUnit', 'lb')}
-                  className={`px-2 py-0.5 rounded-md transition cursor-pointer ${
-                    input.weightUnit === 'lb'
-                      ? 'bg-white text-emerald-700 shadow-2xs'
-                      : 'text-slate-500 hover:text-slate-700'
-                  }`}
-                >
-                  lb
-                </button>
-              </div>
+              {species.category !== 'offgrid' && (
+                <div className="flex items-center rounded-lg border border-slate-200 bg-slate-100 p-0.5 text-[10px] font-bold">
+                  <button
+                    type="button"
+                    id="btn-unit-kg"
+                    onClick={() => onChange('weightUnit', 'kg')}
+                    className={`px-2 py-0.5 rounded-md transition cursor-pointer ${
+                      input.weightUnit !== 'lb'
+                        ? 'bg-white text-emerald-700 shadow-2xs'
+                        : 'text-slate-500 hover:text-slate-700'
+                    }`}
+                  >
+                    kg
+                  </button>
+                  <button
+                    type="button"
+                    id="btn-unit-lb"
+                    onClick={() => onChange('weightUnit', 'lb')}
+                    className={`px-2 py-0.5 rounded-md transition cursor-pointer ${
+                      input.weightUnit === 'lb'
+                        ? 'bg-white text-emerald-700 shadow-2xs'
+                        : 'text-slate-500 hover:text-slate-700'
+                    }`}
+                  >
+                    lb
+                  </button>
+                </div>
+              )}
             </div>
           </div>
 
@@ -213,13 +229,21 @@ export const InputForm: React.FC<InputFormProps> = ({
               id="input-weight"
               type="text"
               inputMode="decimal"
-              placeholder={species.id === 'fruit_trees' ? '50.0' : species.id === 'bsf_insects' ? '5.0' : species.id === 'hydroponics' ? '4.0' : species.id === 'mariculture' ? '2.0' : species.id === 'snail' ? '1.5' : (species.id === 'spirulina' || species.id === 'vermicompost') ? '1.0' : species.category === 'aquatic' ? '0.35' : species.category === 'crops' ? '1.0' : '2.0'}
+              placeholder={species.id === 'hydraulic_ram_pump' ? '2.5' : species.id === 'vortex_hybrid_plant' ? '6.0' : species.id === 'vortex_cold_room' ? '4.0' : species.id === 'evaporative_cooler' ? '2.0' : species.id === 'olla_coil_irrigation' ? '100' : (species.id === 'olive_oil' || species.id === 'feed_pelleting' || species.id === 'botanical_perfumery' || species.id === 'animal_manure_fertilizer') ? '1000' : (species.id === 'date_palm_processing' || species.id === 'cold_oil_seeds' || species.id === 'biogas_biofertilizer') ? '500' : (species.id === 'bee_products' || species.id === 'natural_soap_cosmetics') ? '10' : species.id === 'poultry_hatchery' ? '0.06' : (species.category === 'agro' || species.id === 'solar_chimney_dryer') ? '100' : species.id === 'fruit_trees' ? '50.0' : species.id === 'bsf_insects' ? '5.0' : species.id === 'hydroponics' ? '4.0' : species.id === 'mariculture' ? '2.0' : species.id === 'snail' ? '1.5' : (species.id === 'spirulina' || species.id === 'vermicompost') ? '1.0' : species.category === 'aquatic' ? '0.35' : species.category === 'crops' ? '1.0' : '2.0'}
               value={input.weight}
               onChange={(e) => onChange('weight', normalizeDigits(e.target.value))}
               className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-3 focus:ring-emerald-500/15 transition-all"
             />
             <span className="pointer-events-none absolute inset-y-0 ltr:right-3.5 rtl:left-3.5 flex items-center text-xs font-bold text-slate-500">
-              {input.weightUnit === 'lb' ? 'lb' : 'kg'}
+              {species.id === 'hydraulic_ram_pump'
+                ? 'L/s'
+                : species.id === 'vortex_cold_room' || species.id === 'vortex_hybrid_plant' || species.id === 'evaporative_cooler'
+                ? 'm³'
+                : species.id === 'olla_coil_irrigation'
+                ? lang === 'ar' ? 'نقطة' : 'pts'
+                : input.weightUnit === 'lb'
+                ? 'lb'
+                : 'kg'}
             </span>
           </div>
         </div>
@@ -231,13 +255,19 @@ export const InputForm: React.FC<InputFormProps> = ({
             className="flex items-center gap-1.5 text-xs font-semibold text-slate-800"
           >
             <Ruler className="size-3.5 text-emerald-600" />
-            {t.countLabel(speciesUnit)}
+            {species.id === 'vortex_cold_room' || species.id === 'vortex_hybrid_plant'
+              ? lang === 'ar' ? 'عدد أنابيب الفورتكس الموازية' : 'Number of Vortex Tubes'
+              : species.id === 'hydraulic_ram_pump'
+              ? lang === 'ar' ? 'عدد مضخات الكبس على التوازي' : 'Parallel Ram Units'
+              : species.category === 'offgrid'
+              ? lang === 'ar' ? 'عدد الوحدات / الأنظمة' : 'Number of Units'
+              : t.countLabel(speciesUnit)}
           </label>
           <input
             id="input-count"
             type="text"
             inputMode="numeric"
-            placeholder="1"
+            placeholder={species.id === 'vortex_cold_room' || species.id === 'vortex_hybrid_plant' ? '2' : species.id === 'poultry_hatchery' ? '1000' : '1'}
             value={input.count}
             onChange={(e) => onChange('count', normalizeDigits(e.target.value))}
             className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-3 focus:ring-emerald-500/15 transition-all"
@@ -252,17 +282,41 @@ export const InputForm: React.FC<InputFormProps> = ({
           >
             <span className="flex items-center gap-1.5">
               <Calendar className="size-3.5 text-slate-500" />
-              {t.ageLabel}
+              {species.id === 'hydraulic_ram_pump'
+                ? lang === 'ar' ? 'ارتفاع السقوط الابتدائي H1 (متر)' : 'Drive Head Drop H1 (m)'
+                : species.id === 'vortex_cold_room' || species.id === 'vortex_hybrid_plant'
+                ? lang === 'ar' ? 'ضغط الهواء المضغوط (بار Bar)' : 'Air Supply Pressure (Bar)'
+                : species.id === 'evaporative_cooler'
+                ? lang === 'ar' ? 'الرطوبة النسبية للجو (%)' : 'Ambient Relative Humidity (%)'
+                : species.id === 'solar_chimney_dryer'
+                ? lang === 'ar' ? 'الرطوبة الأولية للمحصول (%)' : 'Initial Crop Moisture (%)'
+                : species.id === 'olla_coil_irrigation'
+                ? lang === 'ar' ? 'عمق البئر أو ارتفاع الرفع (متر)' : 'Well Depth / Lift Head (m)'
+                : species.id === 'animal_manure_fertilizer'
+                ? lang === 'ar' ? 'أيام التخمير والنضج (يوم)' : 'Compost Curing Days'
+                : t.ageLabel}
             </span>
             <span className="text-[10px] text-slate-400">
-              {lang === 'ar' ? 'يضبط مرحلة النمو' : 'Stage curve'}
+              {species.id === 'hydraulic_ram_pump'
+                ? '1 - 10 m'
+                : species.id === 'vortex_cold_room' || species.id === 'vortex_hybrid_plant'
+                ? '4 - 8 Bar'
+                : species.id === 'evaporative_cooler'
+                ? '10 - 70%'
+                : species.id === 'solar_chimney_dryer'
+                ? '45 - 88%'
+                : species.id === 'olla_coil_irrigation'
+                ? '1.5 - 20 m'
+                : species.id === 'animal_manure_fertilizer'
+                ? '14 - 28 d'
+                : lang === 'ar' ? 'يضبط مرحلة النمو' : 'Stage curve'}
             </span>
           </label>
           <input
             id="input-age"
             type="text"
             inputMode="numeric"
-            placeholder="30"
+            placeholder={species.id === 'hydraulic_ram_pump' ? '3' : species.id === 'vortex_hybrid_plant' ? '7' : species.id === 'vortex_cold_room' ? '6' : species.id === 'evaporative_cooler' ? '25' : species.id === 'solar_chimney_dryer' ? '75' : species.id === 'olla_coil_irrigation' ? '8' : species.id === 'animal_manure_fertilizer' ? '21' : '30'}
             value={input.age}
             onChange={(e) => onChange('age', normalizeDigits(e.target.value))}
             className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-3 focus:ring-emerald-500/15 transition-all"
@@ -276,7 +330,63 @@ export const InputForm: React.FC<InputFormProps> = ({
             className="flex items-center justify-between text-xs font-semibold text-slate-800"
           >
             <span>
-              {species.category === 'aquatic'
+              {species.id === 'hydraulic_ram_pump'
+                ? lang === 'ar'
+                  ? 'ارتفاع الضخ النهائي H2 (متر)'
+                  : 'Delivery Lift Height H2 (m)'
+                : species.id === 'vortex_cold_room' || species.id === 'vortex_hybrid_plant'
+                ? lang === 'ar'
+                  ? 'حرارة الجو المحيط (°م)'
+                  : 'Ambient Air Temp (°C)'
+                : species.id === 'animal_manure_fertilizer'
+                ? lang === 'ar'
+                  ? 'حرارة قلب كومة الكمبوست (°م)'
+                  : 'Compost Pile Core Temp (°C)'
+                : species.id === 'evaporative_cooler'
+                ? lang === 'ar'
+                  ? 'حرارة الجو الخارجي (°م)'
+                  : 'Outside Air Temp (°C)'
+                : species.id === 'solar_chimney_dryer'
+                ? lang === 'ar'
+                  ? 'حرارة الشمس / الجو الخارجي (°م)'
+                  : 'Ambient Solar Temp (°C)'
+                : species.id === 'olla_coil_irrigation'
+                ? lang === 'ar'
+                  ? 'حرارة الجو الصيفية (°م)'
+                  : 'Summer Air Temp (°C)'
+                : species.id === 'olive_oil'
+                ? lang === 'ar'
+                  ? 'حرارة العصر (°م)'
+                  : 'Press Temp (°C)'
+                : species.id === 'feed_pelleting'
+                ? lang === 'ar'
+                  ? 'حرارة البخار / الكبس (°م)'
+                  : 'Steam Temp (°C)'
+                : species.id === 'botanical_perfumery'
+                ? lang === 'ar'
+                  ? 'حرارة التعتيق (°م)'
+                  : 'Maceration Temp (°C)'
+                : species.id === 'natural_soap_cosmetics'
+                ? lang === 'ar'
+                  ? 'حرارة الزيوت والصودا (°م)'
+                  : 'Oil & Lye Temp (°C)'
+                : species.id === 'cold_oil_seeds'
+                ? lang === 'ar'
+                  ? 'حرارة العصر البارد (°م)'
+                  : 'Cold Press Temp (°C)'
+                : species.id === 'biogas_biofertilizer'
+                ? lang === 'ar'
+                  ? 'حرارة الهاضم (°م)'
+                  : 'Digester Temp (°C)'
+                : species.id === 'poultry_hatchery'
+                ? lang === 'ar'
+                  ? 'حرارة الفقاسة (°م)'
+                  : 'Incubator Temp (°C)'
+                : species.category === 'agro'
+                ? lang === 'ar'
+                  ? 'حرارة التصنيع / الحليب (°م)'
+                  : 'Process Temp (°C)'
+                : species.category === 'aquatic'
                 ? lang === 'ar'
                   ? 'حرارة الماء (°م)'
                   : 'Water Temp (°C)'
@@ -291,13 +401,13 @@ export const InputForm: React.FC<InputFormProps> = ({
               id="input-ambient-temp"
               type="text"
               inputMode="decimal"
-              placeholder={species.category === 'aquatic' ? '26' : '24'}
+              placeholder={species.id === 'hydraulic_ram_pump' ? '25' : species.id === 'vortex_cold_room' || species.id === 'vortex_hybrid_plant' ? '32' : species.id === 'evaporative_cooler' ? '38' : species.id === 'solar_chimney_dryer' ? '36' : species.id === 'olla_coil_irrigation' ? '32' : species.id === 'animal_manure_fertilizer' ? '60' : species.id === 'feed_pelleting' ? '80' : species.id === 'natural_soap_cosmetics' ? '40' : species.id === 'cold_oil_seeds' ? '38' : species.id === 'poultry_hatchery' ? '37.7' : species.id === 'biogas_biofertilizer' ? '37' : species.id === 'cheese_making' ? '35' : species.id === 'olive_oil' ? '25' : species.id === 'botanical_perfumery' ? '14' : species.category === 'agro' ? '20' : species.category === 'aquatic' ? '26' : '24'}
               value={input.ambientTemp || ''}
               onChange={(e) => onChange('ambientTemp', normalizeDigits(e.target.value))}
               className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-3 focus:ring-emerald-500/15 transition-all"
             />
             <span className="pointer-events-none absolute inset-y-0 ltr:right-3 rtl:left-3 flex items-center text-xs font-bold text-slate-400">
-              °C
+              {species.id === 'hydraulic_ram_pump' ? 'm' : '°C'}
             </span>
           </div>
         </div>

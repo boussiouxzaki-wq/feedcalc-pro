@@ -25,9 +25,10 @@ import {
   ALL_SERVICES_BUNDLE_DURATION_DAYS,
   activateApp, 
   autoPurchaseAndActivate,
+  isExclusiveFlagshipService,
 } from '../utils/license';
 import { getPaymentSettings, hasBankOrCcp, PaymentSettings } from '../utils/paymentSettings';
-import { BillingRegion, getDefaultBillingRegion, getLocalizedPlanPricing } from '../data/currencies';
+import { BillingRegion, getDefaultBillingRegion, getLocalizedPlanPricing, getServicePlanPricing } from '../data/currencies';
 
 interface AutoCheckoutModalProps {
   isOpen: boolean;
@@ -83,9 +84,11 @@ export const AutoCheckoutModal: React.FC<AutoCheckoutModalProps> = ({
   const isBundle = selectedServiceId === 'all';
   const durationDays = isBundle ? ALL_SERVICES_BUNDLE_DURATION_DAYS : SINGLE_SERVICE_DURATION_DAYS;
   const planPricing = getLocalizedPlanPricing(lang, billingRegion);
-  const activePriceText = isBundle ? planPricing.vipPriceText : planPricing.singlePriceText;
-  const activeNumericAmount = isBundle ? planPricing.vipAmount : planPricing.singleAmount;
-  const activeBadge = isBundle ? planPricing.vipBadge : planPricing.singleBadge;
+  const selectedServicePricing = getServicePlanPricing(selectedServiceId, lang, billingRegion);
+  const isFlagshipSelected = isExclusiveFlagshipService(selectedServiceId);
+  const activePriceText = isBundle ? planPricing.vipPriceText : selectedServicePricing.priceText;
+  const activeNumericAmount = isBundle ? planPricing.vipAmount : selectedServicePricing.amount;
+  const activeBadge = isBundle ? planPricing.vipBadge : selectedServicePricing.badge;
 
   const purchasableServices = LOCKABLE_SERVICES.filter(
     (s) => !FREE_CORE_SPECIES_IDS.includes(s.id)
@@ -309,6 +312,8 @@ Please verify payment and provide my activation key.`;
                   {purchasableServices.map((s) => {
                     const isSelected = s.id === selectedServiceId;
                     const isVip = s.id === 'all';
+                    const isFlagshipItem = isExclusiveFlagshipService(s.id);
+                    const itemPricing = getServicePlanPricing(s.id, lang, billingRegion);
                     return (
                       <button
                         key={s.id}
@@ -317,6 +322,8 @@ Please verify payment and provide my activation key.`;
                         className={`p-2.5 rounded-xl border text-start flex flex-col justify-between transition cursor-pointer ${
                           isSelected
                             ? 'border-emerald-600 bg-emerald-50 ring-2 ring-emerald-600/20 font-bold'
+                            : isFlagshipItem
+                            ? 'border-amber-400 bg-slate-900 text-white hover:border-amber-300'
                             : isVip
                             ? 'border-amber-300 bg-amber-50/50 hover:border-amber-400'
                             : 'border-slate-200 bg-white hover:border-emerald-300 hover:bg-slate-50'
@@ -325,14 +332,16 @@ Please verify payment and provide my activation key.`;
                         <div className="flex items-center justify-between">
                           <span className="text-lg">{s.emoji}</span>
                           <span className={`text-[10px] font-black px-1.5 py-0.5 rounded ${
-                            isVip 
+                            isFlagshipItem
+                              ? 'bg-amber-300 text-slate-950'
+                              : isVip 
                               ? 'bg-amber-400 text-slate-950' 
                               : 'bg-emerald-100 text-emerald-800'
                           }`}>
-                            {isVip ? planPricing.vipBadge : planPricing.singleBadge}
+                            {isVip ? planPricing.vipBadge : isFlagshipItem ? `👑 ${itemPricing.badge}` : itemPricing.badge}
                           </span>
                         </div>
-                        <div className="text-xs font-bold text-slate-900 mt-1 line-clamp-1">
+                        <div className={`text-xs font-bold mt-1 line-clamp-1 ${isFlagshipItem && !isSelected ? 'text-amber-300' : 'text-slate-900'}`}>
                           {isRtl ? s.nameAr : s.nameEn}
                         </div>
                       </button>
@@ -340,6 +349,19 @@ Please verify payment and provide my activation key.`;
                   })}
                 </div>
               </div>
+
+              {isFlagshipSelected && (
+                <div className="rounded-xl border border-amber-400 bg-slate-900 text-amber-100 px-3.5 py-2.5 text-xs flex items-center gap-2.5">
+                  <ShieldCheck className="size-4 text-amber-300 shrink-0" />
+                  <span>
+                    {isRtl
+                      ? 'أيقونة حصرية وسرية (الأعلى سعراً): هذا المخطط الهندسي محمي بترخيص خاص مستقل ولا يُفتح بالباقة العادية VIP.'
+                      : isZh
+                      ? '旗舰绝密专属授权：本工程绝密图纸需单独最高级密钥激活，不含于普通VIP包内。'
+                      : 'Exclusive Flagship Tier: This proprietary secret engineering module requires its dedicated license and is excluded from the standard VIP bundle.'}
+                  </span>
+                </div>
+              )}
 
               {/* Price Banner */}
               <div className="rounded-xl border border-emerald-200 bg-gradient-to-r from-emerald-50 via-teal-50 to-white p-3.5 flex items-center justify-between">

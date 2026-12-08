@@ -215,7 +215,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
     if (lang === 'ar') {
       report = `📊 تقرير حاسبة الأعلاف الذكية (Smart Feed Calculator)
 ----------------------------------------
-🔹 النوع: ${species.name} (${species.category === 'aquatic' ? 'استزراع مائي وأسماك' : species.category === 'specialty' ? 'مناحل وإنتاج عسل' : species.category === 'crops' ? 'زراعة فطر وأزولا وأعلاف' : 'دواجن وإنتاج حيواني'})
+🔹 النوع: ${species.name} (${species.category === 'aquatic' ? 'استزراع مائي وأسماك' : species.category === 'specialty' ? 'مناحل وإنتاج عسل' : species.category === 'crops' ? 'زراعة فطر وأزولا وأعلاف' : species.category === 'agro' ? 'صناعات غذائية وتحويلية فلاحية' : species.category === 'offgrid' ? 'هندسة فلاحية 0 كهرباء والفورتكس' : 'دواجن وإنتاج حيواني'})
 🔹 العدد: ${formatNum(input.count, 0)} ${species.unit} | متوسط الوزن: ${formatNum(input.weight, 2)} ${weightUnitStr}
 🔹 نوع العلف: ${feedName} (بروتين: ${formatNum(feedType.protein, 1)}% | طاقة: ${formatNum(feedType.energy, 0)} ك.كال/كجم)
 🔹 معامل التحويل (FCR): ${formatNum(result.fcr, 2)}
@@ -234,7 +234,7 @@ ${result.monthlyCost ? `💰 التكلفة الشهرية (تقدير 30 يوم
     } else if (lang === 'fr') {
       report = `📊 Rapport Smart Feed Calculator
 ----------------------------------------
-🔹 Espèce : ${species.nameFr} (${species.category === 'aquatic' ? 'Pisciculture' : species.category === 'specialty' ? 'Apiculture' : species.category === 'crops' ? 'Myciculture & Fourrages' : 'Élevage'})
+🔹 Espèce : ${species.nameFr} (${species.category === 'aquatic' ? 'Pisciculture' : species.category === 'specialty' ? 'Apiculture' : species.category === 'crops' ? 'Myciculture & Fourrages' : species.category === 'agro' ? 'Transformation Agroalimentaire' : species.category === 'offgrid' ? 'Ingénierie 0 Électricité & Vortex' : 'Élevage'})
 🔹 Effectif : ${formatNum(input.count, 0)} ${species.unitFr} | Poids moyen : ${formatNum(input.weight, 2)} ${weightUnitStr}
 🔹 Aliment : ${feedName} (Protéines ${formatNum(feedType.protein, 1)}% - Énergie ${formatNum(feedType.energy, 0)} kcal/kg)
 🔹 Indice de conversion (IC) : ${formatNum(result.fcr, 2)}
@@ -253,7 +253,7 @@ Développé par : ${t.devName} | Tél : ${t.devPhone}`;
     } else if (lang === 'es') {
       report = `📊 Informe Smart Feed Calculator
 ----------------------------------------
-🔹 Especie: ${species.nameEs} (${species.category === 'aquatic' ? 'Acuicultura' : species.category === 'specialty' ? 'Apicultura' : species.category === 'crops' ? 'Hongos y Forrajes' : 'Ganadería'})
+🔹 Especie: ${species.nameEs} (${species.category === 'aquatic' ? 'Acuicultura' : species.category === 'specialty' ? 'Apicultura' : species.category === 'crops' ? 'Hongos y Forrajes' : species.category === 'agro' ? 'Agroindustria y Transformación' : species.category === 'offgrid' ? 'Ingeniería 0 Electricidad y Vórtice' : 'Ganadería'})
 🔹 Cantidad: ${formatNum(input.count, 0)} ${species.unitEs} | Peso promedio: ${formatNum(input.weight, 2)} ${weightUnitStr}
 🔹 Pienso: ${feedName} (Proteína ${formatNum(feedType.protein, 1)}% - Energía ${formatNum(feedType.energy, 0)} kcal/kg)
 🔹 Índice FCR: ${formatNum(result.fcr, 2)}
@@ -272,7 +272,7 @@ Desarrollado por: ${t.devName} | Tel: ${t.devPhone}`;
     } else if (lang === 'zh') {
       report = `📊 智能饲料配比与投喂计算报告 (Smart Feed Calculator)
 ----------------------------------------
-🔹 养殖物种: ${species.nameZh || species.nameEn} (${species.category === 'aquatic' ? '水产养殖' : species.category === 'specialty' ? '特种/蜜蜂养殖' : species.category === 'crops' ? '食用菌与牧草栽培' : '畜禽养殖'})
+🔹 养殖物种: ${species.nameZh || species.nameEn} (${species.category === 'aquatic' ? '水产养殖' : species.category === 'specialty' ? '特种/蜜蜂养殖' : species.category === 'crops' ? '食用菌与牧草栽培' : species.category === 'agro' ? '农产品深加工与乳品工艺' : species.category === 'offgrid' ? '零电力农场工程与涡流制冷' : '畜禽养殖'})
 🔹 饲养规模: ${formatNum(input.count, 0)} ${species.unitZh || species.unitEn} | 平均体重: ${formatNum(input.weight, 2)} ${weightUnitStr}
 🔹 饲料配方: ${feedName} (粗蛋白 ${formatNum(feedType.protein, 1)}% - 代谢能 ${formatNum(feedType.energy, 0)} kcal/kg)
 🔹 料肉比 / 转化系数 (FCR): ${formatNum(result.fcr, 2)}
@@ -291,7 +291,7 @@ ${result.monthlyCost ? `💰 每月预估成本 (30天): ${currencySymbol} ${for
     } else if (lang === 'de') {
       report = `📊 Smart Feed Calculator Berechnungsbericht
 ----------------------------------------
-🔹 Tierart: ${species.nameDe || species.nameEn} (${species.category === 'aquatic' ? 'Aquakultur' : species.category === 'specialty' ? 'Spezialform / Imkerei' : species.category === 'crops' ? 'Pilzzucht & Futteranbau' : 'Nutztiere / Geflügel'})
+🔹 Tierart: ${species.nameDe || species.nameEn} (${species.category === 'aquatic' ? 'Aquakultur' : species.category === 'specialty' ? 'Spezialform / Imkerei' : species.category === 'crops' ? 'Pilzzucht & Futteranbau' : species.category === 'agro' ? 'Agrarverarbeitung & Molkerei' : species.category === 'offgrid' ? '0-Strom-Technik & Wirbelrohrkühlung' : 'Nutztiere / Geflügel'})
 🔹 Bestand: ${formatNum(input.count, 0)} ${species.unitDe || species.unitEn} | Durchschn. Gewicht: ${formatNum(input.weight, 2)} ${weightUnitStr}
 🔹 Futter: ${feedName} (Rohprotein ${formatNum(feedType.protein, 1)}% - Energie ${formatNum(feedType.energy, 0)} kcal/kg)
 🔹 Futterverwertung (FCR): ${formatNum(result.fcr, 2)}
@@ -310,7 +310,7 @@ Entwickelt von: ${t.devName} | Tel: ${t.devPhone}`;
     } else {
       report = `📊 Smart Feed Calculator Calculation Report
 ----------------------------------------
-🔹 Species: ${species.nameEn} (${species.category === 'aquatic' ? 'Aquaculture' : species.category === 'specialty' ? 'Beekeeping' : species.category === 'crops' ? 'Mushrooms & Forage Crops' : 'Farm'})
+🔹 Species: ${species.nameEn} (${species.category === 'aquatic' ? 'Aquaculture' : species.category === 'specialty' ? 'Beekeeping' : species.category === 'crops' ? 'Mushrooms & Forage Crops' : species.category === 'agro' ? 'Agro-Processing & Dairy' : species.category === 'offgrid' ? 'Zero-Electricity & Vortex Engineering' : 'Farm'})
 🔹 Count: ${formatNum(input.count, 0)} ${species.unitEn} | Avg Weight: ${formatNum(input.weight, 2)} ${weightUnitStr}
 🔹 Feed: ${feedName} (${formatNum(feedType.protein, 1)}% Protein, ${formatNum(feedType.energy, 0)} kcal/kg)
 🔹 FCR: ${formatNum(result.fcr, 2)}
@@ -512,7 +512,7 @@ ${devLine}`;
                 {t.resultsCardTitle}
               </h2>
               <p className="text-xs text-slate-500">
-                {(species.id === 'mariculture' || species.id === 'spirulina') ? t.filterAquatic : species.category === 'aquatic' ? t.aquacultureTank : species.category === 'crops' ? t.filterCrops : species.category === 'specialty' ? t.filterSpecialty : t.farmLot}
+                {(species.id === 'mariculture' || species.id === 'spirulina') ? t.filterAquatic : species.category === 'aquatic' ? t.aquacultureTank : species.category === 'crops' ? t.filterCrops : species.category === 'specialty' ? t.filterSpecialty : species.category === 'agro' ? t.filterAgro : species.category === 'offgrid' ? t.filterOffgrid : t.farmLot}
                 {' — '}
                 <span className="tabular-nums">{input.count}</span> {speciesUnit} {t.atWeight}{' '}
                 <span className="tabular-nums">{input.weight}</span> {weightUnitStr}
@@ -795,7 +795,7 @@ ${devLine}`;
               <span>{t.advisoryTitle}</span>
             </div>
             <p>
-              {species.category === 'aquatic' ? t.advisoryAquatic : species.category === 'crops' ? t.advisoryCrops : species.category === 'specialty' ? t.advisorySpecialty : t.advisoryLand}
+              {species.category === 'aquatic' ? t.advisoryAquatic : species.category === 'crops' ? t.advisoryCrops : species.category === 'specialty' ? t.advisorySpecialty : species.category === 'agro' ? t.advisoryAgro : species.category === 'offgrid' ? t.advisoryOffgrid : t.advisoryLand}
             </p>
           </div>
 

@@ -16,6 +16,8 @@ export interface Translations {
   filterAquatic: string;
   filterSpecialty: string;
   filterCrops: string;
+  filterAgro: string;
+  filterOffgrid: string;
   fcrRatio: string;
   proteinRange: string;
   
@@ -72,6 +74,8 @@ export interface Translations {
   advisoryLand: string;
   advisorySpecialty: string;
   advisoryCrops: string;
+  advisoryAgro: string;
+  advisoryOffgrid: string;
   breedingAlertTitle: string;
   breedingCycleLabel: string;
   breedingOptimalTimeLabel: string;
@@ -150,6 +154,8 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     filterAquatic: 'استزراع مائي واقتصاد أزرق وسبيرولينا',
     filterSpecialty: 'نحل وحلزون وحشرات وفيرمي كومبوست',
     filterCrops: 'فطر وأزولا وأعلاف وأشجار ومائية',
+    filterAgro: 'صناعة الجبن والمنتجات الفلاحية',
+    filterOffgrid: 'هندسة 0 كهرباء والفورتكس',
     fcrRatio: 'معامل التحويل (FCR)',
     proteinRange: 'البروتين',
 
@@ -204,6 +210,8 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     advisoryLand: 'الحصص محسوبة على أساس المادة الجافة (DM) وفق جداول NASEM/NRC وINRAE-CIRAD. وفّر مياه شرب عذبة (2.5–4 أضعاف المادة الجافة خاصة في الإرضاع والحر)، وقم بالتحول التدريجي للعلائق خلال 10–14 يوماً لتفادي حموضة الكرش واضطرابات الهضم.',
     advisorySpecialty: 'للحلزون (INRAE): 10–13% Ca وتغذية غروب ورطوبة 75–85% RH. وللنحل: تغذية مسائية. ولذبابة الجندي الأسود BSF (WUR): رطوبة ركيزة 65% وحرارة 28°م وحصاد باليوم 14. وللديدان الحمراء (Cornell/OSU): C:N 25–30:1 ورطوبة 75% دون إفراط في الإطعام.',
     advisoryCrops: 'للفطر (Penn State) والأزولا والبرسيم والأشجار المثمرة (UC Davis/Cornell): HFLC وETc وCa-B. وللزراعة المائية والشعير المستنبت (Cornell CEA): pH 5.5–6.2 وEC 1.5–2.5 mS/cm، وأكسجين ذائب >6.5 ملغ/ل، وحصاد الشعير يوم 7 تماماً.',
+    advisoryAgro: 'لتصنيع الجبن والألبان (FAO / Wisconsin CDR): بسترة لطيفة عند 63°م/30 د أو 72°م/15 ث، تعويض الكالسيوم بـ CaCl₂ 0.02%، وضبط المنفحة على 32–36°م والاستفادة من الشرش كعلف سائل ممتاز. وللمنتجات الفلاحية (IOC الزيتون والتقطير والتجفيف): العصر على البارد <27°م، والتعبئة المعتمة المحكمة، وحفظ الرطوبة النهائية للمجففات دون 14% لتفادي الفطريات.',
+    advisoryOffgrid: 'هندسة المزرعة المستقلة (0 كهرباء والفورتكس): لمضخة الكبس (الرام) يجب ألا يقل طول أنبوب الدفع الحديدي عن 4–6 أضعاف ارتفاع السقوط، مع شحن ثلثي غرفة الضغط بالهواء. وفي تبريد الفورتكس: احرص على تجفيف الهواء المضغوط قبل دخول الفوهة حتى لا يتجمد، واعزل غرفة التبريد بـ 10 سم بولي يوريثان PIR للاستفادة القصوى من الهواء البارد (-20°م) واستغلال الهواء الساخن للتجفيف!',
     breedingAlertTitle: 'تنبيه مواعيد التلقيح والتناسل / دورة الزراعة والحصاد:',
     breedingCycleLabel: 'دورة الشبق / التكرار:',
     breedingOptimalTimeLabel: 'الموعد والتوقيت الأمثل للتلقيح:',
@@ -281,6 +289,8 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     filterAquatic: 'Aquaculture, Blue Economy & Spirulina',
     filterSpecialty: 'Bees, Snails, BSF & Vermicompost',
     filterCrops: 'Mushrooms, Forage, Orchards & Hydroponics',
+    filterAgro: 'Cheese & Agro-Processing',
+    filterOffgrid: 'Zero-Power & Vortex Tech',
     fcrRatio: 'Feed Conversion (FCR)',
     proteinRange: 'Protein',
 
@@ -335,6 +345,8 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     advisoryLand: 'Rations reflect Dry Matter Intake (DMI) benchmarks from NASEM/NRC and INRAE-CIRAD tables. Ensure clean water at 2.5–4x DMI (higher during lactation/heat) and transition ruminant diets gradually over 10–14 days to prevent rumen acidosis.',
     advisorySpecialty: 'Snails (INRAE): sunset feeding, 10–13% Ca, 75–85% RH. BSF (WUR/INRAE): 65% moisture at 28°C, Day 14 harvest. Vermicompost (Cornell/OSU): C:N 25–30:1, 75% moisture, feed thin layers only after 80% intake.',
     advisoryCrops: 'Mushrooms, Azolla, Alfalfa & Orchards (UC Davis/Cornell/FAO 56): HFLC drip, ETc = ETo × Kc, Ca+B sprays. Hydroponics & Sprouted Fodder (Cornell CEA): pH 5.5–6.2, EC 1.5–2.5 mS/cm, DO >6.5 mg/L, harvest barley Day 7.',
+    advisoryAgro: 'Dairy & Cheese Processing (FAO / CDR): low-temp batch pasteurization (63°C/30 min), add 0.02% CaCl₂ before rennet at 32–36°C, and valorize sweet whey for livestock. Agro-Products (IOC Olive Milling, Hydrodistillation, Dehydration): keep olive malaxation ≤27°C, maintain low moisture (<14%) in dried fruits, and pack oils in dark nitrogen-flushed glass.',
+    advisoryOffgrid: 'Zero-Power & Vortex Farm Mechanics: For Hydraulic Ram Pumps, size heavy steel drive pipe 4–6× the source drop head H1 and keep a 2/3 air cushion inside the pressure tank. For Ranque-Hilsch Vortex Cold Rooms, always fit a compressed-air water/moisture separator before the nozzle to prevent ice blockages, insulate walls with 10cm PIR polyurethane, and route the +65°C hot exhaust into a herb dryer!',
     breedingAlertTitle: 'Breeding / Cultivation & Harvest Schedule Alert:',
     breedingCycleLabel: 'Estrus Cycle / Interval:',
     breedingOptimalTimeLabel: 'Optimal Insemination Window:',
@@ -412,6 +424,8 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     filterAquatic: 'Aquaculture, Économie Bleue & Spiruline',
     filterSpecialty: 'Abeilles, Escargots, BSF & Vers',
     filterCrops: 'Champignons, Fourrages, Vergers & Hydro',
+    filterAgro: 'Fromagerie & Agro-Transformation',
+    filterOffgrid: 'Zéro-Électricité & Vortex',
     fcrRatio: 'Indice de conversion (IC)',
     proteinRange: 'Protéines',
 
@@ -466,6 +480,8 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     advisoryLand: 'Rations basées sur l\'ingestion de matière sèche (MSI) des tables INRAE-CIRAD et NASEM/NRC. Assurez une eau propre (2,5 à 4x la MSI) et effectuez toute transition alimentaire des ruminants sur 10 à 14 jours.',
     advisorySpecialty: 'Escargots (INRAE) : 10–13% Ca & 75–85% HR. BSF (WUR/INRAE) : 65% humidité à 28°C, récolte J14. Lombricompostage (Cornell/OSU) : C/N 25–30:1, 75% humidité sans suralimentation.',
     advisoryCrops: 'Champignons, Fourrages, Vergers (UC Davis/Cornell/FAO 56) : fertigation HFLC, ETc, Ca+B. Hydroponie & Orge germée (Cornell CEA) : pH 5,5–6,2, EC 1,5–2,5 mS/cm, O₂ >6,5 mg/L et récolte fourrage à J7.',
+    advisoryAgro: 'Fromagerie & Laiterie (FAO / ENIL) : pasteurisation douce 63°C/30 min, ajout de 0,02% CaCl₂, emprésurage à 32–36°C et valorisation du lactosérum. Agro-Produits (Huilerie COI, Distillation, Séchage) : extraction à froid ≤27°C, séchage <14% HR et stockage hermétique à l\'abri de la lumière.',
+    advisoryOffgrid: 'Mécanique Autonome & Tube Vortex : Pour le bélier hydraulique, dimensionnez la conduite d\'acier à 4–6× la hauteur de chute H1 avec cloche à air à 2/3. Pour une chambre froide à tube vortex, séchez impérativement l\'air comprimé (5–7 Bar) avant la buse, isolez en polyuréthane PIR 10 cm et récupérez le flux chaud (+65°C) pour sécher des récoltes !',
     breedingAlertTitle: 'Alerte Cycle de Reproduction / Culture et Récolte :',
     breedingCycleLabel: 'Cycle œstral / Fréquence :',
     breedingOptimalTimeLabel: 'Période optimale d\'insémination / saillie :',
@@ -543,6 +559,8 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     filterAquatic: 'Acuicultura, Economía Azul y Espirulina',
     filterSpecialty: 'Abejas, Caracoles, BSF y Lombrices',
     filterCrops: 'Hongos, Forrajes, Frutales e Hidroponía',
+    filterAgro: 'Quesería y Agroindustria',
+    filterOffgrid: 'Cero-Electricidad y Vortex',
     fcrRatio: 'Índice de conversión (FCR)',
     proteinRange: 'Proteína',
 
@@ -597,6 +615,8 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     advisoryLand: 'Raciones calculadas en Materia Seca (MS) según tablas NASEM/NRC e INRAE-CIRAD. Suministre agua limpia (2.5-4x MS) y realice cambios de dieta en rumiantes de forma gradual (10-14 días) para evitar acidosis ruminal.',
     advisorySpecialty: 'Caracoles (INRAE): 10–13% Ca, 75–85% HR. BSF (WUR/INRAE): 65% humedad a 28°C, cosecha día 14. Lombricultura (Cornell/OSU): C/N 25–30:1, 75% humedad sin sobrealimentar.',
     advisoryCrops: 'Hongos, Forrajes y Frutales (UC Davis/Cornell/FAO 56): fertirrigación HFLC, ETc, Ca+B. Hidroponía y Forraje Verde (Cornell CEA): pH 5.5–6.2, CE 1.5–2.5 mS/cm, O₂ >6.5 mg/L y corte al Día 7.',
+    advisoryAgro: 'Quesería y Lácteos (FAO): pasteurización suave 63°C/30 min, 0.02% CaCl₂ antes del cuajo a 32–36°C y aprovechamiento del suero en granja. Agroindustria (Almazara COI, Destilación, Deshidratación): batido en frío ≤27°C, humedad de deshidratados <14% y envase opaco hermético.',
+    advisoryOffgrid: 'Ingeniería Autónoma y Tubo Vortex: Para arietes hidráulicos use tubería metálica de 4–6× el desnivel H1 y cámara de aire al 65%. En cámaras frías con tubo Vortex (5–7 Bar), instale filtro secador antihumedad antes de la boquilla, aísle con poliuretano 10 cm y aproveche el escape caliente para deshidratación agrícola.',
     breedingAlertTitle: 'Alerta de Ciclo de Reproducción / Cultivo y Cosecha:',
     breedingCycleLabel: 'Ciclo estral / Intervalo:',
     breedingOptimalTimeLabel: 'Momento óptimo de inseminación / monta:',
@@ -673,6 +693,8 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     filterAquatic: '水产养殖·蓝色经济与螺旋藻',
     filterSpecialty: '蜜蜂·蜗牛·黑水虻与蚯蚓肥',
     filterCrops: '食用菌·牧草·果树与水培',
+    filterAgro: '奶酪加工与农产品深加工',
+    filterOffgrid: '零电机械与涡流制冷',
     fcrRatio: '料肉比 / 转化系数 (FCR)',
     proteinRange: '粗蛋白标准',
 
@@ -727,6 +749,8 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     advisoryLand: '日粮基于NASEM/NRC及INRAE-CIRAD干物质采食量(DMI)标准计算。保障足量洁净饮水(干物质采食量的2.5-4倍)，反刍动物更换日粮须经过10-14天渐进过渡以防瘤胃酸中毒。',
     advisorySpecialty: '蜗牛(INRAE)：日落喂高钙料(10–13% Ca)配75–85%湿度。黑水虻BSF(WUR)：65%底物水分、28°C及14天采收。红蚯蚓(Cornell/OSU)：C/N 25–30:1、75%湿度且宁少勿多。',
     advisoryCrops: '食用菌、红萍、苜蓿、果树(UC Davis/Cornell/FAO 56)采用HFLC与ETc控制。无土水培与大麦青草(Cornell CEA)：pH 5.5–6.2、EC 1.5–2.5 mS/cm、溶氧>6.5 mg/L、第7天准时刈割。',
+    advisoryAgro: '乳酪与乳品加工(FAO)：63°C/30分钟巴氏杀菌、添加0.02%氯化钙、32–36°C加凝乳酶并回收乳清喂畜。农产品深加工(橄榄冷榨、精油蒸馏、果蔬日晒干制)：冷榨控温≤27°C、干制品水分<14%并避光密封储存。',
+    advisoryOffgrid: '零电农场机械与涡流冷库：水锤泵须用钢管作为4–6倍落差长度的驱动管并保持蓄压罐2/3空气垫；涡流管制冷(5–7 Bar)进气前必须经过油水干燥过滤以防喷嘴结冰，冷库壁配10 cm聚氨酯保温，热端排出热风(+65°C)可同步用于干燥！',
     breedingAlertTitle: '繁育周期 / 栽培生长与采收管理提醒:',
     breedingCycleLabel: '发情周期 / 繁育间隔:',
     breedingOptimalTimeLabel: '最佳配种 / 输精时机:',
@@ -804,6 +828,8 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     filterAquatic: 'Aquakultur, Blaue Wirtschaft & Spirulina',
     filterSpecialty: 'Bienen, Schnecken, BSF & Kompostwürmer',
     filterCrops: 'Pilze, Futter, Obstbau & Hydroponik',
+    filterAgro: 'Käserei & Agrarprodukte',
+    filterOffgrid: '0-Strom & Vortex-Technik',
     fcrRatio: 'Futterverwertung (FCR)',
     proteinRange: 'Rohprotein',
 
@@ -858,6 +884,8 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     advisoryLand: 'Rationen basieren auf Trockenmasse-Richtwerten (TM) nach NASEM/NRC und INRAE-CIRAD. Frisches Trinkwasser (2,5–4× TM) bereitstellen und Futterumstellungen bei Wiederkäuern über 10–14 Tage einschleichen (Azidoseschutz).',
     advisorySpecialty: 'Schnecken (INRAE): 10–13% Ca & 75–85% LF. BSF (WUR/INRAE): 65% Feuchte bei 28°C, Ernte Tag 14. Wurmkompost (Cornell/OSU): C/N 25–30:1, 75% Feuchte ohne Überfütterung.',
     advisoryCrops: 'Pilze, Luzerne & Obstbau (UC Davis/Cornell/FAO 56): HFLC & ETc. Hydroponik & Keimfutter (Cornell CEA): pH 5,5–6,2, EC 1,5–2,5 mS/cm, O₂ >6,5 mg/L und Gerstenernte strikt an Tag 7.',
+    advisoryAgro: 'Käserei & Molkerei (FAO): Schonende Pasteurisierung 63°C/30 Min., 0,02% CaCl₂, Einlaben bei 32–36°C und Molke-Verwertung im Betrieb. Agrarprodukte (Olivenöl, Destillation, Trocknung): Kaltpressung ≤27°C, Trockengut-Feuchte <14% und lichtgeschützte Lagerung.',
+    advisoryOffgrid: 'Autarke Hoftechnik & Wirbelrohr-Kühlung: Hydraulische Widder benötigen eine Stahl-Treibrohrleitung (4–6× Fallhöhe H1) und 2/3 Luftpolster im Druckkessel. Für Wirbelrohr-Kühlkammern (5–7 Bar) Druckluft zwingend entfeuchten (Eisschutz), mit 10 cm PIR dämmen und die Heißluft (+65°C) zur Kräutertrocknung nutzen!',
     breedingAlertTitle: 'Hinweis Zucht- / Anbau- & Erntezyklus:',
     breedingCycleLabel: 'Brunstzyklus / Intervall:',
     breedingOptimalTimeLabel: 'Optimaler Besamungszeitpunkt:',
