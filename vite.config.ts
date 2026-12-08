@@ -14,8 +14,8 @@ export default defineConfig(() => {
         includeAssets: ['favicon.ico', 'favicon-32x32.png', 'favicon-16x16.png', 'icon.svg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png', 'pwa-maskable-512x512.png', 'manifest.json', '.well-known/assetlinks.json'],
         manifest: {
           id: '/',
-          name: 'FeedCalc Pro - ZAKARYA Bessioud',
-          short_name: 'FeedCalc',
+          name: 'Smart Feed Calculator - ZAKARYA Bessioud',
+          short_name: 'Smart Feed',
           description: 'حاسبة الأعلاف الذكية للدواجن والمواشي والأسماك - مطور تطبيقات وبرامج حر: زكريا بسيود ZAKARYA Bessioud',
           theme_color: '#059669',
           background_color: '#f8fafc',
@@ -25,19 +25,19 @@ export default defineConfig(() => {
           scope: '/',
           icons: [
             {
-              src: '/pwa-192x192.png',
+              src: '/pwa-192x192.png?v=4',
               sizes: '192x192',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-512x512.png',
+              src: '/pwa-512x512.png?v=4',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-maskable-512x512.png',
+              src: '/pwa-maskable-512x512.png?v=4',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'maskable',
