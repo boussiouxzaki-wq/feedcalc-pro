@@ -119,7 +119,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToApp, onS
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.setAttribute('download', `FeedCalc_Keys_${bulkServiceCode}_${bulkCount}_codes.csv`);
+    link.setAttribute('download', `SmartFeedCalculator_Keys_${bulkServiceCode}_${bulkCount}_codes.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -220,7 +220,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToApp, onS
 
     return `مرحباً ${name} 🌾
 
-يسرنا تفعيل اشتراكك في تطبيق FeedCalc Pro لحساب تركيبات الأعلاف الاحترافية:
+يسرنا تفعيل اشتراكك في تطبيق Smart Feed Calculator لحساب تركيبات الأعلاف الاحترافية:
 
 🔑 كود التفعيل الخاص بك:
 ${lastGeneratedKey}
@@ -287,7 +287,7 @@ ${currentUrl}
               لوحة تحكم مطور التطبيقات والبرامج زكريا بسيود
             </h1>
             <p className="text-xs sm:text-sm text-slate-400 mt-1">
-              نظام إدارة الاشتراكات وتوليد الأكواد لـ FeedCalc Pro
+              نظام إدارة الاشتراكات وتوليد الأكواد لـ Smart Feed Calculator
             </p>
           </div>
 

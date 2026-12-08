@@ -26,7 +26,7 @@ export const GlobalPricingModal: React.FC<GlobalPricingModalProps> = ({
 
   const handleInquire = (planName: string) => {
     const text = encodeURIComponent(
-      `Hello ZAKARYA Bessioud (Freelance Software & App Developer), I am interested in FeedCalc Pro Global Commercial License (${planName}). Please send details.`
+      `Hello ZAKARYA Bessioud (Freelance Software & App Developer), I am interested in Smart Feed Calculator Global Commercial License (${planName}). Please send details.`
     );
     window.open(`https://wa.me/213655870392?text=${text}`, '_blank');
   };
@@ -274,7 +274,7 @@ export const GlobalPricingModal: React.FC<GlobalPricingModalProps> = ({
 
             <div className="flex items-center gap-2 shrink-0">
               <a
-                href="https://wa.me/213655870392?text=Hello%20ZAKARYA%20Bessioud,%20I%20am%20interested%20in%20FeedCalc%20Pro%20License"
+                href="https://wa.me/213655870392?text=Hello%20ZAKARYA%20Bessioud,%20I%20am%20interested%20in%20Smart%20Feed%20Calculator%20License"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white shadow-xs hover:bg-emerald-700 transition"
@@ -283,7 +283,7 @@ export const GlobalPricingModal: React.FC<GlobalPricingModalProps> = ({
                 <span>WhatsApp</span>
               </a>
               <a
-                href="mailto:boussiouxzaki@gmail.com?subject=FeedCalc%20Pro%20Commercial%20License"
+                href="mailto:boussiouxzaki@gmail.com?subject=Smart%20Feed%20Calculator%20Commercial%20License"
                 className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50 transition"
               >
                 <Mail className="size-3.5 text-slate-500" />
@@ -296,7 +296,7 @@ export const GlobalPricingModal: React.FC<GlobalPricingModalProps> = ({
         {/* Modal Footer */}
         <div className="border-t border-slate-100 bg-slate-50/70 px-6 py-3 flex items-center justify-between">
           <span className="text-[11px] text-slate-500">
-            FeedCalc Pro © 2026 — All international rights reserved
+            Smart Feed Calculator © 2026 — All international rights reserved
           </span>
           <button
             type="button"

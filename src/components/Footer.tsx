@@ -21,7 +21,7 @@ export const Footer: React.FC<FooterProps> = ({ lang, onOpenIpModal, onOpenAdmin
         <div className="flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold text-slate-700">
           <img
             src="/icon.svg"
-            alt="FeedCalc Pro Logo"
+            alt="Smart Feed Calculator Logo"
             className="size-5 rounded-md shadow-2xs inline-block"
           />
           <span>{t.footerTagline}</span>
@@ -116,13 +116,13 @@ export const Footer: React.FC<FooterProps> = ({ lang, onOpenIpModal, onOpenAdmin
               onClick={onOpenIpModal}
               className="inline-flex items-center gap-1.5 text-slate-600 hover:text-emerald-700 hover:underline transition font-semibold cursor-pointer"
             >
-              <span className="tabular-nums">FeedCalc Pro © 2026 — ZAKARYA Bessioud</span>
+              <span className="tabular-nums">Smart Feed Calculator © 2026 — ZAKARYA Bessioud</span>
               <span className="rounded-full bg-emerald-100 text-emerald-800 px-2 py-0.5 text-[10px] font-bold border border-emerald-200">
                 {t.ipBtn}
               </span>
             </button>
           ) : (
-            <span className="tabular-nums">FeedCalc Pro © 2026 — ZAKARYA Bessioud</span>
+            <span className="tabular-nums">Smart Feed Calculator © 2026 — ZAKARYA Bessioud</span>
           )}
         </div>
       </div>

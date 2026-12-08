@@ -41,7 +41,7 @@ OFFICIAL INTELLECTUAL PROPERTY & PROPRIETARY LICENSE DECLARATION
 CERTIFICATE OF SOLE AUTHORSHIP AND EXCLUSIVE COPYRIGHT
 ================================================================================
 
-PROJECT: FeedCalc Pro - Smart Livestock & Aquaculture Nutrition System
+PROJECT: Smart Feed Calculator - Smart Livestock & Aquaculture Nutrition System
 SOLE AUTHOR & EXCLUSIVE PROPRIETOR: Freelance Software & App Developer: ZAKARYA Bessioud (مطور تطبيقات وبرامج حر: زكريا بسيود)
 OFFICIAL CONTACT:
   - Phone / WhatsApp: +213655870392
@@ -59,7 +59,7 @@ COPYRIGHT NOTICE:
   - Scientific Database: Laboratory nutritional matrices and feeding schedules across
     13 species: Camels, Dairy Goats, Broiler Chickens, Layer Hens, Swine, Sheep,
     Dairy Cattle, Beef Cattle, Rabbits, Honeybees, Tilapia, Carp, and Seabass.
-  - UI/UX & Brand Assets: "FeedCalc Pro" designation, vector iconography, layout designs,
+  - UI/UX & Brand Assets: "Smart Feed Calculator" designation, vector iconography, layout designs,
     and six-language translation architecture (Arabic, English, French, Spanish, German, Chinese).
 
 2. LEGAL BASIS & INTERNATIONAL TREATIES:
@@ -90,7 +90,7 @@ Algiers, 2026
 
   const handleDownloadCertificate = () => {
     downloadTextAsFile(
-      'FeedCalc-Pro-Intellectual-Property-Certificate-2026.txt',
+      'Smart-Feed-Calculator-Intellectual-Property-Certificate-2026.txt',
       copyrightText,
       'text/plain;charset=utf-8'
     );
@@ -250,7 +250,7 @@ Algiers, 2026
           <div className="rounded-lg bg-slate-100/90 p-3 font-mono text-[11px] text-slate-600 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 border border-slate-200">
             <div>
               <span className="text-slate-400 block sm:inline">DIGITAL CERTIFICATE SIGNATURE:</span>{' '}
-              <span className="font-bold text-slate-800">FEEDCALC-PRO-AUTH-6A5BE6C1-2026</span>
+              <span className="font-bold text-slate-800">SMART-FEED-CALC-AUTH-6A5BE6C1-2026</span>
             </div>
             <div className="text-emerald-700 font-bold flex items-center gap-1">
               <ShieldCheck className="size-3.5" />

@@ -124,12 +124,12 @@ export const AppTopBar: React.FC<AppTopBarProps> = ({
         >
           <img
             src="/icon.svg"
-            alt="FeedCalc Pro"
+            alt="Smart Feed Calculator"
             className="size-9 rounded-xl border border-emerald-600/20 shadow-xs shrink-0"
           />
           <div className="min-w-0">
             <div className="font-extrabold text-sm sm:text-base tracking-tight text-slate-900 truncate">
-              FeedCalc <span className="text-emerald-600">Pro</span>
+              Smart Feed <span className="text-emerald-600">Calculator</span>
             </div>
             <div className="text-[11px] font-medium text-slate-500 truncate">
               {tabSubtitle[activeTab][lang]}

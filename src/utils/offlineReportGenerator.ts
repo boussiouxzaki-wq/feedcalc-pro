@@ -62,7 +62,7 @@ export function generateSolarOfflineHtmlReport(
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${isAr ? 'تقرير دراسة منظومة الضخ الشمسي - FeedCalc Pro' : 'Solar Pumping System Report - FeedCalc Pro'}</title>
+  <title>${isAr ? 'تقرير دراسة منظومة الضخ الشمسي - Smart Feed Calculator' : 'Solar Pumping System Report - Smart Feed Calculator'}</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -231,7 +231,7 @@ export function generateSolarOfflineHtmlReport(
 
     <div class="header-banner">
       <div class="brand-strip">
-        <span class="badge">FeedCalc Pro Solar</span>
+        <span class="badge">Smart Feed Calculator Solar</span>
         <span>${isAr ? 'معايير كامبردج و FAO 56' : 'Cambridge & FAO 56 Standards'}</span>
       </div>
       <h1 class="title">${isAr ? 'تقرير التصميم الفني لمنظومة الضخ الشمسي للآبار الفلاحية' : 'Agricultural Solar Pumping System Engineering Report'}</h1>
@@ -380,7 +380,7 @@ export function generateSolarOfflineHtmlReport(
       <!-- Footer Stamp -->
       <div class="footer-stamp">
         <div>
-          <strong>FeedCalc Pro Solar</strong> — ${isAr ? 'مطور تطبيقات وبرامج حر: زكريا بسيود ZAKARYA Bessioud' : 'Developed by Freelance Developer ZAKARYA Bessioud'}<br>
+          <strong>Smart Feed Calculator Solar</strong> — ${isAr ? 'مطور تطبيقات وبرامج حر: زكريا بسيود ZAKARYA Bessioud' : 'Developed by Freelance Developer ZAKARYA Bessioud'}<br>
           ${isAr ? 'هاتف / واتساب: +213655870392 | البريد: boussiouxzaki@gmail.com' : 'Tel: +213655870392 | Email: boussiouxzaki@gmail.com'}
         </div>
         <div class="seal-box">
@@ -424,7 +424,7 @@ export function generateFeedOfflineHtmlReport(
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${isAr ? 'تقرير الحسابات الغذائية ومقننات العلف - FeedCalc Pro' : 'Feed Calculation Report - FeedCalc Pro'}</title>
+  <title>${isAr ? 'تقرير الحسابات الغذائية ومقننات العلف - Smart Feed Calculator' : 'Feed Calculation Report - Smart Feed Calculator'}</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -519,7 +519,7 @@ export function generateFeedOfflineHtmlReport(
       </table>
 
       <div style="margin-top: 20px; font-size: 11px; color: #64748b; border-top: 1px solid #e2e8f0; padding-top: 12px; display: flex; justify-content: space-between;">
-        <div>FeedCalc Pro — ${isAr ? 'مطور تطبيقات وبرامج حر: زكريا بسيود ZAKARYA Bessioud (+213655870392)' : 'Freelance Developer ZAKARYA Bessioud'}</div>
+        <div>Smart Feed Calculator — ${isAr ? 'مطور تطبيقات وبرامج حر: زكريا بسيود ZAKARYA Bessioud (+213655870392)' : 'Freelance Developer ZAKARYA Bessioud'}</div>
         <div>${refCode} | ${dateFormatted}</div>
       </div>
     </div>

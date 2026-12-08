@@ -249,7 +249,7 @@ export const SolarReportPage: React.FC<SolarReportPageProps> = ({ lang }) => {
   const handleDownloadOfflineHtml = async () => {
     try {
       const htmlContent = generateSolarOfflineHtmlReport(result, lang);
-      const filename = `Solar_Well_Report_FeedCalc_${Math.round(result.totalHead)}m_${Math.round(result.waterQ)}m3.html`;
+      const filename = `Solar_Well_Report_SmartFeedCalculator_${Math.round(result.totalHead)}m_${Math.round(result.waterQ)}m3.html`;
       const res = await universalDownloadText(filename, htmlContent);
       setStatusMessage(res.message || (isAr ? 'تم تنزيل تقرير HTML المستقل للمزرعة بنجاح! يعمل دون إنترنت.' : 'Standalone HTML report downloaded!'));
     } catch (err) {
@@ -291,7 +291,7 @@ export const SolarReportPage: React.FC<SolarReportPageProps> = ({ lang }) => {
 إعداد وتصميم: مطور تطبيقات وبرامج حر: زكريا بسيود ZAKARYA Bessioud
 هاتف / واتساب: 0655870392 (+213655870392)
 البريد الإلكتروني: boussiouxzaki@gmail.com
-FeedCalc Pro Solar`
+Smart Feed Calculator Solar`
       : `Solar Water Pumping System Calculation Report
 Engineering Standards: Cambridge University & FAO 56
 --------------------------------------------------
@@ -461,7 +461,7 @@ Engineered by: ZAKARYA Bessioud (+213655870392) | boussiouxzaki@gmail.com`;
           <div>
             <div className="flex items-center gap-2 mb-1">
               <span className="px-2.5 py-0.5 rounded-md bg-emerald-600 text-white font-black text-xs">
-                FeedCalc Pro Solar
+                Smart Feed Calculator Solar
               </span>
               <span className="px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold text-xs flex items-center gap-1">
                 <Award className="size-3" />
@@ -650,7 +650,7 @@ Engineered by: ZAKARYA Bessioud (+213655870392) | boussiouxzaki@gmail.com`;
             <div><strong>{isAr ? 'إعداد وتصميم:' : 'Developed by:'}</strong> مطور تطبيقات وبرامج حر: زكريا بسيود ZAKARYA Bessioud</div>
             <div><strong>{isAr ? 'رقم الهاتف / واتساب:' : 'Phone / WhatsApp:'}</strong> <span className="font-bold text-slate-800" dir="ltr">+213 655 87 03 92</span> (0655870392)</div>
             <div><strong>{isAr ? 'البريد الإلكتروني:' : 'Email:'}</strong> boussiouxzaki@gmail.com</div>
-            <div><strong>{isAr ? 'المنصة الهندسية:' : 'Platform:'}</strong> FeedCalc Pro Solar — {isAr ? 'المنظومة الهندسية الفلاحية المعتمدة' : 'Certified Engineering Platform'}</div>
+            <div><strong>{isAr ? 'المنصة الهندسية:' : 'Platform:'}</strong> Smart Feed Calculator Solar — {isAr ? 'المنظومة الهندسية الفلاحية المعتمدة' : 'Certified Engineering Platform'}</div>
           </div>
 
           <div className="text-center p-3.5 border-2 border-dashed border-emerald-700 rounded-xl min-w-[190px] bg-emerald-50/40">

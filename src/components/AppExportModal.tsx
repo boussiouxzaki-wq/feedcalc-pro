@@ -28,7 +28,7 @@ export const AppExportModal: React.FC<AppExportModalProps> = ({ isOpen, onClose,
           <div className="flex items-center gap-3">
             <img
               src="/icon.svg"
-              alt="FeedCalc Pro Icon"
+              alt="Smart Feed Calculator Icon"
               className="size-10 rounded-xl shadow-xs border border-emerald-600/20 object-cover"
             />
             <div>

@@ -68,7 +68,7 @@ export async function exportSolarPumpPdfReport(
     }
   };
 
-  const fileName = `Solar_Pump_Report_FeedCalc_${refCode}.pdf`;
+  const fileName = `Solar_Pump_Report_SmartFeedCalculator_${refCode}.pdf`;
 
   // Host container positioned in-bounds behind the application
   const host = document.createElement('div');
@@ -101,7 +101,7 @@ export async function exportSolarPumpPdfReport(
       <div>
         <div style="display: flex; align-items: center; gap: 8px;">
           <div style="background: #059669; color: #ffffff; padding: 5px 12px; border-radius: 7px; font-weight: 800; font-size: 13px; letter-spacing: 0.5px;">
-            FeedCalc Pro Solar
+            Smart Feed Calculator Solar
           </div>
           <div style="font-size: 11px; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; padding: 4px 10px; border-radius: 6px; font-weight: 700;">
             ${isAr ? 'معايير جامعة كامبردج و FAO 56' : 'Cambridge & FAO 56 Standards'}
@@ -340,7 +340,7 @@ export async function exportSolarPumpPdfReport(
     <!-- Footer Sign-off -->
     <div style="border-top: 2px solid #e2e8f0; padding-top: 10px; display: flex; align-items: flex-end; justify-content: space-between; font-size: 10px;">
       <div>
-        <div style="font-weight: 800; color: #047857; font-size: 11px;">FeedCalc Pro — Solar Water Pumping Module</div>
+        <div style="font-weight: 800; color: #047857; font-size: 11px;">Smart Feed Calculator — Solar Water Pumping Module</div>
         <div style="color: #64748b; font-size: 9px; margin-top: 2px;">
           ${isAr ? 'حقوق التصميم والبرمجة محفوظة © مطور تطبيقات وبرامج حر: زكريا بسيود ZAKARYA Bessioud' : 'Designed & programmed by Freelance Developer ZAKARYA Bessioud — All Rights Reserved'}
         </div>
@@ -444,7 +444,7 @@ export async function exportSolarPumpPdfReport(
     fallbackDoc.rect(10, 10, pw - 20, 24, 'F');
     fallbackDoc.setTextColor(255, 255, 255);
     fallbackDoc.setFontSize(14);
-    fallbackDoc.text('FeedCalc Pro Solar Engineering Report', 15, 20);
+    fallbackDoc.text('Smart Feed Calculator Solar Engineering Report', 15, 20);
     fallbackDoc.setFontSize(9);
     fallbackDoc.text(`Cambridge University & FAO 56 Standards | Ref: ${refCode}`, 15, 28);
 
@@ -515,7 +515,7 @@ export async function exportSolarPumpPdfReport(
     fallbackDoc.line(10, 275, pw - 10, 275);
     fallbackDoc.setTextColor(148, 163, 184);
     fallbackDoc.setFontSize(7.5);
-    fallbackDoc.text('FeedCalc Pro Solar | Cambridge & FAO 56 Standards | Developer: ZAKARYA Bessioud (+213655870392)', 10, 281);
+    fallbackDoc.text('Smart Feed Calculator Solar | Cambridge & FAO 56 Standards | Developer: ZAKARYA Bessioud (+213655870392)', 10, 281);
 
     const fallbackBlob = fallbackDoc.output('blob');
     const fallbackBlobUrl = URL.createObjectURL(fallbackBlob);

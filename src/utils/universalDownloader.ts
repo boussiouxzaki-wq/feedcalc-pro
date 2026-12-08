@@ -308,7 +308,7 @@ export async function universalDownloadText(
  * Opens content directly in a fresh browser window with document.write
  * (100% immune to popup blockers and file system permission restrictions)
  */
-export function openHtmlInNewWindow(htmlContent: string, title: string = 'FeedCalc Pro Report'): boolean {
+export function openHtmlInNewWindow(htmlContent: string, title: string = 'Smart Feed Calculator Report'): boolean {
   try {
     const win = window.open('', '_blank');
     if (win) {

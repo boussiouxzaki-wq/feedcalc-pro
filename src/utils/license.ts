@@ -1,4 +1,4 @@
-// FeedCalc Pro - Licensing and Single-Service Subscription Engine
+// Smart Feed Calculator - Licensing and Single-Service Subscription Engine
 // Intellectual Property of Freelance Software & App Developer ZAKARYA Bessioud (+213 655 870 392)
 
 const STORAGE_VERSION = 'v4';

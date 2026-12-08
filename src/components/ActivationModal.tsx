@@ -149,7 +149,7 @@ export const ActivationModal: React.FC<ActivationModalProps> = ({
     const name = newClientName ? `السيد/مزرعة: ${newClientName}` : 'عزيزي المربي';
     return `السلام عليكم ورحمة الله وبركاته،
 ${name}،
-شكراً لاشتراكك في تطبيق حاسبة الأعلاف الذكية FeedCalc Pro 🌾
+شكراً لاشتراكك في تطبيق حاسبة الأعلاف الذكية Smart Feed Calculator 🌾
 
 🔑 كود التفعيل الخاص بك:
 ${generatedInfo.key}
@@ -187,7 +187,7 @@ ${generatedInfo.key}
             </div>
             <div>
               <h3 className="text-lg font-black tracking-tight flex items-center gap-2">
-                {lang === 'ar' ? 'نظام التفعيل والاشتراكات' : 'FeedCalc Pro Subscription & License'}
+                {lang === 'ar' ? 'نظام التفعيل والاشتراكات' : 'Smart Feed Calculator Subscription & License'}
                 {licenseStatus.isActivated && (
                   <span className="bg-emerald-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">
                     PRO المفعل
@@ -388,7 +388,7 @@ ${generatedInfo.key}
 
             <div className="grid grid-cols-2 gap-2.5 pt-1">
               <a
-                href="https://wa.me/213655870392?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D8%B2%D9%83%D8%B1%D9%8A%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D9%81%D8%B9%D9%8A%D9%84%20%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20FeedCalc%20Pro"
+                href="https://wa.me/213655870392?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D8%B2%D9%83%D8%B1%D9%8A%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D9%81%D8%B9%D9%8A%D9%84%20%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20Smart%20Feed%20Calculator"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white p-2.5 text-xs font-bold transition shadow-xs cursor-pointer"

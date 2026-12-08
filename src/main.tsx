@@ -8,7 +8,7 @@ import './index.css';
 registerSW({
   immediate: true,
   onOfflineReady() {
-    console.log('FeedCalc Pro is ready for 100% offline usage.');
+    console.log('Smart Feed Calculator is ready for 100% offline usage.');
   },
 });
 

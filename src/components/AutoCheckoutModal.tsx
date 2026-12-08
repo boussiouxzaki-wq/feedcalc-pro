@@ -168,13 +168,13 @@ export const AutoCheckoutModal: React.FC<AutoCheckoutModalProps> = ({
       ? `مرحباً مطور التطبيقات زكريا بسيود 🌾
 أنا: ${nameStr}
 الهاتف: ${phoneStr}
-أريد تفعيل اشتراك في تطبيق FeedCalc Pro:
+أريد تفعيل اشتراك في تطبيق Smart Feed Calculator:
 📌 الخدمة المطلوبة: ${serviceName}
 💰 المبلغ: ${activePriceText} (${durationDays === 365 ? 'سنة كاملة VIP' : '3 أشهر / 90 يوماً'})
 🧾 رقم عملية التحويل / الوصل: ${refStr}
 يرجى تأكيد الدفع وتزويدي بكود التفعيل.`
       : isZh
-      ? `您好 Zakarya Bessioud，我想订阅 FeedCalc Pro：
+      ? `您好 Zakarya Bessioud，我想订阅 Smart Feed Calculator：
 服务项目：${currentService?.nameEn || 'VIP'}
 金额：${activePriceText}（${durationDays === 365 ? '365天全年VIP' : '90天/3个月'}）
 姓名：${nameStr}
@@ -182,7 +182,7 @@ export const AutoCheckoutModal: React.FC<AutoCheckoutModalProps> = ({
 交易号：${refStr}
 请确认收款并发送激活码。`
       : `Hello Zakarya Bessioud,
-I want to subscribe to FeedCalc Pro:
+I want to subscribe to Smart Feed Calculator:
 Service: ${serviceName}
 Amount: ${activePriceText} (${planPricing.currencyCode} - ${durationDays} days)
 Name: ${nameStr}

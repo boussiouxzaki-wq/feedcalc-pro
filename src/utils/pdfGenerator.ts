@@ -83,7 +83,7 @@ const REPORT_I18N: Record<Language, ReportDictionary> = {
   ar: {
     dir: 'rtl',
     fontFamily: "'Cairo', 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Tahoma, Arial, sans-serif",
-    brand: 'FeedCalc Pro',
+    brand: 'Smart Feed Calculator',
     reportTitle: 'تقرير الحسابات الغذائية ومقننات العلف اليومية',
     reportSubtitle: 'وثيقة فنية حسابية رسمية معتمدة على معادلات معدل التحويل الغذائي القياسية (FCR)',
     issuedAt: 'تاريخ وتوقيت الإصدار:',
@@ -139,13 +139,13 @@ const REPORT_I18N: Record<Language, ReportDictionary> = {
     moistureRole: 'حفظ واستقرار العلف وتحديد تركيز المادة الجافة الفعالة',
     mineralAsh: 'الرماد المعدني الكلي (Total Ash)',
     mineralAshRole: 'بناء الهيكل العظمي وضبط التوازن الشاردي والإلكتروليتي',
-    footerTagline: 'FeedCalc Pro  |  نظام الحسابات الغذائية الذكي  |  مطور تطبيقات وبرامج حر: ZAKARYA Bessioud (+213655870392)',
+    footerTagline: 'Smart Feed Calculator  |  نظام الحسابات الغذائية الذكي  |  مطور تطبيقات وبرامج حر: ZAKARYA Bessioud (+213655870392)',
     pageNumber: 'صفحة 1 من 1',
   },
   en: {
     dir: 'ltr',
     fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif',
-    brand: 'FeedCalc Pro',
+    brand: 'Smart Feed Calculator',
     reportTitle: 'Daily Feeding Allocation & Nutritional Calculation Report',
     reportSubtitle: 'Official technical calculation document based on Feed Conversion Ratio (FCR) standards',
     issuedAt: 'Issued on:',
@@ -201,13 +201,13 @@ const REPORT_I18N: Record<Language, ReportDictionary> = {
     moistureRole: 'Storage shelf-stability and effective dry matter concentration',
     mineralAsh: 'Total Mineral Ash',
     mineralAshRole: 'Skeletal ossification and systemic electrolyte balance',
-    footerTagline: 'FeedCalc Pro  |  Smart Nutrition System  |  Developer: ZAKARYA Bessioud (+213655870392)',
+    footerTagline: 'Smart Feed Calculator  |  Smart Nutrition System  |  Developer: ZAKARYA Bessioud (+213655870392)',
     pageNumber: 'Page 1 of 1',
   },
   fr: {
     dir: 'ltr',
     fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif',
-    brand: 'FeedCalc Pro',
+    brand: 'Smart Feed Calculator',
     reportTitle: 'Rapport de Calcul Nutritionnel et Rations Quotidiennes',
     reportSubtitle: "Document officiel de calcul basé sur l'indice de consommation alimentaire (IC / FCR)",
     issuedAt: 'Date et heure :',
@@ -263,13 +263,13 @@ const REPORT_I18N: Record<Language, ReportDictionary> = {
     moistureRole: 'Conservation, stabilité du stockage et matière sèche',
     mineralAsh: 'Cendres Brutes Totales',
     mineralAshRole: 'Minéralisation squelettique et homéostasie électrolytique',
-    footerTagline: 'FeedCalc Pro  |  Calculateur Nutritionnel  |  Développeur : ZAKARYA Bessioud (+213655870392)',
+    footerTagline: 'Smart Feed Calculator  |  Calculateur Nutritionnel  |  Développeur : ZAKARYA Bessioud (+213655870392)',
     pageNumber: 'Page 1 sur 1',
   },
   es: {
     dir: 'ltr',
     fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif',
-    brand: 'FeedCalc Pro',
+    brand: 'Smart Feed Calculator',
     reportTitle: 'Informe de Asignación y Cálculo Nutricional Diario',
     reportSubtitle: 'Documento técnico oficial basado en el índice de conversión alimenticia (FCR)',
     issuedAt: 'Fecha y hora de emisión:',
@@ -325,13 +325,13 @@ const REPORT_I18N: Record<Language, ReportDictionary> = {
     moistureRole: 'Estabilidad de almacenamiento y materia seca disponible',
     mineralAsh: 'Cenizas Totales',
     mineralAshRole: 'Estructura ósea y equilibrio electrolítico orgánico',
-    footerTagline: 'FeedCalc Pro  |  Herramienta Nutricional  |  Desarrollador: ZAKARYA Bessioud (+213655870392)',
+    footerTagline: 'Smart Feed Calculator  |  Herramienta Nutricional  |  Desarrollador: ZAKARYA Bessioud (+213655870392)',
     pageNumber: 'Página 1 de 1',
   },
   de: {
     dir: 'ltr',
     fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif',
-    brand: 'FeedCalc Pro',
+    brand: 'Smart Feed Calculator',
     reportTitle: 'Tagesfutter- und Nährwertberechnungsbericht',
     reportSubtitle: 'Offizielles Berechnungsdokument basierend auf dem Futterverwertungsquotienten (FCR)',
     issuedAt: 'Erstellungsdatum:',
@@ -387,13 +387,13 @@ const REPORT_I18N: Record<Language, ReportDictionary> = {
     moistureRole: 'Lagerfähigkeit und Trockensubstanzkonzentration',
     mineralAsh: 'Rohasche (XA)',
     mineralAshRole: 'Skelettmineralisierung und Elektrolythaushalt',
-    footerTagline: 'FeedCalc Pro  |  Präzisionsernährung  |  Entwickler: ZAKARYA Bessioud (+213655870392)',
+    footerTagline: 'Smart Feed Calculator  |  Präzisionsernährung  |  Entwickler: ZAKARYA Bessioud (+213655870392)',
     pageNumber: 'Seite 1 von 1',
   },
   zh: {
     dir: 'ltr',
     fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif',
-    brand: 'FeedCalc Pro',
+    brand: 'Smart Feed Calculator',
     reportTitle: '每日饲料投喂配给与营养计算报告',
     reportSubtitle: '基于料肉比 (FCR) 科学养殖标准的官方数据测算技术报告',
     issuedAt: '报告生成时间:',
@@ -449,7 +449,7 @@ const REPORT_I18N: Record<Language, ReportDictionary> = {
     moistureRole: '饲料储存稳定性与有效干物质浓度保证',
     mineralAsh: '粗灰分 / 矿物质 (Ash)',
     mineralAshRole: '骨骼骨质矿化与体内渗透压电解质平衡',
-    footerTagline: 'FeedCalc Pro  |  智能饲料营养计算系统  |  开发者: ZAKARYA Bessioud (+213655870392)',
+    footerTagline: 'Smart Feed Calculator  |  智能饲料营养计算系统  |  开发者: ZAKARYA Bessioud (+213655870392)',
     pageNumber: '第 1 页，共 1 页',
   },
 };
@@ -836,7 +836,7 @@ export async function generatePdfReport(params: {
 
   const cleanSpecies = species.id.replace(/[^a-zA-Z0-9_-]/g, '_');
   const dateStr = now.toISOString().slice(0, 10);
-  const fileName = `FeedCalc_Report_${cleanSpecies}_${lang}_${dateStr}.pdf`;
+  const fileName = `SmartFeedCalculator_Report_${cleanSpecies}_${lang}_${dateStr}.pdf`;
 
   try {
     // Timeout race: 3200ms for mobile devices
@@ -896,7 +896,7 @@ export async function generatePdfReport(params: {
       blob,
       filename: fileName,
       title: dict.reportTitle,
-      text: `${dict.reportTitle} - FeedCalc Pro`,
+      text: `${dict.reportTitle} - Smart Feed Calculator`,
       mimeType: 'application/pdf',
     });
 
@@ -933,7 +933,7 @@ export async function generatePdfReport(params: {
     doc.rect(10, 10, pageWidth - 20, 22, 'F');
     doc.setTextColor(255, 255, 255);
     doc.setFontSize(15);
-    doc.text('FeedCalc Pro', 15, 20);
+    doc.text('Smart Feed Calculator', 15, 20);
     doc.setFontSize(9.5);
     doc.text('Smart Feeding & Nutrition Calculation Report', 15, 26);
 
@@ -998,7 +998,7 @@ export async function generatePdfReport(params: {
     doc.line(10, 278, pageWidth - 10, 278);
     doc.setTextColor(148, 163, 184);
     doc.setFontSize(7.5);
-    doc.text('FeedCalc Pro | Smart Feed Calculation System | Developer: ZAKARYA Bessioud (+213655870392)', 10, 283);
+    doc.text('Smart Feed Calculator | Smart Feed Calculation System | Developer: ZAKARYA Bessioud (+213655870392)', 10, 283);
 
     const fallbackBlob = doc.output('blob');
     const fallbackBlobUrl = URL.createObjectURL(fallbackBlob);

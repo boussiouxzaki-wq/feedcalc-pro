@@ -81,7 +81,7 @@ export const PaywallScreen: React.FC<PaywallScreenProps> = ({
           </div>
 
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white mb-3">
-            {lang === 'ar' ? 'مرحباً بك في FeedCalc Pro' : 'Welcome to FeedCalc Pro'}
+            {lang === 'ar' ? 'مرحباً بك في Smart Feed Calculator' : 'Welcome to Smart Feed Calculator'}
           </h2>
 
           <p className="max-w-xl text-sm sm:text-base text-slate-300 mb-6 leading-relaxed">
@@ -164,7 +164,7 @@ export const PaywallScreen: React.FC<PaywallScreenProps> = ({
           {/* Contact Developer Section */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 w-full max-w-lg">
             <a
-              href="https://wa.me/213655870392?text=مرحباً%20زكريا،%20أريد%20طلب%20كود%20اشتراك%20في%20تطبيق%20FeedCalc%20Pro"
+              href="https://wa.me/213655870392?text=مرحباً%20زكريا،%20أريد%20طلب%20كود%20اشتراك%20في%20تطبيق%20Smart%20Feed%20Calculator"
               target="_blank"
               rel="noopener noreferrer"
               className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-4 py-2.5 text-xs font-bold text-white transition shadow-md shadow-emerald-950/30 cursor-pointer"

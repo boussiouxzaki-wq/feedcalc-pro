@@ -166,7 +166,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose, onSwitc
 
     return `مرحباً ${name} 🌾
 
-يسرنا تفعيل اشتراكك في تطبيق FeedCalc Pro لحساب تركيبات الأعلاف:
+يسرنا تفعيل اشتراكك في تطبيق Smart Feed Calculator لحساب تركيبات الأعلاف:
 
 🔑 كود التفعيل الخاص بك:
 ${lastGeneratedKey}

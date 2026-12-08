@@ -105,18 +105,18 @@ export const Header: React.FC<HeaderProps> = ({
         <div className="flex items-center gap-2.5">
           <img
             src="/icon.svg"
-            alt="FeedCalc Pro Icon"
+            alt="Smart Feed Calculator Icon"
             className="size-9 rounded-xl shadow-sm border border-emerald-600/20 object-cover shrink-0"
           />
           <div>
             <span className="font-extrabold text-lg tracking-tight text-slate-900">
-              FeedCalc <span className="text-emerald-600">Pro</span>
+              Smart Feed <span className="text-emerald-600">Calculator</span>
             </span>
             <button
               type="button"
               onClick={handleVersionClick}
               className="hidden sm:inline-block text-[10px] font-medium text-slate-500 mx-2 bg-emerald-50 border border-emerald-200/60 px-1.5 py-0.5 rounded-sm hover:bg-emerald-100 transition cursor-pointer select-none"
-              title="FeedCalc Pro v2.1"
+              title="Smart Feed Calculator v2.1"
             >
               v2.1
             </button>

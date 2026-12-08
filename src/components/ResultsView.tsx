@@ -213,7 +213,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
     const devLine = `Dev: ${t.devName} (${t.devPhone})`;
 
     if (lang === 'ar') {
-      report = `📊 تقرير حاسبة الأعلاف الذكية (FeedCalc Pro)
+      report = `📊 تقرير حاسبة الأعلاف الذكية (Smart Feed Calculator)
 ----------------------------------------
 🔹 النوع: ${species.name} (${species.category === 'aquatic' ? 'استزراع مائي وأسماك' : species.category === 'specialty' ? 'مناحل وإنتاج عسل' : species.category === 'crops' ? 'زراعة فطر وأزولا وأعلاف' : 'دواجن وإنتاج حيواني'})
 🔹 العدد: ${formatNum(input.count, 0)} ${species.unit} | متوسط الوزن: ${formatNum(input.weight, 2)} ${weightUnitStr}
@@ -232,7 +232,7 @@ ${result.monthlyCost ? `💰 التكلفة الشهرية (تقدير 30 يوم
 ----------------------------------------
 تطوير: ${t.devName} | هاتف: ${t.devPhone}`;
     } else if (lang === 'fr') {
-      report = `📊 Rapport FeedCalc Pro
+      report = `📊 Rapport Smart Feed Calculator
 ----------------------------------------
 🔹 Espèce : ${species.nameFr} (${species.category === 'aquatic' ? 'Pisciculture' : species.category === 'specialty' ? 'Apiculture' : species.category === 'crops' ? 'Myciculture & Fourrages' : 'Élevage'})
 🔹 Effectif : ${formatNum(input.count, 0)} ${species.unitFr} | Poids moyen : ${formatNum(input.weight, 2)} ${weightUnitStr}
@@ -251,7 +251,7 @@ ${result.monthlyCost ? `💰 Coût mensuel (30 jours) : ${currencySymbol} ${form
 ----------------------------------------
 Développé par : ${t.devName} | Tél : ${t.devPhone}`;
     } else if (lang === 'es') {
-      report = `📊 Informe FeedCalc Pro
+      report = `📊 Informe Smart Feed Calculator
 ----------------------------------------
 🔹 Especie: ${species.nameEs} (${species.category === 'aquatic' ? 'Acuicultura' : species.category === 'specialty' ? 'Apicultura' : species.category === 'crops' ? 'Hongos y Forrajes' : 'Ganadería'})
 🔹 Cantidad: ${formatNum(input.count, 0)} ${species.unitEs} | Peso promedio: ${formatNum(input.weight, 2)} ${weightUnitStr}
@@ -270,7 +270,7 @@ ${result.monthlyCost ? `💰 Coste mensual (30 días): ${currencySymbol} ${forma
 ----------------------------------------
 Desarrollado por: ${t.devName} | Tel: ${t.devPhone}`;
     } else if (lang === 'zh') {
-      report = `📊 智能饲料配比与投喂计算报告 (FeedCalc Pro)
+      report = `📊 智能饲料配比与投喂计算报告 (Smart Feed Calculator)
 ----------------------------------------
 🔹 养殖物种: ${species.nameZh || species.nameEn} (${species.category === 'aquatic' ? '水产养殖' : species.category === 'specialty' ? '特种/蜜蜂养殖' : species.category === 'crops' ? '食用菌与牧草栽培' : '畜禽养殖'})
 🔹 饲养规模: ${formatNum(input.count, 0)} ${species.unitZh || species.unitEn} | 平均体重: ${formatNum(input.weight, 2)} ${weightUnitStr}
@@ -289,7 +289,7 @@ ${result.monthlyCost ? `💰 每月预估成本 (30天): ${currencySymbol} ${for
 ----------------------------------------
 首席开发者: ${t.devName} | 咨询电话: ${t.devPhone}`;
     } else if (lang === 'de') {
-      report = `📊 FeedCalc Pro Berechnungsbericht
+      report = `📊 Smart Feed Calculator Berechnungsbericht
 ----------------------------------------
 🔹 Tierart: ${species.nameDe || species.nameEn} (${species.category === 'aquatic' ? 'Aquakultur' : species.category === 'specialty' ? 'Spezialform / Imkerei' : species.category === 'crops' ? 'Pilzzucht & Futteranbau' : 'Nutztiere / Geflügel'})
 🔹 Bestand: ${formatNum(input.count, 0)} ${species.unitDe || species.unitEn} | Durchschn. Gewicht: ${formatNum(input.weight, 2)} ${weightUnitStr}
@@ -308,7 +308,7 @@ ${result.monthlyCost ? `💰 Monatliche Kosten (30 Tage): ${currencySymbol} ${fo
 ----------------------------------------
 Entwickelt von: ${t.devName} | Tel: ${t.devPhone}`;
     } else {
-      report = `📊 FeedCalc Pro Calculation Report
+      report = `📊 Smart Feed Calculator Calculation Report
 ----------------------------------------
 🔹 Species: ${species.nameEn} (${species.category === 'aquatic' ? 'Aquaculture' : species.category === 'specialty' ? 'Beekeeping' : species.category === 'crops' ? 'Mushrooms & Forage Crops' : 'Farm'})
 🔹 Count: ${formatNum(input.count, 0)} ${species.unitEn} | Avg Weight: ${formatNum(input.weight, 2)} ${weightUnitStr}
@@ -383,7 +383,7 @@ ${devLine}`;
     try {
       const htmlContent = generateFeedOfflineHtmlReport(species, feedType, input, result, lang);
       const cleanSpecies = species.id.replace(/[^a-zA-Z0-9_-]/g, '_');
-      const filename = `FeedCalc_Report_${cleanSpecies}_${Date.now()}.html`;
+      const filename = `SmartFeedCalculator_Report_${cleanSpecies}_${Date.now()}.html`;
       const res = await universalDownloadText(filename, htmlContent);
       if (onToast) {
         onToast(
@@ -402,8 +402,8 @@ ${devLine}`;
       try {
         await navigator.share({
           files: [pdfReportData.file],
-          title: 'FeedCalc Pro Report',
-          text: 'FeedCalc Pro Technical Nutritional Report - Freelance Developer ZAKARYA Bessioud',
+          title: 'Smart Feed Calculator Report',
+          text: 'Smart Feed Calculator Technical Nutritional Report - Freelance Developer ZAKARYA Bessioud',
         });
         if (onToast) onToast(lang === 'ar' ? 'تم الحفظ والمشاركة بنجاح!' : 'Shared successfully!', 'success');
         return;
@@ -439,7 +439,7 @@ ${devLine}`;
       const res = await universalSaveOrShare({
         blob: pdfReportData.blob,
         filename: pdfReportData.fileName,
-        title: 'FeedCalc Pro Report',
+        title: 'Smart Feed Calculator Report',
       });
       if (onToast && res.message) {
         onToast(res.message, res.success ? 'success' : 'info');
@@ -1011,7 +1011,7 @@ ${devLine}`;
                 {pdfReportData.previewImageUrl ? (
                   <img
                     src={pdfReportData.previewImageUrl}
-                    alt="FeedCalc Report Preview"
+                    alt="Smart Feed Calculator Report Preview"
                     className="max-w-full h-auto max-h-full rounded shadow-sm border border-slate-300 object-contain mx-auto"
                   />
                 ) : (

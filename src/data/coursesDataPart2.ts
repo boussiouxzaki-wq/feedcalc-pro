@@ -41,7 +41,7 @@ export const COURSES_PART_2: IconCourse[] = [
           'Seed pond with 250-350 g fresh Azolla per square meter.'
         ],
         exerciseAr: 'شغّل حاسبة الأزولا بمساحة أحواضك وتعرّف على الإنتاج اليومي المتوقع بالكيلو.',
-        exerciseEn: 'Enter your Azolla pond area in FeedCalc to calculate sustainable daily harvest.'
+        exerciseEn: 'Enter your Azolla pond area in Smart Feed Calculator to calculate sustainable daily harvest.'
       },
       {
         id: 'azolla-m2',
@@ -61,7 +61,7 @@ export const COURSES_PART_2: IconCourse[] = [
           'Thin mats promptly whenever fronds overlap vertically to prevent browning.'
         ],
         exerciseAr: 'تحقق من نسب البروتين والألياف للأزولا الخضراء vs المجففة في الحاسبة.',
-        exerciseEn: 'Compare fresh vs dried Azolla nutrient values in FeedCalc.'
+        exerciseEn: 'Compare fresh vs dried Azolla nutrient values in Smart Feed Calculator.'
       },
       {
         id: 'azolla-m3',
@@ -165,7 +165,7 @@ export const COURSES_PART_2: IconCourse[] = [
           'Inoculate seed with Sinorhizobium meliloti for autonomous nitrogen fixation.'
         ],
         exerciseAr: 'افتح حاسبة البرسيم وحدد وزن الحشة المتوقع ومعدل البروتين والري.',
-        exerciseEn: 'Test Alfalfa yield planning and nutritional value inside FeedCalc.'
+        exerciseEn: 'Test Alfalfa yield planning and nutritional value inside Smart Feed Calculator.'
       },
       {
         id: 'alfalfa-m2',
@@ -185,7 +185,7 @@ export const COURSES_PART_2: IconCourse[] = [
           'Cut leaving 6-8 cm stubble height to protect crown regrowth buds.'
         ],
         exerciseAr: 'قارن القيمة البروتينية في الحاسبة بين الدريس الممتاز (حشة مبكرة) والمتأخر.',
-        exerciseEn: 'Compare Early-Cut Alfalfa Hay vs Mature Hay inside FeedCalc.'
+        exerciseEn: 'Compare Early-Cut Alfalfa Hay vs Mature Hay inside Smart Feed Calculator.'
       },
       {
         id: 'alfalfa-m3',
@@ -289,7 +289,7 @@ export const COURSES_PART_2: IconCourse[] = [
           'Use dechlorinated water only and salt-free neutral loam soil.'
         ],
         exerciseAr: 'شغّل حاسبة الحلزون وأدخل عدد الرؤوس (مثلاً 5000 حلزون) لمتابعة الاحتياج الجاف.',
-        exerciseEn: 'Enter 5,000 snails in FeedCalc to check calcium-rich dry mash intake.'
+        exerciseEn: 'Enter 5,000 snails in Smart Feed Calculator to check calcium-rich dry mash intake.'
       },
       {
         id: 'snail-m2',
@@ -309,7 +309,7 @@ export const COURSES_PART_2: IconCourse[] = [
           'Thick shells boost market grade and protect stock during transport.'
         ],
         exerciseAr: 'قارن علائق التسمين vs التزاوج في حاسبة الحلزون.',
-        exerciseEn: 'Switch between Grower and Breeder snail rations in FeedCalc.'
+        exerciseEn: 'Switch between Grower and Breeder snail rations in Smart Feed Calculator.'
       },
       {
         id: 'snail-m3',
@@ -413,7 +413,7 @@ export const COURSES_PART_2: IconCourse[] = [
           'Boosts farm output per hectare by 25-35% while protecting coastal water clarity.'
         ],
         exerciseAr: 'شغّل حاسبة الاستزراع البحري وحدد وزن الجمبري/القشريات ومتابعة الاستهلاك.',
-        exerciseEn: 'Select Blue Economy Mariculture in FeedCalc and check daily marine feed totals.'
+        exerciseEn: 'Select Blue Economy Mariculture in Smart Feed Calculator and check daily marine feed totals.'
       },
       {
         id: 'mari-m2',
@@ -433,7 +433,7 @@ export const COURSES_PART_2: IconCourse[] = [
           'Check feed lift-nets 90 minutes post-feeding to dial rations precisely.'
         ],
         exerciseAr: 'غيّر نوع العلف في الحاسبة إلى "علف جمبري وقشريات غاطس" ولاحظ الحصة.',
-        exerciseEn: 'Compare Crustacean Sinking vs Seabream/Marine Finfish options in FeedCalc.'
+        exerciseEn: 'Compare Crustacean Sinking vs Seabream/Marine Finfish options in Smart Feed Calculator.'
       },
       {
         id: 'mari-m3',
@@ -537,7 +537,7 @@ export const COURSES_PART_2: IconCourse[] = [
           'Fruit sizing/ripening: pivot strongly to Potassium (K) while tapering N for firm, sweet fruit.'
         ],
         exerciseAr: 'شغّل حاسبة الأشجار المثمرة على بستان 300 شجرة مثلاً واحسب الاحتياج الموسمي.',
-        exerciseEn: 'Test 300 orchard trees in FeedCalc to quantify seasonal inputs.'
+        exerciseEn: 'Test 300 orchard trees in Smart Feed Calculator to quantify seasonal inputs.'
       },
       {
         id: 'fruit-m2',
@@ -661,7 +661,7 @@ export const COURSES_PART_2: IconCourse[] = [
           'Maintaining pH 9.5-10.5 naturally suppresses almost all contaminating algae and protozoa.'
         ],
         exerciseAr: 'شغّل حاسبة السبيرولينا لحساب احتياجات المغذيات والإنتاج اليومي الجاف.',
-        exerciseEn: 'Select Spirulina in FeedCalc to check nutrient inputs and yield metrics.'
+        exerciseEn: 'Select Spirulina in Smart Feed Calculator to check nutrient inputs and yield metrics.'
       },
       {
         id: 'spir-m2',
@@ -701,7 +701,7 @@ export const COURSES_PART_2: IconCourse[] = [
           'Warm greenhouses (30-35°C) yield 10-14 g dry Spirulina/m²/day.'
         ],
         exerciseAr: 'اختبر إعدادات التغذية بالأملاح المكثفة مقابل الوسط الاقتصادي في الحاسبة.',
-        exerciseEn: 'Compare Zarrouk Standard vs Economic Ag-Grade medium in FeedCalc.'
+        exerciseEn: 'Compare Zarrouk Standard vs Economic Ag-Grade medium in Smart Feed Calculator.'
       },
       {
         id: 'spir-m4',
@@ -785,7 +785,7 @@ export const COURSES_PART_2: IconCourse[] = [
           'Spread evenly at 4-5 kg dry seed per m² tray area for unobstructed airflow.'
         ],
         exerciseAr: 'شغّل حاسبة الزراعة المائية والشعير المستنبت وأدخل عدد الصواني أو الكجم الجاف.',
-        exerciseEn: 'Enter your Hydroponics batch size in FeedCalc to inspect output and rations.'
+        exerciseEn: 'Enter your Hydroponics batch size in Smart Feed Calculator to inspect output and rations.'
       },
       {
         id: 'hydro-m2',
@@ -825,7 +825,7 @@ export const COURSES_PART_2: IconCourse[] = [
           'Sprouting multiplies Vitamin E, enzymes, and digestible sugars.'
         ],
         exerciseAr: 'قارن تغذية الأبقار والأغنام والطيور بالشعير المستنبت في قائمة الأعلاف.',
-        exerciseEn: 'Compare Hydroponic Barley vs other forage crops in FeedCalc.'
+        exerciseEn: 'Compare Hydroponic Barley vs other forage crops in Smart Feed Calculator.'
       },
       {
         id: 'hydro-m4',
@@ -909,7 +909,7 @@ export const COURSES_PART_2: IconCourse[] = [
           'Provide stacked corrugated wood/cardboard strips suspended above fermenting attractant.'
         ],
         exerciseAr: 'شغّل حاسبة BSF في التطبيق لمعرفة حجم المخلفات اليومية وإنتاج اليرقات المتوقع.',
-        exerciseEn: 'Select Black Soldier Fly in FeedCalc to quantify substrate feeding rates.'
+        exerciseEn: 'Select Black Soldier Fly in Smart Feed Calculator to quantify substrate feeding rates.'
       },
       {
         id: 'bsf-m2',
@@ -929,7 +929,7 @@ export const COURSES_PART_2: IconCourse[] = [
           'Keep upper bin walls dry and dusted with dry bran to stop nocturnal crawling escapes.'
         ],
         exerciseAr: 'راجع مستويات البروتين والدهون في حاسبة الحشرات ومقارنتها بمسحوق السمك.',
-        exerciseEn: 'Inspect BSF protein (42%) and fat levels inside FeedCalc.'
+        exerciseEn: 'Inspect BSF protein (42%) and fat levels inside Smart Feed Calculator.'
       },
       {
         id: 'bsf-m3',
@@ -949,7 +949,7 @@ export const COURSES_PART_2: IconCourse[] = [
           'Harvest creamy plump white larvae around Days 12-14 before dark prepupa skin hardening.'
         ],
         exerciseAr: 'اختبر إعدادات الكمية المستهدفة لليرقات واحسب الحصة اليومية للمخلفات.',
-        exerciseEn: 'Adjust biomass settings in FeedCalc for your BSF grow-out trays.'
+        exerciseEn: 'Adjust biomass settings in Smart Feed Calculator for your BSF grow-out trays.'
       },
       {
         id: 'bsf-m4',
@@ -1033,7 +1033,7 @@ export const COURSES_PART_2: IconCourse[] = [
           'Never add fresh hot poultry manure — ammonia and thermophilic heat kill worms.'
         ],
         exerciseAr: 'شغّل حاسبة الفيرمي كومبوست لمعرفة معدل التغذية اليومي بالنسبة لوزن الدود لديك.',
-        exerciseEn: 'Select Vermicomposting in FeedCalc and check daily scrap rations by worm kg.'
+        exerciseEn: 'Select Vermicomposting in Smart Feed Calculator and check daily scrap rations by worm kg.'
       },
       {
         id: 'vermi-m2',
@@ -1053,7 +1053,7 @@ export const COURSES_PART_2: IconCourse[] = [
           'Bury fresh food scraps under 3 cm bedding to eliminate fruit flies completely.'
         ],
         exerciseAr: 'غيّر نوع الغذاء في الحاسبة بين بقايا النباتات وروث الحيوانات المختمر ولاحظ المعدلات.',
-        exerciseEn: 'Compare Plant Scraps vs Aged Manure conversion inside FeedCalc.'
+        exerciseEn: 'Compare Plant Scraps vs Aged Manure conversion inside Smart Feed Calculator.'
       },
       {
         id: 'vermi-m3',

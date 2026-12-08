@@ -128,7 +128,7 @@ export const COURSES_PART_1: IconCourse[] = [
         keyPointsEn: [
           'Raise feeders to bird back height continuously to cut feed spillage by 5-8%.',
           'Provide 4-6 hours dark period daily to improve digestion and reduce sudden death syndrome.',
-          'Weigh a 5% random sample weekly and update average weight in FeedCalc.'
+          'Weigh a 5% random sample weekly and update average weight in Smart Feed Calculator.'
         ],
         exerciseAr: 'أدخل وزن 2.1 كجم وبدّل معامل التحويل المخصص من 1.6 إلى 1.85 لتلاحظ أثره على الربح.',
         exerciseEn: 'Test Custom FCR at 1.60 vs 1.85 at 2.1 kg live weight to measure financial impact.'
@@ -338,8 +338,8 @@ export const COURSES_PART_1: IconCourse[] = [
           'Keep nursery room temperature at 26-28°C to reduce enteric stress.',
           'Ensure drinker flow rates deliver 0.7-1.0 L/min of clean water.'
         ],
-        exerciseAr: 'احسب الحصة اليومية لـ 100 رأس بوزن 25 كجم في حاسبة FeedCalc.',
-        exerciseEn: 'Calculate daily ration for 100 head at 25 kg in FeedCalc.'
+        exerciseAr: 'احسب الحصة اليومية لـ 100 رأس بوزن 25 كجم في حاسبة Smart Feed Calculator.',
+        exerciseEn: 'Calculate daily ration for 100 head at 25 kg in Smart Feed Calculator.'
       },
       {
         id: 'swine-m2',
@@ -463,7 +463,7 @@ export const COURSES_PART_1: IconCourse[] = [
           'Stop all sugar feeding 14 days before honey supers go on to preserve pure honey.'
         ],
         exerciseAr: 'افتح حاسبة النحل وأدخل عدد الخلايا عندك وتابع حصة التغذية اليومية في الربيع.',
-        exerciseEn: 'Select Honeybees in FeedCalc with your hive count to plan spring syrup batches.'
+        exerciseEn: 'Select Honeybees in Smart Feed Calculator with your hive count to plan spring syrup batches.'
       },
       {
         id: 'bee-m2',
@@ -711,7 +711,7 @@ export const COURSES_PART_1: IconCourse[] = [
           'A 35-L milking cow drinks 110-130 L of water daily — sanitize troughs weekly.'
         ],
         exerciseAr: 'أدخل وزن 650 كجم في حاسبة الأبقار الحلوب وتحقق من إجمالي الطاقة (Mcal) والبروتين اليومي.',
-        exerciseEn: 'Enter 650 kg average weight for Dairy Cattle in FeedCalc to inspect Mcal and CP output.'
+        exerciseEn: 'Enter 650 kg average weight for Dairy Cattle in Smart Feed Calculator to inspect Mcal and CP output.'
       },
       {
         id: 'dairy-m2',
@@ -959,7 +959,7 @@ export const COURSES_PART_1: IconCourse[] = [
           'Excessive abrupt barley causes acute rumen impaction and metabolic laminitis.'
         ],
         exerciseAr: 'شغّل حاسبة الإبل لقطيع من 15 ناقة بوزن 520 كجم ولاحظ فرق الكمية عن الأبقار.',
-        exerciseEn: 'Compare 15 camels at 520 kg vs cattle feed volume inside FeedCalc.'
+        exerciseEn: 'Compare 15 camels at 520 kg vs cattle feed volume inside Smart Feed Calculator.'
       },
       {
         id: 'camel-m2',
@@ -1083,7 +1083,7 @@ export const COURSES_PART_1: IconCourse[] = [
           'Unlike sheep, goats tolerate and require higher dietary copper (10-20 ppm).'
         ],
         exerciseAr: 'اختر الماعز الحلوب في الحاسبة بوزن 60 كجم ولاحظ الحصة لكل رأس بالغرام يومياً.',
-        exerciseEn: 'Test a 60 kg Dairy Goat in FeedCalc and note daily feed per head.'
+        exerciseEn: 'Test a 60 kg Dairy Goat in Smart Feed Calculator and note daily feed per head.'
       },
       {
         id: 'goat-m2',
@@ -1207,7 +1207,7 @@ export const COURSES_PART_1: IconCourse[] = [
           'Transition to new feed batches gradually over 5 days.'
         ],
         exerciseAr: 'شغّل حاسبة الأرانب لـ 200 أرنب بوزن 1.8 كجم وافحص جدول الوجبات.',
-        exerciseEn: 'Calculate feed rations for 200 rabbits at 1.8 kg in FeedCalc.'
+        exerciseEn: 'Calculate feed rations for 200 rabbits at 1.8 kg in Smart Feed Calculator.'
       },
       {
         id: 'rabbit-m2',
@@ -1386,7 +1386,7 @@ export const COURSES_PART_1: IconCourse[] = [
           'دمج مياه الأحواض في الزراعة المائية (أكوابونيك) أو سقي المزروعات يضاعف العائد المالي.'
         ],
         keyPointsEn: [
-          'Sample 50 fish every 14 days to measure true biomass and update FeedCalc.',
+          'Sample 50 fish every 14 days to measure true biomass and update Smart Feed Calculator.',
           'Fasting fish 24h before transport or harvest lowers oxygen demand and ammonia buildup.',
           'Reuse nutrient-rich tilapia effluent for crop irrigation or aquaponics for extra profit.'
         ],
@@ -1455,7 +1455,7 @@ export const COURSES_PART_1: IconCourse[] = [
           'Carp thrive in slightly cooler temperate waters (20-26°C) than Tilapia.'
         ],
         exerciseAr: 'افتح حاسبة الكارب بوزن 0.6 كجم لـ 1500 سمكة واحسب الاحتياج اليومي.',
-        exerciseEn: 'Calculate feed totals for 1,500 Common Carp at 0.6 kg in FeedCalc.'
+        exerciseEn: 'Calculate feed totals for 1,500 Common Carp at 0.6 kg in Smart Feed Calculator.'
       },
       {
         id: 'carp-m2',
@@ -1475,7 +1475,7 @@ export const COURSES_PART_1: IconCourse[] = [
           'Feed at fixed flagged pond stations so carp learn to congregate quickly.'
         ],
         exerciseAr: 'اختبر نوع العلف الاقتصادي مقابل المتكامل في الحاسبة.',
-        exerciseEn: 'Compare Standard vs High-Protein Carp feeds inside FeedCalc.'
+        exerciseEn: 'Compare Standard vs High-Protein Carp feeds inside Smart Feed Calculator.'
       },
       {
         id: 'carp-m3',
@@ -1579,7 +1579,7 @@ export const COURSES_PART_1: IconCourse[] = [
           'Store high-oil marine feeds cool (<22°C) to prevent lipid rancidity.'
         ],
         exerciseAr: 'اختر القاروص البحري في الحاسبة وقارن البروتين اليومي المطلوب مقارنة بالبلطي لنفس الوزن.',
-        exerciseEn: 'Compare Seabass vs Tilapia daily protein kg at equal biomass in FeedCalc.'
+        exerciseEn: 'Compare Seabass vs Tilapia daily protein kg at equal biomass in Smart Feed Calculator.'
       },
       {
         id: 'seabass-m2',
@@ -1703,7 +1703,7 @@ export const COURSES_PART_1: IconCourse[] = [
           'Cool below 26°C on sanitized tarps before spawning.'
         ],
         exerciseAr: 'شغّل حاسبة الفطر لعدد 100 كيس ركيزة وتعرّف على نسب المكونات المطلوبة.',
-        exerciseEn: 'Select Mushrooms in FeedCalc for 100 substrate bags to compute mix quantities.'
+        exerciseEn: 'Select Mushrooms in Smart Feed Calculator for 100 substrate bags to compute mix quantities.'
       },
       {
         id: 'mush-m2',

@@ -469,7 +469,7 @@ export const SolarPumpCalculator: React.FC<SolarPumpCalculatorProps> = ({
 إعداد وتصميم: مطور تطبيقات وبرامج حر: زكريا بسيود ZAKARYA Bessioud
 هاتف / واتساب: 0655870392 (+213655870392)
 البريد الإلكتروني: boussiouxzaki@gmail.com
-FeedCalc Pro Solar — المنظومة الهندسية المعتمدة`
+Smart Feed Calculator Solar — المنظومة الهندسية المعتمدة`
       : `Solar Water Pumping System Calculation Report
 Engineering Standards: Cambridge University & FAO 56
 --------------------------------------------------
@@ -495,7 +495,7 @@ Engineering Standards: Cambridge University & FAO 56
       : ''
   }
 --------------------------------------------------
-Engineered by: ZAKARYA Bessioud | FeedCalc Pro Solar
+Engineered by: ZAKARYA Bessioud | Smart Feed Calculator Solar
 Phone / WhatsApp: +213655870392
 Email: boussiouxzaki@gmail.com`;
 
@@ -610,7 +610,7 @@ Email: boussiouxzaki@gmail.com`;
     if (!result) return;
     try {
       const htmlContent = generateSolarOfflineHtmlReport(result, lang);
-      const filename = `Solar_Well_Report_FeedCalc_${Math.round(result.totalHead)}m_${Math.round(result.waterQ)}m3.html`;
+      const filename = `Solar_Well_Report_SmartFeedCalculator_${Math.round(result.totalHead)}m_${Math.round(result.waterQ)}m3.html`;
       const res = await universalDownloadText(filename, htmlContent);
       const msg =
         res.message ||
@@ -1745,8 +1745,8 @@ Email: boussiouxzaki@gmail.com`;
           <div className="pt-2 border-t border-slate-100 text-[11px] text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-1 text-center sm:text-start">
             <div>
               {lang === 'ar'
-                ? 'إعداد وتصميم: مطور تطبيقات وبرامج حر: زكريا بسيود ZAKARYA Bessioud | FeedCalc Pro Solar'
-                : 'Developed by: Freelance Software & App Developer ZAKARYA Bessioud | FeedCalc Pro Solar'}
+                ? 'إعداد وتصميم: مطور تطبيقات وبرامج حر: زكريا بسيود ZAKARYA Bessioud | Smart Feed Calculator Solar'
+                : 'Developed by: Freelance Software & App Developer ZAKARYA Bessioud | Smart Feed Calculator Solar'}
             </div>
             <div className="font-semibold text-emerald-700">
               {lang === 'ar' ? 'هاتف: +213655870392' : 'Tel: +213655870392'}
@@ -1779,7 +1779,7 @@ Email: boussiouxzaki@gmail.com`;
           </p>
         </div>
         <div className="text-end">
-          <div className="text-xs font-bold text-slate-800">FeedCalc Pro Solar</div>
+          <div className="text-xs font-bold text-slate-800">Smart Feed Calculator Solar</div>
           <div className="text-[10px] text-slate-500 font-mono">
             {new Date().toLocaleDateString(lang === 'ar' ? 'ar-EG' : 'en-US', {
               year: 'numeric',
@@ -1941,7 +1941,7 @@ Email: boussiouxzaki@gmail.com`;
           <div><strong>{lang === 'ar' ? 'إعداد وتصميم:' : 'Developed by:'}</strong> مطور تطبيقات وبرامج حر: زكريا بسيود ZAKARYA Bessioud</div>
           <div><strong>{lang === 'ar' ? 'هاتف / واتساب:' : 'Phone / WhatsApp:'}</strong> 0655870392 (+213655870392)</div>
           <div><strong>{lang === 'ar' ? 'البريد الإلكتروني:' : 'Email:'}</strong> boussiouxzaki@gmail.com</div>
-          <div><strong>{lang === 'ar' ? 'المنصة:' : 'Platform:'}</strong> FeedCalc Pro Solar — {lang === 'ar' ? 'المنظومة الهندسية المعتمدة' : 'Certified Engineering Platform'}</div>
+          <div><strong>{lang === 'ar' ? 'المنصة:' : 'Platform:'}</strong> Smart Feed Calculator Solar — {lang === 'ar' ? 'المنظومة الهندسية المعتمدة' : 'Certified Engineering Platform'}</div>
         </div>
         <div className="text-center p-3 border-2 border-dashed border-emerald-700 rounded-lg min-w-[170px]">
           <div className="text-[11px] font-bold text-emerald-800">زكريا بسيود</div>
