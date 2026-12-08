@@ -183,6 +183,18 @@ export const InputForm: React.FC<InputFormProps> = ({
                   ? lang === 'ar' ? 'عدد الأشجار / نقاط الري المستهدفة' : 'Target Trees / Irrigation Points'
                   : species.id === 'animal_manure_fertilizer'
                   ? lang === 'ar' ? 'كمية الروث والمخلفات الحيوانية (كجم)' : 'Raw Animal Manure Batch (kg)'
+                  : species.id === 'trompe_air_compressor'
+                  ? lang === 'ar' ? 'تدفق الساقية المتاح (لتر/ثا)' : 'Stream Water Flow (L/s)'
+                  : species.id === 'charcoal_all_methods'
+                  ? lang === 'ar' ? 'كمية الخشب أو البودرة/القشور (كجم)' : 'Wood / Char Fines / Shells Batch (kg)'
+                  : species.id === 'fog_dew_harvester'
+                  ? lang === 'ar' ? 'مساحة شبكة الضباب / السطح (م²)' : 'Collector Net / Foil Surface (m²)'
+                  : species.id === 'thermal_egg_incubator'
+                  ? lang === 'ar' ? 'عدد البيض المخصب في المفرّخة' : 'Fertile Eggs in Incubator'
+                  : species.id === 'vinegar_probiotic_em'
+                  ? lang === 'ar' ? 'حجم الدفعة باللتر (خل أو EM1)' : 'Brew Volume (Liters)'
+                  : species.id === 'fish_amino_acid'
+                  ? lang === 'ar' ? 'وزن مخلفات الأسماك أو العظام (كجم)' : 'Fish Offal or Bone Mass (kg)'
                   : t.weightLabel}
               </span>
               <span className="text-rose-600">*</span>
@@ -229,16 +241,22 @@ export const InputForm: React.FC<InputFormProps> = ({
               id="input-weight"
               type="text"
               inputMode="decimal"
-              placeholder={species.id === 'hydraulic_ram_pump' ? '2.5' : species.id === 'vortex_hybrid_plant' ? '6.0' : species.id === 'vortex_cold_room' ? '4.0' : species.id === 'evaporative_cooler' ? '2.0' : species.id === 'olla_coil_irrigation' ? '100' : (species.id === 'olive_oil' || species.id === 'feed_pelleting' || species.id === 'botanical_perfumery' || species.id === 'animal_manure_fertilizer') ? '1000' : (species.id === 'date_palm_processing' || species.id === 'cold_oil_seeds' || species.id === 'biogas_biofertilizer') ? '500' : (species.id === 'bee_products' || species.id === 'natural_soap_cosmetics') ? '10' : species.id === 'poultry_hatchery' ? '0.06' : (species.category === 'agro' || species.id === 'solar_chimney_dryer') ? '100' : species.id === 'fruit_trees' ? '50.0' : species.id === 'bsf_insects' ? '5.0' : species.id === 'hydroponics' ? '4.0' : species.id === 'mariculture' ? '2.0' : species.id === 'snail' ? '1.5' : (species.id === 'spirulina' || species.id === 'vermicompost') ? '1.0' : species.category === 'aquatic' ? '0.35' : species.category === 'crops' ? '1.0' : '2.0'}
+              placeholder={species.id === 'hydraulic_ram_pump' ? '2.5' : species.id === 'trompe_air_compressor' ? '40' : species.id === 'fog_dew_harvester' ? '20' : species.id === 'thermal_egg_incubator' ? '200' : species.id === 'vortex_hybrid_plant' ? '6.0' : species.id === 'vortex_cold_room' ? '4.0' : species.id === 'evaporative_cooler' ? '2.0' : species.id === 'olla_coil_irrigation' ? '100' : (species.id === 'olive_oil' || species.id === 'feed_pelleting' || species.id === 'botanical_perfumery' || species.id === 'animal_manure_fertilizer') ? '1000' : (species.id === 'date_palm_processing' || species.id === 'cold_oil_seeds' || species.id === 'biogas_biofertilizer' || species.id === 'charcoal_all_methods') ? '500' : species.id === 'vinegar_probiotic_em' ? '200' : species.id === 'fish_amino_acid' ? '100' : (species.id === 'bee_products' || species.id === 'natural_soap_cosmetics') ? '10' : species.id === 'poultry_hatchery' ? '0.06' : (species.category === 'agro' || species.id === 'solar_chimney_dryer') ? '100' : species.id === 'fruit_trees' ? '50.0' : species.id === 'bsf_insects' ? '5.0' : species.id === 'hydroponics' ? '4.0' : species.id === 'mariculture' ? '2.0' : species.id === 'snail' ? '1.5' : (species.id === 'spirulina' || species.id === 'vermicompost') ? '1.0' : species.category === 'aquatic' ? '0.35' : species.category === 'crops' ? '1.0' : '2.0'}
               value={input.weight}
               onChange={(e) => onChange('weight', normalizeDigits(e.target.value))}
               className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-3 focus:ring-emerald-500/15 transition-all"
             />
             <span className="pointer-events-none absolute inset-y-0 ltr:right-3.5 rtl:left-3.5 flex items-center text-xs font-bold text-slate-500">
-              {species.id === 'hydraulic_ram_pump'
+              {species.id === 'hydraulic_ram_pump' || species.id === 'trompe_air_compressor'
                 ? 'L/s'
                 : species.id === 'vortex_cold_room' || species.id === 'vortex_hybrid_plant' || species.id === 'evaporative_cooler'
                 ? 'm³'
+                : species.id === 'fog_dew_harvester'
+                ? 'm²'
+                : species.id === 'thermal_egg_incubator'
+                ? lang === 'ar' ? 'بيضة' : 'eggs'
+                : species.id === 'vinegar_probiotic_em'
+                ? 'L'
                 : species.id === 'olla_coil_irrigation'
                 ? lang === 'ar' ? 'نقطة' : 'pts'
                 : input.weightUnit === 'lb'
@@ -259,6 +277,12 @@ export const InputForm: React.FC<InputFormProps> = ({
               ? lang === 'ar' ? 'عدد أنابيب الفورتكس الموازية' : 'Number of Vortex Tubes'
               : species.id === 'hydraulic_ram_pump'
               ? lang === 'ar' ? 'عدد مضخات الكبس على التوازي' : 'Parallel Ram Units'
+              : species.id === 'trompe_air_compressor'
+              ? lang === 'ar' ? 'عدد آبار/مواسير الترومب' : 'Number of Trompe Shafts'
+              : species.id === 'fog_dew_harvester'
+              ? lang === 'ar' ? 'عدد الشبكات / الأسطح' : 'Number of Nets / Panels'
+              : species.id === 'thermal_egg_incubator'
+              ? lang === 'ar' ? 'عدد المفرّخات الحرارية' : 'Number of Incubators'
               : species.category === 'offgrid'
               ? lang === 'ar' ? 'عدد الوحدات / الأنظمة' : 'Number of Units'
               : t.countLabel(speciesUnit)}
@@ -267,7 +291,7 @@ export const InputForm: React.FC<InputFormProps> = ({
             id="input-count"
             type="text"
             inputMode="numeric"
-            placeholder={species.id === 'vortex_cold_room' || species.id === 'vortex_hybrid_plant' ? '2' : species.id === 'poultry_hatchery' ? '1000' : '1'}
+            placeholder={species.id === 'vortex_cold_room' || species.id === 'vortex_hybrid_plant' || species.id === 'fog_dew_harvester' ? '2' : species.id === 'poultry_hatchery' ? '1000' : '1'}
             value={input.count}
             onChange={(e) => onChange('count', normalizeDigits(e.target.value))}
             className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-3 focus:ring-emerald-500/15 transition-all"
@@ -294,17 +318,41 @@ export const InputForm: React.FC<InputFormProps> = ({
                 ? lang === 'ar' ? 'عمق البئر أو ارتفاع الرفع (متر)' : 'Well Depth / Lift Head (m)'
                 : species.id === 'animal_manure_fertilizer'
                 ? lang === 'ar' ? 'أيام التخمير والنضج (يوم)' : 'Compost Curing Days'
+                : species.id === 'trompe_air_compressor'
+                ? lang === 'ar' ? 'عمق/ارتفاع عمود السقوط H (متر)' : 'Vertical Drop Head H (m)'
+                : species.id === 'charcoal_all_methods'
+                ? lang === 'ar' ? 'زمن التفحيم/التجفيف (ساعة)' : 'Pyrolysis / Drying Hours'
+                : species.id === 'fog_dew_harvester'
+                ? lang === 'ar' ? 'ساعات الضباب/الندى باليوم' : 'Humid Hours per Day'
+                : species.id === 'thermal_egg_incubator'
+                ? lang === 'ar' ? 'عمر دورة التفقيس (يوم 1–28)' : 'Incubation Day (1–28)'
+                : species.id === 'vinegar_probiotic_em'
+                ? lang === 'ar' ? 'مدة التخمير (أيام)' : 'Fermentation Days'
+                : species.id === 'fish_amino_acid'
+                ? lang === 'ar' ? 'أيام الهضم/النقع (يوم)' : 'Digestion / Steep Days'
                 : t.ageLabel}
             </span>
             <span className="text-[10px] text-slate-400">
               {species.id === 'hydraulic_ram_pump'
                 ? '1 - 10 m'
+                : species.id === 'trompe_air_compressor'
+                ? '3 - 15 m'
                 : species.id === 'vortex_cold_room' || species.id === 'vortex_hybrid_plant'
                 ? '4 - 8 Bar'
                 : species.id === 'evaporative_cooler'
                 ? '10 - 70%'
                 : species.id === 'solar_chimney_dryer'
                 ? '45 - 88%'
+                : species.id === 'fog_dew_harvester'
+                ? '6 - 24 h'
+                : species.id === 'thermal_egg_incubator'
+                ? '1 - 28 d'
+                : species.id === 'charcoal_all_methods'
+                ? '8 - 48 h'
+                : species.id === 'vinegar_probiotic_em'
+                ? '5 - 45 d'
+                : species.id === 'fish_amino_acid'
+                ? '10 - 60 d'
                 : species.id === 'olla_coil_irrigation'
                 ? '1.5 - 20 m'
                 : species.id === 'animal_manure_fertilizer'
@@ -316,7 +364,7 @@ export const InputForm: React.FC<InputFormProps> = ({
             id="input-age"
             type="text"
             inputMode="numeric"
-            placeholder={species.id === 'hydraulic_ram_pump' ? '3' : species.id === 'vortex_hybrid_plant' ? '7' : species.id === 'vortex_cold_room' ? '6' : species.id === 'evaporative_cooler' ? '25' : species.id === 'solar_chimney_dryer' ? '75' : species.id === 'olla_coil_irrigation' ? '8' : species.id === 'animal_manure_fertilizer' ? '21' : '30'}
+            placeholder={species.id === 'hydraulic_ram_pump' ? '3' : species.id === 'trompe_air_compressor' ? '8' : species.id === 'vortex_hybrid_plant' ? '7' : species.id === 'vortex_cold_room' ? '6' : species.id === 'evaporative_cooler' ? '25' : species.id === 'solar_chimney_dryer' ? '75' : species.id === 'fog_dew_harvester' ? '14' : species.id === 'thermal_egg_incubator' ? '18' : species.id === 'charcoal_all_methods' ? '18' : species.id === 'vinegar_probiotic_em' ? '10' : species.id === 'fish_amino_acid' ? '60' : species.id === 'olla_coil_irrigation' ? '8' : species.id === 'animal_manure_fertilizer' ? '21' : '30'}
             value={input.age}
             onChange={(e) => onChange('age', normalizeDigits(e.target.value))}
             className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-3 focus:ring-emerald-500/15 transition-all"
@@ -342,6 +390,30 @@ export const InputForm: React.FC<InputFormProps> = ({
                 ? lang === 'ar'
                   ? 'حرارة قلب كومة الكمبوست (°م)'
                   : 'Compost Pile Core Temp (°C)'
+                : species.id === 'charcoal_all_methods'
+                ? lang === 'ar'
+                  ? 'حرارة الفرن أو المجفف (°م)'
+                  : 'Kiln / Briquette Dryer Temp (°C)'
+                : species.id === 'vinegar_probiotic_em'
+                ? lang === 'ar'
+                  ? 'حرارة التخمير (°م)'
+                  : 'Brew Fermentation Temp (°C)'
+                : species.id === 'fish_amino_acid'
+                ? lang === 'ar'
+                  ? 'حرارة التحضير / الغلي (°م)'
+                  : 'Digestion / Extract Temp (°C)'
+                : species.id === 'trompe_air_compressor'
+                ? lang === 'ar'
+                  ? 'حرارة ماء الساقية (°م)'
+                  : 'Stream Water Temp (°C)'
+                : species.id === 'fog_dew_harvester'
+                ? lang === 'ar'
+                  ? 'حرارة الفجر / الندى (°م)'
+                  : 'Dawn Dew Temp (°C)'
+                : species.id === 'thermal_egg_incubator'
+                ? lang === 'ar'
+                  ? 'حرارة الغرفة المحيطة (°م)'
+                  : 'Room Ambient Temp (°C)'
                 : species.id === 'evaporative_cooler'
                 ? lang === 'ar'
                   ? 'حرارة الجو الخارجي (°م)'
@@ -401,7 +473,7 @@ export const InputForm: React.FC<InputFormProps> = ({
               id="input-ambient-temp"
               type="text"
               inputMode="decimal"
-              placeholder={species.id === 'hydraulic_ram_pump' ? '25' : species.id === 'vortex_cold_room' || species.id === 'vortex_hybrid_plant' ? '32' : species.id === 'evaporative_cooler' ? '38' : species.id === 'solar_chimney_dryer' ? '36' : species.id === 'olla_coil_irrigation' ? '32' : species.id === 'animal_manure_fertilizer' ? '60' : species.id === 'feed_pelleting' ? '80' : species.id === 'natural_soap_cosmetics' ? '40' : species.id === 'cold_oil_seeds' ? '38' : species.id === 'poultry_hatchery' ? '37.7' : species.id === 'biogas_biofertilizer' ? '37' : species.id === 'cheese_making' ? '35' : species.id === 'olive_oil' ? '25' : species.id === 'botanical_perfumery' ? '14' : species.category === 'agro' ? '20' : species.category === 'aquatic' ? '26' : '24'}
+              placeholder={species.id === 'hydraulic_ram_pump' ? '25' : species.id === 'trompe_air_compressor' ? '18' : species.id === 'fog_dew_harvester' ? '16' : species.id === 'thermal_egg_incubator' ? '22' : species.id === 'vortex_cold_room' || species.id === 'vortex_hybrid_plant' ? '32' : species.id === 'evaporative_cooler' ? '38' : species.id === 'solar_chimney_dryer' ? '36' : species.id === 'olla_coil_irrigation' ? '32' : species.id === 'animal_manure_fertilizer' ? '60' : species.id === 'charcoal_all_methods' ? '480' : species.id === 'vinegar_probiotic_em' ? '32' : species.id === 'fish_amino_acid' ? '24' : species.id === 'feed_pelleting' ? '80' : species.id === 'natural_soap_cosmetics' ? '40' : species.id === 'cold_oil_seeds' ? '38' : species.id === 'poultry_hatchery' ? '37.7' : species.id === 'biogas_biofertilizer' ? '37' : species.id === 'cheese_making' ? '35' : species.id === 'olive_oil' ? '25' : species.id === 'botanical_perfumery' ? '14' : species.category === 'agro' ? '20' : species.category === 'aquatic' ? '26' : '24'}
               value={input.ambientTemp || ''}
               onChange={(e) => onChange('ambientTemp', normalizeDigits(e.target.value))}
               className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-3 focus:ring-emerald-500/15 transition-all"

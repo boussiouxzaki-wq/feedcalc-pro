@@ -1033,6 +1033,222 @@ export function getFeedingSchedule(species: Species, lang: Language = 'ar'): {
     return { feedingFrequency: 3, feedingTimes: times[lang] || times.en };
   }
 
+  if (species.id === 'trompe_air_compressor') {
+    const times: Record<Language, string[]> = {
+      ar: [
+        'المرحلة 1 (مدخل الساقية والتهوية Venturi): تنقية الماء بالشبكة ودخول الهواء مع التدفق الساقط عبر فتحات الشفط',
+        'المرحلة 2 (غرفة الفصل السفلية): انضغاط الفقاعات عند عمق H وهروب الهواء النظيف لأعلى القبة بضغط ثابت 24/24',
+        'المرحلة 3 (التوزيع المباشر): ربط صمام الهواء العلوي بأنابيب الفورتكس للتبريد أو بمضخات Airlift أو بأحواض الأسماك',
+      ],
+      en: [
+        'Stage 1 (Intake & Venturi Entrainment): Screen stream debris and draw atmospheric air bubbles down vertical fall shaft',
+        'Stage 2 (Subsurface Separation Dome): Hydrostatic pressure compresses air isothermally at depth while clean degassed water exits',
+        'Stage 3 (24/7 Pneumatic Dispatch): Pipe cool oil-free air directly to Vortex Cold Rooms, Airlift well risers, or fish ponds',
+      ],
+      fr: [
+        'Étape 1 (Prise d\'eau & Venturi) : Filtrer feuilles et aspirer les bulles d\'air dans la colonne de chute',
+        'Étape 2 (Cloche de séparation) : La colonne d\'eau comprime l\'air froid sans huile sous la cloche pendant le rejet d\'eau',
+        'Étape 3 (Distribution 24/24) : Raccorder l\'air sec aux tubes Vortex, élévateurs Airlift ou bassins piscicoles',
+      ],
+      es: [
+        'Fase 1 (Bocatoma y Venturi): Filtrar hojas y succionar burbujas de aire por la tubería vertical de caída',
+        'Fase 2 (Cámara Separadora): La presión hidrostática comprime aire frío sin aceite en la campana superior',
+        'Fase 3 (Suministro 24h): Conectar aire comprimido directo a tubos Vórtice, bombeo Airlift o estanques acuícolas',
+      ],
+      de: [
+        'Phase 1 (Einlauf & Venturi): Laub sieben und Luftblasen in das vertikale Fallrohr mitreißen',
+        'Phase 2 (Trennkammer): Wasserdruck verdichtet Luft isotherm unter der Haube; entgastes Wasser steigt ruhig ab',
+        'Phase 3 (Dauerversorgung 24h): Kühle Druckluft direkt in Wirbelrohre, Airlift-Brunnen oder Fischteiche einspeisen',
+      ],
+      zh: [
+        '阶段1（进水拦截与文丘里吸气）：过滤上游枯叶杂物，水流下落同时负压吸入大量空气泡',
+        '阶段2（深水气水分离钟罩）：静水压力等温压缩气泡并在顶罩聚集成洁净冷干高压气',
+        '阶段3（24小时供气）：直供涡流冷库管、气举提水灌溉或高密度鱼塘增氧',
+      ],
+    };
+    return { feedingFrequency: 3, feedingTimes: times[lang] || times.en };
+  }
+
+  if (species.id === 'charcoal_all_methods') {
+    const times: Record<Language, string[]> = {
+      ar: [
+        'المرحلة 1 (تجهيز وتجفيف الخشب ≤15% رطوبة): رص الخشب أو المخلفات داخل البرميل المزدوج / فرن TLUD وتجفيف البودرة',
+        'المرحلة 2 (التفحيم الحراري 450–550°م + استخلاص الخل الخشبي): حرق غازات الخشب دون دخان وإحكام الإغلاق حتى يبرد <50°م',
+        'المرحلة 3 (للمضغوط والمكعبات): طحن <1 مم + خلط 7% نشا مطبوخ كغراء + كبس حلزوني + تجفيف 65°م',
+      ],
+      en: [
+        'Step 1 (Pre-Dry Biomass ≤15%): Stack dry wood/shells tightly in double-drum Retort or TLUD flame-cap kiln',
+        'Step 2 (Clean Pyrolysis 450–550°C): Burn syngas cleanly under drum + condense wood vinegar until exhaust turns blue, then seal <50°C',
+        'Step 3 (For Briquettes/Cubes): Mill char <1mm + mix 7% cooked starch binder + screw press + dry gently at 65°C',
+      ],
+      fr: [
+        'Étape 1 (Séchage ≤15%) : Charger bois ou coques secs dans la cornue Retort ou four TLUD',
+        'Étape 2 (Pyrolyse 450–550°C) : Brûler le gaz sans fumée, condenser le vinaigre de bois et sceller jusqu\'à <50°C',
+        'Étape 3 (Briquettes) : Broyer <1mm + pétrir avec 7% empois d\'amidon cuit + extruder et sécher à 65°C',
+      ],
+      es: [
+        'Paso 1 (Presecado ≤15%): Cargar madera o cáscaras secas en retorta doble o TLUD',
+        'Paso 2 (Pirólisis 450–550°C): Recircular gas sin humo, condensar vinagre de madera y sellar hasta <50°C',
+        'Paso 3 (Briquetas): Moler carbón <1mm + amasar con 7% almidón cocido + extruir y secar a 65°C',
+      ],
+      de: [
+        'Schritt 1 (Vortrocknen ≤15%): Trockenes Holz oder Schalen dicht in Retorte oder TLUD-Meiler packen',
+        'Schritt 2 (Pyrolyse 450–550°C): Holzgas rauchfrei verbrennen, Holzessig kondensieren & bis <50°C abkühlen',
+        'Schritt 3 (Briketts): Staub <1mm mahlen + mit 7% gekochtem Stärkekleister pressen & bei 65°C trocknen',
+      ],
+      zh: [
+        '步骤1（原料预干≤15%）：装满干燥木块/果壳入双筒热解炉或TLUD炉',
+        '步骤2（450–550°C无烟炭化）：燃气回烧及冷凝收集木醋液，排蓝烟后立即泥封闷冷却至<50°C',
+        '步骤3（机制挤压炭块）：炭粉粉碎至<1mm + 拌7%熟淀粉胶浆 + 螺杆压块并65°C烘干',
+      ],
+    };
+    return { feedingFrequency: 3, feedingTimes: times[lang] || times.en };
+  }
+
+  if (species.id === 'fog_dew_harvester') {
+    const times: Record<Language, string[]> = {
+      ar: [
+        'المرحلة 1 (التقاط الفجر والليل): توجيه شبكات Raschel لرياح الرطوبة وتبريد ألواح الندى نحو السماء الصافية',
+        'المرحلة 2 (التوجيه والصرف): تجميع القطرات في ميزاب الفولاذ مع طرد الغبار الأولي (First-Flush 5 دقائق)',
+        'المرحلة 3 (التخزين والفلترة): ترشيح بالرمل والفحم الحيوي إلى صهريج مظلم مغطى للشرب والري بالتنقيط',
+      ],
+      en: [
+        'Phase 1 (Dawn & Night Harvest): Face Raschel mesh 90° to damp fog winds & radiate night dew heat skyward',
+        'Phase 2 (Gutter & First-Flush): Funnel droplets cleanly down stainless trough skipping initial dust surge',
+        'Phase 3 (Clean Cistern Storage): Filter through sand/biochar screen into dark sealed tank for drinking or drip irrigation',
+      ],
+      fr: [
+        'Phase 1 (Collecte Aube/Nuit) : Exposer filets Raschel face aux vents humides ou capter le refroidissement nocturne',
+        'Phase 2 (Gouttière & First-Flush) : Éliminer les premières poussières puis dériver vers l\'arrivée propre',
+        'Phase 3 (Stockage Sain) : Filtrer sur sable/biochar dans une citerne sombre étanche pour boisson ou goutte-à-goutte',
+      ],
+      es: [
+        'Fase 1 (Captura Alba/Noche): Orientar malla Raschel 90° al viento húmedo o radiar calor nocturno al cielo',
+        'Fase 2 (Canaleta y Desvío): Canalizar gotas con desviador de primer lavado libre de polvo',
+        'Fase 3 (Aljibe Filtrado): Filtrar en arena/carbón activado hacia tanque oscuro sellado para consumo y riego',
+      ],
+      de: [
+        'Phase 1 (Morgen-/Nachtgewinnung): Raschel-Netz 90° gegen Feuchtwind richten bzw. Taufeld abstrahlen lassen',
+        'Phase 2 (Rinne & Vorlauf): Erste Staubspülung ableiten und klares Tauwasser in Rinne sammeln',
+        'Phase 3 (Dunkle Zisterne): Über Sand/Pflanzenkohle in lichtdichten Vorratstank filtern',
+      ],
+      zh: [
+        '阶段1（清晨/夜间自动集水）：捕雾网正对湿海风或凝露板朝晴朗夜空辐射降温结露',
+        '阶段2（导流与首冲排污）：经集水槽过滤最初5分钟灰尘杂质',
+        '阶段3（洁净蓄水）：经过滤网与生物炭滤层流入避光密封储水罐直饮或滴灌',
+      ],
+    };
+    return { feedingFrequency: 3, feedingTimes: times[lang] || times.en };
+  }
+
+  if (species.id === 'thermal_egg_incubator') {
+    const times: Record<Language, string[]> = {
+      ar: [
+        'المرحلة 1 (الشحن الحراري للقميص المائي / PCM): تسخين خزان الماء للـ 41°م بالغاز الحيوي أو الشمس صباحاً ومساءً',
+        'المرحلة 2 (الثبات 37.7°م والتقليب 3–5 مرات): فحص الترمومتر ورطوبة 55% + تقليب يدوي كل 6 ساعات حتى اليوم 18',
+        'المرحلة 3 (التثبيت والفقس اليوم 18–21): إيقاف التقليب، رفع الرطوبة لـ 70%، وتوسيع تهوية الأكسجين قليلاً للصيصان',
+      ],
+      en: [
+        'Phase 1 (Thermal Tank / PCM Charge): Heat water jacket or 40°C wax PCM via biogas flame or solar panel morning & dusk',
+        'Phase 2 (37.7°C & Turning Days 1–18): Hold 37.7°C & 55% RH steadily with gentle manual egg turns 3–5× daily',
+        'Phase 3 (Lockdown Days 18–21): Stop turning, boost wet-sponge humidity to ~70% RH, and widen upper fresh-air vents',
+      ],
+      fr: [
+        'Phase 1 (Charge Thermique) : Chauffer chemise d\'eau ou tubes PCM au biogaz/solaire matin et soir',
+        'Phase 2 (37,7°C J1–18) : Maintenir 37,7°C / 55% HR et retourner les œufs manuellement 3 à 5 fois par jour',
+        'Phase 3 (Éclosion J18–21) : Stopper retournement, monter l\'humidité à 70% et ouvrir l\'aération haute',
+      ],
+      es: [
+        'Fase 1 (Carga Térmica): Calentar camisa de agua o cera PCM con biogás o colector solar mañana y tarde',
+        'Fase 2 (37.7°C Días 1–18): Mantener 37.7°C y 55% HR volteando suavemente los huevos 3–5 veces al día',
+        'Fase 3 (Eclosión Días 18–21): Detener volteo, subir humedad al 70% y abrir ligeramente ventilación superior',
+      ],
+      de: [
+        'Phase 1 (Wärmespeicher laden): Wassermantel oder PCM-Wachs morgens & abends per Biogas/Solar aufheizen',
+        'Phase 2 (37,7°C Tag 1–18): Temperatur auf 37,7°C / 55% LF halten und Bruteier 3–5× täglich wenden',
+        'Phase 3 (Schlupf Tag 18–21): Wenden stoppen, Feuchte auf ~70% steigern und Luftklappen leicht öffnen',
+      ],
+      zh: [
+        '阶段1（早晚热蓄能）：早晚用沼气或太阳热加热水套/PCM蜡管维持蓄热量',
+        '阶段2（第1–18天37.7°C稳温翻蛋）：保持37.7°C与55%湿度，每天手动轻柔翻蛋3–5次',
+        '阶段3（第18–21天落盘出雏）：停止翻蛋，加水湿布升湿至70%，适当开大上透气孔',
+      ],
+    };
+    return { feedingFrequency: 3, feedingTimes: times[lang] || times.en };
+  }
+
+  if (species.id === 'vinegar_probiotic_em') {
+    const times: Record<Language, string[]> = {
+      ar: [
+        'المرحلة 1 (المزج الخالي من الكلور): إذابة الدبس بالماء الفاتر وإضافة أم EM1 أو هرس الفواكه بالخميرة',
+        'المرحلة 2 (التخمير المحكم عند 28–35°م): تفريغ الغازات ببطء في أول 4 أيام لـ EM1؛ أو تغطية بقماش مهوى بعد اليوم 14 للخل',
+        'المرحلة 3 (الاستحصاد والتخفيف): فحص الحموضة pH ≤3.5 ورائحة التفاح، ثم تخفيف 1:500 إلى 1:1000 للسقي والحظائر',
+      ],
+      en: [
+        'Phase 1 (Chlorine-Free Blend): Dissolve molasses/fruit sugar completely in warm rain/well water + seed mother culture',
+        'Phase 2 (Controlled Brew 28–35°C): Burp EM1 gas softly days 1–4; switch vinegar brew to aerated cheesecloth after day 14',
+        'Phase 3 (Test pH & Apply): Confirm crisp sweet-tart aroma (pH ≤3.5), strain & dilute 1:500–1:1000 for stock & soils',
+      ],
+      fr: [
+        'Phase 1 (Mélange Sans Chlore) : Dissoudre mélasse/fruits dans eau de pluie/puits tiède et ensemencer la souche mère',
+        'Phase 2 (Fermentation 28–35°C) : Dégazer l\'EM1 les premiers jours ; aérer le vinaigre sous étamine après le jour 14',
+        'Phase 3 (Contrôle pH & Usage) : Vérifier pH ≤3,5 et arôme cidre puis diluer 1:500 à 1:1000 en élevage et culture',
+      ],
+      es: [
+        'Fase 1 (Mezcla sin Cloro): Disolver melaza o fruta en agua tibia pura e inocular cultivo madre',
+        'Fase 2 (Fermentación 28–35°C): Liberar gas de EM1 los primeros días; destapar con tela tras día 14 para vinagre',
+        'Fase 3 (Uso y Dilución): Confirmar aroma dulce-ácido (pH ≤3.5) y diluir 1:500–1:1000 en bebederos o abonos',
+      ],
+      de: [
+        'Phase 1 (Chlorfreier Ansatz): Melasse/Obstmaische in warmem Regenwasser lösen und Mutterkultur zugeben',
+        'Phase 2 (Gärung 28–35°C): EM1-Gefäß anfangs entgasen; Essig nach Tag 14 mit Lufttuch abdecken',
+        'Phase 3 (pH-Prüfung & Einsatz): Süß-säuerliches Aroma (pH ≤3,5) prüfen und 1:500–1:1000 verdünnt einsetzen',
+      ],
+      zh: [
+        '阶段1（无氯配液）：用温雨水/井水充分溶化红糖或捣碎果泥并接入菌母',
+        '阶段2（28–35°C发酵调控）：EM1前4天定期排气密封；果醋第14天后换纱布透氧促醋化',
+        '阶段3（测pH与稀释）：确认呈果醋香(pH≤3.5)即可过滤并按1:500–1:1000稀释使用',
+      ],
+    };
+    return { feedingFrequency: 3, feedingTimes: times[lang] || times.en };
+  }
+
+  if (species.id === 'fish_amino_acid') {
+    const times: Record<Language, string[]> = {
+      ar: [
+        'المرحلة 1 (الوزن المتساوي 1:1): تقطيع مخلفات الأسماك وخلطها بنفس الوزن سكر بني/دبس، وتغطية سطح البرميل بطبقة سكر مانعة للذباب',
+        'المرحلة 2 (الهضم الإنزيمي البارد 60 يوماً): حفظ البرميل بالظل وتغطيته بقماش أول أسبوعين ثم غلق لطيف حتى تتحلل الأشواك كلياً',
+        'المرحلة 3 (التصفية 120 ميش والتخفيف): عزل السائل العنبري برائحة صوص الصويا وتخفيفه 1:800 للرش الورقي والتنقيط',
+      ],
+      en: [
+        'Stage 1 (Exact 1:1 Blend): Chop fish offal cleanly, mix 1:1 by weight with brown sugar/molasses + top cap sugar layer',
+        'Stage 2 (Cool 60-Day Digestion): Store in cool shade covered by cloth days 1–14, then lid softly until soft solids liquefy',
+        'Stage 3 (120-Mesh Strain & Dilute): Harvest dark soy-scented concentrate and dilute 1:800 for explosive plant vigor',
+      ],
+      fr: [
+        'Étape 1 (Ratio 1:1) : Hacher déchets de poisson avec poids égal de sucre roux/mélasse + couche supérieure de sucre',
+        'Étape 2 (Digestion 60j à l\'ombre) : Couvrir de toile 14j puis fermer doucement jusqu\'à liquéfaction totale',
+        'Étape 3 (Filtration 120 mesh) : Récolter le jus concentré sans odeur putride et diluer à 1:800 sur cultures',
+      ],
+      es: [
+        'Fase 1 (Proporción 1:1): Picar restos de pescado y mezclar con peso igual de melaza/azúcar más tapa protectora de azúcar',
+        'Fase 2 (Digestión 60 Días): Guardar a la sombra 60 días hasta disolución enzimática completa',
+        'Fase 3 (Tamizado 120 mallas): Extraer el concentrado limpio y aplicar diluido 1:800 vía foliar o goteo',
+      ],
+      de: [
+        'Phase 1 (1:1-Mischung): Fischreste zerkleinern, 1:1 mit Rohrzucker mischen und mit Zuckerschicht abdecken',
+        'Phase 2 (60 Tage Reifung): Im kühlen Schatten mit Tuch abgedeckt fermentieren bis Gräten weich werden',
+        'Phase 3 (120-Mesh-Filter): Bernsteinfarbenes Konzentrat abseihen und 1:800 verdünnt düngen',
+      ],
+      zh: [
+        '阶段1（精准1:1配比）：切碎鱼杂按1:1拌匀红糖/糖蜜，顶部铺一层厚封口糖防蝇蛆',
+        '阶段2（阴凉60天酶解）：前两周盖纱布随后轻掩盖避光存放60天至鱼肉骨渣彻底液化',
+        '阶段3（120目过滤稀释）：收集酱香味琥珀色浓液，按1:800兑水喷施或滴灌作物',
+      ],
+    };
+    return { feedingFrequency: 3, feedingTimes: times[lang] || times.en };
+  }
+
   // Default: sheep, beef, layers, rabbits
   const times: Record<Language, string[]> = {
     ar: ['الصباح (7:00)', 'المساء (17:00)'],
@@ -1523,6 +1739,132 @@ export function calculateFeed(
           )
         );
       }
+    } else if (species.id === 'charcoal_all_methods') {
+      const targetTempC = !isNaN(tempC) ? tempC : 480;
+      const isRetortLump = feedType.id === 'chr_lump_retort';
+      const isBriquette = feedType.id === 'chr_compressed_briquettes';
+      const isCubeShisha = feedType.id === 'chr_coconut_olive_shisha';
+      const isBiocharTlud = feedType.id === 'chr_biochar_tlud';
+      const yieldRatio = isBriquette
+        ? 0.88 // pressing already-carbonized fines/pomace char + starch binder into briquettes
+        : isCubeShisha
+        ? 0.29 // dense coconut/almond/olive shell cubes
+        : isBiocharTlud
+        ? 0.26 // high-surface microporous biochar
+        : 0.32; // double-drum smoke-free retort lump charcoal
+      const estCharcoalKg = batchInputTotalKg * yieldRatio;
+      const starchBinderKg = isBriquette || isCubeShisha ? estCharcoalKg * 0.07 : 0;
+      const clayLubricantKg = isBriquette ? estCharcoalKg * 0.025 : 0;
+      const mixWaterL = isBriquette || isCubeShisha ? estCharcoalKg * 0.28 : 0;
+      const woodVinegarL = isBiocharTlud || isRetortLump ? batchInputTotalKg * 0.08 : 0;
+      productionMultiplier = yieldRatio / species.feedingRate;
+      stageLabel = isBriquette
+        ? getLocalizedNote(lang, 'تصنيع الفحم المضغوط (Briquettes)', 'Compressed Charcoal Briquettes')
+        : isCubeShisha
+        ? getLocalizedNote(lang, 'فحم المكعبات الفاخر (قشور/جفت)', 'Premium Nut/Olive Shell Cubes')
+        : isBiocharTlud
+        ? getLocalizedNote(lang, 'الفحم الحيوي TLUD + خل خشبي', 'TLUD Biochar + Wood Vinegar')
+        : getLocalizedNote(lang, 'الفحم العادي بالبرميل المزدوج (Retort)', 'Smoke-Free Retort Lump Charcoal');
+      notes.push(
+        getLocalizedNote(
+          lang,
+          isBriquette
+            ? `🪨 فحم مضغوط صافي الناتج من ${batchInputTotalKg.toFixed(0)} كجم بودرة فحم: ~${estCharcoalKg.toFixed(1)} كجم قوالب صلبة | النشا المطبوخ الرابط (7%): ${starchBinderKg.toFixed(1)} كجم | طين أبيض: ${clayLubricantKg.toFixed(1)} كجم + ${mixWaterL.toFixed(0)} لتر ماء`
+            : isCubeShisha
+            ? `🪨 مكعبات شواء/شيشة صافية من ${batchInputTotalKg.toFixed(0)} كجم قشور لوز/جفت زيتون خام: ~${estCharcoalKg.toFixed(1)} كجم (رماد <3%) | النشا المطبوخ (7%): ${starchBinderKg.toFixed(1)} كجم + ${mixWaterL.toFixed(0)} لتر ماء للعجن`
+            : isBiocharTlud
+            ? `🪨 فحم حيوي للتربة والكمبوست: ~${estCharcoalKg.toFixed(1)} كجم + تقطير الخل الخشبي المبيد الطبيعي: ~${woodVinegarL.toFixed(1)} لتر (يكفي لرش عشرات الدونمات!)`
+            : `🪨 الفحم العادي المطور (Retort بلا دخان) من ${batchInputTotalKg.toFixed(0)} كجم خشب: ~${estCharcoalKg.toFixed(1)} كجم (مردود ~32% ضعف الحفرة!) + إمكانية تقطير ~${woodVinegarL.toFixed(0)} لتر خل خشبي`,
+          isBriquette
+            ? `🪨 Net Compressed Briquettes from ${batchInputTotalKg.toFixed(0)} kg char fines: ~${estCharcoalKg.toFixed(1)} kg dense blocks | Cooked Starch Binder (7%): ${starchBinderKg.toFixed(1)} kg | White Clay: ${clayLubricantKg.toFixed(1)} kg + ${mixWaterL.toFixed(0)} L water`
+            : isCubeShisha
+            ? `🪨 Premium Shell Cubes from ${batchInputTotalKg.toFixed(0)} kg raw pits/shells: ~${estCharcoalKg.toFixed(1)} kg (<3% white ash) | Cooked Starch (7%): ${starchBinderKg.toFixed(1)} kg + ${mixWaterL.toFixed(0)} L kneading water`
+            : isBiocharTlud
+            ? `🪨 Agricultural Soil Biochar Output: ~${estCharcoalKg.toFixed(1)} kg + Condensed Natural Wood Vinegar Pesticide: ~${woodVinegarL.toFixed(1)} L`
+            : `🪨 Double-Drum Retort Lump Charcoal from ${batchInputTotalKg.toFixed(0)} kg dry wood: ~${estCharcoalKg.toFixed(1)} kg (~32% yield — double earth pits!) + ~${woodVinegarL.toFixed(0)} L wood vinegar`
+        ),
+        getLocalizedNote(
+          lang,
+          isBriquette || isCubeShisha
+            ? `🔥 سر التماسك: اطحن التراب <1 مم، اطبخ النشا في الماء المغلي ليصبح غراءً شفافاً قبل العجن، وجفف المكعبات عند 65°م حتى رطوبة <6%.`
+            : `🔥 حرارة التفحيم المسجلة (${targetTempC}°م): حافظ على 450–550°م وأغلق البرميل بالطين المحكم ولا تفتحه قبل هبوطه لما دون 50°م!`,
+          isBriquette || isCubeShisha
+            ? `🔥 Binding Secret: Grind fines <1 mm, pre-cook starch into translucent paste before mixing, and dry finished briquettes at 65°C below 6% moisture.`
+            : `🔥 Pyrolysis Target (${targetTempC}°C): Maintain 450–550°C peak heat, seal air vents airtight once exhaust turns blue, and cool below 50°C before opening!`
+        )
+      );
+    } else if (species.id === 'vinegar_probiotic_em') {
+      const daysBrew = !isNaN(ageDays) && ageDays > 0 ? ageDays : 10;
+      const fermentTempC = !isNaN(tempC) ? tempC : 32;
+      const isVinegar = feedType.id === 'vem_fruit_vinegar';
+      const isEm1 = feedType.id === 'vem_em1_activation';
+      const motherL = isEm1 ? batchInputTotalKg * 0.05 : isVinegar ? batchInputTotalKg * 0.1 : batchInputTotalKg * 0.1;
+      const molassesKg = isEm1 ? batchInputTotalKg * 0.05 : isVinegar ? batchInputTotalKg * 0.08 : 0;
+      const dilutionSprayL = isEm1 || feedType.id === 'vem_lab_lacto' ? batchInputTotalKg * 500 : batchInputTotalKg;
+      productionMultiplier = isEm1 ? 2.0 : 1.5;
+      stageLabel = isVinegar
+        ? getLocalizedNote(lang, `تخمير الخل الطبيعي (${daysBrew} يوم)`, `Fruit Vinegar Brew (${daysBrew}d)`)
+        : isEm1
+        ? getLocalizedNote(lang, `إكثار البروبيوتيك EM1 النشط (${daysBrew} يوم)`, `EM1 Activation (${daysBrew}d)`)
+        : getLocalizedNote(lang, `مصل اللاكتيك LAB الصافي (${daysBrew} يوم)`, `LAB Probiotic Serum (${daysBrew}d)`);
+      notes.push(
+        getLocalizedNote(
+          lang,
+          isVinegar
+            ? `🍶 ناتج الخل الطبيعي (6% حموضة): ~${(batchInputTotalKg * 0.85).toFixed(0)} لتر خل نقي | السكر/الدبس المضاف للتسريع: ${molassesKg.toFixed(1)} كجم | أم الخل البادئة: ${motherL.toFixed(1)} لتر`
+            : isEm1
+            ? `🍶 تحضير ${batchInputTotalKg.toFixed(0)} لتر EM1 نشط: اخلط ${motherL.toFixed(1)} لتر EM1 أم + ${molassesKg.toFixed(1)} كجم دبس قصب + ${(batchInputTotalKg - motherL - molassesKg).toFixed(0)} لتر ماء غير مكلور (يكفي لتحضير ${dilutionSprayL.toLocaleString()} لتر محلول رش/شرب!)`
+            : `🍶 استخلاص مصل LAB: استخدم ${(batchInputTotalKg * 0.1).toFixed(1)} لتر ماء غسل الأرز المخمر + ${(batchInputTotalKg * 0.9).toFixed(1)} لتر حليب طازج — ينتج ~${(batchInputTotalKg * 0.72).toFixed(0)} لتر مصل نقي (تخفيف 1:1000 لماء المواشي!)`,
+          isVinegar
+            ? `🍶 Finished 6% Natural Vinegar Output: ~${(batchInputTotalKg * 0.85).toFixed(0)} L | Starting Fruit Sugar/Molasses: ${molassesKg.toFixed(1)} kg | Starter Vinegar: ${motherL.toFixed(1)} L`
+            : isEm1
+            ? `🍶 Mixing ${batchInputTotalKg.toFixed(0)} L Active EM1: Blend ${motherL.toFixed(1)} L Mother EM1 + ${molassesKg.toFixed(1)} kg sugarcane molasses + ${(batchInputTotalKg - motherL - molassesKg).toFixed(0)} L chlorine-free water (treats ${dilutionSprayL.toLocaleString()} L water/stalls!)`
+            : `🍶 Fresh LAB Probiotic Brew: Combine ${(batchInputTotalKg * 0.1).toFixed(1)} L fermented rice-wash + ${(batchInputTotalKg * 0.9).toFixed(1)} L fresh milk -> ~${(batchInputTotalKg * 0.72).toFixed(0)} L potent serum (1:1000 livestock dose!)`
+        ),
+        getLocalizedNote(
+          lang,
+          `🌡️ ضوابط النجاح (${fermentTempC}°م): حافظ على 28–35°م وماء خالٍ تماماً من الكلور حتى الوصول لحموضة pH ≤3.5 ورائحة عصير مخمر حلو.`,
+          `🌡️ Fermentation Control (${fermentTempC}°C): Keep 28–35°C using 100% chlorine-free water until crisp pH ≤3.5 & pleasant sweet-tart aroma.`
+        )
+      );
+    } else if (species.id === 'fish_amino_acid') {
+      const cureDays = !isNaN(ageDays) && ageDays > 0 ? ageDays : 60;
+      const isFaa = feedType.id === 'faa_fish_amino';
+      const isWca = feedType.id === 'faa_wca_calcium_bones';
+      const isGelatin = feedType.id === 'faa_collagen_gelatin';
+      const coIngredKg = isFaa ? batchInputTotalKg * 1.0 : isWca ? batchInputTotalKg * 10.0 : batchInputTotalKg * 4.0;
+      const concentrateOutL = isFaa ? batchInputTotalKg * 1.2 : isWca ? batchInputTotalKg * 9.2 : batchInputTotalKg * 0.18;
+      const fieldSprayL = isFaa ? concentrateOutL * 800 : isWca ? concentrateOutL * 1000 : 0;
+      productionMultiplier = isWca ? 18.0 : isFaa ? 2.6 : 0.4;
+      stageLabel = isFaa
+        ? getLocalizedNote(lang, `تخمير أحماض السمك FAA (${cureDays} يوم)`, `FAA Cold Digestion (${cureDays}d)`)
+        : isWca
+        ? getLocalizedNote(lang, `استخلاص كالسيوم العظام WCA (10 أيام)`, `Bone WCA Dissolution (10d)`)
+        : getLocalizedNote(lang, `استخلاص الجيلاتين والكولاجين (78°م)`, `Gelatin Simmer Extraction (78°C)`);
+      notes.push(
+        getLocalizedNote(
+          lang,
+          isFaa
+            ? `🧬 سماد FAA مركز صافي من ${batchInputTotalKg.toFixed(0)} كجم سمك + ${coIngredKg.toFixed(0)} كجم سكر بني/دبس: ~${concentrateOutL.toFixed(0)} لتر (يغطي ~${fieldSprayL.toLocaleString()} لتر محلول تقطير/رش بتخفيف 1:800!)`
+            : isWca
+            ? `🦴 كالسيوم وفسفور ذائب WCA: حوّل ${batchInputTotalKg.toFixed(0)} كجم عظام محمّصة في ${coIngredKg.toFixed(0)} لتر خل طبيعي إلى ~${concentrateOutL.toFixed(0)} لتر مركز (تغطي ${fieldSprayL.toLocaleString()} لتر رش 1:1000 لمنع عفن الطماطم!)`
+            : `🍯 جيلاتين وكولاجين جاف من ${batchInputTotalKg.toFixed(0)} كجم عظام/جلود منقوعة: ~${concentrateOutL.toFixed(1)} كجم جيلاتين نقي عند الغلي الهاديء 75–82°م`,
+          isFaa
+            ? `🧬 Concentrated FAA Bio-Fertilizer (${batchInputTotalKg.toFixed(0)} kg fish scrap + ${coIngredKg.toFixed(0)} kg brown sugar): ~${concentrateOutL.toFixed(0)} L concentrate (makes ${fieldSprayL.toLocaleString()} L spray/drip at 1:800!)`
+            : isWca
+            ? `🦴 Soluble Bone Calcium WCA: Dissolve ${batchInputTotalKg.toFixed(0)} kg charred bone in ${coIngredKg.toFixed(0)} L natural vinegar -> ~${concentrateOutL.toFixed(0)} L (dilute 1:1000 for fruiting & zero blossom-end rot!)`
+            : `🍯 Dry Pure Gelatin/Collagen Yield from ${batchInputTotalKg.toFixed(0)} kg washed bone/hide: ~${concentrateOutL.toFixed(1)} kg sheets simmered gently at 75–82°C`
+        ),
+        getLocalizedNote(
+          lang,
+          isGelatin
+            ? `⚠️ تنبيه هندسي: حافظ على حرارة الماء 75–82°م تماماً؛ الغليان العنيف فوق 95°م يكسر سلاسل الكولاجين ويضعف قوة التماسك.`
+            : `🔍 تذكير التحضير: غطِّ الوعاء بطبقة إضافية من السكر أو خل مخفف مع مصفاة 120 ميش قبل التقطير.`,
+          isGelatin
+            ? `⚠️ Engineering Alert: Hold water extract strictly between 75–82°C — boiling >95°C shears collagen chains and ruins gel Bloom strength.`
+            : `🔍 Prep Reminder: Seal fish layer under a protective brown-sugar cap and always strain at 120-mesh before drip lines.`
+        )
+      );
     }
   } else if (species.id === 'poultry_hatchery') {
     const hatchRate = feedType.id === 'hatch_quail_17d' ? 0.84 : feedType.id === 'hatch_duck_turkey_28d' ? 0.78 : 0.85;
@@ -1735,6 +2077,91 @@ export function calculateFeed(
           `🔥 Dual-End Profit & Protection: Hot exhaust (+${hotExhaustC}°C) dries ~${dryCropBatchKg} kg herbs/produce simultaneously; air buffer (${receiverTankL} L + 5µm -20°C silica dryer) charges mechanically to stop nozzle freeze!`
         )
       );
+    } else if (species.id === 'trompe_air_compressor') {
+      const flowLps = Math.max(2, weightKg);
+      const dropHeadM = !isNaN(ageDays) && ageDays > 0 ? Math.min(20, Math.max(2, ageDays)) : 8.0;
+      const systemCount = Math.max(1, count);
+      const outputBar = Math.round((dropHeadM * 0.92 * (feedType.id === 'trp_vortex_feed' ? 0.95 : 0.85)) * 10) / 10;
+      const airEntrainLpm = Math.round(flowLps * 60 * 0.28 * systemCount); // ~28% air-to-water volumetric entrainment
+      const freePowerKw = Math.round(((flowLps * 9.81 * dropHeadM * 0.62) / 1000) * systemCount * 100) / 100;
+      const dailyKwhSaved = Math.round(freePowerKw * 24 * 10) / 10;
+      productionMultiplier = (outputBar / 5) / Math.max(0.01, species.feedingRate);
+      stageLabel = getLocalizedNote(
+        lang,
+        `ضغط ساقية ${dropHeadM}م → ${outputBar} بار (0 كهرباء)`,
+        `Stream Head ${dropHeadM}m -> ${outputBar} Bar (0-Grid)`
+      );
+      notes.push(
+        getLocalizedNote(
+          lang,
+          `🌊 إنتاج كمبريسور شلال المياه (Trompe) لتدفق ${flowLps} ل/ث × ${systemCount}: ضغط هواء بارد مستمر ~${outputBar} بار بتدفق ~${airEntrainLpm.toLocaleString()} لتر/دقيقة هواء حر بدون أي موتور أو زيت!`,
+          `🌊 Trompe Output (${flowLps} L/s × ${systemCount} shaft): continuous cool oil-free air at ~${outputBar} Bar & ~${airEntrainLpm.toLocaleString()} L/min free air — ZERO pistons or electricity!`
+        ),
+        getLocalizedNote(
+          lang,
+          `⚡ طاقة مجانية صافية: تكافئ ضاغطاً كهربائياً بقدرة ${freePowerKw} كيلووات يعمل 24 ساعة (~${dailyKwhSaved} ك.و.س/يوم مجاناً) — ${outputBar >= 5.5 ? 'الضغط ممتاز لتغذية أنابيب الفورتكس مباشرة!' : 'مثالي لتهوية أحواض الأسماك ورفع الماء بالهواء Airlift!'}`,
+          `⚡ Free Pneumatic Power: Replaces a ${freePowerKw} kW compressor running 24/7 (~${dailyKwhSaved} kWh/day saved) — ${outputBar >= 5.5 ? 'Strong enough to drive Vortex cooling directly!' : 'Ideal for high-DO aquaculture & Airlift water pumping!'}`
+        )
+      );
+    } else if (species.id === 'fog_dew_harvester') {
+      const areaM2 = Math.max(1, weightKg);
+      const units = Math.max(1, count);
+      const totalM2 = areaM2 * units;
+      const hoursActive = !isNaN(ageDays) && ageDays > 0 ? Math.min(24, ageDays) : 14;
+      const isRaschel = feedType.id === 'fog_raschel_mesh';
+      const isDew = feedType.id === 'fog_radiative_condenser';
+      const yieldPerM2Day = isRaschel ? 18.5 : isDew ? 0.65 : 2.8;
+      const dailyCleanWaterL = Math.round(totalM2 * yieldPerM2Day * (hoursActive / 12) * 10) / 10;
+      const monthlyCleanM3 = Math.round((dailyCleanWaterL * 30 / 1000) * 10) / 10;
+      productionMultiplier = (yieldPerM2Day / 5) / Math.max(0.01, species.feedingRate);
+      stageLabel = isRaschel
+        ? getLocalizedNote(lang, `شبكات ضباب Raschel (${totalM2} م²)`, `Raschel Fog Wall (${totalM2} m²)`)
+        : isDew
+        ? getLocalizedNote(lang, `مكثف ندى إشعاعي (${totalM2} م²)`, `Radiative Dew Foil (${totalM2} m²)`)
+        : getLocalizedNote(lang, `بئر هوائي أرضي (${totalM2} م²)`, `Subsurface Air-Well (${totalM2} m²)`);
+      notes.push(
+        getLocalizedNote(
+          lang,
+          `🌫️ حصاد الماء النقي بدون كهرباء (${totalM2} م² × ${hoursActive}س رطوبة): ~${dailyCleanWaterL.toLocaleString()} لتر/يوم ماء عذب (~${monthlyCleanM3} متر مكعب/شهر!)`,
+          `🌫️ Zero-Grid Pure Water Harvest (${totalM2} m² @ ${hoursActive}h humid): ~${dailyCleanWaterL.toLocaleString()} L/day sweet water (~${monthlyCleanM3} m³/month!)`
+        ),
+        getLocalizedNote(
+          lang,
+          isRaschel
+            ? `💨 توجيه الشبكة: ضعها عمودياً 90° على اتجاه الرياح الرطبة وركّب أنبوب تصريف أولي 5 دقائق لغسل الغبار قبل دخول الخزان.`
+            : `❄️ سر التكثيف: اعزل ظهر لوح الندى بالفوم الأبيض أو مد مواسير البئر الهوائي على عمق 2.5–3 أمتار لتفريغ الحرارة.`,
+          isRaschel
+            ? `💨 Wind Orientation: Mount Raschel mesh 90° into humid prevailing winds + add a 5-min first-flush dust bypass before cistern.`
+            : `❄️ Cooling Trick: Insulate the underside of dew foils cleanly or bury earth-tubes 2.5–3m deep for max temperature drop.`
+        )
+      );
+    } else if (species.id === 'thermal_egg_incubator') {
+      const eggsCount = Math.max(10, weightKg * count);
+      const incDay = !isNaN(ageDays) && ageDays > 0 ? Math.min(28, Math.round(ageDays)) : 18;
+      const roomC = !isNaN(tempC) ? tempC : 22;
+      const isBiogas = feedType.id === 'tinc_biogas_jacket';
+      const isSolarPcm = feedType.id === 'tinc_solar_pcm_buffer';
+      const jacketWaterL = Math.round(Math.max(25, eggsCount * 0.25));
+      const pcmWaxKg = isSolarPcm ? Math.round(Math.max(8, eggsCount * 0.08)) : 0;
+      const outageHoldHours = isSolarPcm ? 48 : isBiogas ? 18 : 20;
+      const estChicks = Math.round(eggsCount * 0.84);
+      const rhTarget = incDay >= 18 ? '65–72%' : '52–55%';
+      productionMultiplier = (jacketWaterL / eggsCount) / Math.max(0.01, species.feedingRate);
+      stageLabel = isSolarPcm
+        ? getLocalizedNote(lang, `شمسي + شمع PCM (صمود ${outageHoldHours}س | يوم ${incDay})`, `Solar + PCM (${outageHoldHours}h Safe | Day ${incDay})`)
+        : getLocalizedNote(lang, `قميص مائي بالبيوغاز (صمود ${outageHoldHours}س | يوم ${incDay})`, `Biogas Jacket (${outageHoldHours}h Safe | Day ${incDay})`);
+      notes.push(
+        getLocalizedNote(
+          lang,
+          `🐣 سعة المفرّخة الهجينة (${eggsCount} بيضة → ~${estChicks} صوص): خزان القميص المائي العازل ${jacketWaterL} لتر${pcmWaxKg > 0 ? ` + ${pcmWaxKg} كجم أنابيب شمع بارافين PCM (40°م)` : ''} يحفظ 37.7°م تلقائياً حتى ${outageHoldHours} ساعة عند انقطاع الكهرباء!`,
+          `🐣 Outage-Proof Hatcher (${eggsCount} eggs -> ~${estChicks} chicks): ${jacketWaterL} L insulated water jacket${pcmWaxKg > 0 ? ` + ${pcmWaxKg} kg 40°C paraffin PCM tubes` : ''} holds steady 37.7°C up to ${outageHoldHours}h without power!`
+        ),
+        getLocalizedNote(
+          lang,
+          `🌡️ ضبط اليوم ${incDay} (حرارة الغرفة ${roomC}°م): ثبّت حرارة البيض على 37.7°م ورطوبة ${rhTarget} (${incDay >= 18 ? 'أوقف التقليب وافتح التهوية قليلاً للفقس!' : 'قلب البيض برفق 3–5 مرات يومياً'}).`,
+          `🌡️ Day ${incDay} Target (Ambient ${roomC}°C): Hold eggs at 37.7°C & ${rhTarget} RH (${incDay >= 18 ? 'STOP turning & open vents slightly for hatch!' : 'Turn eggs gently 3–5× daily'}).`
+        )
+      );
     }
   }
 
@@ -1797,6 +2224,12 @@ export function calculateFeed(
         ? 1.2
         : species.id === 'animal_manure_fertilizer'
         ? 0.25
+        : species.id === 'charcoal_all_methods'
+        ? (feedType.id === 'chr_compressed_briquettes' || feedType.id === 'chr_coconut_olive_shisha' ? 0.30 : 0.05)
+        : species.id === 'vinegar_probiotic_em'
+        ? 0.90
+        : species.id === 'fish_amino_acid'
+        ? 0.20
         : species.id === 'natural_soap_cosmetics'
         ? 0.32
         : species.id === 'botanical_perfumery'
@@ -1810,6 +2243,8 @@ export function calculateFeed(
         ? 11.5
         : species.id === 'olla_coil_irrigation'
         ? 2.0
+        : species.id === 'thermal_egg_incubator'
+        ? 0.08
         : 0;
   }
 

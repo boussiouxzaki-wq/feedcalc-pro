@@ -64,6 +64,12 @@ export const LOCKABLE_SERVICES: ServiceItem[] = [
   { id: 'olla_coil_irrigation', code: 'OLL', nameAr: 'الناعورة الحلزونية والري الفخاري تحت التربة (0 كهرباء)', nameEn: 'Spiral Coil Pump & Subsurface Olla Irrigation', emoji: '🌀' },
   { id: 'vortex_hybrid_plant', code: 'VHP', nameAr: 'منظومة الفورتكس الهجينة المستقلة (حصري وسري)', nameEn: 'Hybrid Vortex Plant (Exclusive Flagship)', emoji: '🛸' },
   { id: 'animal_manure_fertilizer', code: 'MNF', nameAr: 'صناعة الأسمدة من المخلفات الحيوانية (كمبوست وNPK)', nameEn: 'Animal Manure Fertilizer & Composting', emoji: '🌱' },
+  { id: 'trompe_air_compressor', code: 'TRP', nameAr: 'كمبريسور شلال المياه (Trompe — 0 كهرباء)', nameEn: 'Water Trompe Air Compressor (Zero-Grid)', emoji: '🌊' },
+  { id: 'charcoal_all_methods', code: 'CHR', nameAr: 'صناعة الفحم بكل الطرق (العادي، المضغوط، والحيوي)', nameEn: 'Charcoal Manufacturing (Lump, Briquettes & Biochar)', emoji: '🪨' },
+  { id: 'fog_dew_harvester', code: 'FOG', nameAr: 'حاصدة الماء من الضباب والندى والبئر الهوائي', nameEn: 'Fog & Dew Water Harvester (Air Well)', emoji: '🌫️' },
+  { id: 'thermal_egg_incubator', code: 'INC', nameAr: 'مفرّخة البيض الحرارية الهجينة (0 كهرباء)', nameEn: 'Thermal Hybrid Egg Incubator (Power-Outage Proof)', emoji: '🐣' },
+  { id: 'vinegar_probiotic_em', code: 'VEM', nameAr: 'مصنع الخل الطبيعي وبكتيريا البروبيوتيك EM1', nameEn: 'Natural Vinegar & EM1/LAB Probiotics', emoji: '🍶' },
+  { id: 'fish_amino_acid', code: 'FAA', nameAr: 'تحويل مخلفات الأسماك والعظام إلى أحماض أمينية FAA', nameEn: 'Fish Amino Acid (FAA), WCA & Collagen', emoji: '🧬' },
   { id: 'all', code: 'ALL', nameAr: 'الباقة الشاملة VIP (كافة الأيقونات)', nameEn: 'All Species (VIP Full)', emoji: '👑' },
 ];
 

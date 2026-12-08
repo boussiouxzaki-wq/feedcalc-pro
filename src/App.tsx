@@ -209,19 +209,23 @@ export default function App() {
   const handleSelectSpecies = (speciesId: string, initialSubTab: 'inputs' | 'results' | 'ration' | 'batch' | 'course' = 'inputs') => {
     const feeds = FEEDS_BY_SPECIES[speciesId] || [];
     const firstFeed = feeds.length > 0 ? feeds[0] : null;
-    const isAgro = ['cheese_making', 'olive_oil', 'dairy_butter_ghee', 'essential_oils', 'agro_preserves', 'feed_pelleting', 'bee_products', 'date_palm_processing', 'botanical_perfumery', 'natural_soap_cosmetics', 'cold_oil_seeds', 'biogas_biofertilizer', 'animal_manure_fertilizer'].includes(speciesId);
-    const isOffgrid = ['hydraulic_ram_pump', 'vortex_cold_room', 'evaporative_cooler', 'solar_chimney_dryer', 'olla_coil_irrigation', 'vortex_hybrid_plant'].includes(speciesId);
+    const isAgro = ['cheese_making', 'olive_oil', 'dairy_butter_ghee', 'essential_oils', 'agro_preserves', 'feed_pelleting', 'bee_products', 'date_palm_processing', 'botanical_perfumery', 'natural_soap_cosmetics', 'cold_oil_seeds', 'biogas_biofertilizer', 'animal_manure_fertilizer', 'charcoal_all_methods', 'vinegar_probiotic_em', 'fish_amino_acid'].includes(speciesId);
+    const isOffgrid = ['hydraulic_ram_pump', 'vortex_cold_room', 'evaporative_cooler', 'solar_chimney_dryer', 'olla_coil_irrigation', 'vortex_hybrid_plant', 'trompe_air_compressor', 'fog_dew_harvester', 'thermal_egg_incubator'].includes(speciesId);
     const isHatchery = speciesId === 'poultry_hatchery';
     const agroDefaultWeight =
       speciesId === 'olive_oil' || speciesId === 'feed_pelleting' || speciesId === 'botanical_perfumery' || speciesId === 'animal_manure_fertilizer'
         ? '1000'
-        : speciesId === 'date_palm_processing' || speciesId === 'cold_oil_seeds' || speciesId === 'biogas_biofertilizer'
+        : speciesId === 'date_palm_processing' || speciesId === 'cold_oil_seeds' || speciesId === 'biogas_biofertilizer' || speciesId === 'charcoal_all_methods'
         ? '500'
+        : speciesId === 'vinegar_probiotic_em'
+        ? '200'
         : speciesId === 'bee_products' || speciesId === 'natural_soap_cosmetics'
         ? '10'
         : '100';
     const agroDefaultTemp =
-      speciesId === 'feed_pelleting'
+      speciesId === 'charcoal_all_methods'
+        ? '480'
+        : speciesId === 'feed_pelleting'
         ? '80'
         : speciesId === 'animal_manure_fertilizer'
         ? '60'
@@ -233,7 +237,9 @@ export default function App() {
         ? '37'
         : speciesId === 'cheese_making'
         ? '35'
-        : speciesId === 'olive_oil'
+        : speciesId === 'vinegar_probiotic_em'
+        ? '32'
+        : speciesId === 'olive_oil' || speciesId === 'fish_amino_acid'
         ? '25'
         : speciesId === 'botanical_perfumery'
         ? '14'
@@ -241,6 +247,12 @@ export default function App() {
     const offgridDefaultWeight =
       speciesId === 'hydraulic_ram_pump'
         ? '2.5'
+        : speciesId === 'trompe_air_compressor'
+        ? '40'
+        : speciesId === 'fog_dew_harvester'
+        ? '20'
+        : speciesId === 'thermal_egg_incubator'
+        ? '200'
         : speciesId === 'vortex_hybrid_plant'
         ? '6.0'
         : speciesId === 'vortex_cold_room'
@@ -251,6 +263,12 @@ export default function App() {
     const offgridDefaultAge =
       speciesId === 'hydraulic_ram_pump'
         ? '3'
+        : speciesId === 'trompe_air_compressor'
+        ? '8'
+        : speciesId === 'fog_dew_harvester'
+        ? '14'
+        : speciesId === 'thermal_egg_incubator'
+        ? '18'
         : speciesId === 'vortex_hybrid_plant'
         ? '7'
         : speciesId === 'vortex_cold_room'
@@ -260,10 +278,16 @@ export default function App() {
         : speciesId === 'solar_chimney_dryer'
         ? '75'
         : '8';
-    const offgridDefaultCount = (speciesId === 'vortex_cold_room' || speciesId === 'vortex_hybrid_plant') ? '2' : '1';
+    const offgridDefaultCount = (speciesId === 'vortex_cold_room' || speciesId === 'vortex_hybrid_plant' || speciesId === 'fog_dew_harvester') ? '2' : '1';
     const offgridDefaultTemp =
       speciesId === 'hydraulic_ram_pump'
         ? '25'
+        : speciesId === 'trompe_air_compressor'
+        ? '18'
+        : speciesId === 'fog_dew_harvester'
+        ? '16'
+        : speciesId === 'thermal_egg_incubator'
+        ? '22'
         : speciesId === 'evaporative_cooler'
         ? '38'
         : speciesId === 'solar_chimney_dryer'

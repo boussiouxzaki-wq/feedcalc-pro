@@ -2986,6 +2986,497 @@ export const COURSES_PART_2: IconCourse[] = [
       },
     ],
   },
+  {
+    iconId: 'trompe_air_compressor',
+    category: 'offgrid',
+    emoji: '🌊',
+    levelAr: 'مبتدئ ← خبير هندسة هيدروليكية',
+    levelEn: 'Beginner → Zero-Grid Pneumatic Builder',
+    durationMinutes: 30,
+    learnAnythingSlug: 'fluid-mechanics',
+    learnAnythingTitleEn: 'Water Trompe Hydraulic Air Compression',
+    titleAr: 'دورة كمبريسور شلال المياه (Trompe — ضغط 3 إلى 8 بار بلا كهرباء)',
+    titleEn: 'Hydraulic Trompe Air Compressor: 3–8 Bar Compressed Air With Zero Moving Parts',
+    summaryAr: 'بناء أقدم وأذكى كمبريسور في التاريخ يعمل بجاذبية الماء فقط: بدون مكبس، بدون زيت، وبدون كهرباء لتشغيل الورش وأنابيب الفورتكس.',
+    summaryEn: 'Build the zero-maintenance Water Trompe compressor using stream head pressure to generate cool, dry, oil-free compressed air 24/7.',
+    prerequisitesAr: ['ساقية أو قناة جارية بفرق ارتفاع 3–10 أمتار', 'خزان فصل غاز/ماء محكم الغلق'],
+    prerequisitesEn: ['Flowing stream with 3–10m elevation head', 'Sealed underground separation pressure vessel'],
+    conceptNodes: [
+      { id: 'trp-1', labelAr: 'رأس السحب الفنتوري Venturi', labelEn: 'Venturi Air Entrainment Head', tagAr: 'شفط الهواء', tagEn: 'Venturi', learnAnythingTopic: 'physics' },
+      { id: 'trp-2', labelAr: 'عمود الضغط الإيزوثيرمي 10م/بار', labelEn: 'Isothermal Hydrostatic Column', tagAr: 'فيزياء الضغط', tagEn: 'Hydrostatics', learnAnythingTopic: 'thermodynamics' },
+      { id: 'trp-3', labelAr: 'الربط المباشر مع الفورتكس والآبار Airlift', labelEn: 'Direct Vortex & Airlift Coupling', tagAr: 'تشغيل 24/24', tagEn: 'Coupling', learnAnythingTopic: 'engineering' },
+    ],
+    modules: [
+      {
+        id: 'trp-m1',
+        titleAr: 'الفيزياء العبقرية للترومب: كيف يضغط الماء الساقط الهواء بدون أجزاء متحركة؟',
+        titleEn: 'Trompe Physics: How Falling Water Compresses Air Without Any Pistons',
+        durationMin: 15,
+        objectiveAr: 'فهم سر الضغط الإيزوثيرمي البارد الذي يتفوق على الضاغط الكهربائي في جفاف الهواء.',
+        objectiveEn: 'Understand isothermal hydrostatic compression and why Trompe air exits cooler and drier than piston compressors.',
+        keyPointsAr: [
+          'عند سقوط ماء الساقية داخل أنبوب عمودي عبر فوهة شفط متعددة الفتحات (Venturi)، تنسحب فقاعات الهواء معه للأسفل رغماً عن طفوها.',
+          'بمجرد دخول الخليط لغرفة فصل مدفونة على عمق 10–80 م (أو خزان عميق بمخرج مرتفع)، ينفصل الهواء لأعلى القبة مضغوطاً بوزن عمود الماء (= 1 بار لكل 10 أمتار ارتفاع عمود الماء)!',
+          'أجمل ميزة: لأن الماء يمتص حرارة الانضغاط أولاً بأول (انضغاط إيزوثيرمي)، يخرج الهواء بارداً، جافاً نسبياً، وخالياً 100% من أي زيوت!'
+        ],
+        keyPointsEn: [
+          'As stream water drops down a vertical shaft past radial air intake tubes (Venturi), tiny bubbles get entrained downward faster than buoyancy.',
+          'Inside a deep buried separation chamber, air bubbles float to the domed ceiling compressed strictly by the water column height (~1 Bar per 10m column)!',
+          'Because water absorbs all heat of compression isothermally, Trompe air exits cool, oil-free, and dramatically drier than piston compressors.'
+        ],
+        exerciseAr: 'في حاسبة Trompe، أدخل 40 لتر/ثانية وسقوط 8 أمتار ولاحظ قدرة الكيلووات المجانية المستمرة 24/24 ساعة.',
+        exerciseEn: 'Enter 40 L/s stream flow and 8m head inside the Trompe calculator to inspect 24/7 free kW & output Bar.'
+      },
+      {
+        id: 'trp-m2',
+        titleAr: 'تشغيل أنابيب الفورتكس ومضخات Airlift وتهوية المزارع السمكية',
+        titleEn: 'Driving Vortex Cooling, Airlift Pumps & Fish Ponds 24/7',
+        durationMin: 15,
+        objectiveAr: 'ربط الترومب بالمنظومات الإنتاجية في المزرعة لصفر فاتورة كهرباء.',
+        objectiveEn: 'Pipe zero-cost compressed air into Vortex cooling rooms, well airlifts, and dense aquaculture tanks.',
+        keyPointsAr: [
+          'إذا توفرت ساقية بسقوط 6.5 إلى 8.5 أمتار، يعطيك الترومب هواءً بضغط ~6–7.5 بار مستمر يكفي لتغذية غرفة تبريد الفورتكس مجاناً دون دفع سنتيم كهرباء!',
+          'في الآبار والترع، يمكن توجيه خط الترومب لأسفل ماسورة الغمر (Airlift Pump) لرفع آلاف اللترات يومياً بالفقاعات فقط بدون أي غاطس كهربائي يحترق.',
+          'ثبت دائماً شبك تصفية ثنائي في مدخل الساقية حتى لا تسد أوراق الأشجار أنابيب الشفط.'
+        ],
+        keyPointsEn: [
+          'With 6.5–8.5m head drop, Trompe supplies 6–7.5 Bar continuous compressed air—ideal zero-watt power for Vortex cooling tubes!',
+          'In farm wells, piping Trompe air down an Airlift riser lifts thousands of liters daily using rising bubbles with zero submerged motors.',
+          'Always install dual coarse/fine intake screens upstream to stop leaves or silt from blocking the Venturi intake ports.'
+        ],
+        exerciseAr: 'اختر وضع "ضخ الآبار Airlift" في الحاسبة وقارن تدفق الهواء مع وضع "مغذي الفورتكس".',
+        exerciseEn: 'Switch between Airlift Pump mode and Vortex Feeder mode inside the calculator to inspect pressure targets.'
+      },
+    ],
+    quiz: [
+      {
+        questionAr: 'لماذا يخرج الهواء المضغوط من جهاز الترومب (Trompe) بارداً وخالياً من الزيت مقارنة بالكمبريسور الكهربائي؟',
+        questionEn: 'Why does Trompe compressed air come out cool and oil-free compared to electric piston compressors?',
+        optionsAr: ['لأن الماء المتدفق يمتص حرارة الانضغاط مباشرة (انضغاط إيزوثيرمي) ولا توجد مكابس تحتاج تزييتاً', 'لأن الجهاز يحتوي على غاز فريون سري', 'لأن الماء يتجمد داخل الأنبوب'],
+        optionsEn: ['Surrounding water absorbs heat of compression isothermally and there are zero lubricated pistons', 'It uses Freon refrigerant', 'Water freezes in the pipe'],
+        correctIndex: 0,
+        explanationAr: 'الماء يعمل كوسط ضغط ومبرد حراري في وقت واحد مع انعدام الاحتكاك الميكانيكي والزيوت.',
+        explanationEn: 'Water acts simultaneously as the compression piston and heat sink with zero mechanical wear or oil carryover.',
+      },
+      {
+        questionAr: 'كم متراً من عمود الماء العمودي في الترومب يعادل تقريباً زيادة ضغط قدرها 1 بار؟',
+        questionEn: 'Approximately how many meters of vertical water column inside a Trompe generates 1 Bar of air pressure?',
+        optionsAr: ['نحو 10 أمتار من عمود الماء', '0.5 متر فقط', '100 متر'],
+        optionsEn: ['Roughly 10 meters of vertical water head', 'Only 0.5 meters', '100 meters'],
+        correctIndex: 0,
+        explanationAr: 'حسب الهيدروستاتيك، كل 10.2 أمتار من عمود الماء تولّد ضغطاً مقداره 1 بار (~14.5 PSI).',
+        explanationEn: 'Hydrostatic pressure increases by ~1 Bar (14.5 PSI) per 10.2 meters of water column depth.',
+      },
+    ],
+  },
+  {
+    iconId: 'charcoal_all_methods',
+    category: 'agro',
+    emoji: '🪨',
+    levelAr: 'مبتدئ ← مصنع فحم متكامل',
+    levelEn: 'Beginner → Multi-Method Charcoal Plant',
+    durationMinutes: 40,
+    learnAnythingSlug: 'pyrolysis',
+    learnAnythingTitleEn: 'Retort Charcoal, Briquetting & Biochar Pyrolysis',
+    titleAr: 'الدورة الشاملة لصناعة الفحم بكل الطرق: العادي Retort، المضغوط، قوالب القشور، والحيوي',
+    titleEn: 'Complete Charcoal Masterclass: Smokeless Retort Lump, Briquettes, Shell Cubes & Biochar',
+    summaryAr: 'إتقان جميع طرق التفحيم الحديثة: مضاعفة إنتاج الفحم العادي بدون دخان، وخلطات النشا المطبوخ لتصنيع الفحم المضغوط ومكعبات الشيشة والخل الخشبي.',
+    summaryEn: 'Master double-drum Retort lump charcoal, gelatinized-starch compressed briquettes, <3% ash nut-shell cubes & TLUD soil Biochar + wood vinegar.',
+    prerequisitesAr: ['تجفيف الخشب أو القشور لرطوبة ≤15%', 'ميزان دقيق لخلطة الغراء (النشا 7%)'],
+    prerequisitesEn: ['Pre-dry biomass ≤15% moisture', 'Digital scale for exact 7% starch binder cooking'],
+    conceptNodes: [
+      { id: 'chr-1', labelAr: 'البرميل المزدوج Retort (مردود 32% بلا دخان)', labelEn: 'Double-Drum Retort (32% Smokeless)', tagAr: 'فحم عادي', tagEn: 'Lump Retort', learnAnythingTopic: 'chemistry' },
+      { id: 'chr-2', labelAr: 'الفحم المضغوط بغراء النشا المطبوخ 7%', labelEn: 'Briquetting with 7% Cooked Starch', tagAr: 'فحم مضغوط', tagEn: 'Briquettes', learnAnythingTopic: 'manufacturing' },
+      { id: 'chr-3', labelAr: 'مكعبات جفت الزيتون وقشور اللوز (رماد <3%)', labelEn: 'Olive Pit & Nut Shell Cubes', tagAr: 'فاخر', tagEn: 'Shell Cubes', learnAnythingTopic: 'materials' },
+      { id: 'chr-4', labelAr: 'الفحم الحيوي TLUD وتقطير الخل الخشبي', labelEn: 'TLUD Biochar & Wood Vinegar', tagAr: 'زراعي', tagEn: 'Biochar', learnAnythingTopic: 'agronomy' },
+    ],
+    modules: [
+      {
+        id: 'chr-m1',
+        titleAr: 'الفحم العادي المطور (Retort) بلا دخان + الفحم الحيوي TLUD والخل الخشبي',
+        titleEn: 'Smokeless Retort Lump Charcoal (Double Yield) & TLUD Biochar + Wood Vinegar',
+        durationMin: 20,
+        objectiveAr: 'الانتقال من الحفرة التقليدية المهدرة إلى أفران مغلقة تضاعف الإنتاج وتستخلص الخل الخشبي.',
+        objectiveEn: 'Replace smoky earth pits (15% yield) with gas-recirculating Retort kilns (32% yield) & TLUD condensers.',
+        keyPointsAr: [
+          'مشكلة الحفرة التقليدية: تحرق نصف الخشب لتفحم النصف الآخر فيكون المردود 15% فقط مع دخان خانق!',
+          'الحل الهندسي (فرن Retort): برميل داخلي مغلق يوضع فيه الخشب الجاف (≤15% رطوبة) مع ماسورة توجه غازات الخشب المشتعلة لأسفل البرميل فتكمل التسخين ذاتياً — والنتيجة فحم عادي لامع بنسبة 30–35% بدون دخان!',
+          'في وضع TLUD يتم التفحيم بحرق اللهب من الأعلى للأسفل، وبوضع ماسورة تبريد مائلة يتكثف الخل الخشبي (Wood Vinegar) لاستخدامه مبيداً فطرياً وطارد حشرات طبيعي!'
+        ],
+        keyPointsEn: [
+          'Traditional earth pits burn away half the wood inside, giving just ~15% charcoal yield and heavy toxic smoke.',
+          'Double-drum Retort kilns pipe hot pyrolysis wood-gas back underneath the sealed inner drum to self-heat cleanly—doubling yield to 30–35%!',
+          'TLUD flame-cap kilns carbonize pruning twigs cleanly for agricultural Biochar while a tilted chimney pipe condenses organic Wood Vinegar pesticide.'
+        ],
+        exerciseAr: 'افتح الحاسبة على وضع "الفحم العادي المطور Retort" وأدخل 500 كجم خشب لمقارنة المردود وكمية الخل الخشبي.',
+        exerciseEn: 'Select Smoke-Free Retort Lump inside the calculator for 500 kg dry wood to inspect charcoal & wood vinegar yields.'
+      },
+      {
+        id: 'chr-m2',
+        titleAr: 'صناعة الفحم المضغوط والمكعبات الفاخرة (تراب الفحم + جفت الزيتون + النشا المطبوخ)',
+        titleEn: 'Commercial Compressed Briquettes & Premium Nut-Shell Cubes Formulation',
+        durationMin: 20,
+        objectiveAr: 'تحويل غبار الفحم الرخيص وجفت الزيتون وقشور اللوز/الجوز لقوالب صلبة عالية الربح.',
+        objectiveEn: 'Turn waste char fines and carbonized shells into dense >3-hour smokeless briquettes without crumbling.',
+        keyPointsAr: [
+          'القاعدة الذهبية للتجهيز: اطحن الفحم المتفحم (أو جفت الزيتون/قشور اللوز المتفحمة) إلى بودرة ناعمة جداً أقل من 1 مم في المطرقة الدوارة.',
+          'سر التماسك الذي يجهله المبتدئون: لا تخلط النشا بارداً أبداً! اطبخ 6–8% نشا (ذرة أو بطاطا/تابيوكا) في الماء المغلي حتى يصبح غراءً هلامياً شفافاً ثم اعجنه مع الفحم وبـ 2.5% طين أبيض.',
+          'تُكبس العجينة بالمكبس الحلزوني أو مكبس المكعبات ثم تُجفف في مجفف شمسي أو غازي عند 60–70°م لمدة 24 ساعة حتى تهبط الرطوبة دون 6%.'
+        ],
+        keyPointsEn: [
+          'Grind carbonized char fines, olive pomace, or almond/coconut shells finer than 1 mm so particles interlock densely under screw pressure.',
+          'Secret Binder Rule: NEVER mix raw starch dry! Boil 6–8% cassava/cornstarch in water until translucent gel, then knead thoroughly with 2.5% white kaolin clay.',
+          'Extrude or stamp into dense briquettes/cubes and gently dry at 60–70°C for 24–48h until moisture drops below 6%.'
+        ],
+        exerciseAr: 'اختبر وضع "الفحم المضغوط التجاري" لمعرفة وزن النشا والطين والماء المطلوب لعجن 500 كجم بودرة فحم.',
+        exerciseEn: 'Run Compressed Charcoal Briquettes @ 500 kg fines inside the calculator for exact cooked-starch, clay & kneading water amounts.'
+      },
+    ],
+    quiz: [
+      {
+        questionAr: 'لماذا يجب طبخ النشا بالماء الساخن ليصبح هلامياً قبل خلطه مع بودرة الفحم في صناعة الفحم المضغوط؟',
+        questionEn: 'Why must starch be cooked/gelatinized in hot water before kneading it with charcoal fines for briquettes?',
+        optionsAr: ['لأن جلتنة النشا تفعّل قوة اللصق الجزيئية فتخرج القوالب صلبة لا تتفتت أثناء النقل أو الاشتعال', 'لإطفاء النار فوراً', 'لرفع نسبة الرطوبة إلى 80%'],
+        optionsEn: ['Gelatinizing unlocks strong sticky amylose binding so briquettes press solidly and never crumble during transport or burning', 'To extinguish fire immediately', 'To reach 80% moisture'],
+        correctIndex: 0,
+        explanationAr: 'النشا النيء البارد لا يلتصق ببودرة الفحم؛ طبخه بالماء المغلي يكوّن شبكة غرائية تتماسك فور التجفيف.',
+        explanationEn: 'Uncooked starch stays powdery; boiling gelatinizes starch polymers into a powerful natural adhesive film once dried.',
+      },
+      {
+        questionAr: 'ما أخطر خطأ عند فتح فرن التفحيم (Retort) بعد انتهاء حرق الغازات؟',
+        questionEn: 'What is the most dangerous mistake when unsealing a charcoal Retort drum after pyrolysis ends?',
+        optionsAr: ['فتح الغطاء قبل أن تنخفض حرارة الفحم لأقل من 50°م، مما يسبب اشتعاله الفوري وتحوله لرماد', 'ترك الغطاء مغلقاً ليبرد ببطء', 'عجن الفحم بعد تبريده'],
+        optionsEn: ['Opening the drum before core charcoal cools below 50°C, causing sudden oxygen flash-ignition to ash', 'Leaving it sealed to cool naturally', 'Milling cooled fines'],
+        correctIndex: 0,
+        explanationAr: 'الفحم الساخن يتحد بعنف مع الأكسجين فور الفتح؛ انتظر دائماً هبوط حرارة البرميل لما دون 50°م.',
+        explanationEn: 'Hot carbon flash-ignites immediately upon oxygen contact; always wait until drum exterior cools safely below 50°C.',
+      },
+    ],
+  },
+  {
+    iconId: 'fog_dew_harvester',
+    category: 'offgrid',
+    emoji: '🌫️',
+    levelAr: 'مبتدئ ← خبير حصاد المياه الجوي',
+    levelEn: 'Beginner → Atmospheric Water Harvester',
+    durationMinutes: 28,
+    learnAnythingSlug: 'hydrology',
+    learnAnythingTitleEn: 'Fog Net, Radiative Dew & Air-Well Water Harvesting',
+    titleAr: 'دورة حصد المياه من الضباب والندى والبئر الهوائي بدون كهرباء',
+    titleEn: 'Zero-Power Atmospheric Water: Raschel Fog Nets, Dew Panels & Earth Air-Wells',
+    summaryAr: 'تعلم تصميم شبكات صيد الضباب في المرتفعات والسواحل وألواح التكثيف الليلي الإشعاعي والآبار الهوائية الأرضية لاستخلاص مياه شرب نقية.',
+    summaryEn: 'Design wind-facing Raschel fog collectors, insulated radiative dew roofs & buried earth-tube condensers for zero-grid water independence.',
+    prerequisitesAr: ['قياس اتجاه الرياح الرطبة السائدة', 'إنشاء ميزاب مائل نحو خزان مظلم'],
+    prerequisitesEn: ['Survey prevailing humid wind direction', 'Gravity gutter leading into dark covered cistern'],
+    conceptNodes: [
+      { id: 'fog-1', labelAr: 'شبكة Raschel المزدوجة 35–50% تظليل', labelEn: 'Double Raschel Fog Mesh', tagAr: 'صيد الضباب', tagEn: 'Fog Net', learnAnythingTopic: 'hydrology' },
+      { id: 'fog-2', labelAr: 'التبريد الإشعاعي الليلي للندى', labelEn: 'Radiative Sky-Cooling Dew', tagAr: 'الندى الليلي', tagEn: 'Dew Foil', learnAnythingTopic: 'thermodynamics' },
+      { id: 'fog-3', labelAr: 'البئر الهوائي الأرضي على عمق 3 م', labelEn: '3m Subsurface Earth Air-Well', tagAr: 'تكثيف أرضي', tagEn: 'Air Well', learnAnythingTopic: 'engineering' },
+    ],
+    modules: [
+      {
+        id: 'fog-m1',
+        titleAr: 'شبكات الضباب Raschel (12–32 لتر/م²) وأنظمة التنقية الأولية First-Flush',
+        titleEn: 'Sizing Double-Layer Raschel Fog Collectors & Clean First-Flush Filtration',
+        durationMin: 14,
+        objectiveAr: 'بناء حائط صيد ضباب يصمد للرياح العاتية وينتج مئات اللترات يومياً.',
+        objectiveEn: 'Rig durable coastal/mountain fog walls with taut tension cables and dust bypass valves.',
+        keyPointsAr: [
+          'استخدم شبكة بولي إيثيلين Raschel بنسبة تظليل 35–50% مطوية طبقتين: الخيوط الدقيقة تلتقط قطيرات الضباب المعلقة وتدمجها حتى تثقل وتسقط للميزاب!',
+          'وجّه الشبكة عمودياً بزاوية 90° على اتجاه الرياح الرطبة السائدة، وثبّتها بكابلات فولاذية مشدودة حتى لا تتمزق عند الهبات القوية.',
+          'لحماية مياه الشرب: ركب أنبوب طرد أولي (First-Flush) يفرّغ أول 5 دقائق من الغبار العالق على الشبكة قبل فتح المسار لخزان التخزين المظلم.'
+        ],
+        keyPointsEn: [
+          'Fold 35–50% shade Raschel polyethylene mesh double-layer: fine ribbons intercept microscopic fog droplets until they coalesce and slide down.',
+          'Orient frames 90° into humid prevailing coastal/ridge winds with tensioned guy-wires to survive high gusts safely.',
+          'Add a 5-minute first-flush sediment bypass valve before the dark covered cistern so initial airborne dust never spoils drinking water.'
+        ],
+        exerciseAr: 'أدخل مساحة 20 م² لـ 2 شبكة في الحاسبة واحسب الحصاد الشهري بالمتر المكعب.',
+        exerciseEn: 'Enter 20 m² across 2 Raschel collectors in the calculator to compute monthly m³ pure water output.'
+      },
+      {
+        id: 'fog-m2',
+        titleAr: 'مكثفات الندى الإشعاعي الليلي والبئر الهوائي على عمق 3 أمتار',
+        titleEn: 'Radiative Night Dew Roofs & Buried 3m Subsurface Earth-Tube Air Wells',
+        durationMin: 14,
+        objectiveAr: 'جمع الماء من الرطوبة حتى في الأيام الصافية الخالية من الضباب.',
+        objectiveEn: 'Harvest atmospheric dew every clear humid night or via deep soil-cooled air conduits without electricity.',
+        keyPointsAr: [
+          'أسطح الندى الإشعاعية: صفائح معدنية مائلة 30° مطلية بطلاء أبيض تيتاني عالي الانبعاث الحراري، مع عزل تام أسفل اللوح حتى تنخفض حرارتها تحت نقطة الندى بفقدان الحرارة نحو السماء الصافية.',
+          'البئر الهوائي الأرضي: مد أنابيب متعرجة (تسهيلاً للتبادل الحراري) على عمق 2.5–3 أمتار موصولة بمدخنة سحب شمسية في الأعلى لتمرير هواء الليل والنهار وتكثيف رطوبته على الجدران الباردة!'
+        ],
+        keyPointsEn: [
+          'Radiative Dew Roofs: tilt insulated titanium-white coated foils 30° skyward; thermal radiation into clear night skies chills the top foil below ambient dew point!',
+          'Earth-Tube Air Wells: bury 2.5–3m deep drainage manifolds coupled to a passive solar chimney draft so humid air cools & condenses against cold soil walls.'
+        ],
+        exerciseAr: 'قارن عائد 50 م² بين "شبكة ضباب Raschel" و"مكثف الندى الإشعاعي" داخل الحاسبة.',
+        exerciseEn: 'Compare 50 m² daily yield between Raschel Fog Wall and Radiative Night Dew Foil inside the calculator.'
+      },
+    ],
+    quiz: [
+      {
+        questionAr: 'ما شرط العزل الإجباري أسفل ألواح مكثف الندى الليلي الإشعاعي لكي تنخفض حرارتها تحت حرارة الهواء وتكثف الماء؟',
+        questionEn: 'Why must the underside of a radiative night dew condenser panel be strictly insulated?',
+        optionsAr: ['لمنع وصول حرارة الأرض أو الهواء الدافئ من الأسفل فيستمر الوجه العلوي بالإشعاع والبرودة تحت نقطة الندى', 'لتسخين اللوح إلى 90 درجة مئوية', 'لزيادة تبخر الماء'],
+        optionsEn: ['To block ground & convective heat from warming the underside so the top radiates cold below dew point', 'To heat the panel to 90°C', 'To evaporate dew faster'],
+        correctIndex: 0,
+        explanationAr: 'العزل السفلي يعزل اللوح حرارياً عن السقف والأرض ليسمح للتبريد الإشعاعي بخفض حرارته 2–5°م دون الهواء المحيط.',
+        explanationEn: 'Rear insulation isolates the radiator foil thermally so sky radiation drops surface temperature 2–5°C below air dew point.',
+      },
+      {
+        questionAr: 'كيف نوجّه شبكة صيد الضباب Raschel لتحصيل أكبر كمية ماء ممكنة؟',
+        questionEn: 'How must a Raschel fog collector mesh be oriented relative to local damp winds?',
+        optionsAr: ['بشكل عمودي (90°) مواجهاً لاتجاه هبوب الرياح الرطبة والضباب', 'بشكل أفقي ملتصق بالتراب', 'داخل غرفة مغلقة دون تيار هواء'],
+        optionsEn: ['Vertically at 90° perpendicular to the prevailing fog-bearing wind direction', 'Laid flat horizontally on dirt', 'Inside a closed airless room'],
+        correctIndex: 0,
+        explanationAr: 'المواجهة العمودية تعترض أكبر حجم ممكن من هواء الضباب المحمل بالقطرات.',
+        explanationEn: 'Perpendicular interception maximizes total fog-air volume passing cleanly through the double mesh.',
+      },
+    ],
+  },
+  {
+    iconId: 'thermal_egg_incubator',
+    category: 'offgrid',
+    emoji: '🐣',
+    levelAr: 'مبتدئ ← خبير تفقيس مقاوم للانقطاع',
+    levelEn: 'Beginner → Off-Grid Hatchery Engineer',
+    durationMinutes: 30,
+    learnAnythingSlug: 'thermodynamics',
+    learnAnythingTitleEn: 'Water-Jacket & PCM Thermal Incubator Engineering',
+    titleAr: 'دورة مفرّخة البيض الحرارية الهجينة (صمود 48 ساعة عند انقطاع الكهرباء)',
+    titleEn: 'Outage-Proof Hybrid Egg Incubator: Water Jacket, Biogas & 40°C Paraffin PCM',
+    summaryAr: 'صناعة فقاسة مقاومة لانقطاعات الكهرباء بقميص الماء الدافئ والغاز الحيوي أو شمع البارافين PCM المذبذب عند 40°م لحفظ 37.7°م تلقائياً.',
+    summaryEn: 'Build resilient off-grid incubators combining insulated water-jacket reservoirs, biogas/solar warming, and 40°C PCM wax thermal batteries.',
+    prerequisitesAr: ['ضبط حرارة 37.7°م بمقياس زئبقي/رقمي معاير', 'مادة عازلة فوم PIR/بوليسترين 5–10 سم'],
+    prerequisitesEn: ['Calibrated 37.7°C egg-level thermometer', '5–10cm foam/clay perimeter insulation'],
+    conceptNodes: [
+      { id: 'tinc-1', labelAr: 'القميص المائي العازل (Thermal Mass)', labelEn: 'Insulated Water-Jacket Heat Mass', tagAr: 'ثبات حراري', tagEn: 'Water Jacket', learnAnythingTopic: 'thermodynamics' },
+      { id: 'tinc-2', labelAr: 'أنابيب شمع البارافين PCM 40°م', labelEn: '40°C Paraffin Wax PCM Tubes', tagAr: 'صمود 48س', tagEn: 'PCM Buffer', learnAnythingTopic: 'materials' },
+      { id: 'tinc-3', labelAr: 'التقليب وتوسيع التهوية في اليوم 18', labelEn: 'Day 1–18 Turning & Lockdown Vents', tagAr: 'نجاح الفقس', tagEn: 'Hatching', learnAnythingTopic: 'biology' },
+    ],
+    modules: [
+      {
+        id: 'tinc-m1',
+        titleAr: 'السر الحراري للقميص المائي وشمع البارافين (PCM 40°م) لصمود 48 ساعة بلا كهرباء',
+        titleEn: 'Water-Jacket Inertia & 40°C Paraffin PCM Buffers for 48-Hour Blackout Protection',
+        durationMin: 15,
+        objectiveAr: 'القضاء على الكارثة الكبرى في التفقيس وهي موت الأجنة أثناء انقطاع التيار ليلاً.',
+        objectiveEn: 'Eliminate embryo mortality during grid failures using high-heat-capacity water jackets and phase-change wax tubes.',
+        keyPointsAr: [
+          'المفرخات الكهربائية العادية (الهواء فقط) تبرد خلال 30 دقيقة من انقطاع الكهرباء لأن الهواء لا يخزن حرارة! أما الماء فله سعة حرارية تفوق الهواء بأكثر من 3,000 ضعف لكل لتر!',
+          'قم ببناء قميص مائي معدني يحيط بحجرة البيض من 4 جهات مع عزل خارجي 5–8 سم فوم؛ عند تسخين الماء بغاز الميثان (البيوغاز) أو السخان الشمسي، تبقى الحجرة عند 37.7°م أكثر من 14 ساعة تلقائياً.',
+          'بإضافة أنابيب مملوءة بشمع البارافين ذي نقطة انصهار 39–41°م، تصمد الفقاسة حتى 48 ساعة في أيام الغيوم أو الانقطاع الطويل!'
+        ],
+        keyPointsEn: [
+          'Standard air-box electric incubators crash thermally within 30 minutes of a blackout; water stores >3,000× more thermal energy per liter than air!',
+          'Surround the egg chamber with an insulated metal water-jacket reservoir heated via biogas micro-burner or solar thermal loop to hold 37.7°C >14h per charge.',
+          'Adding sealed tubes of 39–41°C melting paraffin wax PCM extends safe thermal hold up to 48 hours without sun or electricity!'
+        ],
+        exerciseAr: 'أدخل 200 بيضة في وضع "شمسي + شمع PCM" وتحقق من سعة خزان الماء ووزن شمع البارافين المحسوب.',
+        exerciseEn: 'Enter 200 eggs inside Solar Thermal + PCM mode to size exact water jacket liters & paraffin tube mass.'
+      },
+      {
+        id: 'tinc-m2',
+        titleAr: 'ضبط الرطوبة وتهوية الأكسجين القاتلة في الأيام 18–21',
+        titleEn: 'Humidity Bowls & Critical Day 18–21 Metabolic Heat Ventilation',
+        durationMin: 15,
+        objectiveAr: 'منع اختناق الأجنة وارتفاع الحرارة الذاتي في آخر 3 أيام من التفقيس.',
+        objectiveEn: 'Balance lockdown humidity (70% RH) and natural convective fresh-air venting during hatching.',
+        keyPointsAr: [
+          'أول 18 يوماً: تقليب لطيف 3–5 مرات يومياً + وعاء ماء مفتوح بمساحة صغيرة يعطي رطوبة 52–55%.',
+          'من اليوم 18 إلى 21: أوقف التقليب، زد مساحة تبخر الماء لـ 65–72% رطوبة لتليين الغشاء، وافتح ثقوب التهوية العلوية تدريجياً لأن الأجنة الحية تُنتج حرارة وأكسيد كربون كبيراً!'
+        ],
+        keyPointsEn: [
+          'Days 1–18: Turn eggs gently 3–5×/day while a modest warm water pan holds 52–55% RH cleanly.',
+          'Days 18–21 (Lockdown): Stop turning, widen sponge/water surface for 65–72% RH, and open top exhaust ports wider so living embryos get fresh O₂ without overheating!'
+        ],
+        exerciseAr: 'غيّر عمر الدورة إلى 10 مقابل 20 في الحاسبة لملاحظة تحديث خطة الرطوبة والتقليب فوراً.',
+        exerciseEn: 'Compare Day 10 vs Day 20 in the calculator to verify exact lockdown turning & RH alerts.'
+      },
+    ],
+    quiz: [
+      {
+        questionAr: 'لماذا تفقد الفقاسة العادية حرارتها في نصف ساعة عند انقطاع الكهرباء بينما يصمد القميص المائي وشمع PCM لأيام؟',
+        questionEn: 'Why do electric air-box incubators cool rapidly during outages while water-jacket + PCM incubators hold 37.7°C for hours or days?',
+        optionsAr: ['لأن السعة الحرارية للماء والحرارة الكامنة لانصهار شمع PCM أكبر بآلاف المرات من الهواء داخل الصندوق', 'لأن شمع البارافين يولّد كهرباء 220 فولت', 'لأن البيض يتجمد عند 40°م'],
+        optionsEn: ['Water heat capacity and PCM latent melting enthalpy hold thousands of times more thermal energy than air', 'Paraffin wax generates 220V electricity', 'Eggs freeze at 40°C'],
+        correctIndex: 0,
+        explanationAr: 'السعة الحرارية النوعية للماء مع الحرارة الكامنة لتصلّب البارافين عند ~40°م تطلق الدفء ببطء واستقرار تام.',
+        explanationEn: 'Water sensible heat plus paraffin latent heat at ~40°C release steady warmth continuously as temperature tries to dip.',
+      },
+      {
+        questionAr: 'ماذا يجب فعله بفتحات التهوية والرطوبة عندما يدخل بيض الدجاج اليوم 18 (مرحلة التثبيت)؟',
+        questionEn: 'How should vents and humidity be adjusted when chicken eggs reach Day 18 lockdown?',
+        optionsAr: ['إيقاف التقليب ورفع الرطوبة لـ ~70% مع فتح التهوية العليا لإدخال الأكسجين وتصريف حرارة الأجنة', 'إغلاق جميع فتحات الهواء باللاصق وتقليل الرطوبة للصفر', 'تبريد الفقاسة بالثلج'],
+        optionsEn: ['Stop turning, raise humidity toward ~70% RH, and open top vents for oxygen & metabolic heat relief', 'Seal all air vents shut and drop humidity to zero', 'Pack eggs with ice'],
+        correctIndex: 0,
+        explanationAr: 'الصوص قبل الفقس يتنفس بقوة وينتج حرارة إضافية، بينما يحتاج رطوبة عالية حتى لا يجف الغشاء حوله.',
+        explanationEn: 'Late embryos consume high oxygen and emit strong metabolic heat while needing ~70% RH so membranes stay supple.',
+      },
+    ],
+  },
+  {
+    iconId: 'vinegar_probiotic_em',
+    category: 'agro',
+    emoji: '🍶',
+    levelAr: 'مبتدئ ← مصنع حيويات زراعية',
+    levelEn: 'Beginner → Bio-Fermentation & Probiotic Maker',
+    durationMinutes: 28,
+    learnAnythingSlug: 'microbiology',
+    learnAnythingTitleEn: 'Natural Vinegar Brewing & EM1 / LAB Probiotic Expansion',
+    titleAr: 'دورة صناعة الخل الطبيعي وإكثار بكتيريا EM1 ومصل اللاكتيك LAB',
+    titleEn: 'Farm Fermentation: Artisan Fruit Vinegar, 20× Active EM1 & Zero-Cost LAB Serum',
+    summaryAr: 'تحويل فائض الفاكهة لخل نقي 6%، ومضاعفة 1 لتر EM1 إلى 20 لتراً بكلفة رمزية لرفع مناعة الحيوان والقضاء على أمونيا الحظائر.',
+    summaryEn: 'Brew 6% raw date/apple vinegar from surplus fruit, expand EM1 20× cheaply with molasses, and culture zero-cost LAB serum for livestock & soil.',
+    prerequisitesAr: ['ماء بئر أو مطر خالٍ 100% من الكلور', 'دبس قصب أو سكر غير مكرر'],
+    prerequisitesEn: ['100% chlorine-free rain or well water', 'Unrefined sugarcane molasses'],
+    conceptNodes: [
+      { id: 'vem-1', labelAr: 'التخمير الثنائي للخل (كحولي ← أسيتيك)', labelEn: 'Two-Stage Acetobacter Brewing', tagAr: 'خل طبيعي', tagEn: 'Vinegar', learnAnythingTopic: 'fermentation' },
+      { id: 'vem-2', labelAr: 'إكثار 20× لبكتيريا EM1 النشطة', labelEn: '20× Active EM1 Multiplication', tagAr: 'بروبيوتيك', tagEn: 'EM1', learnAnythingTopic: 'microbiology' },
+      { id: 'vem-3', labelAr: 'استخلاص مصل LAB من ماء الأرز والحليب', labelEn: 'Zero-Cost Rice-Milk LAB Serum', tagAr: 'مناعة القطيع', tagEn: 'LAB Serum', learnAnythingTopic: 'livestock' },
+    ],
+    modules: [
+      {
+        id: 'vem-m1',
+        titleAr: 'قواعد إكثار EM1 (1:20) واستخلاص مصل حمض اللاكتيك LAB من الصفر',
+        titleEn: 'Multiplying EM1 20× Cheaply & Culturing Wild LAB Serum From Rice-Wash Water',
+        durationMin: 14,
+        objectiveAr: 'خفض فاتورة البروبيوتيك والمطهرات الحيوية في المزرعة بنسبة 95%.',
+        objectiveEn: 'Cut farm probiotic and barn odor-control costs 95% via safe anaerobic sugar fermentation.',
+        keyPointsAr: [
+          'ممنوع تماماً ماء الصنبور المعالج بالكلور! اترك الماء مكشوفاً 48 ساعة أو استخدم ماء بئر/مطر؛ لأن الكلور يقتل الميكروبات في لحظتها.',
+          'خلطة EM1 النشط: 5% أم EM1 + 5% دبس سكر أسود + 90% ماء دافئ خالٍ من الكلور داخل غالون مغلق تماماً عند 32–36°م لـ 7–10 أيام (نفس عنه الغاز قليلاً أول 4 أيام) حتى ينخفض pH إلى 3.5.',
+          'استخلاص LAB المجاني: احفظ ماء غسل الأرز في وعاء مهوى 3 أيام ثم أضف عليه 10 أضعاف حجمه حليباً طازجاً لـ 5 أيام؛ المصل الأصفر في الوسط هو بروبيوتيك نقي مذهل!'
+        ],
+        keyPointsEn: [
+          'NEVER use chlorinated tap water! Let water off-gas 48h or use rainwater/well water so chlorine never kills your microbes.',
+          'Active EM1 Formula: 5% Mother EM1 + 5% sugarcane molasses + 90% warm water sealed anaerobically at 32–36°C for 7–10 days (burp gas gently days 1–4) until pH ≤3.5.',
+          'Zero-Cost LAB Serum: Capture lactobacilli in rice-wash water (3d covered cloth), then pour 1:10 into fresh milk for 5 days; siphon the bright yellow whey serum!'
+        ],
+        exerciseAr: 'احسب في الحاسبة كميات الأم والدبس لتحضير دفعة 200 لتر EM1 نشط وتعرف على حجم محلول الرش الناتج.',
+        exerciseEn: 'Calculate a 200 L Active EM1 batch inside the calculator to inspect mother culture, molasses & diluted spray reach.'
+      },
+      {
+        id: 'vem-m2',
+        titleAr: 'صناعة الخل الطبيعي من فائض التمور والتفاح (تخمير مرحلتين لـ 6% حموضة)',
+        titleEn: 'Turning Surplus Dates, Figs & Apples Into Pure 6% Raw Vinegar',
+        durationMin: 14,
+        objectiveAr: 'استغلال الفائض الزراعي لمنتج صحي مربح جداً وطويل العمر.',
+        objectiveEn: 'Run distinct anaerobic yeast + aerobic Acetobacter phases for clean natural 6% acidity.',
+        keyPointsAr: [
+          'المرحلة الأولى (14 يوماً مغلقة): تُهرس الثمار مع ماء نقي وقليل من خميرة الخبز أو فواكه برية وتحفظ بقفل هوائي لتتحول السكريات لكحول طبيعي.',
+          'المرحلة الثانية (30–45 يوماً مهواة): يُصفى السائل ويوضع مع قليل من "أم الخل" تحت قماش شاش نظيف يسمح للأكسجين بالدخول عند 26–30°م فتنتج البكتيريا خلاً نقياً بتركيز 5–6%!'
+        ],
+        keyPointsEn: [
+          'Stage 1 (14d Anaerobic Airlock): Mash ripe dates/apples with pure water so yeasts cleanly convert fruit sugars into alcohol.',
+          'Stage 2 (30–45d Aerobic Cheesecloth): Strain mash, seed Mother of Vinegar, and hold at 26–30°C under breathable cloth until Acetobacter converts alcohol cleanly into 5–6% acetic acid!'
+        ],
+        exerciseAr: 'اختبر وضع "خل التمر/التفاح الطبيعي" لدفعة 150 لتر وراجع الجدول المرحلي.',
+        exerciseEn: 'Run Natural Vinegar mode for 150 L inside the calculator and inspect the two-phase brewing timeline.'
+      },
+    ],
+    quiz: [
+      {
+        questionAr: 'لماذا يُمنع استخدام ماء الحنفية المباشر المعالج بالكلور في إكثار EM1 والخل؟',
+        questionEn: 'Why must freshly chlorinated city tap water never be mixed straight into EM1 or LAB fermentations?',
+        optionsAr: ['لأن الكلور المطهر يقتل البكتيريا النافعة ويُفشل التخمير', 'لأن الكلور يضاعف إنتاج السكر', 'لأن الماء غير المكلور يتجمد عند 40°م'],
+        optionsEn: ['Residual chlorine sanitizer kills beneficial probiotic microbes and aborts fermentation', 'Chlorine creates extra sugar', 'Dechlorinated water freezes at 40°C'],
+        correctIndex: 0,
+        explanationAr: 'يجب استخدام ماء مطر أو بئر أو غلي الماء وتهويته 48 ساعة للتخلص التام من الكلور.',
+        explanationEn: 'Use rainwater, well water, or aerate/dechlorinate tap water for 48 hours first.',
+      },
+      {
+        questionAr: 'كيف تعرف أن دفعة البروبيوتيك EM1 قد نضجت بنجاح وأصبحت آمنة للاستخدام؟',
+        questionEn: 'What clear sensory and pH signs verify a healthy, safe batch of Active EM1?',
+        optionsAr: ['رائحة حامضة حلوة تشبه عصير التفاح مع حموضة pH 3.3 إلى 3.5 دون رائحة تعفن', 'رائحة عفنة نفاذة وطبقة عفن أسود', 'حموضة قلوية pH 10'],
+        optionsEn: ['Crisp sweet-sour cider aroma with pH 3.3–3.5 and zero putrid mold', 'Putrid rot odor with black mold', 'Alkaline pH 10'],
+        correctIndex: 0,
+        explanationAr: 'انخفاض الرقم الهيدروجيني لـ ≤3.5 مع رائحة التخمير المنعشة يثبت غلبة بكتيريا اللاكتيك والخمائر المفيدة.',
+        explanationEn: 'Dropping below pH 3.5 alongside a clean sweet-tart cider scent guarantees healthy lactic acid dominance.',
+      },
+    ],
+  },
+  {
+    iconId: 'fish_amino_acid',
+    category: 'agro',
+    emoji: '🧬',
+    levelAr: 'مبتدئ ← خبير تثمين البروتين الحيوي',
+    levelEn: 'Beginner → Bio-Nutrient & Gelatin Formulator',
+    durationMinutes: 28,
+    learnAnythingSlug: 'biochemistry',
+    learnAnythingTitleEn: 'Fish Amino Acid (FAA), Bone WCA & Gelatin Extraction',
+    titleAr: 'دورة استخلاص الأحماض الأمينية السمكية FAA، كالسيوم العظام WCA والجيلاتين',
+    titleEn: 'Upcycling Fish Offal & Bones: Liquid FAA Bio-Fertilizer, WCA Calcium & Pure Gelatin',
+    summaryAr: 'تحويل أحشاء ورؤوس الأسماك وعظام الذبائح الرخيصة إلى أغلى المحفزات العضوية الزراعية (تخفيف 1:800) وكالسيوم فوري وجيلاتين نقي.',
+    summaryEn: 'Turn cheap fish scrap and slaughter bones into premium 1:800 organic amino fertilizers, water-soluble fruiting calcium WCA, and 78°C gelatin.',
+    prerequisitesAr: ['تقطيع بقايا الأسماك دون غسلها أو تعريضها للشمس المباشرة', 'ميزان لضبط نسبة 1:1'],
+    prerequisitesEn: ['Chop fresh fish waste cleanly without sun-baking', 'Scale for exact 1:1 sugar balance'],
+    conceptNodes: [
+      { id: 'faa-1', labelAr: 'تخمير سمك + سكر 1:1 البارد (60 يوماً)', labelEn: '1:1 Cold Fish Amino Fermentation', tagAr: 'أحماض أمينية', tagEn: 'FAA 1:800', learnAnythingTopic: 'agriculture' },
+      { id: 'faa-2', labelAr: 'تذويب كالسيوم العظام المحمصة بالخل WCA', labelEn: 'Vinegar Bone Calcium WCA', tagAr: 'منع عفن الثمار', tagEn: 'Bone WCA', learnAnythingTopic: 'chemistry' },
+      { id: 'faa-3', labelAr: 'استخلاص الجيلاتين عند 75–82°م (بلا غليان)', labelEn: '75–82°C Gentle Gelatin Simmer', tagAr: 'كولاجين', tagEn: 'Gelatin', learnAnythingTopic: 'biochemistry' },
+    ],
+    modules: [
+      {
+        id: 'faa-m1',
+        titleAr: 'إنتاج سماد الأحماض الأمينية السمكي FAA بوزن 1:1 (سر التغلب على الرائحة)',
+        titleEn: 'Brewing High-Value Fish Amino Acid (1:1 Weight Ratio & Zero Foul Odor)',
+        durationMin: 14,
+        objectiveAr: 'تحويل 100 كجم نفايات أسماك إلى محفز نمو عضوي يغطي قرابة 100 ألف لتر رش.',
+        objectiveEn: 'Digest fish trimmings cleanly into odor-free soy-scented liquid amino acids via osmotic sugar extraction.',
+        keyPointsAr: [
+          'السر الأساسي لمنع التعفن وظهور الدود: يجب أن يكون وزن السكر البني أو الدبس **مساوياً تماماً 1:1 لوزن مخلفات السمك** (مثال: 50 كجم سمك + 50 كجم دبس/سكر بني)!',
+          'الضغط الأسموزي للسكر يسحب العصارة فوراً ويحفظها دون نار أو كهرباء؛ رش السطح بطبقة سكر إضافية واترك البرميل في الظل 45–60 يوماً بغطاء قماشي أول أسبوعين.',
+          'السائل المصفى برائحة صوص الصويا اللذيذة يُخفف للزراعة بنسبة 1:500 إلى 1:1000 ويُعطي تفجيراً للبراعم والنمو الخضري!'
+        ],
+        keyPointsEn: [
+          'The Secret Against Putrefaction: Match brown sugar or molasses **1:1 by exact weight** to fish offal (50 kg fish + 50 kg sugar)!',
+          'Osmotic pressure pulls cellular amino acids out safely without heat; cap the surface with extra dry sugar and store in cool shade 45–60 days.',
+          'The strained soy-sauce-scented liquid dilutes 1:500 to 1:1000 in drip or foliar spray, delivering instant bio-available nitrogen & peptides.'
+        ],
+        exerciseAr: 'أدخل 100 كجم مخلفات سمك في الحاسبة وشاهد كمية اللترات الزراعية المغطاة بعد التخفيف 1:800.',
+        exerciseEn: 'Enter 100 kg fish waste inside FAA mode to calculate total concentrated yield & 1:800 diluted spray liters.'
+      },
+      {
+        id: 'faa-m2',
+        titleAr: 'تذويب كالسيوم العظام بالخل (WCA/WCP) واستخلاص الجيلاتين عند 78°م',
+        titleEn: 'Soluble Bone Calcium (WCA) With Vinegar & Precision 78°C Gelatin Extraction',
+        durationMin: 14,
+        objectiveAr: 'تحويل عظام الذبائح إلى مكمل إزهار وتماسك ثمار (WCA) أو جيلاتين نقي.',
+        objectiveEn: 'Extract ionic Ca/P cleanly with natural vinegar or gently simmer collagen into firm high-Bloom gelatin.',
+        keyPointsAr: [
+          'لكالسيوم WCA: حمّص العظام أو قشور البيض على النار حتى يسود لونها وتتفتت الرطوبة، ثم انقعها في 10 أضعاف وزنها خلاً طبيعياً (مثل خل التفاح أو التمر المصنوع في أيقونة الخل!) مدة 10 أيام حتى تتوقف الفقاعات.',
+          'للجيلاتين والكولاجين: بعد تنظيف العظام وإزالة الدهون ونقعها بخل مخفف، لا تترك الماء يغلي أبداً! حافظ على 75–82°م لـ 4–6 ساعات ثم صفِّ وبرد السائل في صوانٍ ليتجمد ويجفف.'
+        ],
+        keyPointsEn: [
+          'For WCA/WCP: Roast animal or fish bones gently until lightly charred/dry, then steep in 10× natural vinegar for 10 days until CO₂ bubbling ceases completely!',
+          'For Gelatin/Collagen: Clean & degrease bones/hides, then extract STRICTLY at 75–82°C for 4–6 hours—never hard boil or collagen strands snap and lose gel strength!'
+        ],
+        exerciseAr: 'بدّل في الحاسبة بين "كالسيوم العظام WCA" و"استخلاص الجيلاتين" وقارن المكونات والناتج النهائي.',
+        exerciseEn: 'Toggle between Bone WCA and Collagen Gelatin modes inside the calculator to inspect exact ingredient multipliers.'
+      },
+    ],
+    quiz: [
+      {
+        questionAr: 'ما السبب الأهم الذي يمنع تعفن مخلفات السمك ويحولها لرائحة صوص الصويا عند صناعة FAA؟',
+        questionEn: 'What critical step prevents foul rotting odors and turns fish offal into soy-scented FAA fertilizer?',
+        optionsAr: ['استخدام وزن متساوٍ تماماً 1:1 من السكر البني أو الدبس مع التغطية السطحية بالسكر وحفظه في الظل', 'غلي السمك في الزيت الحار 3 ساعات', 'إضافة الماء فقط بدون أي سكر'],
+        optionsEn: ['Mixing an exact 1:1 weight ratio of brown sugar/molasses + surface sugar cap in cool shade', 'Deep-frying fish in hot oil', 'Adding plain water with zero sugar'],
+        correctIndex: 0,
+        explanationAr: 'السكر بنسبة 1:1 يرفع الضغط الأسموزي ويمنع بكتيريا التعفن اللاهوائية تماماً بينما ينتج الإنزيمات الحمضية النقية.',
+        explanationEn: 'A 1:1 sugar balance provides osmotic preservation that starves putrefactive bacteria while enzymes liquefy amino proteins cleanly.',
+      },
+      {
+        questionAr: 'لماذا يجب ألا تتجاوز حرارة استخلاص الجيلاتين والكولاجين 82°م أثناء السلق الهادئ؟',
+        questionEn: 'Why must gelatin and collagen extraction water be held gently at 75–82°C instead of boiling hard at 100°C?',
+        optionsAr: ['لأن الغليان العنيف يقص سلاسل البروتين الطويلة فيضعف تماسك الجيلاتين (Bloom) ويعكّر لونه', 'لأن الماء يتجمد عند 85°م', 'لتحويله إلى فحم'],
+        optionsEn: ['Hard boiling shears long protein polymers, destroying gel Bloom firmness and clouding clarity', 'Water freezes at 85°C', 'To turn bone into charcoal'],
+        correctIndex: 0,
+        explanationAr: 'التسخين اللطيف 75–82°م يحافظ على طول سلاسل الكولاجين النقية التي تشكل القوام المطاطي المتماسك.',
+        explanationEn: 'Gentle 75–82°C extraction preserves intact collagen peptide chains essential for crystal-clear high-Bloom gelling.',
+      },
+    ],
+  },
 ];
 
 
