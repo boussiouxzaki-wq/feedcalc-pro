@@ -15,6 +15,7 @@ import { Species, CalculationInput, Language, FeedType } from '../types';
 import { FEEDS_BY_SPECIES } from '../data/speciesData';
 import { CURRENCIES } from '../data/currencies';
 import { TRANSLATIONS, normalizeDigits } from '../utils/translations';
+import { getDomainUiCopy } from '../utils/iconDomain';
 
 interface InputFormProps {
   species: Species;
@@ -148,6 +149,8 @@ export const InputForm: React.FC<InputFormProps> = ({
 
   const speciesName = getSpeciesName(species);
   const speciesUnit = getSpeciesUnit(species);
+  const domainUi = getDomainUiCopy(species, lang);
+  const isFeedDomain = domainUi.isFeed;
 
   return (
     <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm space-y-5">
@@ -157,7 +160,7 @@ export const InputForm: React.FC<InputFormProps> = ({
           <span>{t.step2Title(speciesName)}</span>
         </h2>
         <p className="text-xs text-slate-500 mt-0.5">
-          {t.step2Desc}
+          {domainUi.step2Desc}
         </p>
       </div>
 
@@ -205,9 +208,9 @@ export const InputForm: React.FC<InputFormProps> = ({
             {/* Metric / Imperial Unit Switcher */}
             <div className="flex items-center gap-1.5">
               <span className="text-[11px] text-slate-400 font-normal hidden sm:inline">
-                {species.category === 'offgrid' ? speciesUnit : t.weightSub(speciesUnit)}
+                {species.category === 'offgrid' || species.id === 'vinegar_probiotic_em' ? speciesUnit : t.weightSub(speciesUnit)}
               </span>
-              {species.category !== 'offgrid' && (
+              {species.category !== 'offgrid' && species.id !== 'vinegar_probiotic_em' && (
                 <div className="flex items-center rounded-lg border border-slate-200 bg-slate-100 p-0.5 text-[10px] font-bold">
                   <button
                     type="button"
@@ -526,15 +529,15 @@ export const InputForm: React.FC<InputFormProps> = ({
           </div>
         )}
 
-        {/* Feed Type Selection */}
+        {/* Feed Type / Method Selection */}
         <div className="space-y-2.5 sm:col-span-2">
           <div className="flex items-center justify-between">
             <label className="flex items-center gap-1.5 text-xs font-semibold text-slate-800">
               <FlaskConical className="size-3.5 text-emerald-600" />
-              {t.feedTypeLabel}
+              {domainUi.methodSelectorLabel}
             </label>
             <span className="text-[10px] text-slate-400 font-medium">
-              {availableFeeds.length} {lang === 'ar' ? 'أنواع متوفرة' : 'types'}
+              {availableFeeds.length} {domainUi.methodCountSuffix}
             </span>
           </div>
 
@@ -553,27 +556,32 @@ export const InputForm: React.FC<InputFormProps> = ({
                       : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50'
                   }`}
                 >
-                  <div className="flex w-full items-center justify-between">
-                    <span className="font-bold text-xs text-slate-900">
+                  <div className="flex w-full items-center justify-between gap-1.5">
+                    <span className="font-bold text-xs text-slate-900 leading-snug">
                       {getFeedName(feed)}
                     </span>
-                    <span className="rounded bg-emerald-100/70 px-1.5 py-0.5 text-[10px] font-bold text-emerald-800">
-                      {feed.protein}% P
-                    </span>
+                    {isFeedDomain && (
+                      <span className="rounded bg-emerald-100/70 px-1.5 py-0.5 text-[10px] font-bold text-emerald-800 shrink-0">
+                        {feed.protein}% P
+                      </span>
+                    )}
                   </div>
-                  <span className="text-[11px] text-slate-500 line-clamp-1 mt-0.5">
+                  <span className="text-[11px] text-slate-500 line-clamp-2 mt-0.5">
                     {getFeedDesc(feed)}
                   </span>
-                  <div className="mt-2 flex w-full items-center justify-between text-[10px] text-slate-400 border-t border-slate-100 pt-1">
-                    <span>{feed.energy} kcal</span>
-                    <span>{feed.fiber}% F</span>
-                  </div>
+                  {isFeedDomain && (
+                    <div className="mt-2 flex w-full items-center justify-between text-[10px] text-slate-400 border-t border-slate-100 pt-1">
+                      <span>{feed.energy} kcal</span>
+                      <span>{feed.fiber}% F</span>
+                    </div>
+                  )}
                 </button>
               );
             })}
           </div>
 
-          {/* Feed Nutrients Customization Panel */}
+          {/* Feed Nutrients Customization Panel — Shown only for livestock/aquaculture feed modules */}
+          {isFeedDomain && (
           <div className="rounded-xl border border-slate-200 bg-white p-3.5 space-y-3 shadow-2xs transition-all">
             <div className="flex items-center justify-between flex-wrap gap-2">
               <div className="flex items-center gap-2.5">
@@ -774,24 +782,25 @@ export const InputForm: React.FC<InputFormProps> = ({
               </div>
             )}
           </div>
+          )}
         </div>
 
         {/* Advanced Options accordion / toggle */}
         <div className="sm:col-span-2 rounded-xl border border-slate-100 bg-slate-50/50 p-3.5 space-y-3">
           <span className="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
             <TrendingUp className="size-3.5 text-slate-500" />
-            {t.advancedOptions}
+            {domainUi.advancedOptionsLabel}
           </span>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-            {/* Custom FCR toggle */}
+            {/* Custom FCR / Factor toggle */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
                 <label
                   htmlFor="input-custom-fcr"
                   className="text-xs font-medium text-slate-700"
                 >
-                  {t.customFcrToggle}
+                  {domainUi.customFactorToggle}
                 </label>
                 <input
                   id="checkbox-use-custom-fcr"
@@ -815,7 +824,7 @@ export const InputForm: React.FC<InputFormProps> = ({
               )}
             </div>
 
-            {/* Optional Feed Cost Per Kg / Lb with Currency selector */}
+            {/* Optional Feed / Material Cost Per Unit with Currency selector */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
                 <label
@@ -823,7 +832,7 @@ export const InputForm: React.FC<InputFormProps> = ({
                   className="flex items-center gap-1 text-xs font-medium text-slate-700"
                 >
                   <Coins className="size-3 text-slate-500" />
-                  <span>{t.costLabel}</span>
+                  <span>{domainUi.costLabel}</span>
                 </label>
                 <span className="text-[10px] text-slate-400 font-bold">
                   {t.currencyLabel}
@@ -855,9 +864,11 @@ export const InputForm: React.FC<InputFormProps> = ({
                     onChange={(e) => onChange('costPerKg', normalizeDigits(e.target.value))}
                     className="w-full rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
                   />
-                  <span className="pointer-events-none absolute inset-y-0 ltr:right-3 rtl:left-3 flex items-center text-[10px] font-bold text-slate-400">
-                    /{input.weightUnit === 'lb' ? 'lb' : 'kg'}
-                  </span>
+                  {species.category !== 'offgrid' && species.id !== 'vinegar_probiotic_em' && (
+                    <span className="pointer-events-none absolute inset-y-0 ltr:right-3 rtl:left-3 flex items-center text-[10px] font-bold text-slate-400">
+                      /{input.weightUnit === 'lb' ? 'lb' : 'kg'}
+                    </span>
+                  )}
                 </div>
               </div>
             </div>
@@ -873,7 +884,7 @@ export const InputForm: React.FC<InputFormProps> = ({
         className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white shadow-sm shadow-emerald-600/20 hover:bg-emerald-700 active:scale-[0.99] transition-all cursor-pointer"
       >
         <Sparkles className="size-4" />
-        <span>{t.calculateBtn}</span>
+        <span>{domainUi.calculateBtn}</span>
       </button>
     </div>
   );

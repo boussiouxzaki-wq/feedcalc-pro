@@ -18,7 +18,7 @@ import {
   Zap
 } from 'lucide-react';
 import { Language } from '../types';
-import { getLicenseStatus, activateApp, deactivateApp, resetToVisitorMode, generateClientKey } from '../utils/license';
+import { getLicenseStatus, activateApp, activateMasterAdmin, resetToVisitorMode, generateClientKey, LOCKABLE_SERVICES, SPECIALTY_PAID_COUNT } from '../utils/license';
 import { isMasterAdminPassword } from '../utils/adminSecret';
 import { getLocalizedPlanPricing } from '../data/currencies';
 
@@ -54,24 +54,30 @@ export const ActivationModal: React.FC<ActivationModalProps> = ({
   const [showAdminGenerator, setShowAdminGenerator] = useState(initialAdminMode);
   const [newClientName, setNewClientName] = useState('');
   const [selectedDurationDays, setSelectedDurationDays] = useState<number>(90); // Default: 90 days (3 months)
+  const [selectedServiceCode, setSelectedServiceCode] = useState<string>('ALL');
+  const [confirmDeactivate, setConfirmDeactivate] = useState(false);
   const [generatedInfo, setGeneratedInfo] = useState<{
     key: string;
     expiryDate: Date;
     days: number;
     formattedExpiry: string;
+    serviceNameAr: string;
   } | null>(null);
   const [copiedKey, setCopiedKey] = useState(false);
   const [copiedMessage, setCopiedMessage] = useState(false);
 
   useEffect(() => {
-    if (isOpen && initialAdminMode) {
-      // تفعيل التطبيق تلقائياً بترخيص دائم VIP Master لمطور البرامج زكريا
-      activateApp('FC-MASTER-UNLIMITED', 'زكريا بسيود (مطور تطبيقات وبرامج حر)');
+    if (!isOpen) return;
+    setConfirmDeactivate(false);
+    setErrorMsg('');
+    if (initialAdminMode) {
+      activateMasterAdmin();
       setLicenseStatus(getLicenseStatus());
       if (onActivationSuccess) onActivationSuccess();
-
       setShowAdminGenerator(true);
       setSuccessMsg('مرحباً بك يا زكريا! تم تفعيل نسختك بالكامل كـ VIP Master وفتح لوحة توليد الاشتراكات لزبائنك.');
+    } else {
+      setLicenseStatus(getLicenseStatus());
     }
   }, [isOpen, initialAdminMode]);
 
@@ -89,8 +95,7 @@ export const ActivationModal: React.FC<ActivationModalProps> = ({
 
     // Special secret code to unlock developer key generator for Zakarya
     if (isMasterAdminPassword(inputKey)) {
-      // تفعيل التطبيق تلقائياً بترخيص دائم VIP Master لمطور البرامج زكريا
-      activateApp('FC-MASTER-UNLIMITED', 'زكريا بسيود (مطور تطبيقات وبرامج حر)');
+      activateMasterAdmin();
       setLicenseStatus(getLicenseStatus());
       if (onActivationSuccess) onActivationSuccess();
 
@@ -114,20 +119,25 @@ export const ActivationModal: React.FC<ActivationModalProps> = ({
   };
 
   const handleDeactivate = () => {
-    if (confirm(lang === 'ar' ? 'هل أنت متأكد من رغبتك في إلغاء التفعيل وقفل التطبيق وتجربة وضع الزائر؟' : 'Are you sure you want to deactivate and lock the app?')) {
-      resetToVisitorMode();
-      const updated = getLicenseStatus();
-      setLicenseStatus(updated);
-      setSuccessMsg(lang === 'ar' ? 'تم إلغاء التفعيل وقفل التطبيق بنجاح' : 'Deactivated successfully');
-      if (onDeactivate) onDeactivate();
-      setTimeout(() => {
-        onClose();
-      }, 400);
+    if (!confirmDeactivate) {
+      setConfirmDeactivate(true);
+      setTimeout(() => setConfirmDeactivate(false), 4000);
+      return;
     }
+    resetToVisitorMode();
+    const updated = getLicenseStatus();
+    setLicenseStatus(updated);
+    setConfirmDeactivate(false);
+    setSuccessMsg(lang === 'ar' ? 'تم إلغاء التفعيل وقفل التطبيق بنجاح' : 'Deactivated successfully');
+    if (onDeactivate) onDeactivate();
+    setTimeout(() => {
+      onClose();
+    }, 400);
   };
 
   const handleGenerateKey = () => {
-    const info = generateClientKey(newClientName, selectedDurationDays);
+    const targetCode = selectedDurationDays === 365 ? 'ALL' : selectedServiceCode;
+    const info = generateClientKey(newClientName, selectedDurationDays, targetCode);
     setGeneratedInfo(info);
     setCopiedKey(false);
     setCopiedMessage(false);
@@ -235,11 +245,19 @@ ${generatedInfo.key}
                   <button 
                     type="button"
                     onClick={handleDeactivate} 
-                    className="inline-flex items-center gap-1 text-xs font-bold text-red-700 bg-red-100 hover:bg-red-200 border border-red-300 px-2.5 py-1 rounded-lg transition cursor-pointer shadow-2xs"
+                    className={`inline-flex items-center gap-1 text-xs font-bold border px-2.5 py-1 rounded-lg transition cursor-pointer shadow-2xs ${
+                      confirmDeactivate
+                        ? 'text-white bg-red-600 border-red-700 hover:bg-red-700'
+                        : 'text-red-700 bg-red-100 hover:bg-red-200 border-red-300'
+                    }`}
                     title="إلغاء التفعيل للرجوع إلى وضع القفل والتجربة كزائر"
                   >
                     <span>🔒</span>
-                    <span>{lang === 'ar' ? 'إلغاء التفعيل وقفل التطبيق' : 'Deactivate & Lock'}</span>
+                    <span>
+                      {confirmDeactivate
+                        ? (lang === 'ar' ? 'تأكيد القفل؟' : 'Confirm Lock?')
+                        : (lang === 'ar' ? 'إلغاء التفعيل وقفل التطبيق' : 'Deactivate & Lock')}
+                    </span>
                   </button>
                 )}
               </div>
@@ -259,8 +277,8 @@ ${generatedInfo.key}
               <p className="text-xs opacity-85 mt-1.5 leading-relaxed">
                 {licenseStatus.isActivated
                   ? (lang === 'ar' 
-                      ? `الكود: ${licenseStatus.licenseKey} ${licenseStatus.clientName ? `| العميل: ${licenseStatus.clientName}` : ''}`
-                      : `Key: ${licenseStatus.licenseKey}`)
+                      ? `الكود: ${licenseStatus.licenseKey || 'PRO'} ${licenseStatus.clientName ? `| العميل: ${licenseStatus.clientName}` : ''}`
+                      : `Key: ${licenseStatus.licenseKey || 'PRO'}`)
                   : licenseStatus.isExpired
                   ? (lang === 'ar' 
                       ? `انتهت صلاحية اشتراكك السابق. لتجديد الاشتراك (${planPricing.singleBadge} للأيقونة أو ${planPricing.vipBadge} VIP)، تواصل مع مطور التطبيقات زكريا بسيود أو فعّل فوراً بالأسفل.`
@@ -268,10 +286,10 @@ ${generatedInfo.key}
                       ? `您的订阅已到期。续费方案：单项 ${planPricing.singleBadge} 或全年VIP ${planPricing.vipBadge}。`
                       : `Your subscription has ended. Renew (${planPricing.singleBadge} per icon or ${planPricing.vipBadge} VIP) below.`)
                   : (lang === 'ar' 
-                      ? `استمتع بـ 4 أنواع أساسية مجانية للأبد. لفتح الأيقونات المتخصصة الـ 18 (+16 مادة أولية وسجلات غير محدودة)، اختر تفعيل أيقونة بـ ${planPricing.singleBadge} أو باقة VIP بـ ${planPricing.vipBadge}.`
+                      ? `استمتع بـ 4 أنواع أساسية مجانية للأبد. لفتح الأيقونات المتخصصة الـ ${SPECIALTY_PAID_COUNT} (+16 مادة أولية وسجلات غير محدودة)، اختر تفعيل أيقونة بـ ${planPricing.singleBadge} أو باقة VIP بـ ${planPricing.vipBadge}.`
                       : lang === 'zh'
-                      ? `4个核心品种永久免费。开通18个专业品种及全部高级工具：单项 ${planPricing.singleBadge} 或全年VIP ${planPricing.vipBadge}。`
-                      : `4 core species are free forever. Unlock any specialty icon (${planPricing.singleBadge}) or full VIP access (${planPricing.vipBadge}).`)}
+                      ? `4个核心品种永久免费。开通${SPECIALTY_PAID_COUNT}个专业项目及全部高级工具：单项 ${planPricing.singleBadge} 或全年VIP ${planPricing.vipBadge}。`
+                      : `4 core species are free forever. Unlock ${SPECIALTY_PAID_COUNT} specialty icons (${planPricing.singleBadge}) or full VIP access (${planPricing.vipBadge}).`)}
               </p>
             </div>
           </div>
@@ -417,6 +435,23 @@ ${generatedInfo.key}
                 <span className="text-[10px] bg-emerald-200 text-emerald-900 font-bold px-2 py-0.5 rounded-full">
                   Admin Master
                 </span>
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                  الأيقونة / الخدمة المستهدفة:
+                </label>
+                <select
+                  value={selectedServiceCode}
+                  onChange={(e) => setSelectedServiceCode(e.target.value)}
+                  className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white font-bold text-emerald-900 focus:border-emerald-600"
+                >
+                  {LOCKABLE_SERVICES.map((s) => (
+                    <option key={s.code} value={s.code}>
+                      {s.emoji} {s.nameAr}
+                    </option>
+                  ))}
+                </select>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

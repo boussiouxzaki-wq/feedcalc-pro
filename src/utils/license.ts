@@ -98,11 +98,18 @@ export interface ActivatedServiceRecord {
 export interface LicenseStatus {
   isActivated: boolean; // True if ANY paid service or master is unlocked
   hasMasterAccess: boolean; // True if full developer/VIP license
+  isExpired: boolean; // True if previously stored subscription expired and none is currently active
   unlockedServicesCount: number;
   activeServices: ActivatedServiceRecord[];
   clientName: string | null;
+  licenseKey: string | null;
+  daysRemaining: number | null;
   tier: 'free' | 'single' | 'multi' | 'lifetime';
 }
+
+export const SPECIALTY_PAID_COUNT = LOCKABLE_SERVICES.filter(
+  s => s.id !== 'all' && !['tilapia', 'broiler', 'layer', 'sheep'].includes(s.id)
+).length;
 
 /**
  * Permanent VIP master key for Freelance Developer Zakarya himself:
@@ -427,15 +434,53 @@ export function getLicenseStatus(): LicenseStatus {
   const activeMap = getActivatedServicesMap();
   const activeList = Object.values(activeMap);
 
+  let hasExpiredStored = false;
+  if (typeof window !== 'undefined') {
+    try {
+      const raw = localStorage.getItem(SERVICES_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw) as Record<string, ActivatedServiceRecord>;
+        const nowMs = Date.now();
+        hasExpiredStored = Object.values(parsed).some(
+          item => item && item.expiresAt && new Date(item.expiresAt).getTime() <= nowMs
+        );
+      }
+    } catch {}
+  }
+
   const isActivated = masterActive || activeList.length > 0;
+  const unlockedServicesCount = masterActive
+    ? LOCKABLE_SERVICES.filter(s => s.id !== 'all').length
+    : activeMap['all']
+    ? LOCKABLE_SERVICES.filter(
+        s => s.id !== 'all' && (!isExclusiveFlagshipService(s.id) || Boolean(activeMap[s.id]))
+      ).length
+    : activeList.length;
+
+  const daysRemaining = masterActive
+    ? 9999
+    : activeMap['all']
+    ? activeMap['all'].daysRemaining
+    : activeList.length > 0
+    ? Math.max(...activeList.map(a => a.daysRemaining))
+    : null;
+
+  const licenseKey = masterActive
+    ? 'VIP-MASTER'
+    : activeMap['all']
+    ? activeMap['all'].key
+    : activeList[0]?.key || null;
 
   return {
     isActivated,
     hasMasterAccess: masterActive || Boolean(activeMap['all']),
-    unlockedServicesCount: masterActive || activeMap['all'] ? LOCKABLE_SERVICES.length : activeList.length,
+    isExpired: !isActivated && hasExpiredStored,
+    unlockedServicesCount,
     activeServices: activeList,
     clientName: activeList[0]?.clientName || (masterActive ? 'زكريا بسيود (مطور تطبيقات وبرامج حر)' : null),
-    tier: masterActive ? 'lifetime' : activeList.length > 1 ? 'multi' : activeList.length === 1 ? 'single' : 'free'
+    licenseKey,
+    daysRemaining,
+    tier: masterActive || activeMap['all'] ? 'lifetime' : activeList.length > 1 ? 'multi' : activeList.length === 1 ? 'single' : 'free'
   };
 }
 
@@ -554,7 +599,18 @@ export function resetToVisitorMode(): void {
  * Activate master VIP unlimited developer license directly
  */
 export function activateMasterAdmin(): { success: boolean; message: string } {
-  return activateApp('FC-MASTER-UNLIMITED', 'زكريا بسيود (مطور تطبيقات وبرامج حر)');
+  try {
+    localStorage.setItem(MASTER_ACTIVATED_KEY, 'true');
+    return {
+      success: true,
+      message: '⚡ تم تفعيل رخصة المطور الدائمة VIP Master (كافة الأيقونات مفتوحة بلا حدود)!'
+    };
+  } catch {
+    return {
+      success: false,
+      message: 'تعذر حفظ تفعيل رخصة المطور في المتصفح.'
+    };
+  }
 }
 
 /**
@@ -576,20 +632,21 @@ export function generateClientKey(
 } {
   const cleanCode = (serviceCode || 'LAY').trim().toUpperCase();
   const service = getServiceByCode(cleanCode) || LOCKABLE_SERVICES[0];
+  const safeDays = Math.max(1, Math.round(days) || 30);
 
   const now = new Date();
-  const expiryDate = new Date(now.getTime() + days * 24 * 60 * 60 * 1000);
+  const expiryDate = new Date(now.getTime() + safeDays * 24 * 60 * 60 * 1000);
   
   // Convert epoch seconds to base36
   const epochSec = Math.floor(expiryDate.getTime() / 1000);
   const timestampB36 = epochSec.toString(36).toUpperCase();
 
   // Cryptographic checksum bound to this exact service code and duration
-  const checksum = simpleHash(`${service.code}_${days}_${timestampB36}_${SALT}`);
+  const checksum = simpleHash(`${service.code}_${safeDays}_${timestampB36}_${SALT}`);
 
   // Format: FC-[CODE]-[DAYS]D-[TIMESTAMP]-[CHECKSUM]-ZB
   // Example: FC-SHP-30D-K8J2QA-9F2B-ZB
-  const key = `FC-${service.code}-${days}D-${timestampB36}-${checksum}-ZB`;
+  const key = `FC-${service.code}-${safeDays}D-${timestampB36}-${checksum}-ZB`;
 
   const formattedExpiry = expiryDate.toLocaleDateString('ar-u-nu-latn', {
     year: 'numeric',
@@ -600,7 +657,7 @@ export function generateClientKey(
   return {
     key,
     expiryDate,
-    days,
+    days: safeDays,
     formattedExpiry,
     serviceCode: service.code,
     serviceNameAr: service.nameAr,
@@ -717,14 +774,17 @@ export function autoPurchaseAndActivate(params: {
     };
   }
 
-  // Resolve target service
-  let service = getServiceByCode(serviceIdOrCode) || getServiceById(serviceIdOrCode);
+  // Resolve target service strictly (no silent fallback to broiler)
+  const cleanTarget = (serviceIdOrCode || '').trim();
+  let service = getServiceByCode(cleanTarget) || getServiceById(cleanTarget);
+  if (!service && cleanTarget.toUpperCase() === 'ALL') {
+    service = { id: 'all', code: 'ALL', nameAr: 'الباقة الشاملة VIP (كافة الأيقونات)', nameEn: 'All Species VIP', emoji: '👑' };
+  }
   if (!service) {
-    if (serviceIdOrCode.toUpperCase() === 'ALL' || serviceIdOrCode.toLowerCase() === 'all') {
-      service = { id: 'all', code: 'ALL', nameAr: 'الباقة الشاملة VIP (كافة الأيقونات)', nameEn: 'All Species VIP', emoji: '👑' };
-    } else {
-      service = LOCKABLE_SERVICES[0];
-    }
+    return {
+      success: false,
+      message: 'رمز الخدمة المطلوب غير صالح أو غير موجود!'
+    };
   }
 
   const isBundle = service.code === 'ALL';
@@ -737,6 +797,12 @@ export function autoPurchaseAndActivate(params: {
 
   // 2. Automatically activate key in current session / localStorage
   const activationRes = activateApp(keyInfo.key, clientName);
+  if (!activationRes.success) {
+    return {
+      success: false,
+      message: activationRes.message || 'تعذر تفعيل الكود في المتصفح.'
+    };
+  }
 
   // 3. Create completed order record with anti-replay stamp
   const orderRecord: AutoOrderRecord = {

@@ -14,7 +14,7 @@ import {
   Building2,
   Save
 } from 'lucide-react';
-import { generateClientKey, activateMasterAdmin, resetToVisitorMode, LOCKABLE_SERVICES, getServiceByCode } from '../utils/license';
+import { generateClientKey, activateMasterAdmin, resetToVisitorMode, LOCKABLE_SERVICES, SPECIALTY_PAID_COUNT, getServiceByCode } from '../utils/license';
 import { isMasterAdminPassword } from '../utils/adminSecret';
 import { 
   getPaymentSettings, 
@@ -53,13 +53,17 @@ export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose, onSwitc
   // Key generation form
   const [clientName, setClientName] = useState('');
   const [durationMonths, setDurationMonths] = useState<number>(3);
-  const [selectedServiceCode, setSelectedServiceCode] = useState<string>('COW');
+  const [selectedServiceCode, setSelectedServiceCode] = useState<string>('ALL');
   const [clientPhone, setClientPhone] = useState('');
   const [lastGeneratedKey, setLastGeneratedKey] = useState<string | null>(null);
   const [lastGeneratedExpiry, setLastGeneratedExpiry] = useState<string | null>(null);
   const [lastGeneratedServiceName, setLastGeneratedServiceName] = useState<string>('');
   const [copiedKey, setCopiedKey] = useState(false);
   const [copiedMsg, setCopiedMsg] = useState(false);
+  const [copiedHistoryId, setCopiedHistoryId] = useState<string | null>(null);
+  const [confirmClearPayment, setConfirmClearPayment] = useState(false);
+  const [confirmVisitor, setConfirmVisitor] = useState(false);
+  const [confirmClearHistory, setConfirmClearHistory] = useState(false);
 
   // History
   const [history, setHistory] = useState<GeneratedKeyRecord[]>(() => {
@@ -78,11 +82,12 @@ export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose, onSwitc
 
   useEffect(() => {
     const adminSession = sessionStorage.getItem('fc_admin_auth');
-    if (adminSession === 'authorized_zaki') {
-      setIsAuthenticated(true);
-    }
+    setIsAuthenticated(adminSession === 'authorized_zaki');
     if (isOpen) {
       setPaymentSettings(getPaymentSettings());
+      setConfirmClearPayment(false);
+      setConfirmVisitor(false);
+      setConfirmClearHistory(false);
     }
   }, [isOpen]);
 
@@ -94,12 +99,16 @@ export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose, onSwitc
   };
 
   const handleClearPaymentSettings = () => {
-    if (window.confirm('هل أنت متأكد من تفريغ كافة بيانات الحسابات؟ ستبقى الحقول فارغة.')) {
-      savePaymentSettings(DEFAULT_PAYMENT_SETTINGS);
-      setPaymentSettings(DEFAULT_PAYMENT_SETTINGS);
-      setSavePaymentSuccess(true);
-      setTimeout(() => setSavePaymentSuccess(false), 3000);
+    if (!confirmClearPayment) {
+      setConfirmClearPayment(true);
+      setTimeout(() => setConfirmClearPayment(false), 4000);
+      return;
     }
+    savePaymentSettings(DEFAULT_PAYMENT_SETTINGS);
+    setPaymentSettings(DEFAULT_PAYMENT_SETTINGS);
+    setConfirmClearPayment(false);
+    setSavePaymentSuccess(true);
+    setTimeout(() => setSavePaymentSuccess(false), 3000);
   };
 
   if (!isOpen) return null;
@@ -476,10 +485,14 @@ ${currentUrl}
                     <button
                       type="button"
                       onClick={handleClearPaymentSettings}
-                      className="inline-flex items-center gap-1 rounded-lg border border-rose-500/30 bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 px-2.5 py-2 text-xs transition cursor-pointer"
+                      className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-2 text-xs transition cursor-pointer ${
+                        confirmClearPayment
+                          ? 'border-rose-500 bg-rose-600 text-white font-bold'
+                          : 'border-rose-500/30 bg-rose-500/10 hover:bg-rose-500/20 text-rose-300'
+                      }`}
                     >
                       <Trash2 className="size-3" />
-                      <span>مسح وتفريغ الحسابات</span>
+                      <span>{confirmClearPayment ? 'تأكيد المسح النهائي؟' : 'مسح وتفريغ الحسابات'}</span>
                     </button>
                   </div>
 
@@ -648,18 +661,30 @@ ${currentUrl}
                 <button
                   type="button"
                   onClick={() => {
-                    if (confirm('هل تريد قفل التفعيل والتحويل فوراً لوضع الزائر (4 أنواع أساسية مجانية وباقي الـ 18 تخصصاً مقفلة للتجربة)؟')) {
-                      resetToVisitorMode();
-                      onClose();
-                      if (onSwitchToVisitor) {
-                        onSwitchToVisitor();
-                      }
+                    if (!confirmVisitor) {
+                      setConfirmVisitor(true);
+                      setTimeout(() => setConfirmVisitor(false), 4000);
+                      return;
+                    }
+                    setConfirmVisitor(false);
+                    resetToVisitorMode();
+                    onClose();
+                    if (onSwitchToVisitor) {
+                      onSwitchToVisitor();
                     }
                   }}
-                  className="w-full sm:w-auto py-2 px-3 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 text-xs font-bold transition cursor-pointer flex items-center justify-center gap-1.5"
+                  className={`w-full sm:w-auto py-2 px-3 rounded-xl border text-xs font-bold transition cursor-pointer flex items-center justify-center gap-1.5 ${
+                    confirmVisitor
+                      ? 'bg-rose-600 text-white border-rose-500 hover:bg-rose-700'
+                      : 'bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border-rose-500/30'
+                  }`}
                 >
                   <Lock className="size-3.5" />
-                  <span>🔒 تجربة وضع الزائر</span>
+                  <span>
+                    {confirmVisitor
+                      ? `تأكيد القفل (${SPECIALTY_PAID_COUNT} تخصصاً)؟`
+                      : '🔒 تجربة وضع الزائر'}
+                  </span>
                 </button>
               </div>
             </div>
@@ -675,15 +700,21 @@ ${currentUrl}
                   <button
                     type="button"
                     onClick={() => {
-                      if (confirm('مسح سجل الأكواد من المتصفح؟')) {
-                        setHistory([]);
-                        localStorage.removeItem('fc_admin_keys_history');
+                      if (!confirmClearHistory) {
+                        setConfirmClearHistory(true);
+                        setTimeout(() => setConfirmClearHistory(false), 4000);
+                        return;
                       }
+                      setConfirmClearHistory(false);
+                      setHistory([]);
+                      localStorage.removeItem('fc_admin_keys_history');
                     }}
-                    className="text-[10px] text-slate-500 hover:text-rose-400 flex items-center gap-1 cursor-pointer"
+                    className={`text-[10px] flex items-center gap-1 cursor-pointer ${
+                      confirmClearHistory ? 'text-rose-400 font-bold' : 'text-slate-500 hover:text-rose-400'
+                    }`}
                   >
                     <Trash2 className="size-3" />
-                    <span>مسح السجل</span>
+                    <span>{confirmClearHistory ? 'اضغط لتأكيد المسح' : 'مسح السجل'}</span>
                   </button>
                 </div>
 
@@ -705,11 +736,13 @@ ${currentUrl}
                           type="button"
                           onClick={() => {
                             navigator.clipboard.writeText(h.key);
-                            alert('تم نسخ الكود: ' + h.key);
+                            setCopiedHistoryId(h.id);
+                            setTimeout(() => setCopiedHistoryId(null), 2000);
                           }}
-                          className="p-1 rounded bg-slate-800 text-slate-300 hover:text-emerald-300"
+                          className="p-1 rounded bg-slate-800 text-slate-300 hover:text-emerald-300 cursor-pointer"
+                          title="نسخ الكود"
                         >
-                          <Copy className="size-3" />
+                          {copiedHistoryId === h.id ? <Check className="size-3 text-emerald-400" /> : <Copy className="size-3" />}
                         </button>
                         <button
                           type="button"

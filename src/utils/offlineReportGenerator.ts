@@ -1,6 +1,7 @@
 import { SolarPumpCalculationResult, PumpMotorType, SolarPanelType, InverterType } from '../components/SolarPumpCalculator';
 import { Species, FeedType, CalculationInput, CalculationResult, Language } from '../types';
 import { formatNum } from './translations';
+import { getDomainUiCopy } from './iconDomain';
 
 /**
  * Generate a 100% self-contained, responsive, printable HTML report
@@ -406,6 +407,9 @@ export function generateFeedOfflineHtmlReport(
   result: CalculationResult,
   lang: Language = 'ar'
 ): string {
+  const domainUi = getDomainUiCopy(species, lang);
+  const isFeed = domainUi.isFeed;
+
   const isAr = lang === 'ar';
   const now = new Date();
   const dateFormatted = now.toLocaleDateString(isAr ? 'ar-DZ' : 'en-US', {
@@ -413,18 +417,75 @@ export function generateFeedOfflineHtmlReport(
     month: 'long',
     day: 'numeric',
   });
-  const refCode = `FEED-CALC-${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}-${Math.floor(1000 + Math.random() * 9000)}`;
+  const refCode = `${isFeed ? 'FEED-CALC' : domainUi.domain === 'offgrid' ? 'OFFGRID-CALC' : 'PRO-CALC'}-${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}-${Math.floor(1000 + Math.random() * 9000)}`;
 
-  const weightUnitStr = input.weightUnit === 'lb' ? 'lb' : 'kg';
-  const speciesName = species.name;
-  const feedName = feedType.name;
+  const isNonMass = species.category === 'offgrid' || species.id === 'vinegar_probiotic_em';
+  const weightUnitStr = !isNonMass && input.weightUnit === 'lb' ? 'lb' : 'kg';
+  const inputUnitStr =
+    species.id === 'hydraulic_ram_pump' || species.id === 'trompe_air_compressor'
+      ? 'L/s'
+      : species.id === 'vortex_cold_room' || species.id === 'vortex_hybrid_plant' || species.id === 'evaporative_cooler'
+      ? 'm³'
+      : species.id === 'fog_dew_harvester'
+      ? 'm²'
+      : species.id === 'thermal_egg_incubator'
+      ? (isAr ? 'بيضة' : 'eggs')
+      : species.id === 'vinegar_probiotic_em'
+      ? 'L'
+      : species.id === 'olla_coil_irrigation'
+      ? (isAr ? 'نقطة' : 'pts')
+      : weightUnitStr;
+  const speciesName =
+    lang === 'ar'
+      ? species.name
+      : lang === 'fr'
+      ? species.nameFr
+      : lang === 'es'
+      ? species.nameEs
+      : lang === 'de'
+      ? species.nameDe || species.nameEn
+      : lang === 'zh'
+      ? species.nameZh || species.nameEn
+      : species.nameEn;
+  const feedName =
+    lang === 'ar'
+      ? feedType.name
+      : lang === 'fr'
+      ? feedType.nameFr
+      : lang === 'es'
+      ? feedType.nameEs
+      : lang === 'de'
+      ? feedType.nameDe || feedType.nameEn
+      : lang === 'zh'
+      ? feedType.nameZh || feedType.nameEn
+      : feedType.nameEn;
+  const feedDesc =
+    lang === 'ar'
+      ? feedType.description || feedType.descriptionEn || ''
+      : lang === 'fr'
+      ? feedType.descriptionFr || feedType.descriptionEn || feedType.description || ''
+      : lang === 'es'
+      ? feedType.descriptionEs || feedType.descriptionEn || feedType.description || ''
+      : feedType.descriptionEn || feedType.description || '';
+
+  const reportDocTitle = isFeed
+    ? isAr
+      ? 'تقرير الحسابات الغذائية ومقننات العلف اليومية'
+      : 'Feed Calculation Report'
+    : `${domainUi.resultsCardTitle} — ${speciesName}`;
+
+  const reportSubtitle = isFeed
+    ? isAr
+      ? 'وثيقة فنية رسمية معتمدة على معادلات معدل التحويل الغذائي (FCR)'
+      : 'Official FCR-based Nutritional Demand Specification'
+    : domainUi.workspaceSubtitle;
 
   return `<!DOCTYPE html>
 <html lang="${lang}" dir="${isAr ? 'rtl' : 'ltr'}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${isAr ? 'تقرير الحسابات الغذائية ومقننات العلف - Smart Feed Calculator' : 'Feed Calculation Report - Smart Feed Calculator'}</title>
+  <title>${reportDocTitle} - Smart Feed Calculator</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -482,41 +543,54 @@ export function generateFeedOfflineHtmlReport(
     </div>
 
     <div class="header-banner">
-      <h1 class="title">${isAr ? 'تقرير الحسابات الغذائية ومقننات العلف اليومية' : 'Smart Feed Calculation Report'}</h1>
-      <p class="subtitle">${isAr ? 'وثيقة فنية رسمية معتمدة على معادلات معدل التحويل الغذائي (FCR)' : 'Official FCR-based Nutritional Demand Specification'}</p>
+      <h1 class="title">${reportDocTitle}</h1>
+      <p class="subtitle">${reportSubtitle}</p>
     </div>
 
     <div class="content-body">
       <div class="kpi-grid">
         <div class="kpi-card">
-          <div class="kpi-title">${isAr ? 'إجمالي العلف اليومي' : 'Total Daily Feed'}</div>
+          <div class="kpi-title">${isFeed ? (isAr ? 'إجمالي العلف اليومي' : 'Total Daily Feed') : domainUi.resultsHeroTitle}</div>
           <div class="kpi-value">${formatNum(result.dailyFeedTotal, 3)} ${weightUnitStr}</div>
-          <div class="kpi-sub">${isAr ? 'لكل القطيع' : 'Entire stock'}</div>
+          <div class="kpi-sub">${isFeed ? (isAr ? 'لكل القطيع' : 'Entire stock') : speciesName}</div>
         </div>
 
         <div class="kpi-card">
-          <div class="kpi-title">${isAr ? 'حصة الرأس اليومية' : 'Per Unit Ration'}</div>
+          <div class="kpi-title">${isFeed ? (isAr ? 'حصة الرأس اليومية' : 'Per Unit Ration') : (isAr ? 'مخرج الوحدة' : 'Per Unit Output')}</div>
           <div class="kpi-value">${formatNum(result.dailyFeedPerUnit, 3)} ${weightUnitStr}</div>
-          <div class="kpi-sub">${result.feedingFrequency} ${isAr ? 'وجبات/يوم' : 'meals/day'}</div>
+          <div class="kpi-sub">${result.feedingFrequency} ${isFeed ? (isAr ? 'وجبات/يوم' : 'meals/day') : domainUi.scheduleStepsUnit}</div>
         </div>
 
         <div class="kpi-card">
-          <div class="kpi-title">${isAr ? 'معامل التحويل (FCR)' : 'Feed Conversion (FCR)'}</div>
+          <div class="kpi-title">${isFeed ? (isAr ? 'معامل التحويل (FCR)' : 'Feed Conversion (FCR)') : domainUi.factorLabel}</div>
           <div class="kpi-value">${formatNum(result.fcr, 2)}</div>
-          <div class="kpi-sub">${(species.id === 'dairy_cow' || species.id === 'dairy_goat') ? `${formatNum(1 / result.fcr, 2)} ${isAr ? 'كجم حليب/كجم' : 'kg/kg'}` : `${formatNum(result.feedConversionEfficiency, 1)}% ${isAr ? 'كفاءة' : 'Eff'}`}</div>
+          <div class="kpi-sub">${(species.id === 'dairy_cow' || species.id === 'dairy_goat') ? `${formatNum(1 / result.fcr, 2)} ${isAr ? 'كجم حليب/كجم' : 'kg/kg'}` : `${formatNum(result.feedConversionEfficiency, 1)}% ${domainUi.efficiencyLabel}`}</div>
         </div>
       </div>
 
       <table>
         <tbody>
-          <tr><td>${isAr ? 'النوع / الصنف' : 'Species'}</td><td><strong>${speciesName}</strong></td></tr>
-          <tr><td>${isAr ? 'العدد الكلي' : 'Count'}</td><td>${input.count}</td></tr>
-          <tr><td>${isAr ? 'متوسط الوزن' : 'Average Weight'}</td><td>${input.weight} ${weightUnitStr}</td></tr>
-          <tr><td>${isAr ? 'تركيبة العلف' : 'Feed Formula'}</td><td>${feedName} (${feedType.protein}% Protein)</td></tr>
-          <tr><td>${isAr ? 'مواعيد الوجبات' : 'Feeding Schedule'}</td><td>${result.feedingTimes.join(' | ')}</td></tr>
-          <tr><td>${isAr ? 'كمية الوجبة الواحدة' : 'Amount Per Meal'}</td><td>${formatNum(result.feedPerMealTotal, 3)} ${weightUnitStr}</td></tr>
+          <tr><td>${isAr ? 'المشروع / الصنف' : 'Category / System'}</td><td><strong>${speciesName}</strong></td></tr>
+          <tr><td>${isAr ? 'العدد / السعة' : 'Count / Units'}</td><td>${input.count}</td></tr>
+          <tr><td>${isAr ? 'القيمة / الوزن المرجعي' : 'Reference Value / Weight'}</td><td>${input.weight} ${inputUnitStr}</td></tr>
+          <tr><td>${isFeed ? (isAr ? 'تركيبة العلف' : 'Feed Formula') : domainUi.methodCardTitle}</td><td>${feedName}${isFeed ? ` (${feedType.protein}% Protein)` : (feedDesc ? ` — ${feedDesc}` : '')}</td></tr>
+          <tr><td>${isFeed ? (isAr ? 'مواعيد الوجبات' : 'Feeding Schedule') : domainUi.scheduleTitle}</td><td>${result.feedingTimes.join(' | ')}</td></tr>
+          <tr><td>${isFeed ? (isAr ? 'كمية الوجبة الواحدة' : 'Amount Per Meal') : domainUi.schedulePerStepLabel}</td><td>${formatNum(result.feedPerMealTotal, 3)} ${weightUnitStr}</td></tr>
+          ${
+            !isFeed && result.engineNotes && result.engineNotes.length > 0
+              ? `<tr><td>${isAr ? 'الملاحظات الفنية والهندسية' : 'Technical & Engineering Notes'}</td><td><ul style="margin: 0; padding-${isAr ? 'right' : 'left'}: 16px;">${result.engineNotes.map((n) => `<li>${n}</li>`).join('')}</ul></td></tr>`
+              : ''
+          }
         </tbody>
       </table>
+
+      ${
+        !isFeed
+          ? `<div style="margin-top: 12px; padding: 12px; border-radius: 10px; background: #fffbeb; border: 1px solid #fde68a; font-size: 11px; color: #78350f;">
+              <strong>${domainUi.safetyTitle}</strong> ${domainUi.safetyText}
+            </div>`
+          : ''
+      }
 
       <div style="margin-top: 20px; font-size: 11px; color: #64748b; border-top: 1px solid #e2e8f0; padding-top: 12px; display: flex; justify-content: space-between;">
         <div>Smart Feed Calculator — ${isAr ? 'مطور تطبيقات وبرامج حر: زكريا بسيود ZAKARYA Bessioud (+213655870392)' : 'Freelance Developer ZAKARYA Bessioud'}</div>

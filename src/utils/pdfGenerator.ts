@@ -1,8 +1,9 @@
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
 import { Species, FeedType, CalculationInput, CalculationResult, Language } from '../types';
-import { formatNum } from './translations';
+import { formatNum, normalizeDigits } from './translations';
 import { universalSaveOrShare } from './universalDownloader';
+import { getDomainUiCopy } from './iconDomain';
 
 export interface PdfReportExportResult {
   success: boolean;
@@ -481,6 +482,15 @@ function getLocalizedFeedName(feedType: FeedType, lang: Language): string {
   return feedType.nameEn || feedType.name;
 }
 
+function getLocalizedFeedDesc(feedType: FeedType, lang: Language): string {
+  if (lang === 'ar') return feedType.description || feedType.descriptionEn || '';
+  if (lang === 'fr') return feedType.descriptionFr || feedType.descriptionEn || feedType.description || '';
+  if (lang === 'es') return feedType.descriptionEs || feedType.descriptionEn || feedType.description || '';
+  if (lang === 'zh') return feedType.descriptionZh || feedType.descriptionEn || feedType.description || '';
+  if (lang === 'de') return feedType.descriptionDe || feedType.descriptionEn || feedType.description || '';
+  return feedType.descriptionEn || feedType.description || '';
+}
+
 function escapeHtml(value: string): string {
   return value
     .replace(/&/g, '&amp;')
@@ -498,22 +508,186 @@ export async function generatePdfReport(params: {
   lang: Language;
 }): Promise<PdfReportExportResult> {
   const { species, feedType, input, result, lang } = params;
-  const dict = REPORT_I18N[lang] || REPORT_I18N.ar;
+  const baseDict = REPORT_I18N[lang] || REPORT_I18N.ar;
+  const domainUi = getDomainUiCopy(species, lang);
+  const isFeed = domainUi.isFeed;
 
   const speciesName = escapeHtml(getLocalizedSpeciesName(species, lang));
   const speciesUnit = escapeHtml(getLocalizedSpeciesUnit(species, lang));
   const feedName = escapeHtml(getLocalizedFeedName(feedType, lang));
+  const feedDesc = escapeHtml(getLocalizedFeedDesc(feedType, lang));
 
-  const isMetric = input.weightUnit !== 'lb';
+  const dict: ReportDictionary = isFeed
+    ? baseDict
+    : {
+        ...baseDict,
+        reportTitle: `${domainUi.resultsCardTitle} — ${speciesName}`,
+        reportSubtitle: domainUi.workspaceSubtitle,
+        heroBadge: domainUi.resultsHeroTitle,
+        perUnitDaily:
+          lang === 'ar'
+            ? 'المخرج لكل وحدة:'
+            : lang === 'fr'
+            ? 'Sortie par unité :'
+            : lang === 'es'
+            ? 'Rendimiento por unidad:'
+            : lang === 'de'
+            ? 'Leistung pro Einheit:'
+            : lang === 'zh'
+            ? '单台/单批产出:'
+            : 'Output per unit:',
+        fcrLabel: `${domainUi.factorLabel}:`,
+        efficiencyLabel: `${domainUi.efficiencyLabel}:`,
+        mealsLabel:
+          lang === 'ar'
+            ? 'وتيرة التشغيل:'
+            : lang === 'fr'
+            ? 'Fréquence :'
+            : lang === 'es'
+            ? 'Frecuencia:'
+            : lang === 'de'
+            ? 'Taktung:'
+            : lang === 'zh'
+            ? '每日阶段:'
+            : 'Daily Stages:',
+        mealsUnit: domainUi.scheduleStepsUnit,
+        section1Title:
+          lang === 'ar'
+            ? '1. معطيات المشروع وطريقة التشغيل المعتمدة'
+            : lang === 'fr'
+            ? '1. Paramètres du Projet & Procédé Choisi'
+            : lang === 'es'
+            ? '1. Parámetros del Proyecto y Método'
+            : lang === 'de'
+            ? '1. Projektparameter & Betriebsverfahren'
+            : lang === 'zh'
+            ? '一、项目基本参数与所选工艺方案'
+            : '1. Project Parameters & Selected Method',
+        section2Title:
+          lang === 'ar'
+            ? '2. المخرجات المحسوبة وجدول التشغيل اليومي'
+            : lang === 'fr'
+            ? '2. Production Calculée & Planning Opérationnel'
+            : lang === 'es'
+            ? '2. Producción Calculada y Programa Diario'
+            : lang === 'de'
+            ? '2. Berechnete Leistung & Betriebsplan'
+            : lang === 'zh'
+            ? '二、日产出核算与运行阶段安排'
+            : '2. Calculated Output & Daily Schedule',
+        section3Title:
+          lang === 'ar'
+            ? `3. ${domainUi.methodCardTitle} والملاحظات الفنية`
+            : lang === 'zh'
+            ? `三、${domainUi.methodCardTitle}`
+            : `3. ${domainUi.methodCardTitle}`,
+        speciesLabel:
+          lang === 'ar'
+            ? 'المشروع / المنظومة'
+            : lang === 'fr'
+            ? 'Projet / Système'
+            : lang === 'es'
+            ? 'Proyecto / Sistema'
+            : lang === 'de'
+            ? 'Projekt / System'
+            : lang === 'zh'
+            ? '项目 / 系统类别'
+            : 'Project / System',
+        stockCountLabel:
+          lang === 'ar'
+            ? 'العدد / السعة'
+            : lang === 'fr'
+            ? 'Nombre / Capacité'
+            : lang === 'es'
+            ? 'Cantidad / Capacidad'
+            : lang === 'de'
+            ? 'Anzahl / Kapazität'
+            : lang === 'zh'
+            ? '数量 / 规模'
+            : 'Units / Capacity',
+        avgWeightLabel:
+          lang === 'ar'
+            ? 'القيمة / الوزن المرجعي للوحدة'
+            : lang === 'fr'
+            ? 'Valeur / Poids de référence'
+            : lang === 'es'
+            ? 'Valor / Peso de referencia'
+            : lang === 'de'
+            ? 'Referenzwert / Gewicht'
+            : lang === 'zh'
+            ? '单位参考值 / 重量'
+            : 'Reference Value / Weight',
+        biomassLabel:
+          lang === 'ar'
+            ? 'الحجم / الكتلة الكلية للمدخلات'
+            : lang === 'fr'
+            ? 'Volume / Masse totale entrée'
+            : lang === 'es'
+            ? 'Volumen / Masa total entrada'
+            : lang === 'de'
+            ? 'Gesamtvolumen / Einsatzmasse'
+            : lang === 'zh'
+            ? '总投入规模 / 物料量'
+            : 'Total Input Volume / Mass',
+        feedFormulaLabel: domainUi.methodCardTitle,
+        fcrMetricLabel: domainUi.factorLabel,
+        fcrFormulaNote: domainUi.efficiencyLabel,
+        totalDailyDemandLabel: domainUi.resultsHeroTitle,
+        singleUnitRationLabel:
+          lang === 'ar'
+            ? 'المخرج لكل وحدة'
+            : lang === 'fr'
+            ? 'Rendement par unité'
+            : lang === 'es'
+            ? 'Rendimiento por unidad'
+            : lang === 'de'
+            ? 'Ertrag pro Einheit'
+            : lang === 'zh'
+            ? '单台/单批产出'
+            : 'Output per Unit',
+        mealDistributionLabel: domainUi.scheduleTitle,
+        perMealAmountLabel: domainUi.schedulePerStepLabel,
+        timingsLabel:
+          lang === 'ar'
+            ? 'المراحل والأوقات المقترحة'
+            : lang === 'fr'
+            ? 'Étapes et horaires recommandés'
+            : lang === 'es'
+            ? 'Etapas y horarios sugeridos'
+            : lang === 'de'
+            ? 'Empfohlene Zeiten / Phasen'
+            : lang === 'zh'
+            ? '建议阶段与时间节点'
+            : 'Recommended Stages & Times',
+        estimatedCostLabel: domainUi.economicValuationTitle,
+      };
+
+  const isMetric = species.category === 'offgrid' || species.id === 'vinegar_probiotic_em' || input.weightUnit !== 'lb';
   const weightUnitStr = isMetric 
     ? (lang === 'ar' ? 'كجم' : 'kg') 
     : (lang === 'ar' ? 'رطل' : 'lb');
+  const inputUnitStr =
+    species.id === 'hydraulic_ram_pump' || species.id === 'trompe_air_compressor'
+      ? 'L/s'
+      : species.id === 'vortex_cold_room' || species.id === 'vortex_hybrid_plant' || species.id === 'evaporative_cooler'
+      ? 'm³'
+      : species.id === 'fog_dew_harvester'
+      ? 'm²'
+      : species.id === 'thermal_egg_incubator'
+      ? (lang === 'ar' ? 'بيضة' : 'eggs')
+      : species.id === 'vinegar_probiotic_em'
+      ? 'L'
+      : species.id === 'olla_coil_irrigation'
+      ? (lang === 'ar' ? 'نقطة' : 'pts')
+      : weightUnitStr;
   const smallWeightUnit = isMetric 
     ? (lang === 'ar' ? 'غرام' : 'g') 
     : (lang === 'ar' ? 'أونصة' : 'oz');
   const smallWeightVal = Math.round(result.dailyFeedPerUnit * (isMetric ? 1000 : 16));
   const currencyCode = escapeHtml(input.currency || 'USD');
-  const totalBiomass = (Number(input.count) * Number(input.weight)).toFixed(1);
+  const safeCount = Math.max(1, parseInt(normalizeDigits(input.count), 10) || 1);
+  const safeWeight = Math.max(0, parseFloat(normalizeDigits(input.weight)) || 0);
+  const totalBiomass = (safeCount * safeWeight).toFixed(1);
 
   const now = new Date();
   // Strictly enforce 123 numerals using ar-u-nu-latn for Arabic
@@ -533,37 +707,65 @@ export async function generatePdfReport(params: {
     ? (species.id === 'spirulina' ? 'Culture de Spiruline & Microalgues' : species.id === 'mariculture' ? 'Agriculture Marine & Économie Bleue' : species.category === 'aquatic' ? 'Pisciculture & Aquaculture' : species.id === 'snail' ? 'Héliciculture (Escargots)' : species.id === 'bsf_insects' ? 'Mouche Soldat Noire (BSF) & Insectes' : species.id === 'vermicompost' ? 'Lombricompostage (Eisenia fetida)' : species.category === 'specialty' ? 'Apiculture' : species.id === 'hydroponics' ? 'Hydroponie & Fourrage Vert CEA' : species.id === 'fruit_trees' ? 'Arboriculture Fruitière' : species.category === 'crops' ? 'Myciculture & Fourrages' : species.id === 'cheese_making' ? 'Fromagerie Artisanale & Industrielle' : species.id === 'olive_oil' ? 'Huilerie d\'Olive Vierge & Grignons' : species.id === 'dairy_butter_ghee' ? 'Beurre Fermier, Smen & Lait Fermenté' : species.id === 'essential_oils' ? 'Distillation Huiles Essentielles & Hydrolats' : species.id === 'agro_preserves' ? 'Séchage Solaire, Confitures & Saumures' : species.id === 'feed_pelleting' ? 'Granulation Aliments, Ensilage & Blocs UMMB' : species.id === 'bee_products' ? 'Produits de la Ruche (Propolis, Gelée Royale)' : species.id === 'date_palm_processing' ? 'Transformation Dattes (Sirop, Pâte, Vinaigre)' : species.id === 'botanical_perfumery' ? 'Parfumerie Botanique & Macération Naturelle' : species.id === 'natural_soap_cosmetics' ? 'Savonnerie Naturelle (NaOH/KOH) & Baumes' : species.id === 'cold_oil_seeds' ? 'Huiles Pressées à Froid & Tourteaux Protéinés' : species.id === 'biogas_biofertilizer' ? 'Méthanisation Ferme (Biogaz) & Digestat NPK' : species.id === 'animal_manure_fertilizer' ? 'Compostage Thermophile & Engrais NPK de Fumier' : species.id === 'charcoal_all_methods' ? 'Charbon de Bois, Briquettes Compressées & Biochar TLUD' : species.id === 'vinegar_probiotic_em' ? 'Vinaigre Naturel & Probiotiques EM1 / LAB' : species.id === 'fish_amino_acid' ? 'Acides Aminés Poisson FAA, Calcium WCA & Gélatine' : species.id === 'wool_yarn_mill' ? 'Filature Laine & Poils (Mini-Usine / Pédale) & Lanoline' : species.category === 'agro' ? 'Transformation Agroalimentaire' : species.id === 'hydraulic_ram_pump' ? 'Bélier Hydraulique 0 Électricité (Coup de Bélier)' : species.id === 'trompe_air_compressor' ? 'Compresseur Hydraulique Trompe (0 Électricité)' : species.id === 'vortex_cold_room' ? 'Chambre Froide à Tube Vortex Ranque-Hilsch' : species.id === 'vortex_hybrid_plant' ? 'Station Vortex Hybride Autonome (Exclusif 🔒)' : species.id === 'evaporative_cooler' ? 'Frigo Désert Évaporatif Sans Électricité (Zeer)' : species.id === 'solar_chimney_dryer' ? 'Séchoir Solaire à Tirage Thermique 0 Ventilateur' : species.id === 'olla_coil_irrigation' ? 'Pompe Spirale & Irrigation Enterrée Olla' : species.id === 'fog_dew_harvester' ? 'Collecteur Brouillard Raschel, Rosée & Puits Aérien' : species.id === 'thermal_egg_incubator' ? 'Couveuse Thermique Hybride (Zéro Coupure Électrique)' : species.category === 'offgrid' ? 'Ingénierie 0 Électricité & Vortex' : species.id === 'poultry_hatchery' ? 'Couvoir Automatique & Incubation Œufs Fécondés' : 'Élevage & Aviculture')
     : (species.id === 'spirulina' ? 'Spirulina Microalgae Cultivation' : species.id === 'mariculture' ? 'Blue Economy Marine Agriculture' : species.category === 'aquatic' ? 'Aquaculture' : species.id === 'snail' ? 'Heliciculture (Snail Farming)' : species.id === 'bsf_insects' ? 'Black Soldier Fly & Insect Protein' : species.id === 'vermicompost' ? 'Vermicomposting & Bio-Fertilizer' : species.category === 'specialty' ? 'Beekeeping' : species.id === 'hydroponics' ? 'Hydroponics & Sprouted Fodder (CEA)' : species.id === 'fruit_trees' ? 'Pomology & Fruit Orchards' : species.category === 'crops' ? 'Mushrooms & Forage Crops' : species.id === 'cheese_making' ? 'Artisan & Industrial Cheese Making' : species.id === 'olive_oil' ? 'Cold-Pressed Olive Oil & Pomace' : species.id === 'dairy_butter_ghee' ? 'Natural Butter, Ghee & Cultured Dairy' : species.id === 'essential_oils' ? 'Essential Oils & Hydrosol Distillation' : species.id === 'agro_preserves' ? 'Solar Drying, Jams & Farm Pickling' : species.id === 'feed_pelleting' ? 'Feed Pelleting, Silage & UMMB Blocks' : species.id === 'bee_products' ? 'Value-Added Hive Products (Propolis & Royal Jelly)' : species.id === 'date_palm_processing' ? 'Date Palm Processing (Dibs Syrup, Paste, Vinegar)' : species.id === 'botanical_perfumery' ? 'Botanical Perfumery & Natural Fragrances' : species.id === 'natural_soap_cosmetics' ? 'Natural Soapmaking (NaOH/KOH) & Farm Balms' : species.id === 'cold_oil_seeds' ? 'Cold-Pressed Seed Oils & Protein Cake' : species.id === 'biogas_biofertilizer' ? 'Farm Biogas Digester & Liquid NPK Bio-Fertilizer' : species.id === 'animal_manure_fertilizer' ? 'Thermophilic Animal Manure Compost & NPK Pellets' : species.id === 'charcoal_all_methods' ? 'Charcoal Retort Lump, Compressed Briquettes & TLUD Biochar' : species.id === 'vinegar_probiotic_em' ? 'Natural Vinegar & Farm EM1 / LAB Probiotics' : species.id === 'fish_amino_acid' ? 'Fish Amino Acid (FAA), Soluble Calcium WCA & Gelatin' : species.id === 'wool_yarn_mill' ? 'Wool & Fiber Spinning Mini-Mill (Yarn, Felt & Lanolin)' : species.category === 'agro' ? 'Agro-Processing & Dairy' : species.id === 'hydraulic_ram_pump' ? '0-Electricity Hydraulic Ram Pump (Water Hammer)' : species.id === 'trompe_air_compressor' ? 'Zero-Electricity Water Trompe Air Compressor' : species.id === 'vortex_cold_room' ? 'Vortex Tube Cold Room (Freon-Free Compressed Air)' : species.id === 'vortex_hybrid_plant' ? 'Hybrid Vortex Plant (Exclusive Flagship Blueprint 🔒)' : species.id === 'evaporative_cooler' ? 'Zero-Electricity Evaporative Desert Cooler' : species.id === 'solar_chimney_dryer' ? 'Natural-Draft Solar Chimney Crop Dryer' : species.id === 'olla_coil_irrigation' ? 'Spiral Coil Pump & Subsurface Clay Olla Irrigation' : species.id === 'fog_dew_harvester' ? 'Raschel Fog Mesh, Radiative Dew & Air-Well Harvester' : species.id === 'thermal_egg_incubator' ? 'Thermal Water-Jacket Hybrid Egg Incubator' : species.category === 'offgrid' ? 'Zero-Electricity Farm Engineering & Vortex' : species.id === 'poultry_hatchery' ? 'Poultry Hatchery & Egg Incubation' : 'Livestock / Poultry');
 
-  const stockCountNote = lang === 'ar'
-    ? 'إجمالي تعداد القطيع / الحوض المائي'
-    : lang === 'fr'
-    ? 'Effectif total du cheptel / bassin'
-    : 'Total Stock Population';
+  const stockCountNote = isFeed
+    ? (lang === 'ar'
+        ? 'إجمالي تعداد القطيع / الحوض المائي'
+        : lang === 'fr'
+        ? 'Effectif total du cheptel / bassin'
+        : 'Total Stock Population')
+    : (lang === 'ar'
+        ? 'عدد الوحدات / الدفعات التشغيلية'
+        : lang === 'fr'
+        ? 'Nombre total d\'unités / lots'
+        : 'Total Units / Active Batches');
 
-  const avgWeightNote = lang === 'ar'
-    ? 'متوسط الوزن الحي لكل رأس / وحدة'
-    : lang === 'fr'
-    ? 'Poids vif unitaire moyen'
-    : 'Live Unit Weight';
+  const avgWeightNote = isFeed
+    ? (lang === 'ar'
+        ? 'متوسط الوزن الحي لكل رأس / وحدة'
+        : lang === 'fr'
+        ? 'Poids vif unitaire moyen'
+        : 'Live Unit Weight')
+    : (lang === 'ar'
+        ? 'المعطى الأساسي المدخل للتشغيل'
+        : lang === 'fr'
+        ? 'Paramètre de référence saisi'
+        : 'Primary Input Parameter');
 
-  const biomassNote = lang === 'ar'
-    ? 'إجمالي وزن الكتلة الحية في المزرعة'
-    : lang === 'fr'
-    ? 'Biomasse vive totale du cheptel'
-    : 'Total Herd / Pond Live Biomass';
+  const biomassNote = isFeed
+    ? (lang === 'ar'
+        ? 'إجمالي وزن الكتلة الحية في المزرعة'
+        : lang === 'fr'
+        ? 'Biomasse vive totale du cheptel'
+        : 'Total Herd / Pond Live Biomass')
+    : (lang === 'ar'
+        ? 'إجمالي السعة / الكمية الخام المعالجة'
+        : lang === 'fr'
+        ? 'Capacité / quantité brute totale'
+        : 'Total Batch / System Capacity');
 
-  const formulaProfileNote = lang === 'ar'
-    ? `${feedType.isCustom ? dict.customFormula : dict.standardFormula} (بروتين خام: ${formatNum(feedType.protein, 1)}% | طاقة: ${formatNum(feedType.energy, 0)} ك.كال/كجم)`
-    : `${feedType.isCustom ? dict.customFormula : dict.standardFormula} (${feedType.protein}% CP / ${feedType.energy} kcal)`;
+  const formulaProfileNote = isFeed
+    ? (lang === 'ar'
+        ? `${feedType.isCustom ? dict.customFormula : dict.standardFormula} (بروتين خام: ${formatNum(feedType.protein, 1)}% | طاقة: ${formatNum(feedType.energy, 0)} ك.كال/كجم)`
+        : `${feedType.isCustom ? dict.customFormula : dict.standardFormula} (${feedType.protein}% CP / ${feedType.energy} kcal)`)
+    : (feedDesc || speciesCategoryNote);
 
-  const dailyDemandNote = lang === 'ar'
-    ? 'إجمالي استهلاك المزرعة اليومي من العلف'
-    : lang === 'fr'
-    ? 'Consommation journalière totale de l\'exploitation'
-    : 'Full Farm Daily Consumption';
+  const dailyDemandNote = isFeed
+    ? (lang === 'ar'
+        ? 'إجمالي استهلاك المزرعة اليومي من العلف'
+        : lang === 'fr'
+        ? 'Consommation journalière totale de l\'exploitation'
+        : 'Full Farm Daily Consumption')
+    : (lang === 'ar'
+        ? 'الإجمالي المحسوب وفق ظروف التشغيل المدخلة'
+        : lang === 'fr'
+        ? 'Production totale calculée selon vos paramètres'
+        : 'Total calculated output from operating specs');
 
-  const singleUnitNote = lang === 'ar'
-    ? `~${formatNum(smallWeightVal, 0)} ${smallWeightUnit} / لكل رأس يومياً`
-    : `~${formatNum(smallWeightVal, 0)} ${smallWeightUnit} / unit / day`;
+  const singleUnitNote = isFeed
+    ? (lang === 'ar'
+        ? `~${formatNum(smallWeightVal, 0)} ${smallWeightUnit} / لكل رأس يومياً`
+        : `~${formatNum(smallWeightVal, 0)} ${smallWeightUnit} / unit / day`)
+    : `${formatNum(result.dailyFeedPerUnit, 3)} ${weightUnitStr} / ${speciesUnit}`;
 
   // Wait for fonts to be ready (with an 800ms race safety limit so it never blocks)
   if (typeof document !== 'undefined' && document.fonts && document.fonts.ready) {
@@ -683,17 +885,17 @@ export async function generatePdfReport(params: {
           </tr>
           <tr style="background: #f9fafb;">
             <td style="padding: 6px 10px; border: 1px solid #e5e7eb; font-weight: 600;">${dict.stockCountLabel}</td>
-            <td style="padding: 6px 10px; border: 1px solid #e5e7eb; font-weight: 700;">${formatNum(Number(input.count), 0)} ${speciesUnit}</td>
+            <td style="padding: 6px 10px; border: 1px solid #e5e7eb; font-weight: 700;">${formatNum(safeCount, 0)} ${speciesUnit}</td>
             <td style="padding: 6px 10px; border: 1px solid #e5e7eb; color: #4b5563;">${stockCountNote}</td>
           </tr>
           <tr style="background: #ffffff;">
             <td style="padding: 6px 10px; border: 1px solid #e5e7eb; font-weight: 600;">${dict.avgWeightLabel}</td>
-            <td style="padding: 6px 10px; border: 1px solid #e5e7eb; font-weight: 700;">${formatNum(Number(input.weight), 2)} ${weightUnitStr}</td>
+            <td style="padding: 6px 10px; border: 1px solid #e5e7eb; font-weight: 700;">${formatNum(safeWeight, 2)} ${inputUnitStr}</td>
             <td style="padding: 6px 10px; border: 1px solid #e5e7eb; color: #4b5563;">${avgWeightNote}</td>
           </tr>
           <tr style="background: #f9fafb;">
             <td style="padding: 6px 10px; border: 1px solid #e5e7eb; font-weight: 600;">${dict.biomassLabel}</td>
-            <td style="padding: 6px 10px; border: 1px solid #e5e7eb; font-weight: 700; color: #047857;">${formatNum(Number(totalBiomass), 1)} ${weightUnitStr}</td>
+            <td style="padding: 6px 10px; border: 1px solid #e5e7eb; font-weight: 700; color: #047857;">${formatNum(Number(totalBiomass), 1)} ${inputUnitStr}</td>
             <td style="padding: 6px 10px; border: 1px solid #e5e7eb; color: #4b5563;">${biomassNote}</td>
           </tr>
           <tr style="background: #ffffff;">
@@ -745,12 +947,21 @@ export async function generatePdfReport(params: {
               ${result.feedingTimes.join('   •   ')}
             </td>
           </tr>
-          <tr style="background: #ffffff;">
+          ${
+            isFeed
+              ? `<tr style="background: #ffffff;">
             <td style="padding: 6px 10px; border: 1px solid #e5e7eb; font-weight: 600;">${dict.nutritionalIntakeLabel}</td>
             <td style="padding: 6px 10px; border: 1px solid #e5e7eb; font-weight: 700;" colspan="2">
               ${formatNum(result.dailyProtein, 2)} ${dict.proteinUnit}   |   ${formatNum(result.dailyEnergy, 2)} ${dict.energyUnit}
             </td>
-          </tr>
+          </tr>`
+              : `<tr style="background: #ffffff;">
+            <td style="padding: 6px 10px; border: 1px solid #e5e7eb; font-weight: 600;">${domainUi.efficiencyLabel}</td>
+            <td style="padding: 6px 10px; border: 1px solid #e5e7eb; font-weight: 700;" colspan="2">
+              ${formatNum(result.feedConversionEfficiency, 1)}%   |   ${domainUi.factorLabel}: ${formatNum(result.fcr, 2)}
+            </td>
+          </tr>`
+          }
           ${
             result.dailyCost
               ? `
@@ -767,8 +978,10 @@ export async function generatePdfReport(params: {
       </table>
     </div>
 
-    <!-- Section 3: Feed Nutritional Analysis Table -->
-    <div style="margin-top: 14px;">
+    <!-- Section 3: Feed Nutritional Analysis OR Domain Technical Specs -->
+    ${
+      isFeed
+        ? `<div style="margin-top: 14px;">
       <div style="font-size: 12px; font-weight: 800; color: #0f766e; margin-bottom: 6px;">
         ${dict.section3Title}
       </div>
@@ -818,7 +1031,39 @@ export async function generatePdfReport(params: {
           </tr>
         </tbody>
       </table>
-    </div>
+    </div>`
+        : `<div style="margin-top: 14px;">
+      <div style="font-size: 12px; font-weight: 800; color: #0f766e; margin-bottom: 6px;">
+        ${dict.section3Title}
+      </div>
+      <table style="width: 100%; border-collapse: collapse; font-size: 10.5px; text-align: ${dict.dir === 'rtl' ? 'right' : 'left'};">
+        <thead>
+          <tr style="background: #047857; color: #ffffff;">
+            <th style="padding: 6px 10px; border: 1px solid #047857; width: 32%; font-weight: 700;">${dict.colParameter}</th>
+            <th style="padding: 6px 10px; border: 1px solid #047857; width: 68%; font-weight: 700;">${dict.colDetails}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="background: #ffffff;">
+            <td style="padding: 6px 10px; border: 1px solid #e5e7eb; font-weight: 700; color: #047857;">${feedName}</td>
+            <td style="padding: 6px 10px; border: 1px solid #e5e7eb; color: #374151;">${feedDesc || speciesCategoryNote}</td>
+          </tr>
+          ${(result.engineNotes || [])
+            .map(
+              (note, idx) => `<tr style="background: ${idx % 2 === 0 ? '#f9fafb' : '#ffffff'};">
+            <td style="padding: 5px 10px; border: 1px solid #e5e7eb; font-weight: 600;">#${idx + 1}</td>
+            <td style="padding: 5px 10px; border: 1px solid #e5e7eb; color: #374151;">${escapeHtml(note)}</td>
+          </tr>`
+            )
+            .join('')}
+          <tr style="background: #fffbeb;">
+            <td style="padding: 6px 10px; border: 1px solid #fde68a; font-weight: 700; color: #92400e;">${escapeHtml(domainUi.safetyTitle)}</td>
+            <td style="padding: 6px 10px; border: 1px solid #fde68a; color: #78350f;">${escapeHtml(domainUi.safetyText)}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>`
+    }
 
     <!-- Bottom Footer Bar -->
     <div style="margin-top: 18px; padding-top: 10px; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; font-size: 9.5px; color: #64748b;">
@@ -935,7 +1180,7 @@ export async function generatePdfReport(params: {
     doc.setFontSize(15);
     doc.text('Smart Feed Calculator', 15, 20);
     doc.setFontSize(9.5);
-    doc.text('Smart Feeding & Nutrition Calculation Report', 15, 26);
+    doc.text(isFeed ? 'Smart Feeding & Nutrition Calculation Report' : `${species.nameEn || species.id} — Technical Calculation Report`, 15, 26);
 
     // Meta attribution
     doc.setTextColor(51, 65, 85);
@@ -951,47 +1196,70 @@ export async function generatePdfReport(params: {
     doc.text(`${formatNum(result.dailyFeedTotal, 3)} ${weightUnitStr} / day`, 15, 56);
     doc.setFontSize(9);
     doc.setTextColor(71, 85, 105);
-    doc.text(`Per Unit: ${formatNum(result.dailyFeedPerUnit, 3)} ${weightUnitStr} | FCR: ${formatNum(result.fcr, 2)} | Frequency: ${result.feedingFrequency} meals/day`, 15, 64);
+    doc.text(
+      isFeed
+        ? `Per Unit: ${formatNum(result.dailyFeedPerUnit, 3)} ${weightUnitStr} | FCR: ${formatNum(result.fcr, 2)} | Frequency: ${result.feedingFrequency} meals/day`
+        : `Per Unit: ${formatNum(result.dailyFeedPerUnit, 3)} ${weightUnitStr} | Factor: ${formatNum(result.fcr, 2)} | Stages: ${result.feedingFrequency}/day`,
+      15,
+      64
+    );
 
-    // Section 1: Herd Parameters
+    // Section 1: Parameters
     doc.setTextColor(15, 118, 110);
     doc.setFontSize(10.5);
-    doc.text('1. Herd & Aquaculture Parameters', 10, 78);
+    doc.text(isFeed ? '1. Herd & Aquaculture Parameters' : '1. Project & Process Parameters', 10, 78);
     doc.setTextColor(30, 41, 59);
     doc.setFontSize(8.5);
-    doc.text(`• Species: ${speciesName} (${speciesCategoryNote})`, 12, 85);
-    doc.text(`• Population Count: ${formatNum(Number(input.count), 0)} ${speciesUnit}`, 12, 91);
-    doc.text(`• Average Unit Weight: ${formatNum(Number(input.weight), 2)} ${weightUnitStr}`, 12, 97);
-    doc.text(`• Total Live Biomass: ${formatNum(Number(totalBiomass), 1)} ${weightUnitStr}`, 12, 103);
-    doc.text(`• Feed Formula: ${feedName}`, 12, 109);
+    doc.text(`• System / Item: ${species.nameEn || speciesName}`, 12, 85);
+    doc.text(`• Count / Capacity: ${formatNum(safeCount, 0)} ${species.unitEn || speciesUnit}`, 12, 91);
+    doc.text(`• Reference Weight / Value: ${formatNum(safeWeight, 2)} ${inputUnitStr}`, 12, 97);
+    doc.text(`• Total Volume / Mass: ${formatNum(Number(totalBiomass), 1)} ${inputUnitStr}`, 12, 103);
+    doc.text(`• ${isFeed ? 'Feed Formula' : 'Selected Method'}: ${feedType.nameEn || feedName}`, 12, 109);
 
-    // Section 2: Allocation & Feeding
+    // Section 2: Output & Schedule
     doc.setTextColor(15, 118, 110);
     doc.setFontSize(10.5);
-    doc.text('2. Feeding Distribution & Nutritional Intake', 10, 122);
+    doc.text(isFeed ? '2. Feeding Distribution & Nutritional Intake' : '2. Production Output & Operational Schedule', 10, 122);
     doc.setTextColor(30, 41, 59);
     doc.setFontSize(8.5);
-    doc.text(`• Total Daily Demand: ${formatNum(result.dailyFeedTotal, 3)} ${weightUnitStr}`, 12, 129);
-    doc.text(`• Individual Ration: ${formatNum(result.dailyFeedPerUnit, 3)} ${weightUnitStr}/day (~${formatNum(smallWeightVal, 0)} ${smallWeightUnit})`, 12, 135);
-    doc.text(`• Daily Feeding Schedule: ${result.feedingFrequency} meals (${formatNum(result.feedPerMealTotal, 3)} ${weightUnitStr} per meal)`, 12, 141);
-    doc.text(`• Feeding Timings: ${result.feedingTimes.join('   •   ')}`, 12, 147);
-    doc.text(`• Daily Intake: ${formatNum(result.dailyProtein, 2)} kg protein | ${formatNum(result.dailyEnergy, 2)} Mcal energy`, 12, 153);
+    doc.text(`• ${isFeed ? 'Total Daily Demand' : 'Calculated Daily Output'}: ${formatNum(result.dailyFeedTotal, 3)} ${weightUnitStr}`, 12, 129);
+    doc.text(`• ${isFeed ? 'Individual Ration' : 'Per Unit Output'}: ${formatNum(result.dailyFeedPerUnit, 3)} ${weightUnitStr}/day`, 12, 135);
+    doc.text(`• ${isFeed ? 'Daily Feeding Schedule' : 'Daily Schedule'}: ${result.feedingFrequency} (${formatNum(result.feedPerMealTotal, 3)} ${weightUnitStr} per step)`, 12, 141);
+    doc.text(`• Timings: ${result.feedingTimes.join('   •   ')}`, 12, 147);
+    if (isFeed) {
+      doc.text(`• Daily Intake: ${formatNum(result.dailyProtein, 2)} kg protein | ${formatNum(result.dailyEnergy, 2)} Mcal energy`, 12, 153);
+    } else {
+      doc.text(`• Efficiency: ${formatNum(result.feedConversionEfficiency, 1)}% | Factor: ${formatNum(result.fcr, 2)}`, 12, 153);
+    }
     if (result.dailyCost) {
-      doc.text(`• Estimated Feed Cost: ${currencyCode} ${formatNum(result.dailyCost, 2)} daily | ${currencyCode} ${formatNum(result.monthlyCost, 2)} monthly`, 12, 159);
+      doc.text(`• Estimated Cost: ${currencyCode} ${formatNum(result.dailyCost, 2)} daily | ${currencyCode} ${formatNum(result.monthlyCost, 2)} monthly`, 12, 159);
     }
 
-    // Section 3: Nutritional Profile
+    // Section 3: Nutritional Profile OR Technical Notes
     doc.setTextColor(15, 118, 110);
     doc.setFontSize(10.5);
-    doc.text('3. Feed Nutritional Guaranteed Profile', 10, 172);
-    doc.setTextColor(30, 41, 59);
-    doc.setFontSize(8.5);
-    doc.text(`• Crude Protein: ${feedType.protein}%`, 12, 179);
-    doc.text(`• Metabolizable Energy: ${feedType.energy} kcal/kg`, 12, 185);
-    if (feedType.fat !== undefined) {
-      doc.text(`• Crude Fat: ${feedType.fat}%`, 12, 191);
+    if (isFeed) {
+      doc.text('3. Feed Nutritional Guaranteed Profile', 10, 172);
+      doc.setTextColor(30, 41, 59);
+      doc.setFontSize(8.5);
+      doc.text(`• Crude Protein: ${feedType.protein}%`, 12, 179);
+      doc.text(`• Metabolizable Energy: ${feedType.energy} kcal/kg`, 12, 185);
+      if (feedType.fat !== undefined) {
+        doc.text(`• Crude Fat: ${feedType.fat}%`, 12, 191);
+      }
+      doc.text(`• Crude Fiber: ${feedType.fiber}% | Moisture: ${feedType.moisture}% | Ash: ${feedType.ash}%`, 12, 197);
+    } else {
+      doc.text('3. Technical Method Details & Engineering Notes', 10, 172);
+      doc.setTextColor(30, 41, 59);
+      doc.setFontSize(8.5);
+      const descLine = (feedType.descriptionEn || '').slice(0, 110);
+      if (descLine) {
+        doc.text(`• Method: ${descLine}`, 12, 179);
+      }
+      (result.engineNotes || []).slice(0, 5).forEach((note, idx) => {
+        doc.text(`• ${note.slice(0, 110)}`, 12, 186 + idx * 6);
+      });
     }
-    doc.text(`• Crude Fiber: ${feedType.fiber}% | Moisture: ${feedType.moisture}% | Ash: ${feedType.ash}%`, 12, 197);
 
     // Footer note
     doc.setDrawColor(226, 232, 240);

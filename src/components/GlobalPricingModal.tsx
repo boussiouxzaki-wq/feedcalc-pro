@@ -3,6 +3,7 @@ import { X, Check, Star, ShieldCheck, Sparkles, Phone, Mail, Globe, ArrowRight, 
 import { Language } from '../types';
 import { TRANSLATIONS } from '../utils/translations';
 import { getLocalizedPlanPricing } from '../data/currencies';
+import { SPECIALTY_PAID_COUNT } from '../utils/license';
 
 interface GlobalPricingModalProps {
   isOpen: boolean;
@@ -24,12 +25,9 @@ export const GlobalPricingModal: React.FC<GlobalPricingModalProps> = ({
 
   if (!isOpen) return null;
 
-  const handleInquire = (planName: string) => {
-    const text = encodeURIComponent(
-      `Hello ZAKARYA Bessioud (Freelance Software & App Developer), I am interested in Smart Feed Calculator Global Commercial License (${planName}). Please send details.`
-    );
-    window.open(`https://wa.me/213655870392?text=${text}`, '_blank');
-  };
+  const enterpriseInquiryHref = `https://wa.me/213655870392?text=${encodeURIComponent(
+    'Hello ZAKARYA Bessioud (Freelance Software & App Developer), I am interested in Smart Feed Calculator Global Commercial License (Feed Mill Enterprise - $299). Please send details.'
+  )}`;
 
   const isRtl = lang === 'ar';
 
@@ -164,7 +162,7 @@ export const GlobalPricingModal: React.FC<GlobalPricingModalProps> = ({
                   {lang === 'ar'
                     ? `يفتح أي أيقونة متخصصة لمدة 90 يوماً بـ ${planPricing.singlePriceText}، أو الباقة الشاملة VIP لسنة كاملة 365 يوماً بـ ${planPricing.vipPriceText} مع كل الميزات.`
                     : lang === 'zh'
-                    ? `单品类授权90天仅需 ${planPricing.singlePriceText}，或 ${planPricing.vipPriceText} 开通365天全年VIP，解锁全部18个项目、16种原料及无限批次记录。`
+                    ? `单品类授权90天仅需 ${planPricing.singlePriceText}，或 ${planPricing.vipPriceText} 开通365天全年VIP，解锁全部${SPECIALTY_PAID_COUNT}个项目、16种原料及无限批次记录。`
                     : `Unlocks specialty icons for 90 days (${planPricing.singlePriceText}), or All-Access VIP for 365 days (${planPricing.vipPriceText}) with all 16 ingredients & unlimited batches.`}
                 </p>
 
@@ -179,7 +177,7 @@ export const GlobalPricingModal: React.FC<GlobalPricingModalProps> = ({
                   </li>
                   <li className="flex items-center gap-2 font-medium">
                     <Check className="size-3.5 text-emerald-600 shrink-0" />
-                    <span>{lang === 'ar' ? 'فتح 18 مشروعاً متخصصاً وكورساتها' : lang === 'zh' ? '解锁18项专业养殖项目及配套课程' : '18 specialty projects + courses'}</span>
+                    <span>{lang === 'ar' ? `فتح ${SPECIALTY_PAID_COUNT} مشروعاً متخصصاً وكورساتها` : lang === 'zh' ? `解锁${SPECIALTY_PAID_COUNT}项专业养殖项目及配套课程` : `${SPECIALTY_PAID_COUNT} specialty projects + courses`}</span>
                   </li>
                   <li className="flex items-center gap-2 font-medium">
                     <Check className="size-3.5 text-emerald-600 shrink-0" />
@@ -246,14 +244,15 @@ export const GlobalPricingModal: React.FC<GlobalPricingModalProps> = ({
                 </ul>
               </div>
 
-              <button
-                type="button"
-                onClick={() => handleInquire('Feed Mill Enterprise - $299')}
+              <a
+                href={enterpriseInquiryHref}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-full flex items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-800 hover:bg-slate-50 transition cursor-pointer"
               >
                 <span>{lang === 'ar' ? 'تواصل للاتفاق' : 'Contact for Enterprise'}</span>
                 <Phone className="size-3 text-emerald-600" />
-              </button>
+              </a>
             </div>
           </div>
 

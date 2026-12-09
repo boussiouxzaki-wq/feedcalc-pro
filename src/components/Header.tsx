@@ -53,7 +53,7 @@ export const Header: React.FC<HeaderProps> = ({
     try {
       setIsAdminSession(sessionStorage.getItem('fc_admin_auth') === 'authorized_zaki');
     } catch {}
-  }, []);
+  }, [isActivated]);
 
   const handleVersionClick = () => {
     const next = adminClicks + 1;

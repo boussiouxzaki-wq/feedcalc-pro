@@ -225,7 +225,17 @@ export const SolarReportPage: React.FC<SolarReportPageProps> = ({ lang }) => {
       }
     }
     if (preparedPdf.blobUrl) {
-      window.open(preparedPdf.blobUrl, '_blank');
+      const a = document.createElement('a');
+      a.href = preparedPdf.blobUrl;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => {
+        try {
+          if (document.body.contains(a)) document.body.removeChild(a);
+        } catch {}
+      }, 300);
     }
   };
 

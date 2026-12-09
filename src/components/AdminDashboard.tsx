@@ -78,6 +78,12 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToApp, onS
   const [lastGeneratedServiceName, setLastGeneratedServiceName] = useState<string>('');
   const [copiedKey, setCopiedKey] = useState(false);
   const [copiedMsg, setCopiedMsg] = useState(false);
+  const [copiedBulk, setCopiedBulk] = useState(false);
+  const [copiedItemId, setCopiedItemId] = useState<string | null>(null);
+  const [confirmClearPayment, setConfirmClearPayment] = useState(false);
+  const [confirmVisitor, setConfirmVisitor] = useState(false);
+  const [confirmClearOrders, setConfirmClearOrders] = useState(false);
+  const [confirmClearHistory, setConfirmClearHistory] = useState(false);
 
   // History storage
   const [history, setHistory] = useState<GeneratedKeyRecord[]>(() => {
@@ -144,12 +150,16 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToApp, onS
   };
 
   const handleClearPaymentSettings = () => {
-    if (window.confirm('هل أنت متأكد من تفريغ كافة بيانات الحسابات؟ ستبقى فارغة ولن يظهر أي رقم حساب للزبائن.')) {
-      savePaymentSettings(DEFAULT_PAYMENT_SETTINGS);
-      setPaymentSettings(DEFAULT_PAYMENT_SETTINGS);
-      setSavePaymentSuccess(true);
-      setTimeout(() => setSavePaymentSuccess(false), 3000);
+    if (!confirmClearPayment) {
+      setConfirmClearPayment(true);
+      setTimeout(() => setConfirmClearPayment(false), 4000);
+      return;
     }
+    savePaymentSettings(DEFAULT_PAYMENT_SETTINGS);
+    setPaymentSettings(DEFAULT_PAYMENT_SETTINGS);
+    setConfirmClearPayment(false);
+    setSavePaymentSuccess(true);
+    setTimeout(() => setSavePaymentSuccess(false), 3000);
   };
 
   const handleLogin = (e: React.FormEvent) => {
@@ -258,13 +268,17 @@ ${currentUrl}
   };
 
   const handleTestVisitorMode = () => {
-    if (confirm('هل تريد قفل التفعيل والتحويل فوراً لوضع الزائر (4 أنواع أساسية مجانية وباقي الـ 18 تخصصاً مقفلة للتجربة)؟')) {
-      resetToVisitorMode();
-      if (onSwitchToVisitor) {
-        onSwitchToVisitor();
-      } else if (onBackToApp) {
-        onBackToApp();
-      }
+    if (!confirmVisitor) {
+      setConfirmVisitor(true);
+      setTimeout(() => setConfirmVisitor(false), 4000);
+      return;
+    }
+    setConfirmVisitor(false);
+    resetToVisitorMode();
+    if (onSwitchToVisitor) {
+      onSwitchToVisitor();
+    } else if (onBackToApp) {
+      onBackToApp();
     }
   };
 
@@ -597,10 +611,14 @@ ${currentUrl}
                 <button
                   type="button"
                   onClick={handleClearPaymentSettings}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-rose-500/30 bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 font-semibold px-3 py-2 text-xs transition cursor-pointer"
+                  className={`inline-flex items-center gap-1.5 rounded-xl border font-semibold px-3 py-2 text-xs transition cursor-pointer ${
+                    confirmClearPayment
+                      ? 'border-rose-500 bg-rose-600 text-white font-bold'
+                      : 'border-rose-500/30 bg-rose-500/10 hover:bg-rose-500/20 text-rose-300'
+                  }`}
                 >
                   <Trash2 className="size-3.5" />
-                  <span>تفريغ الحسابات ومسحها</span>
+                  <span>{confirmClearPayment ? 'تأكيد التفريغ النهائي؟' : 'تفريغ الحسابات ومسحها'}</span>
                 </button>
               </div>
 
@@ -727,12 +745,13 @@ ${currentUrl}
                     type="button"
                     onClick={() => {
                       navigator.clipboard.writeText(bulkResult.formattedList);
-                      alert(`تم نسخ ${bulkResult.keys.length} كود إلى الحافظة بنجاح!`);
+                      setCopiedBulk(true);
+                      setTimeout(() => setCopiedBulk(false), 2500);
                     }}
                     className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold px-3 py-2 text-xs transition cursor-pointer"
                   >
-                    <Copy className="size-3.5" />
-                    <span>نسخ كقائمة نصوص</span>
+                    {copiedBulk ? <Check className="size-3.5 text-emerald-400" /> : <Copy className="size-3.5" />}
+                    <span>{copiedBulk ? `تم نسخ ${bulkResult.keys.length} كود ✓` : 'نسخ كقائمة نصوص'}</span>
                   </button>
                 </div>
               )}
@@ -932,10 +951,18 @@ ${currentUrl}
                 <button
                   type="button"
                   onClick={handleTestVisitorMode}
-                  className="w-full flex items-center justify-center gap-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/30 font-bold py-2.5 px-3 text-xs transition cursor-pointer"
+                  className={`w-full flex items-center justify-center gap-2 rounded-xl border font-bold py-2.5 px-3 text-xs transition cursor-pointer ${
+                    confirmVisitor
+                      ? 'bg-rose-600 text-white border-rose-500 hover:bg-rose-700'
+                      : 'bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border-rose-500/30'
+                  }`}
                 >
                   <Lock className="size-4" />
-                  <span>🔒 تجربة وضع الزائر (قفل التفعيل ومعاينة الزبون)</span>
+                  <span>
+                    {confirmVisitor
+                      ? 'اضغط مجدداً لتأكيد القفل والتحويل لوضع الزائر'
+                      : '🔒 تجربة وضع الزائر (قفل التفعيل ومعاينة الزبون)'}
+                  </span>
                 </button>
               </div>
             </div>
@@ -967,15 +994,21 @@ ${currentUrl}
               <button
                 type="button"
                 onClick={() => {
-                  if (confirm('هل أنت متأكد من مسح سجل العمليات الآلية؟')) {
-                    clearAutoOrdersHistory();
-                    setAutoOrders([]);
+                  if (!confirmClearOrders) {
+                    setConfirmClearOrders(true);
+                    setTimeout(() => setConfirmClearOrders(false), 4000);
+                    return;
                   }
+                  setConfirmClearOrders(false);
+                  clearAutoOrdersHistory();
+                  setAutoOrders([]);
                 }}
-                className="text-[11px] text-slate-500 hover:text-rose-400 transition flex items-center gap-1 cursor-pointer"
+                className={`text-[11px] transition flex items-center gap-1 cursor-pointer ${
+                  confirmClearOrders ? 'text-rose-400 font-bold' : 'text-slate-500 hover:text-rose-400'
+                }`}
               >
                 <Trash2 className="size-3" />
-                <span>مسح السجل</span>
+                <span>{confirmClearOrders ? 'تأكيد مسح السجل؟' : 'مسح السجل'}</span>
               </button>
             )}
           </div>
@@ -1012,12 +1045,13 @@ ${currentUrl}
                           type="button"
                           onClick={() => {
                             navigator.clipboard.writeText(order.generatedKey);
-                            alert('تم نسخ الكود: ' + order.generatedKey);
+                            setCopiedItemId(order.id);
+                            setTimeout(() => setCopiedItemId(null), 2000);
                           }}
                           className="p-1.5 rounded-md bg-slate-800 hover:bg-slate-700 text-emerald-400 transition cursor-pointer"
                           title="نسخ الكود"
                         >
-                          <Copy className="size-3" />
+                          {copiedItemId === order.id ? <Check className="size-3" /> : <Copy className="size-3" />}
                         </button>
                       </td>
                     </tr>
@@ -1039,15 +1073,21 @@ ${currentUrl}
               <button
                 type="button"
                 onClick={() => {
-                  if (confirm('هل أنت متأكد من مسح سجل الأكواد من هذا الجهاز؟')) {
-                    setHistory([]);
-                    localStorage.removeItem('fc_admin_keys_history');
+                  if (!confirmClearHistory) {
+                    setConfirmClearHistory(true);
+                    setTimeout(() => setConfirmClearHistory(false), 4000);
+                    return;
                   }
+                  setConfirmClearHistory(false);
+                  setHistory([]);
+                  localStorage.removeItem('fc_admin_keys_history');
                 }}
-                className="text-[11px] text-slate-500 hover:text-rose-400 transition flex items-center gap-1 cursor-pointer"
+                className={`text-[11px] transition flex items-center gap-1 cursor-pointer ${
+                  confirmClearHistory ? 'text-rose-400 font-bold' : 'text-slate-500 hover:text-rose-400'
+                }`}
               >
                 <Trash2 className="size-3" />
-                <span>مسح السجل</span>
+                <span>{confirmClearHistory ? 'تأكيد مسح السجل؟' : 'مسح السجل'}</span>
               </button>
             )}
           </div>
@@ -1091,12 +1131,13 @@ ${currentUrl}
                             type="button"
                             onClick={() => {
                               navigator.clipboard.writeText(item.key);
-                              alert('تم نسخ الكود: ' + item.key);
+                              setCopiedItemId(item.id);
+                              setTimeout(() => setCopiedItemId(null), 2000);
                             }}
                             className="p-1.5 rounded-md bg-slate-800 hover:bg-slate-700 text-emerald-400 transition cursor-pointer"
                             title="نسخ الكود"
                           >
-                            <Copy className="size-3" />
+                            {copiedItemId === item.id ? <Check className="size-3" /> : <Copy className="size-3" />}
                           </button>
                           <button
                             type="button"

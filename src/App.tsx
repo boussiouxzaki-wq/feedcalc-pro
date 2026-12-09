@@ -25,7 +25,8 @@ import { AdminDashboard } from './components/AdminDashboard';
 import { AdminModal } from './components/AdminModal';
 import { SolarPumpCalculator } from './components/SolarPumpCalculator';
 import { SolarReportPage } from './components/SolarReportPage';
-import { getLicenseStatus, resetToVisitorMode, isSpeciesUnlocked, FREE_CORE_SPECIES_IDS } from './utils/license';
+import { getLicenseStatus, resetToVisitorMode, isSpeciesUnlocked, FREE_CORE_SPECIES_IDS, SPECIALTY_PAID_COUNT } from './utils/license';
+import { isFeedRationIcon, getDomainUiCopy } from './utils/iconDomain';
 import { isMasterAdminUrl } from './utils/adminSecret';
 import { useAppEnvironment } from './hooks/useAppEnvironment';
 import {
@@ -293,29 +294,59 @@ export default function App() {
         : speciesId === 'solar_chimney_dryer'
         ? '36'
         : '32';
-    setInput((prev) => ({
-      ...prev,
-      speciesId,
-      feedTypeId: firstFeed ? firstFeed.id : '',
-      customFcr: '',
-      useCustomFcr: false,
-      age: isOffgrid ? offgridDefaultAge : speciesId === 'animal_manure_fertilizer' ? '21' : speciesId === 'wool_yarn_mill' ? '2' : isHatchery ? '10' : prev.age,
-      weight: isOffgrid ? offgridDefaultWeight : isAgro ? agroDefaultWeight : isHatchery ? '0.06' : prev.weight,
-      count: isOffgrid ? offgridDefaultCount : isAgro ? '1' : isHatchery ? '1000' : prev.count,
-      ambientTemp: isOffgrid ? offgridDefaultTemp : isAgro ? agroDefaultTemp : isHatchery ? '37.7' : (prev.ambientTemp || '24'),
-      productionYield: '',
-      isCustomFeed: false,
-      customFeedName: '',
-      customProtein: firstFeed ? String(firstFeed.protein) : '20.0',
-      customEnergy: firstFeed ? String(firstFeed.energy) : '3000',
-      customFiber: firstFeed ? String(firstFeed.fiber) : '4.0',
-      customFat: firstFeed && firstFeed.fat ? String(firstFeed.fat) : '4.5',
-      customMoisture: firstFeed ? String(firstFeed.moisture) : '12.0',
-      customAsh: firstFeed ? String(firstFeed.ash) : '6.0',
-    }));
+    const targetSpecies = SPECIES_LIST.find((s) => s.id === speciesId);
+    const defaultSpeciesWeight = (() => {
+      if (speciesId === 'broiler') return '2.0';
+      if (speciesId === 'layer') return '1.8';
+      if (speciesId === 'sheep') return '45';
+      if (speciesId === 'dairy_cow') return '600';
+      if (speciesId === 'beef_cow') return '450';
+      if (speciesId === 'dairy_goat') return '55';
+      if (speciesId === 'rabbit') return '2.5';
+      if (speciesId === 'camel') return '500';
+      if (speciesId === 'swine') return '75';
+      if (speciesId === 'honeybee') return '3';
+      if (speciesId === 'fruit_trees') return '50';
+      if (speciesId === 'bsf_insects') return '5';
+      if (speciesId === 'hydroponics') return '4';
+      if (speciesId === 'mariculture') return '2';
+      if (speciesId === 'snail') return '1.5';
+      if (targetSpecies?.category === 'aquatic') return '0.35';
+      if (targetSpecies?.category === 'crops') return '1.0';
+      return '2.0';
+    })();
+    const isPrevNonBiologic = ['cheese_making', 'olive_oil', 'dairy_butter_ghee', 'essential_oils', 'agro_preserves', 'feed_pelleting', 'bee_products', 'date_palm_processing', 'botanical_perfumery', 'natural_soap_cosmetics', 'cold_oil_seeds', 'biogas_biofertilizer', 'animal_manure_fertilizer', 'charcoal_all_methods', 'vinegar_probiotic_em', 'fish_amino_acid', 'wool_yarn_mill', 'hydraulic_ram_pump', 'vortex_cold_room', 'evaporative_cooler', 'solar_chimney_dryer', 'olla_coil_irrigation', 'vortex_hybrid_plant', 'trompe_air_compressor', 'fog_dew_harvester', 'thermal_egg_incubator', 'poultry_hatchery'].includes(input.speciesId);
+
+    setInput((prev) => {
+      const prevTempNum = parseFloat(prev.ambientTemp || '24');
+      const keepPrevTemp = !isPrevNonBiologic && !isNaN(prevTempNum) && prevTempNum >= 0 && prevTempNum <= 45;
+      return {
+        ...prev,
+        speciesId,
+        feedTypeId: firstFeed ? firstFeed.id : '',
+        customFcr: '',
+        useCustomFcr: false,
+        weightUnit: isOffgrid || speciesId === 'vinegar_probiotic_em' ? 'kg' : prev.weightUnit,
+        age: isOffgrid ? offgridDefaultAge : speciesId === 'animal_manure_fertilizer' ? '21' : speciesId === 'wool_yarn_mill' ? '2' : isHatchery ? '10' : isPrevNonBiologic ? '30' : prev.age,
+        weight: isOffgrid ? offgridDefaultWeight : isAgro ? agroDefaultWeight : isHatchery ? '0.06' : isPrevNonBiologic ? defaultSpeciesWeight : prev.weight,
+        count: isOffgrid ? offgridDefaultCount : isAgro ? '1' : isHatchery ? '1000' : isPrevNonBiologic ? '100' : prev.count,
+        ambientTemp: isOffgrid ? offgridDefaultTemp : isAgro ? agroDefaultTemp : isHatchery ? '37.7' : keepPrevTemp ? prev.ambientTemp : '24',
+        productionYield: '',
+        isCustomFeed: false,
+        customFeedName: '',
+        customProtein: firstFeed ? String(firstFeed.protein) : '20.0',
+        customEnergy: firstFeed ? String(firstFeed.energy) : '3000',
+        customFiber: firstFeed ? String(firstFeed.fiber) : '4.0',
+        customFat: firstFeed && firstFeed.fat ? String(firstFeed.fat) : '4.5',
+        customMoisture: firstFeed ? String(firstFeed.moisture) : '12.0',
+        customAsh: firstFeed ? String(firstFeed.ash) : '6.0',
+      };
+    });
+    const canTargetUseRation = isFeedRationIcon(targetSpecies);
+    const safeInitialSubTab = initialSubTab === 'ration' && !canTargetUseRation ? 'inputs' : initialSubTab;
     setActiveTab('calculator');
     setIsIconWorkspaceOpen(true);
-    setIconSubTab(initialSubTab);
+    setIconSubTab(safeInitialSubTab);
     window.scrollTo(0, 0);
   };
 
@@ -360,6 +391,9 @@ export default function App() {
       age: preset.age,
       weight: preset.weight,
       count: preset.count,
+      weightUnit: 'kg',
+      ambientTemp: preset.speciesId === 'poultry_hatchery' ? '37.7' : '24',
+      productionYield: '',
       feedTypeId: preset.feedTypeId,
       customFcr: '',
       useCustomFcr: false,
@@ -379,7 +413,11 @@ export default function App() {
     window.scrollTo(0, 0);
 
     const presetName =
-      lang === 'fr'
+      lang === 'de'
+        ? preset.nameDe || preset.nameEn
+        : lang === 'zh'
+        ? preset.nameZh || preset.nameEn
+        : lang === 'fr'
         ? preset.nameFr
         : lang === 'es'
         ? preset.nameEs
@@ -388,7 +426,11 @@ export default function App() {
         : preset.name;
 
     const msg =
-      lang === 'fr'
+      lang === 'de'
+        ? `Vorlage geladen: ${presetName}`
+        : lang === 'zh'
+        ? `已加载预设：${presetName}`
+        : lang === 'fr'
         ? `Modèle chargé : ${presetName}`
         : lang === 'es'
         ? `Plantilla cargada: ${presetName}`
@@ -403,12 +445,16 @@ export default function App() {
     if (!input.speciesId) {
       const err =
         lang === 'fr'
-          ? 'Veuillez sélectionner une espèce'
+          ? 'Veuillez sélectionner un module ou une espèce'
           : lang === 'es'
-          ? 'Por favor seleccione una especie'
+          ? 'Por favor seleccione un módulo o especie'
+          : lang === 'de'
+          ? 'Bitte Modul oder Art auswählen'
+          : lang === 'zh'
+          ? '请先选择项目模块或养殖品种'
           : lang === 'en'
-          ? 'Please select a species'
-          : 'الرجاء اختيار نوع الحيوان أو السمك';
+          ? 'Please select a module or species'
+          : 'الرجاء اختيار الأيقونة أو الصنف المطلوب أولاً';
       showToast(err, 'error');
       return;
     }
@@ -416,24 +462,32 @@ export default function App() {
     if (isNaN(weightNum) || weightNum <= 0) {
       const err =
         lang === 'fr'
-          ? 'Veuillez indiquer un poids valide en kg'
+          ? 'Veuillez indiquer une valeur numérique valide'
           : lang === 'es'
-          ? 'Por favor ingrese un peso válido en kg'
+          ? 'Por favor ingrese un valor numérico válido'
+          : lang === 'de'
+          ? 'Bitte einen gültigen positiven Wert eingeben'
+          : lang === 'zh'
+          ? '请输入有效的正数值'
           : lang === 'en'
-          ? 'Please enter a valid weight in kg'
-          : 'الرجاء إدخال وزن صحيح للوحدة الواحدة (كجم)';
+          ? 'Please enter a valid positive value'
+          : 'الرجاء إدخال قيمة رقمية صحيحة موجبة';
       showToast(err, 'error');
       return;
     }
     if (!input.feedTypeId) {
       const err =
         lang === 'fr'
-          ? 'Veuillez sélectionner un type d\'aliment'
+          ? 'Veuillez sélectionner une méthode ou formule'
           : lang === 'es'
-          ? 'Por favor seleccione un tipo de pienso'
+          ? 'Por favor seleccione un método o fórmula'
+          : lang === 'de'
+          ? 'Bitte Verfahren oder Mischung auswählen'
+          : lang === 'zh'
+          ? '请选择所需的配方或工艺方式'
           : lang === 'en'
-          ? 'Please select a feed type'
-          : 'الرجاء اختيار نوع العلف';
+          ? 'Please select a method or formula'
+          : 'الرجاء اختيار الطريقة أو التركيبة المطلوبة';
       showToast(err, 'error');
       return;
     }
@@ -441,14 +495,25 @@ export default function App() {
     setIconSubTab('results');
     scrollToTopImmediate();
 
-    const successMsg =
-      lang === 'fr'
-        ? 'Ration et planning calculés avec succès'
-        : lang === 'es'
-        ? 'Ración y horario calculados con éxito'
-        : lang === 'en'
-        ? 'Feed rations calculated successfully'
-        : 'تم حساب كمية الحصص الغذائية بنجاح';
+    const successMsg = !isFeedRationIcon(selectedSpecies)
+      ? (lang === 'ar'
+          ? 'تم حساب المخرجات وخطة التشغيل بنجاح'
+          : lang === 'fr'
+          ? 'Production et planning calculés avec succès'
+          : lang === 'es'
+          ? 'Producción y plan calculados con éxito'
+          : lang === 'de'
+          ? 'Ergebnis & Betriebsplan erfolgreich berechnet'
+          : lang === 'zh'
+          ? '产出参数与运行方案计算成功'
+          : 'Output & operational plan calculated successfully')
+      : lang === 'fr'
+      ? 'Ration et planning calculés avec succès'
+      : lang === 'es'
+      ? 'Ración y horario calculados con éxito'
+      : lang === 'en'
+      ? 'Feed rations calculated successfully'
+      : 'تم حساب كمية الحصص الغذائية بنجاح';
     showToast(successMsg, 'success');
   };
 
@@ -530,6 +595,8 @@ export default function App() {
       nameEn: customName || selectedFeedType.nameEn,
       nameFr: customName || selectedFeedType.nameFr,
       nameEs: customName || selectedFeedType.nameEs,
+      nameDe: customName || selectedFeedType.nameDe,
+      nameZh: customName || selectedFeedType.nameZh,
       protein: !isNaN(p) && p > 0 ? p : selectedFeedType.protein,
       energy: !isNaN(e) && e > 0 ? e : selectedFeedType.energy,
       fiber: !isNaN(f) && f >= 0 ? f : selectedFeedType.fiber,
@@ -719,6 +786,11 @@ export default function App() {
       ? selectedSpecies.nameEn
       : selectedSpecies.name
     : '';
+  const canUseRation = isFeedRationIcon(selectedSpecies);
+  const domainUi = getDomainUiCopy(selectedSpecies, lang);
+  const mobileTabCount = 3 + (canUseRation ? 1 : 0) + (currentSpeciesCourse ? 1 : 0);
+  const mobileTabGridClass =
+    mobileTabCount === 5 ? 'grid-cols-5' : mobileTabCount === 4 ? 'grid-cols-4' : 'grid-cols-3';
 
   return (
     <div
@@ -834,14 +906,12 @@ export default function App() {
                         <span className="truncate">{selectedSpeciesTitle}</span>
                       </div>
                       <div className="text-[11px] text-slate-500 truncate">
-                        {lang === 'ar'
-                          ? 'الحاسبة والنتائج والكورس التدريبي داخل نفس الأيقونة'
-                          : 'Calculator, results & training course inside this icon'}
+                        {domainUi.workspaceSubtitle}
                       </div>
                     </div>
                   </div>
 
-                  {/* Desktop instant toggle: Calculator+Results | Ration Formulator | Batch Tracker | Embedded Course */}
+                  {/* Desktop instant toggle: Calculator+Results | (Feed Ration Formulator if applicable) | Batch Tracker | Embedded Course */}
                   <div className="hidden lg:flex flex-wrap items-center gap-1 rounded-xl bg-slate-100 p-1 text-xs font-extrabold">
                     <button
                       type="button"
@@ -859,21 +929,23 @@ export default function App() {
                       <span>{lang === 'ar' ? 'الحاسبة والنتائج' : 'Calculator'}</span>
                     </button>
 
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setIconSubTab('ration');
-                        window.scrollTo(0, 0);
-                      }}
-                      className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 transition cursor-pointer ${
-                        iconSubTab === 'ration'
-                          ? 'bg-amber-500 text-slate-950 shadow-xs'
-                          : 'text-slate-700 hover:text-slate-900'
-                      }`}
-                    >
-                      <FlaskConical className="size-3.5" />
-                      <span>{lang === 'ar' ? 'خلطة الأعلاف' : 'Ration Mix'}</span>
-                    </button>
+                    {canUseRation && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setIconSubTab('ration');
+                          window.scrollTo(0, 0);
+                        }}
+                        className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 transition cursor-pointer ${
+                          iconSubTab === 'ration'
+                            ? 'bg-amber-500 text-slate-950 shadow-xs'
+                            : 'text-slate-700 hover:text-slate-900'
+                        }`}
+                      >
+                        <FlaskConical className="size-3.5" />
+                        <span>{lang === 'ar' ? 'خلطة الأعلاف' : 'Ration Mix'}</span>
+                      </button>
+                    )}
 
                     <button
                       type="button"
@@ -888,7 +960,7 @@ export default function App() {
                       }`}
                     >
                       <ClipboardList className="size-3.5" />
-                      <span>{lang === 'ar' ? 'دفتر الدفعة' : 'Batch Profit'}</span>
+                      <span>{domainUi.batchTabDesktop}</span>
                     </button>
 
                     {currentSpeciesCourse && (
@@ -924,8 +996,8 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* Mobile & Tablet 5-way Instant Sub-Tabs (Zero Scrolling Needed) */}
-                <div className="grid grid-cols-5 gap-1 lg:hidden p-1 rounded-xl bg-slate-100 text-[10px] font-extrabold">
+                {/* Mobile & Tablet Instant Sub-Tabs (Zero Scrolling Needed) */}
+                <div className={`grid ${mobileTabGridClass} gap-1 lg:hidden p-1 rounded-xl bg-slate-100 text-[10px] font-extrabold`}>
                   <button
                     type="button"
                     onClick={() => {
@@ -958,21 +1030,23 @@ export default function App() {
                     <span className="truncate">{lang === 'ar' ? 'النتائج' : 'Results'}</span>
                   </button>
 
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setIconSubTab('ration');
-                      window.scrollTo(0, 0);
-                    }}
-                    className={`flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 rounded-lg py-1.5 px-1 transition cursor-pointer ${
-                      iconSubTab === 'ration'
-                        ? 'bg-amber-500 text-slate-950 shadow-xs'
-                        : 'text-slate-700 hover:text-slate-900'
-                    }`}
-                  >
-                    <FlaskConical className="size-3.5 shrink-0" />
-                    <span className="truncate">{lang === 'ar' ? 'خلطة' : 'Mix'}</span>
-                  </button>
+                  {canUseRation && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIconSubTab('ration');
+                        window.scrollTo(0, 0);
+                      }}
+                      className={`flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 rounded-lg py-1.5 px-1 transition cursor-pointer ${
+                        iconSubTab === 'ration'
+                          ? 'bg-amber-500 text-slate-950 shadow-xs'
+                          : 'text-slate-700 hover:text-slate-900'
+                      }`}
+                    >
+                      <FlaskConical className="size-3.5 shrink-0" />
+                      <span className="truncate">{lang === 'ar' ? 'خلطة' : 'Mix'}</span>
+                    </button>
+                  )}
 
                   <button
                     type="button"
@@ -987,7 +1061,7 @@ export default function App() {
                     }`}
                   >
                     <ClipboardList className="size-3.5 shrink-0" />
-                    <span className="truncate">{lang === 'ar' ? 'الأرباح' : 'Batch'}</span>
+                    <span className="truncate">{domainUi.batchTabMobile}</span>
                   </button>
 
                   {currentSpeciesCourse && (
@@ -1026,7 +1100,7 @@ export default function App() {
                   eyeMode={eyeMode}
                   onCycleEyeMode={handleCycleEyeMode}
                 />
-              ) : iconSubTab === 'ration' ? (
+              ) : iconSubTab === 'ration' && canUseRation ? (
                 <RationFormulator
                   species={selectedSpecies}
                   feedType={effectiveFeedType}
@@ -1073,10 +1147,10 @@ export default function App() {
                       onReset={handleReset}
                       lang={lang}
                       onToast={showToast}
-                      onOpenRation={() => {
+                      onOpenRation={canUseRation ? () => {
                         setIconSubTab('ration');
                         window.scrollTo(0, 0);
-                      }}
+                      } : undefined}
                       onOpenBatchTracker={() => {
                         setIconSubTab('batch');
                         window.scrollTo(0, 0);
@@ -1119,10 +1193,10 @@ export default function App() {
                       </div>
                       <p className="text-[11px] sm:text-xs text-amber-800/85 mt-0.5">
                         {lang === 'ar'
-                          ? `الأنواع الأربعة الأساسية متاحة مجاناً مع حاسبة العمر والحرارة وكورسها. التفعيل (${planPricing.singleBadge} أو ${planPricing.vipBadge} VIP) يفتح 18 مشروعاً متخصصاً، الـ 16 خامة للخلطات، والدفعات غير المحدودة.`
+                          ? `الأنواع الأربعة الأساسية متاحة مجاناً مع حاسبة العمر والحرارة وكورسها. التفعيل (${planPricing.singleBadge} أو ${planPricing.vipBadge} VIP) يفتح ${SPECIALTY_PAID_COUNT} مشروعاً متخصصاً، الـ 16 خامة للخلطات، والدفعات غير المحدودة.`
                           : lang === 'zh'
-                          ? `4个核心品种、生长曲线及课程永久免费。开通专业版（${planPricing.singleBadge} 或 ${planPricing.vipBadge} VIP）即可解锁18项专业养殖项目、16种原料配方及无限批次记录。`
-                          : `4 core species + smart curve & courses are 100% free. Pro (${planPricing.singleBadge} / ${planPricing.vipBadge} VIP) unlocks 18 specialty species, all 16 ration ingredients & unlimited batch tracking.`}
+                          ? `4个核心品种、生长曲线及课程永久免费。开通专业版（${planPricing.singleBadge} 或 ${planPricing.vipBadge} VIP）即可解锁${SPECIALTY_PAID_COUNT}项专业养殖项目、16种原料配方及无限批次记录。`
+                          : `4 core species + smart curve & courses are 100% free. Pro (${planPricing.singleBadge} / ${planPricing.vipBadge} VIP) unlocks ${SPECIALTY_PAID_COUNT} specialty species, all 16 ration ingredients & unlimited batch tracking.`}
                       </p>
                     </div>
                   </div>

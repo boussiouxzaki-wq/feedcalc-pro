@@ -167,7 +167,11 @@ export const RationFormulator: React.FC<RationFormulatorProps> = ({
     });
   }, [activeConfigs, targetProtein, targetEnergy, batchSizeKg, species.category]);
 
-  const commercialCostKg = parseFloat(normalizeDigits(input.costPerKg || ''));
+  const rawCommercialCost = parseFloat(normalizeDigits(input.costPerKg || ''));
+  const commercialCostKg =
+    !isNaN(rawCommercialCost) && input.weightUnit === 'lb' && species.category !== 'offgrid'
+      ? rawCommercialCost / 0.45359237
+      : rawCommercialCost;
   const hasSavings =
     solution &&
     !isNaN(commercialCostKg) &&

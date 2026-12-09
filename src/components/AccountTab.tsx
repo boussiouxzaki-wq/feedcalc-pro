@@ -90,8 +90,8 @@ export const AccountTab: React.FC<AccountTabProps> = ({
                   : isAr
                   ? `دجاج اللحم والبياض والأغنام والبلطي مجانية. فعّل التخصصات والخلطات المتقدمة بـ ${planPricing.singleBadge} أو ${planPricing.vipBadge} VIP.`
                   : isZh
-                  ? `肉鸡、蛋鸡、绵羊与罗非鱼永久免费。开通专业版仅需 ${planPricing.singleBadge} 或全年VIP ${planPricing.vipBadge}。`
-                  : `Broiler, Layer, Sheep & Tilapia are free. Unlock 18 specialty projects & full Pro tools for ${planPricing.singleBadge} or ${planPricing.vipBadge} VIP.`}
+                  ? `肉鸡、蛋鸡、绵羊与罗非鱼永久免费。开通46个专业项目及高级版仅需 ${planPricing.singleBadge} 或全年VIP ${planPricing.vipBadge}。`
+                  : `Broiler, Layer, Sheep & Tilapia are free. Unlock 46 specialty projects & full Pro tools for ${planPricing.singleBadge} or ${planPricing.vipBadge} VIP.`}
               </p>
             </div>
           </div>

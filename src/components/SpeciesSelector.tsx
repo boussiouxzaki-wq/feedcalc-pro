@@ -4,6 +4,7 @@ import { Species, Language } from '../types';
 import { SPECIES_LIST } from '../data/speciesData';
 import { TRANSLATIONS } from '../utils/translations';
 import { isSpeciesUnlocked } from '../utils/license';
+import { getIconDomain, isFeedRationIcon } from '../utils/iconDomain';
 import { CourseProgressMap, getCourseByIconId, getCourseCompletionPercent } from '../data/coursesData';
 import { getLocalizedPlanPricing, getServicePlanPricing } from '../data/currencies';
 
@@ -391,8 +392,37 @@ export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
               </div>
 
               <div className={`mt-2.5 flex w-full items-center justify-between border-t pt-1.5 text-[10px] ${isFlagship && isLocked ? 'border-slate-700 text-amber-200/80' : 'border-slate-100/80 text-slate-400'}`}>
-                <span>{isFlagship && isLocked ? (lang === 'ar' ? 'حصري سري' : 'EXCLUSIVE') : `FCR: ${species.defaultFcr}`}</span>
-                <span>{isFlagship && isLocked ? servicePricing.priceText : `${species.proteinRange[0]}-${species.proteinRange[1]}% P`}</span>
+                {isFlagship && isLocked ? (
+                  <>
+                    <span>{lang === 'ar' ? 'حصري سري' : 'EXCLUSIVE'}</span>
+                    <span>{servicePricing.priceText}</span>
+                  </>
+                ) : isFeedRationIcon(species) ? (
+                  <>
+                    <span>FCR: {species.defaultFcr}</span>
+                    <span>{species.proteinRange[0]}-{species.proteinRange[1]}% P</span>
+                  </>
+                ) : getIconDomain(species) === 'offgrid' ? (
+                  <>
+                    <span>{lang === 'ar' ? '0 كهرباء / هندسي' : '0-Power Engineering'}</span>
+                    <span>{getSpeciesUnit(species)}</span>
+                  </>
+                ) : getIconDomain(species) === 'agro' ? (
+                  <>
+                    <span>{lang === 'ar' ? 'تصنيع ومردود' : 'Agro-Processing'}</span>
+                    <span>{getSpeciesUnit(species)}</span>
+                  </>
+                ) : getIconDomain(species) === 'hatchery' ? (
+                  <>
+                    <span>{lang === 'ar' ? 'تفقيس وحضانة' : 'Hatchery'}</span>
+                    <span>{getSpeciesUnit(species)}</span>
+                  </>
+                ) : (
+                  <>
+                    <span>{lang === 'ar' ? 'زراعة وإنتاج حيوي' : 'Bio-Production'}</span>
+                    <span>{getSpeciesUnit(species)}</span>
+                  </>
+                )}
               </div>
 
               {course && (

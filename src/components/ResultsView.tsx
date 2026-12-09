@@ -34,6 +34,7 @@ import { generateFeedOfflineHtmlReport } from '../utils/offlineReportGenerator';
 import { universalSaveOrShare, universalDownloadText } from '../utils/universalDownloader';
 import { getCurrencySymbol } from '../data/currencies';
 import { getBreedingSchedule } from '../data/breedingData';
+import { getDomainUiCopy } from '../utils/iconDomain';
 
 interface ResultsViewProps {
   species: Species | null;
@@ -164,8 +165,25 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
   const speciesUnit = getSpeciesUnit(species);
   const feedName = getFeedName(feedType);
   const currencySymbol = getCurrencySymbol(input.currency, lang);
-  const weightUnitStr = input.weightUnit === 'lb' ? 'lb' : 'kg';
-  const feedRateUnitStr = input.weightUnit === 'lb' ? 'lb / day' : t.feedPerDayUnit;
+  const domainUi = getDomainUiCopy(species, lang);
+  const isFeedDomain = domainUi.isFeed;
+  const isImperial = input.weightUnit === 'lb' && species.category !== 'offgrid' && species.id !== 'vinegar_probiotic_em';
+  const weightUnitStr = isImperial ? 'lb' : 'kg';
+  const feedRateUnitStr = isImperial ? 'lb / day' : t.feedPerDayUnit;
+  const inputUnitStr =
+    species.id === 'hydraulic_ram_pump' || species.id === 'trompe_air_compressor'
+      ? 'L/s'
+      : species.id === 'vortex_cold_room' || species.id === 'vortex_hybrid_plant' || species.id === 'evaporative_cooler'
+      ? 'm³'
+      : species.id === 'fog_dew_harvester'
+      ? 'm²'
+      : species.id === 'thermal_egg_incubator'
+      ? lang === 'ar' ? 'بيضة' : 'eggs'
+      : species.id === 'vinegar_probiotic_em'
+      ? 'L'
+      : species.id === 'olla_coil_irrigation'
+      ? lang === 'ar' ? 'نقطة' : 'pts'
+      : weightUnitStr;
 
   const breeding = species ? getBreedingSchedule(species.id) : null;
 
@@ -212,16 +230,27 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
     let report = '';
     const devLine = `Dev: ${t.devName} (${t.devPhone})`;
 
-    if (lang === 'ar') {
+    if (!isFeedDomain) {
+      report = `📊 ${speciesName} — ${domainUi.resultsCardTitle}
+----------------------------------------
+🔹 ${lang === 'ar' ? 'الوحدة / الدفعة' : 'Batch / Unit'}: ${formatNum(input.count, 0)} ${speciesUnit} | ${formatNum(input.weight, 2)} ${inputUnitStr}
+🔹 ${domainUi.methodCardTitle}: ${feedName}
+🔹 ${domainUi.factorLabel}: ${formatNum(result.fcr, 2)} | ${domainUi.efficiencyLabel}: ${formatNum(result.feedConversionEfficiency, 1)}%
+----------------------------------------
+📌 ${domainUi.resultsHeroTitle}: ${formatNum(result.dailyFeedTotal, 3)} ${weightUnitStr}
+📌 ${domainUi.scheduleTitle}: ${result.feedingTimes.join(' | ')}
+${result.dailyWaterLiters !== undefined ? `💧 ${lang === 'ar' ? 'احتياج / تدفق الماء' : 'Water Flow/Need'}: ${formatNum(result.dailyWaterLiters, 1)} L\n` : ''}${result.dailyCost ? `💰 ${t.dailyCost} ${currencySymbol} ${formatNum(result.dailyCost, 2)}\n` : ''}${result.monthlyCost ? `💰 ${t.monthlyCost} ${currencySymbol} ${formatNum(result.monthlyCost, 2)}\n` : ''}${result.engineNotes && result.engineNotes.length > 0 ? `----------------------------------------\n${result.engineNotes.map((n) => `• ${n}`).join('\n')}\n` : ''}----------------------------------------
+${devLine}`;
+    } else if (lang === 'ar') {
       report = `📊 تقرير حاسبة الأعلاف الذكية (Smart Feed Calculator)
 ----------------------------------------
 🔹 النوع: ${species.name} (${species.category === 'aquatic' ? 'استزراع مائي وأسماك' : species.category === 'specialty' ? 'مناحل وإنتاج عسل' : species.category === 'crops' ? 'زراعة فطر وأزولا وأعلاف' : species.category === 'agro' ? 'صناعات غذائية وتحويلية فلاحية' : species.category === 'offgrid' ? 'هندسة فلاحية 0 كهرباء والفورتكس' : 'دواجن وإنتاج حيواني'})
-🔹 العدد: ${formatNum(input.count, 0)} ${species.unit} | متوسط الوزن: ${formatNum(input.weight, 2)} ${weightUnitStr}
+🔹 العدد: ${formatNum(input.count, 0)} ${species.unit} | القيمة المدخلة: ${formatNum(input.weight, 2)} ${inputUnitStr}
 🔹 نوع العلف: ${feedName} (بروتين: ${formatNum(feedType.protein, 1)}% | طاقة: ${formatNum(feedType.energy, 0)} ك.كال/كجم)
 🔹 معامل التحويل (FCR): ${formatNum(result.fcr, 2)}
 ----------------------------------------
 📌 الحصة اليومية الإجمالية: ${formatNum(result.dailyFeedTotal, 3)} ${feedRateUnitStr}
-📌 الحصة لكل ${species.unit}: ${formatNum(result.dailyFeedPerUnit, 3)} ${weightUnitStr} / يوم (~${formatNum(Math.round(result.dailyFeedPerUnit * (input.weightUnit === 'lb' ? 16 : 1000)), 0)} ${input.weightUnit === 'lb' ? 'أونصة' : 'غرام'})
+📌 الحصة لكل ${species.unit}: ${formatNum(result.dailyFeedPerUnit, 3)} ${weightUnitStr} / يوم (~${formatNum(Math.round(result.dailyFeedPerUnit * (isImperial ? 16 : 1000)), 0)} ${isImperial ? 'أونصة' : 'غرام'})
 📌 عدد الوجبات: ${result.feedingFrequency} وجبات (${formatNum(result.feedPerMealTotal, 3)} ${weightUnitStr} لكل وجبة)
 📌 مواعيد التغذية: ${result.feedingTimes.join(' | ')}
 📌 البروتين اليومي: ${formatNum(result.dailyProtein, 2)} ${weightUnitStr}
@@ -235,7 +264,7 @@ ${result.monthlyCost ? `💰 التكلفة الشهرية (تقدير 30 يوم
       report = `📊 Rapport Smart Feed Calculator
 ----------------------------------------
 🔹 Espèce : ${species.nameFr} (${species.category === 'aquatic' ? 'Pisciculture' : species.category === 'specialty' ? 'Apiculture' : species.category === 'crops' ? 'Myciculture & Fourrages' : species.category === 'agro' ? 'Transformation Agroalimentaire' : species.category === 'offgrid' ? 'Ingénierie 0 Électricité & Vortex' : 'Élevage'})
-🔹 Effectif : ${formatNum(input.count, 0)} ${species.unitFr} | Poids moyen : ${formatNum(input.weight, 2)} ${weightUnitStr}
+🔹 Effectif : ${formatNum(input.count, 0)} ${species.unitFr} | Poids / Valeur : ${formatNum(input.weight, 2)} ${inputUnitStr}
 🔹 Aliment : ${feedName} (Protéines ${formatNum(feedType.protein, 1)}% - Énergie ${formatNum(feedType.energy, 0)} kcal/kg)
 🔹 Indice de conversion (IC) : ${formatNum(result.fcr, 2)}
 ----------------------------------------
@@ -254,7 +283,7 @@ Développé par : ${t.devName} | Tél : ${t.devPhone}`;
       report = `📊 Informe Smart Feed Calculator
 ----------------------------------------
 🔹 Especie: ${species.nameEs} (${species.category === 'aquatic' ? 'Acuicultura' : species.category === 'specialty' ? 'Apicultura' : species.category === 'crops' ? 'Hongos y Forrajes' : species.category === 'agro' ? 'Agroindustria y Transformación' : species.category === 'offgrid' ? 'Ingeniería 0 Electricidad y Vórtice' : 'Ganadería'})
-🔹 Cantidad: ${formatNum(input.count, 0)} ${species.unitEs} | Peso promedio: ${formatNum(input.weight, 2)} ${weightUnitStr}
+🔹 Cantidad: ${formatNum(input.count, 0)} ${species.unitEs} | Peso / Valor: ${formatNum(input.weight, 2)} ${inputUnitStr}
 🔹 Pienso: ${feedName} (Proteína ${formatNum(feedType.protein, 1)}% - Energía ${formatNum(feedType.energy, 0)} kcal/kg)
 🔹 Índice FCR: ${formatNum(result.fcr, 2)}
 ----------------------------------------
@@ -273,12 +302,12 @@ Desarrollado por: ${t.devName} | Tel: ${t.devPhone}`;
       report = `📊 智能饲料配比与投喂计算报告 (Smart Feed Calculator)
 ----------------------------------------
 🔹 养殖物种: ${species.nameZh || species.nameEn} (${species.category === 'aquatic' ? '水产养殖' : species.category === 'specialty' ? '特种/蜜蜂养殖' : species.category === 'crops' ? '食用菌与牧草栽培' : species.category === 'agro' ? '农产品深加工与乳品工艺' : species.category === 'offgrid' ? '零电力农场工程与涡流制冷' : '畜禽养殖'})
-🔹 饲养规模: ${formatNum(input.count, 0)} ${species.unitZh || species.unitEn} | 平均体重: ${formatNum(input.weight, 2)} ${weightUnitStr}
+🔹 饲养规模: ${formatNum(input.count, 0)} ${species.unitZh || species.unitEn} | 规格/体重: ${formatNum(input.weight, 2)} ${inputUnitStr}
 🔹 饲料配方: ${feedName} (粗蛋白 ${formatNum(feedType.protein, 1)}% - 代谢能 ${formatNum(feedType.energy, 0)} kcal/kg)
 🔹 料肉比 / 转化系数 (FCR): ${formatNum(result.fcr, 2)}
 ----------------------------------------
 📌 全群每日饲料总量: ${formatNum(result.dailyFeedTotal, 3)} ${feedRateUnitStr}
-📌 单体每日均投喂量: ${formatNum(result.dailyFeedPerUnit, 3)} ${weightUnitStr}/天 (~${formatNum(Math.round(result.dailyFeedPerUnit * (input.weightUnit === 'lb' ? 16 : 1000)), 0)} ${input.weightUnit === 'lb' ? '盎司' : '克'})
+📌 单体每日均投喂量: ${formatNum(result.dailyFeedPerUnit, 3)} ${weightUnitStr}/天 (~${formatNum(Math.round(result.dailyFeedPerUnit * (isImperial ? 16 : 1000)), 0)} ${isImperial ? '盎司' : '克'})
 📌 投喂频次: 全天 ${result.feedingFrequency} 次 (每次分摊 ${formatNum(result.feedPerMealTotal, 3)} ${weightUnitStr})
 📌 建议投喂时间: ${result.feedingTimes.join(' | ')}
 📌 全群日摄入粗蛋白: ${formatNum(result.dailyProtein, 2)} ${weightUnitStr}
@@ -292,12 +321,12 @@ ${result.monthlyCost ? `💰 每月预估成本 (30天): ${currencySymbol} ${for
       report = `📊 Smart Feed Calculator Berechnungsbericht
 ----------------------------------------
 🔹 Tierart: ${species.nameDe || species.nameEn} (${species.category === 'aquatic' ? 'Aquakultur' : species.category === 'specialty' ? 'Spezialform / Imkerei' : species.category === 'crops' ? 'Pilzzucht & Futteranbau' : species.category === 'agro' ? 'Agrarverarbeitung & Molkerei' : species.category === 'offgrid' ? '0-Strom-Technik & Wirbelrohrkühlung' : 'Nutztiere / Geflügel'})
-🔹 Bestand: ${formatNum(input.count, 0)} ${species.unitDe || species.unitEn} | Durchschn. Gewicht: ${formatNum(input.weight, 2)} ${weightUnitStr}
+🔹 Bestand: ${formatNum(input.count, 0)} ${species.unitDe || species.unitEn} | Durchschn. Gewicht/Wert: ${formatNum(input.weight, 2)} ${inputUnitStr}
 🔹 Futter: ${feedName} (Rohprotein ${formatNum(feedType.protein, 1)}% - Energie ${formatNum(feedType.energy, 0)} kcal/kg)
 🔹 Futterverwertung (FCR): ${formatNum(result.fcr, 2)}
 ----------------------------------------
 📌 Tagesfutterbedarf gesamt: ${formatNum(result.dailyFeedTotal, 3)} ${feedRateUnitStr}
-📌 Pro ${species.unitDe || species.unitEn}: ${formatNum(result.dailyFeedPerUnit, 3)} ${weightUnitStr}/Tag (~${formatNum(Math.round(result.dailyFeedPerUnit * (input.weightUnit === 'lb' ? 16 : 1000)), 0)} ${input.weightUnit === 'lb' ? 'oz' : 'g'})
+📌 Pro ${species.unitDe || species.unitEn}: ${formatNum(result.dailyFeedPerUnit, 3)} ${weightUnitStr}/Tag (~${formatNum(Math.round(result.dailyFeedPerUnit * (isImperial ? 16 : 1000)), 0)} ${isImperial ? 'oz' : 'g'})
 📌 Fütterungsrhythmus: ${result.feedingFrequency} Mahlzeiten (${formatNum(result.feedPerMealTotal, 3)} ${weightUnitStr} pro Fütterung)
 📌 Fütterungszeiten: ${result.feedingTimes.join(' | ')}
 📌 Tägliches Rohprotein: ${formatNum(result.dailyProtein, 2)} ${weightUnitStr}
@@ -311,7 +340,7 @@ Entwickelt von: ${t.devName} | Tel: ${t.devPhone}`;
       report = `📊 Smart Feed Calculator Calculation Report
 ----------------------------------------
 🔹 Species: ${species.nameEn} (${species.category === 'aquatic' ? 'Aquaculture' : species.category === 'specialty' ? 'Beekeeping' : species.category === 'crops' ? 'Mushrooms & Forage Crops' : species.category === 'agro' ? 'Agro-Processing & Dairy' : species.category === 'offgrid' ? 'Zero-Electricity & Vortex Engineering' : 'Farm'})
-🔹 Count: ${formatNum(input.count, 0)} ${species.unitEn} | Avg Weight: ${formatNum(input.weight, 2)} ${weightUnitStr}
+🔹 Count: ${formatNum(input.count, 0)} ${species.unitEn} | Avg Weight/Value: ${formatNum(input.weight, 2)} ${inputUnitStr}
 🔹 Feed: ${feedName} (${formatNum(feedType.protein, 1)}% Protein, ${formatNum(feedType.energy, 0)} kcal/kg)
 🔹 FCR: ${formatNum(result.fcr, 2)}
 ----------------------------------------
@@ -509,13 +538,13 @@ ${devLine}`;
             </div>
             <div>
               <h2 className="text-base font-bold text-slate-900">
-                {t.resultsCardTitle}
+                {domainUi.resultsCardTitle}
               </h2>
               <p className="text-xs text-slate-500">
                 {(species.id === 'mariculture' || species.id === 'spirulina') ? t.filterAquatic : species.category === 'aquatic' ? t.aquacultureTank : species.category === 'crops' ? t.filterCrops : species.category === 'specialty' ? t.filterSpecialty : species.category === 'agro' ? t.filterAgro : species.category === 'offgrid' ? t.filterOffgrid : t.farmLot}
                 {' — '}
                 <span className="tabular-nums">{input.count}</span> {speciesUnit} {t.atWeight}{' '}
-                <span className="tabular-nums">{input.weight}</span> {weightUnitStr}
+                <span className="tabular-nums">{input.weight}</span> {inputUnitStr}
               </p>
             </div>
           </div>
@@ -551,7 +580,7 @@ ${devLine}`;
               title={lang === 'ar' ? 'تقرير مستقل يفتح على أي هاتف بدون نت' : 'Offline HTML Report'}
             >
               <Globe className="size-3.5 text-emerald-600" />
-              <span className="hidden md:inline">{lang === 'ar' ? 'تقرير HTML للمزرعة' : 'Offline HTML'}</span>
+              <span className="hidden md:inline">{lang === 'ar' ? 'تقرير HTML المستقل' : 'Offline HTML'}</span>
             </button>
 
             <span className="inline-flex items-center rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">
@@ -560,47 +589,69 @@ ${devLine}`;
           </div>
         </div>
 
-        {/* Big Feed Total Highlight - Strictly in 123 numerals */}
+        {/* Big Highlight Output Card - Strictly in 123 numerals */}
         <div className="my-5 rounded-xl border border-emerald-200/60 bg-white p-6 text-center shadow-xs">
           <div className="text-xs font-bold text-emerald-800 uppercase tracking-wider mb-1.5">
-            {t.totalDailyFeed}
+            {domainUi.resultsHeroTitle}
           </div>
           <div className="flex items-baseline justify-center gap-2 text-4xl sm:text-5xl font-black text-emerald-700 tracking-tight">
             <span className="tabular-nums">{formatNum(result.dailyFeedTotal, 3)}</span>
             <span className="text-lg sm:text-xl font-bold text-slate-500">
-              {feedRateUnitStr}
+              {isFeedDomain ? feedRateUnitStr : weightUnitStr}
             </span>
           </div>
-          <div className="mt-2 text-xs sm:text-sm font-medium text-slate-600">
-            <span className="tabular-nums font-bold">{formatNum(result.dailyFeedPerUnit, 3)}</span>{' '}
-            {t.perUnitDaily(
-              speciesUnit,
-              Math.round(result.dailyFeedPerUnit * (input.weightUnit === 'lb' ? 16 : 1000))
-            )}{' '}
-            {input.weightUnit === 'lb' && <span className="text-[11px] text-slate-400 font-bold">(oz)</span>}
-          </div>
+          {isFeedDomain ? (
+            <div className="mt-2 text-xs sm:text-sm font-medium text-slate-600">
+              <span className="tabular-nums font-bold">{formatNum(result.dailyFeedPerUnit, 3)}</span>{' '}
+              {t.perUnitDaily(
+                speciesUnit,
+                Math.round(result.dailyFeedPerUnit * (isImperial ? 16 : 1000))
+              )}{' '}
+              {isImperial && <span className="text-[11px] text-slate-400 font-bold">(oz)</span>}
+            </div>
+          ) : (
+            <div className="mt-2 text-xs sm:text-sm font-medium text-slate-600">
+              <span className="tabular-nums font-bold">{formatNum(result.dailyFeedPerUnit, 3)}</span> {weightUnitStr} / {speciesUnit}
+              {' · '}
+              <span className="text-emerald-700 font-bold">{feedName}</span>
+            </div>
+          )}
         </div>
 
         {/* 4 Key Indicators Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div className="flex flex-col items-center gap-1 rounded-xl border border-slate-200 bg-white p-3 text-center shadow-2xs">
-            <Wheat className="size-4 text-emerald-600 mb-0.5" />
-            <span className="text-[11px] font-medium text-slate-500">
-              {t.dailyProtein}
-            </span>
-            <span className="text-sm font-bold text-slate-900 tabular-nums">
-              {formatNum(result.dailyProtein, 3)} {weightUnitStr}
-            </span>
-          </div>
+          {isFeedDomain ? (
+            <div className="flex flex-col items-center gap-1 rounded-xl border border-slate-200 bg-white p-3 text-center shadow-2xs">
+              <Wheat className="size-4 text-emerald-600 mb-0.5" />
+              <span className="text-[11px] font-medium text-slate-500">
+                {t.dailyProtein}
+              </span>
+              <span className="text-sm font-bold text-slate-900 tabular-nums">
+                {formatNum(result.dailyProtein, 3)} {weightUnitStr}
+              </span>
+            </div>
+          ) : (
+            <div className="flex flex-col items-center gap-1 rounded-xl border border-slate-200 bg-white p-3 text-center shadow-2xs">
+              <Scale className="size-4 text-emerald-600 mb-0.5" />
+              <span className="text-[11px] font-medium text-slate-500">
+                {domainUi.batchInputMetricLabel}
+              </span>
+              <span className="text-sm font-bold text-slate-900 tabular-nums">
+                {formatNum(Number(input.weight) * Math.max(1, parseInt(input.count || '1', 10) || 1), 1)} {inputUnitStr}
+              </span>
+            </div>
+          )}
 
           <div className="flex flex-col items-center gap-1 rounded-xl border border-slate-200 bg-white p-3 text-center shadow-2xs">
             <Droplets className="size-4 text-sky-600 mb-0.5" />
             <span className="text-[11px] font-medium text-slate-500">
               {result.dailyWaterLiters !== undefined
                 ? lang === 'ar'
-                  ? 'احتياج الماء اليومي'
-                  : 'Daily Water'
-                : t.dailyEnergy}
+                  ? 'احتياج / تدفق الماء'
+                  : 'Water Flow / Need'
+                : isFeedDomain
+                ? t.dailyEnergy
+                : domainUi.thermalEnergyMetricLabel}
             </span>
             <span className="text-sm font-bold text-slate-900 tabular-nums">
               {result.dailyWaterLiters !== undefined
@@ -612,7 +663,7 @@ ${devLine}`;
           <div className="flex flex-col items-center gap-1 rounded-xl border border-slate-200 bg-white p-3 text-center shadow-2xs">
             <TrendingUp className="size-4 text-emerald-600 mb-0.5" />
             <span className="text-[11px] font-medium text-slate-500">
-              {t.fcr}
+              {domainUi.factorLabel}
             </span>
             <span className="text-sm font-bold text-slate-900 tabular-nums">
               {formatNum(result.fcr, 2)}
@@ -622,7 +673,7 @@ ${devLine}`;
           <div className="flex flex-col items-center gap-1 rounded-xl border border-slate-200 bg-white p-3 text-center shadow-2xs">
             <Leaf className="size-4 text-emerald-600 mb-0.5" />
             <span className="text-[11px] font-medium text-slate-500">
-              {t.conversionEff}
+              {domainUi.efficiencyLabel}
             </span>
             <span className="text-sm font-bold text-slate-900 tabular-nums">
               {isDairy ? `${formatNum(1 / result.fcr, 2)} ${lang === 'ar' ? 'كجم حليب/كجم' : 'kg/kg'}` : `${formatNum(result.feedConversionEfficiency, 1)}%`}
@@ -660,9 +711,9 @@ ${devLine}`;
           </div>
         )}
 
-        {/* Quick Jump to Ration Formulator & Batch Profit Tracker */}
+        {/* Quick Jump to Ration Formulator (feed only) & Batch Profit Tracker */}
         {(onOpenRation || onOpenBatchTracker) && (
-          <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5 no-print">
+          <div className={`mt-4 grid grid-cols-1 ${onOpenRation && onOpenBatchTracker ? 'sm:grid-cols-2' : ''} gap-2.5 no-print`}>
             {onOpenRation && (
               <button
                 type="button"
@@ -680,7 +731,7 @@ ${devLine}`;
                 className="flex items-center justify-center gap-2 rounded-xl border border-sky-300 bg-sky-50 hover:bg-sky-100 px-3.5 py-2.5 text-xs font-extrabold text-sky-900 transition cursor-pointer"
               >
                 <TrendingUp className="size-4 text-sky-700" />
-                <span>{lang === 'ar' ? 'سجّل في دفتر الدفعة والأرباح' : 'Track in Batch Profit Logbook'}</span>
+                <span>{lang === 'ar' ? `سجّل في ${domainUi.batchTabDesktop}` : `Track in ${domainUi.batchTabDesktop}`}</span>
               </button>
             )}
           </div>
@@ -691,7 +742,7 @@ ${devLine}`;
           <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50/70 p-3.5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
             <div className="flex items-center gap-2 text-amber-900 font-semibold">
               <Coins className="size-4 text-amber-600 shrink-0" />
-              <span>{t.economicValuation}</span>
+              <span>{domainUi.economicValuationTitle}</span>
             </div>
             <div className="flex items-center gap-4 text-amber-950 font-bold">
               <span>
@@ -709,61 +760,67 @@ ${devLine}`;
         )}
       </div>
 
-      {/* Nutritional Composition Breakdown */}
+      {/* Selected Formula / Method Card */}
       <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm space-y-4">
-        <div className="border-b border-slate-100 pb-3">
+        <div className={isFeedDomain ? 'border-b border-slate-100 pb-3' : ''}>
           <div className="flex items-center justify-between flex-wrap gap-2">
             <h3 className="flex items-center gap-2 text-sm font-bold text-slate-900">
               <FlaskConical className="size-4 text-emerald-600" />
-              <span>{t.nutritionalTitle(feedName)}</span>
+              <span>{isFeedDomain ? t.nutritionalTitle(feedName) : `${domainUi.methodCardTitle} — ${feedName}`}</span>
             </h3>
-            <span
-              className={`text-[10px] font-bold px-2 py-0.5 rounded-md ${
-                feedType.isCustom
-                  ? 'bg-amber-100 text-amber-900 border border-amber-300'
-                  : 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-              }`}
-            >
-              {feedType.isCustom ? t.customFeedBadge : t.standardFeedBadge}
-            </span>
+            {isFeedDomain && (
+              <span
+                className={`text-[10px] font-bold px-2 py-0.5 rounded-md ${
+                  feedType.isCustom
+                    ? 'bg-amber-100 text-amber-900 border border-amber-300'
+                    : 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                }`}
+              >
+                {feedType.isCustom ? t.customFeedBadge : t.standardFeedBadge}
+              </span>
+            )}
           </div>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
             {feedType.isCustom ? t.customFeedDesc : getFeedDesc(feedType)}
           </p>
         </div>
 
-        <div className="space-y-3">
-          {nutritionalMetrics.map((item) => {
-            const percentage = Math.min((item.value / item.max) * 100, 100);
-            return (
-              <div key={item.label} className="space-y-1">
-                <div className="flex items-center justify-between text-xs">
-                  <span className="font-semibold text-slate-700">{item.label}</span>
-                  <span className="font-bold text-slate-900 tabular-nums">
-                    {item.value} {item.unit}
-                  </span>
+        {isFeedDomain && (
+          <div className="space-y-3">
+            {nutritionalMetrics.map((item) => {
+              const percentage = Math.min((item.value / item.max) * 100, 100);
+              return (
+                <div key={item.label} className="space-y-1">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="font-semibold text-slate-700">{item.label}</span>
+                    <span className="font-bold text-slate-900 tabular-nums">
+                      {item.value} {item.unit}
+                    </span>
+                  </div>
+                  <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
+                    <div
+                      className={`h-full rounded-full transition-all duration-500 ${item.color}`}
+                      style={{ width: `${percentage}%` }}
+                    />
+                  </div>
                 </div>
-                <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
-                  <div
-                    className={`h-full rounded-full transition-all duration-500 ${item.color}`}
-                    style={{ width: `${percentage}%` }}
-                  />
-                </div>
-              </div>
-            );
-          })}
-        </div>
+              );
+            })}
+          </div>
+        )}
       </div>
 
-      {/* Recommended Feeding Schedule & Practical Advice */}
+      {/* Recommended Feeding / Operations Schedule & Practical Advice */}
       <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm space-y-4">
         <div className="border-b border-slate-100 pb-3">
           <h3 className="flex items-center gap-2 text-sm font-bold text-slate-900">
             <Clock className="size-4 text-emerald-600" />
-            <span>{t.scheduleTitle}</span>
+            <span>{domainUi.scheduleTitle}</span>
           </h3>
           <p className="text-xs text-slate-500 mt-0.5">
-            {t.scheduleSubtitle(result.feedingFrequency, result.feedPerMealTotal)}
+            {isFeedDomain
+              ? t.scheduleSubtitle(result.feedingFrequency, result.feedPerMealTotal)
+              : `${result.feedingFrequency} ${domainUi.scheduleStepsUnit} — ${domainUi.schedulePerStepLabel} ${formatNum(result.feedPerMealTotal, 2)} ${weightUnitStr}`}
           </p>
         </div>
 
@@ -779,27 +836,28 @@ ${devLine}`;
                 </div>
                 <span className="font-semibold text-slate-800">{time}</span>
               </div>
-              <span className="font-bold text-emerald-700 tabular-nums">
-                {formatNum(result.feedPerMealTotal, 3)} {weightUnitStr}
-              </span>
+              {isFeedDomain && (
+                <span className="font-bold text-emerald-700 tabular-nums">
+                  {formatNum(result.feedPerMealTotal, 3)} {weightUnitStr}
+                </span>
+              )}
             </div>
           ))}
         </div>
 
-        {/* Practical Farming Advisory & Herd Management Recommendations */}
+        {/* Practical Advisory & Operations Guide */}
         <div className="space-y-3">
-          {/* General Husbandry & Water Advisory Note */}
           <div className="rounded-xl border border-emerald-200/70 bg-emerald-50/40 p-3.5 text-xs text-slate-600 leading-relaxed space-y-1">
             <div className="flex items-center gap-1.5 font-bold text-emerald-900">
               <AlertCircle className="size-3.5 text-emerald-600 shrink-0" />
-              <span>{t.advisoryTitle}</span>
+              <span>{domainUi.isAnimal ? t.advisoryTitle : domainUi.fieldGuideAdviceLabel}</span>
             </div>
             <p>
               {species.category === 'aquatic' ? t.advisoryAquatic : species.category === 'crops' ? t.advisoryCrops : species.category === 'specialty' ? t.advisorySpecialty : species.category === 'agro' ? t.advisoryAgro : species.category === 'offgrid' ? t.advisoryOffgrid : t.advisoryLand}
             </p>
           </div>
 
-          {/* Species-Specific Breeding & Insemination Alert Card */}
+          {/* Species / Process Field Guide Alert Card */}
           {breeding && (
             <div
               id="breeding-schedule-alert"
@@ -810,30 +868,28 @@ ${devLine}`;
                   <div className="p-1.5 bg-amber-100/90 text-amber-800 rounded-lg shrink-0">
                     <CalendarClock className="size-4" />
                   </div>
-                  <span>{t.breedingAlertTitle}</span>
+                  <span>{domainUi.fieldGuideTitle}</span>
                 </div>
                 <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200/60 shrink-0">
                   {speciesName}
                 </span>
               </div>
 
-              {/* Grid of Key Breeding Metrics */}
+              {/* Grid of Key Metrics */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                {/* Cycle Interval */}
                 <div className="p-2.5 rounded-lg bg-white/90 border border-amber-100 shadow-2xs space-y-1">
                   <span className="text-[10px] font-semibold text-amber-800 block">
-                    {t.breedingCycleLabel}
+                    {domainUi.fieldGuideCycleLabel}
                   </span>
                   <p className="text-[11px] font-bold text-slate-800 leading-snug">
                     {getBreedingField('cycle')}
                   </p>
                 </div>
 
-                {/* Optimal Insemination Time */}
                 <div className="p-2.5 rounded-lg bg-amber-50/80 border border-amber-200/80 shadow-2xs space-y-1 sm:col-span-2">
                   <span className="text-[10px] font-semibold text-amber-900 flex items-center gap-1">
                     <Sparkles className="size-3 text-amber-600 shrink-0" />
-                    {t.breedingOptimalTimeLabel}
+                    {domainUi.fieldGuideOptimalTimeLabel}
                   </span>
                   <p className="text-[11px] font-bold text-amber-950 leading-snug">
                     {getBreedingField('optimalTime')}
@@ -841,11 +897,10 @@ ${devLine}`;
                 </div>
               </div>
 
-              {/* Gestation / Incubation & Signs */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-slate-700">
                 <div className="p-2.5 rounded-lg bg-white/80 border border-slate-200/70 space-y-1">
                   <span className="text-[10px] font-semibold text-slate-500 block">
-                    {t.breedingGestationLabel}
+                    {domainUi.fieldGuideYieldLabel}
                   </span>
                   <p className="text-[11px] font-medium text-slate-800 leading-snug">
                     {getBreedingField('gestation')}
@@ -854,7 +909,7 @@ ${devLine}`;
 
                 <div className="p-2.5 rounded-lg bg-white/80 border border-slate-200/70 space-y-1">
                   <span className="text-[10px] font-semibold text-slate-500 block">
-                    {t.breedingSignsLabel}
+                    {domainUi.fieldGuideSignsLabel}
                   </span>
                   <p className="text-[11px] font-medium text-slate-700 leading-snug">
                     {getBreedingField('signs')}
@@ -862,27 +917,26 @@ ${devLine}`;
                 </div>
               </div>
 
-              {/* Technical Advisory & Fertility Tip */}
               <div className="pt-1 text-[11px] text-amber-900/90 leading-relaxed border-t border-amber-100/80 flex items-start gap-1.5">
-                <span className="font-bold text-amber-900 shrink-0">💡 {t.breedingAdviceLabel}</span>
+                <span className="font-bold text-amber-900 shrink-0">💡 {domainUi.fieldGuideAdviceLabel}</span>
                 <span>{getBreedingField('advice')}</span>
               </div>
             </div>
           )}
 
-          {/* Veterinary Consultation & Liability Disclaimer Callout */}
+          {/* Contextual Veterinary OR Industrial/Engineering Safety Disclaimer Callout */}
           <div
             id="veterinary-disclaimer-box"
             className="rounded-xl border border-rose-200 bg-rose-50/50 p-3.5 text-xs text-rose-950 leading-relaxed space-y-1.5 shadow-2xs"
           >
             <div className="flex items-center gap-2 font-bold text-rose-900">
               <div className="p-1 rounded-md bg-rose-100 text-rose-700 shrink-0">
-                <Stethoscope className="size-3.5" />
+                {domainUi.isAnimal ? <Stethoscope className="size-3.5" /> : <ShieldAlert className="size-3.5" />}
               </div>
-              <span className="text-xs sm:text-[13px]">{t.veterinaryDisclaimerTitle}</span>
+              <span className="text-xs sm:text-[13px]">{domainUi.safetyTitle}</span>
             </div>
             <p className="text-[11px] sm:text-xs text-rose-900/90 leading-relaxed">
-              {t.veterinaryDisclaimerText}
+              {domainUi.safetyText}
             </p>
           </div>
         </div>
@@ -978,7 +1032,9 @@ ${devLine}`;
                 </div>
                 <div>
                   <h3 className="text-sm sm:text-base font-bold text-slate-900">
-                    {lang === 'ar' ? 'تقرير التغذية والحسابات (ملف PDF)' : 'Feeding & Nutrition PDF Report'}
+                    {isFeedDomain
+                      ? (lang === 'ar' ? 'تقرير التغذية والحسابات (ملف PDF)' : 'Feeding & Nutrition PDF Report')
+                      : `${domainUi.resultsCardTitle} (PDF)`}
                   </h3>
                   <p className="text-[11px] text-slate-500 font-mono truncate max-w-[240px] sm:max-w-md">
                     {pdfReportData.fileName}

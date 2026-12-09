@@ -1325,7 +1325,8 @@ export function calculateFeed(
   lang: Language = 'ar'
 ): CalculationResult | null {
   const rawWeight = parseFloat(normalizeDigits(input.weight));
-  const count = parseInt(normalizeDigits(input.count), 10) || 1;
+  const parsedCount = parseInt(normalizeDigits(input.count), 10);
+  const count = !isNaN(parsedCount) && parsedCount > 0 ? parsedCount : 1;
   const ageDays = parseFloat(normalizeDigits(input.age));
   const tempC = input.ambientTemp ? parseFloat(normalizeDigits(input.ambientTemp)) : NaN;
   const prodYield = input.productionYield ? parseFloat(normalizeDigits(input.productionYield)) : NaN;
@@ -1339,16 +1340,22 @@ export function calculateFeed(
     return null;
   }
 
-  // Convert weight to kg internally for thermal/production/water physiology, keep output in selected weightUnit
-  const isLb = input.weightUnit === 'lb';
+  // Convert weight to kg internally for thermal/production/water physiology, keep output in selected weightUnit.
+  // Non-mass volumetric/unit species (offgrid L/s, m³, m², eggs, pts & liquid EM/vinegar L) are never lb-scaled.
+  const isNonMassInput = species.category === 'offgrid' || species.id === 'vinegar_probiotic_em';
+  const isLb = !isNonMassInput && input.weightUnit === 'lb';
   const weightKg = isLb ? rawWeight * 0.45359237 : rawWeight;
 
   // 1. Age-Stage Multiplier & Growth Phase
   let ageFactor = 1.0;
   let stageLabel = getLocalizedNote(lang, 'المرحلة القياسية', 'Standard Phase', 'Phase standard', 'Fase estándar', 'Standardphase', '标准阶段');
   const notes: string[] = [];
+  const isBiologicalFeedingSpecies =
+    species.category !== 'agro' &&
+    species.category !== 'offgrid' &&
+    species.id !== 'poultry_hatchery';
 
-  if (!isNaN(ageDays) && ageDays > 0) {
+  if (isBiologicalFeedingSpecies && !isNaN(ageDays) && ageDays > 0) {
     if (species.id === 'broiler') {
       if (ageDays <= 10) {
         ageFactor = 1.32;

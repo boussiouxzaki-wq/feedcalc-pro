@@ -408,8 +408,23 @@ export const SolarPumpCalculator: React.FC<SolarPumpCalculatorProps> = ({
     }
   };
 
+  const openInNewTabSafe = (url: string) => {
+    if (!url || url === '#' || typeof document === 'undefined') return;
+    const a = document.createElement('a');
+    a.href = url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => {
+      try {
+        if (document.body.contains(a)) document.body.removeChild(a);
+      } catch {}
+    }, 300);
+  };
+
   const handleOpenInNewTab = () => {
-    window.open(getReportUrl(false), '_blank');
+    openInNewTabSafe(getReportUrl(false));
   };
 
   const getReportUrl = (autoDownload = true) => {
@@ -579,7 +594,7 @@ Email: boussiouxzaki@gmail.com`;
     }
     // Fallback: Open in new tab or navigate
     if (preparedPdf.blobUrl) {
-      window.open(preparedPdf.blobUrl, '_blank');
+      openInNewTabSafe(preparedPdf.blobUrl);
     }
   };
 
@@ -602,7 +617,7 @@ Email: boussiouxzaki@gmail.com`;
 
   const handleEscapeIframe = () => {
     if (typeof window !== 'undefined') {
-      window.open(window.location.href, '_blank');
+      openInNewTabSafe(window.location.href);
     }
   };
 
