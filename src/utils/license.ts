@@ -70,6 +70,7 @@ export const LOCKABLE_SERVICES: ServiceItem[] = [
   { id: 'thermal_egg_incubator', code: 'INC', nameAr: 'مفرّخة البيض الحرارية الهجينة (0 كهرباء)', nameEn: 'Thermal Hybrid Egg Incubator (Power-Outage Proof)', emoji: '🐣' },
   { id: 'vinegar_probiotic_em', code: 'VEM', nameAr: 'مصنع الخل الطبيعي وبكتيريا البروبيوتيك EM1', nameEn: 'Natural Vinegar & EM1/LAB Probiotics', emoji: '🍶' },
   { id: 'fish_amino_acid', code: 'FAA', nameAr: 'تحويل مخلفات الأسماك والعظام إلى أحماض أمينية FAA', nameEn: 'Fish Amino Acid (FAA), WCA & Collagen', emoji: '🧬' },
+  { id: 'wool_yarn_mill', code: 'WOL', nameAr: 'تحويل الصوف والوبر لخيوط ولبّاد (آلات كهربائية و0 كهرباء)', nameEn: 'Wool & Fiber Spinning Mini-Mill (Yarn, Felt & Lanolin)', emoji: '🧶' },
   { id: 'all', code: 'ALL', nameAr: 'الباقة الشاملة VIP (كافة الأيقونات)', nameEn: 'All Species (VIP Full)', emoji: '👑' },
 ];
 

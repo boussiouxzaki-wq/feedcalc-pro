@@ -1813,6 +1813,43 @@ export const BREEDING_SCHEDULES: Record<string, BreedingSchedule> = {
     adviceZh: '若前两周偶发异味，立刻在表面加盖15%红糖层并滴入少许EM1菌液即可压制；入滴灌管前务必过120目滤网！',
     adviceDe: 'Bei starkem Geruch in Woche 1–2 sofort 15% Zucker nachlegen und vor Tropfbewässerung durch 120-Mesh-Sieb filtern.',
   },
+
+  wool_yarn_mill: {
+    cycle: 'الفرز والمفكك (2 س) ← الغسل الهادئ في 3 أحواض عند 60°م (2 س) ← التجفيف الهوائي (12 س) ← آلة التمشيط Carder + الغزل والزوي (4–12 س/100 كجم)',
+    cycleEn: 'Sorting & Picker (2h) -> 3-Tub Still Scouring @ 60°C (2h) -> Shade Rack Dry (12h) -> Drum Carding + Ring/Treadle Spinning (4–12h/100kg)',
+    cycleFr: 'Triage & Loup (2h) -> Lavage calme 3 bacs à 60°C (2h) -> Séchage aéré (12h) -> Cardeuse + Filage & Retordage (4–12h/100kg)',
+    cycleEs: 'Clasificado y Abridora (2h) -> Lavado quieto 3 tinas 60°C (2h) -> Secado (12h) -> Cardadora + Hilado/Retorcido (4–12h/100kg)',
+    cycleZh: '分选开松(2h) -> 60°C三槽无搅动洗毛(2h) -> 通风阴干(12h) -> 滚筒梳理与纺线加捻(4–12h/每百公斤)',
+    cycleDe: 'Sortieren & Wolf (2h) -> 3-Wannen-Wäsche 60°C (2h) -> Lufttrocknung (12h) -> Kardieren + Spinnen/Zwirnen (4–12h/100kg)',
+
+    optimalTime: 'القاعدة الذهبية للغسل: حرارة 58–62°م فقط (لإذابة شمع اللانولين)، وبدون أي تحريك أو فرك دائري حتى لا يتلبّد الصوف ويخرب قبل آلة التمشيط!',
+    optimalTimeEn: 'Golden Scouring Rule: Hold wash tubs at 58–62°C (melts raw lanolin cleanly) with ZERO stirring or circular agitation so fleece never felts before carding!',
+    optimalTimeFr: 'Règle d\'or du lavage : 58–62°C impératifs (pour dissoudre le suint/lanoline) avec ZÉRO brassage circulaire pour éviter de feutrer la laine avant la cardeuse !',
+    optimalTimeEs: 'Regla de Oro del Lavado: Mantener 58–62°C (funde lanolina) con CERO agitación rotativa para no afieltrar la fibra antes de cardar.',
+    optimalTimeZh: '洗毛黄金铁律：水温严格控制在58–62°C（融化羊毛脂而不烫伤毛鳞片），全程严禁强力搅拌揉搓，防止未梳理先毡化结块！',
+    optimalTimeDe: 'Goldene Waschregel: Exakt 58–62°C halten (schmilzt Lanolin) und NIEMALS rühren/reiben, damit die Wolle vor dem Kardieren nicht verfilzt!',
+
+    gestation: 'صافي الإنتاج النموذجي: كل 100 كجم صوف غنم خام متسخ تعطي ~58 كجم خيط نقي جاهز (أو ~62 كجم لباد) + استرجاع ~7–9 كجم شمع لانولين طبيعي من الحوض الأول!',
+    gestationEn: 'Typical Mill Yield: 100 kg greasy sheep fleece yields ~58 kg finished clean yarn (or ~62 kg pressed felt) PLUS ~7–9 kg high-value crude lanolin wax from Tub #1!',
+    gestationFr: 'Rendement Type : 100 kg de laine en suint donnent ~58 kg de fil net prêt à tisser (ou ~62 kg de feutre) PLUS ~7–9 kg de lanoline récupérée au bac n°1 !',
+    gestationEs: 'Rendimiento Típico: 100 kg lana sucia rinden ~58 kg hilo limpio (o ~62 kg fieltro) MÁS ~7–9 kg lanolina pura recuperada de la tina n°1.',
+    gestationZh: '典型出成率：100公斤含脂原羊毛可产约58公斤洁净成品毛线（或62公斤毛毡），同时从头槽回收到约7–9公斤天然羊毛脂！',
+    gestationDe: 'Typische Ausbeute: 100 kg Rohwolle liefern ~58 kg fertiges Garn (oder ~62 kg Filz) PLUS ~7–9 kg Roh-Lanolin aus Wanne 1!',
+
+    signs: 'صوف جاهز للتمشيط والغزل: ألياف مفتوحة ناصعة غير متشابكة بنعومة جافة، رطوبة 10–12% (ترش برذاذ زيت زيتون 1% قبل التمشيط لمنع الكهرباء الساكنة وتكسر الخيوط)',
+    signsEn: 'Carder-Ready Signs: Open springy locks with zero clumped felting, dried to 10–12% moisture and lightly misted with 1% olive oil emulsion to eliminate static snap',
+    signsFr: 'Prêt pour cardeuse : Mèches aérées sans nœuds feutrés, séchées à 10–12% d\'humidité et légèrement huilées (1% huile végétale) contre l\'électricité statique',
+    signsEs: 'Listo para cardar: Mechas sueltas sin fieltro, secas al 10–12% de humedad y rociadas con 1% aceite emulsionado antiestático',
+    signsZh: '上梳理机标志：毛丛蓬松无毡结、阴干至10–12%含水率，并在梳理前轻喷1%植物油水雾防静电断毛',
+    signsDe: 'Bereit für die Karde: Lockere, unverfilzte Flocken (10–12% Restfeuchte), leicht mit 1% Olivenölnebel gegen statische Aufladung eingesprüht',
+
+    advice: 'لتحويل ماكينة التمشيط لوضع 0 كهرباء: اربط أسطوانة الكاردنج بسلسلة دراجة هوائية (نسبة 1:4) وحوّل الغزل لدولاب دواسة بحدافة ثقيلة — وبري الخيط المبروم بحمام بخار سريع ليثبت الالتواء!',
+    adviceEn: 'Zero-Power Machine Hack: Drive your drum carder via a 1:4 bicycle pedal chainset & weighted flywheel treadle wheel, then steam-set spun bobbins lightly so yarn never kinks!',
+    adviceFr: 'Astuce 0 Électricité : Entraînez la cardeuse via un pédalier de vélo (1:4) et calez le retors par un passage rapide à la vapeur afin que le fil ne vrille jamais !',
+    adviceEs: 'Truco 0 Electricidad: Accione el tambor cardador con pedalier de bicicleta (1:4) y fije la torsión de las bobinas con vapor suave para que no se enrosquen.',
+    adviceZh: '零电改造秘诀：用废旧自行车链盘按1:4传动比驱动梳理滚筒，配合重飞轮脚踏纺车，纺好的线轴用温蒸汽定型即可永不打结卷曲！',
+    adviceDe: 'Stromlos-Tipp: Trommelkarde über 1:4 Fahrradketten-Antrieb betreiben und fertige Spulen kurz dämpfen, damit sich das gezwirnte Garn nicht kringelt!',
+  },
 };
 
 export function getBreedingSchedule(speciesId: string): BreedingSchedule | null {

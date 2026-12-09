@@ -209,7 +209,7 @@ export default function App() {
   const handleSelectSpecies = (speciesId: string, initialSubTab: 'inputs' | 'results' | 'ration' | 'batch' | 'course' = 'inputs') => {
     const feeds = FEEDS_BY_SPECIES[speciesId] || [];
     const firstFeed = feeds.length > 0 ? feeds[0] : null;
-    const isAgro = ['cheese_making', 'olive_oil', 'dairy_butter_ghee', 'essential_oils', 'agro_preserves', 'feed_pelleting', 'bee_products', 'date_palm_processing', 'botanical_perfumery', 'natural_soap_cosmetics', 'cold_oil_seeds', 'biogas_biofertilizer', 'animal_manure_fertilizer', 'charcoal_all_methods', 'vinegar_probiotic_em', 'fish_amino_acid'].includes(speciesId);
+    const isAgro = ['cheese_making', 'olive_oil', 'dairy_butter_ghee', 'essential_oils', 'agro_preserves', 'feed_pelleting', 'bee_products', 'date_palm_processing', 'botanical_perfumery', 'natural_soap_cosmetics', 'cold_oil_seeds', 'biogas_biofertilizer', 'animal_manure_fertilizer', 'charcoal_all_methods', 'vinegar_probiotic_em', 'fish_amino_acid', 'wool_yarn_mill'].includes(speciesId);
     const isOffgrid = ['hydraulic_ram_pump', 'vortex_cold_room', 'evaporative_cooler', 'solar_chimney_dryer', 'olla_coil_irrigation', 'vortex_hybrid_plant', 'trompe_air_compressor', 'fog_dew_harvester', 'thermal_egg_incubator'].includes(speciesId);
     const isHatchery = speciesId === 'poultry_hatchery';
     const agroDefaultWeight =
@@ -217,7 +217,7 @@ export default function App() {
         ? '1000'
         : speciesId === 'date_palm_processing' || speciesId === 'cold_oil_seeds' || speciesId === 'biogas_biofertilizer' || speciesId === 'charcoal_all_methods'
         ? '500'
-        : speciesId === 'vinegar_probiotic_em'
+        : speciesId === 'vinegar_probiotic_em' || speciesId === 'wool_yarn_mill'
         ? '200'
         : speciesId === 'bee_products' || speciesId === 'natural_soap_cosmetics'
         ? '10'
@@ -227,7 +227,7 @@ export default function App() {
         ? '480'
         : speciesId === 'feed_pelleting'
         ? '80'
-        : speciesId === 'animal_manure_fertilizer'
+        : speciesId === 'animal_manure_fertilizer' || speciesId === 'wool_yarn_mill'
         ? '60'
         : speciesId === 'natural_soap_cosmetics'
         ? '40'
@@ -299,7 +299,7 @@ export default function App() {
       feedTypeId: firstFeed ? firstFeed.id : '',
       customFcr: '',
       useCustomFcr: false,
-      age: isOffgrid ? offgridDefaultAge : speciesId === 'animal_manure_fertilizer' ? '21' : isHatchery ? '10' : prev.age,
+      age: isOffgrid ? offgridDefaultAge : speciesId === 'animal_manure_fertilizer' ? '21' : speciesId === 'wool_yarn_mill' ? '2' : isHatchery ? '10' : prev.age,
       weight: isOffgrid ? offgridDefaultWeight : isAgro ? agroDefaultWeight : isHatchery ? '0.06' : prev.weight,
       count: isOffgrid ? offgridDefaultCount : isAgro ? '1' : isHatchery ? '1000' : prev.count,
       ambientTemp: isOffgrid ? offgridDefaultTemp : isAgro ? agroDefaultTemp : isHatchery ? '37.7' : (prev.ambientTemp || '24'),

@@ -3477,6 +3477,89 @@ export const COURSES_PART_2: IconCourse[] = [
       },
     ],
   },
+  {
+    iconId: 'wool_yarn_mill',
+    category: 'agro',
+    emoji: '🧶',
+    levelAr: 'مبتدئ ← مشغل مصنع غزل صوفي',
+    levelEn: 'Beginner → Mini-Mill Fiber & Yarn Operator',
+    durationMinutes: 35,
+    learnAnythingSlug: 'textile-engineering',
+    learnAnythingTitleEn: 'Wool Scouring, Drum Carding, Spinning & Felt Pressing',
+    titleAr: 'دورة العمل على آلات تحويل الصوف والوبر لخيوط ولبّاد (كهربائية و0 كهرباء)',
+    titleEn: 'Mini-Mill & Pedal Wool Spinning: Scouring, Carding, Twisting, Felt & Lanolin',
+    summaryAr: 'إتقان سلسلة تشغيل آلات غزل الصوف ووبر الإبل من الصفر: مفكك الصوف، الغسل في 3 أحواض عند 60°م بدون فرك، استخلاص شمع اللانولين، ماكينة التمشيط Carder، والغزل الكهربائي أو بدولاب الدواسة 0 كهرباء.',
+    summaryEn: 'Master every fiber-mill machine from greasy fleece to 2-ply/3-ply yarn: Picker opening, zero-agitation 60°C scouring + lanolin capture, electric vs bicycle-pedal drum carders & flywheel spinning.',
+    prerequisitesAr: ['فرز الصوف المتسخ وإزالة الروث (Skirting) قبل أي غسل', 'ميزان حرارة مائي لضبط 58–62°م'],
+    prerequisitesEn: ['Skirt soiled fleece tags dry before washing', 'Water thermometer calibrated around 60°C'],
+    conceptNodes: [
+      { id: 'wol-1', labelAr: 'الغسل الهادئ عند 60°م واستخلاص اللانولين', labelEn: 'Zero-Agitation 60°C Scour & Lanolin', tagAr: 'منع التلبد', tagEn: 'Scouring', learnAnythingTopic: 'chemistry' },
+      { id: 'wol-2', labelAr: 'آلة التمشيط Carder (كهربائية / بدّال دراجة)', labelEn: 'Drum Carder (Motor / Pedal Chain)', tagAr: 'تمشيط', tagEn: 'Carding', learnAnythingTopic: 'mechanics' },
+      { id: 'wol-3', labelAr: 'الغزل، الزوي 2-Ply، وتثبيت البخار', labelEn: 'Ring/Treadle Spinning & Steam-Set Ply', tagAr: 'خيوط ولبّاد', tagEn: 'Spinning', learnAnythingTopic: 'textiles' },
+    ],
+    modules: [
+      {
+        id: 'wol-m1',
+        titleAr: 'السر الأول للماكينات: الغسل الهادئ في 3 أحواض على 60°م وكشط اللانولين',
+        titleEn: 'Machine Prep Secret: 3-Tub 60°C Still Scouring & Crude Lanolin Wax Recovery',
+        durationMin: 17,
+        objectiveAr: 'تنظيف الصوف ببياض ناصع ومنع تلبده القاتل الذي يتلف أسنان ماكينة التمشيط.',
+        objectiveEn: 'Dissolve wool grease cleanly without felting scales so carding drums flow effortlessly.',
+        keyPointsAr: [
+          'أخطر خطأ يدمّر الصوف قبل دخول الماكينة هو فركه أو تحريكه دائرياً في الماء! لأن حراشف الصوف تشتبك فوراً وتتحول لكتلة صلبة لا تفكها حتى الآلات.',
+          'استخدم 3 أحواض على حرارة **58–62°م**: الحوض 1 بمنظف متعادل (pH 7) لنقع 20 دقيقة وكشط طبقة شمع اللانولين الطافي من السطح؛ الحوض 2 شطف دافئ بنفس الحرارة؛ الحوض 3 شطف أخير منعش، بالضغط العمودي اللطيف فقط وبشبكة رفع!',
+          'بعد التجفيف في الظل حتى رطوبة 11%، مرّر الصوف في آلة التفكيك (Picker) ورش رذاذ 1% زيت زيتون مع الماء لتليين الشعيرات ومنع تطايرها بالكهرباء الساكنة.'
+        ],
+        keyPointsEn: [
+          'The #1 workshop disaster is stirring or rubbing fleece in water—microscopic wool scales interlock into solid felt before touching the carder!',
+          'Use a 3-tub line held strictly at **58–62°C**: Tub #1 melts raw lanolin wax with pH-neutral soap (20-min still soak + skim golden lanolin cream off top); Tubs #2–3 rinse gently via mesh lift baskets with zero stirring.',
+          'Shade-dry to 11% moisture, fluff through a mechanical Picker box, and lightly mist a 1% olive-oil emulsion before drum carding to prevent static snapping.'
+        ],
+        exerciseAr: 'أدخل 200 كجم صوف خام في الحاسبة وشاهد كمية اللتر المائي للأحواض الثلاثة ووزن اللانولين المسترجع تلقائياً.',
+        exerciseEn: 'Enter 200 kg raw wool inside the calculator to inspect 3-tub water volume and recoverable crude lanolin kg.'
+      },
+      {
+        id: 'wol-m2',
+        titleAr: 'تشغيل الكاردنج والغزل (خط المصنع الكهربائي vs ورشة 0 كهرباء بالدواسة) + اللباد',
+        titleEn: 'Electric Mini-Mill vs 0-Power Pedal Carding/Spinning, 2-Ply Twisting & Felt Pressing',
+        durationMin: 18,
+        objectiveAr: 'إنتاج خيوط متجانسة لا تلتف على نفسها أو صفائح لباد صوفي مضغوط في أي بيئة.',
+        objectiveEn: 'Run drum carders and spinners cleanly (motorized or pedal-powered), balance S/Z ply twist, and wet-press acoustic felt.',
+        keyPointsAr: [
+          'في الخط الكهربائي: تتدرج الأسنان في ماكينة Carder من خشنة إلى ناعمة ثم تنسحب لفتائل (Roving) تدخل غزّالة الحلقة Ring Spinner ثم تُزوى بعكس اتجاه البرم الأول (Z ثم S) لصنع خيط 2-Ply متوازن.',
+          'في نظام 0 كهرباء: يمكنك تشغيل أسطوانة التمشيط بربطها ببدّال وترس دراجة هوائية (نسبة سرعة 1:4) مع غزلها على دولاب دواسة ذي حدافة ثقيلة، وبري الشلات بالبخار 10 دقائق لإزالة أي التواء.',
+          'لصناعة اللباد (Felt): رُصّ 4 طبقات متعامدة من الصوف الممشط، بلّلها بماء ساخن وصابون، واضغطها بالاهتزاز والمكبس لتصنيع عوازل، نعال، وزرابي.'
+        ],
+        keyPointsEn: [
+          'Electric Mini-Mill flow: Picker -> Roller/Drum Carder creating uniform roving sliver -> Ring Spinner twisting clockwise (Z-twist) -> Plying Twister bundling 2–3 strands counter-clockwise (S-ply) so yarn hangs dead straight.',
+          'Zero-Electricity Mechanical workflow: Chain-drive your drum carder using a 1:4 bicycle crankset coupled with a heavy-flywheel treadle wheel, then steam hanks 10 min to permanently set the twist.',
+          'For Pressed Felt: Cross-layer 4 carded wool batts at 90°, soak with hot neutral soapy water, and agitate under compression plates for durable insulation & footwear felt.'
+        ],
+        exerciseAr: 'قارن في الحاسبة بين وضع "المصنع المصغر الكهربائي" و"ورشة 0 كهرباء بالدواسة" و"كبس اللباد + اللانولين".',
+        exerciseEn: 'Switch between Electric Mini-Mill, Zero-Electricity Pedal Spinner, and Felt + Lanolin inside the calculator.'
+      },
+    ],
+    quiz: [
+      {
+        questionAr: 'ما درجة الحرارة المثالية لأحواض غسل الصوف الخام، وما المحظور الأكبر أثناء الغسل؟',
+        questionEn: 'What is the ideal scouring water temperature range for raw sheep wool, and what must strictly be avoided?',
+        optionsAr: ['58–62°م مع منع التحريك أو الفرك الدائري تماماً حتى لا يتلبّد الصوف', 'غلي الصوف عند 100°م مع التقليب الشديد بالعصا', 'غسل الصوف في ماء مثلج 2°م'],
+        optionsEn: ['58–62°C with ZERO stirring or rubbing agitation so scales do not felt into mats', 'Boiling wool at 100°C with heavy stirring paddles', 'Washing in icy 2°C water'],
+        correctIndex: 0,
+        explanationAr: 'حرارة ~60°م تذيب شمع اللانولين بفعالية، بينما غياب الفرك والتحريك يمنع تشابك الحراشف وتلبّد الصوف قبل التمشيط.',
+        explanationEn: 'Roughly 60°C melts natural lanolin grease cleanly, while still soaking avoids interlocking fiber scales prior to carding.',
+      },
+      {
+        questionAr: 'كيف نمنع الخيوط المغزولة من الالتفاف والانكماش على نفسها بعد الغزل؟',
+        questionEn: 'How do yarn operators keep newly spun wool yarn balanced so it hangs straight without kinking?',
+        optionsAr: ['بزوي خيطين أو ثلاثة (Plying) في الاتجاه المعاكس لاتجاه البرم الأول ثم تعريض الشلة للبخار الدافئ 10 دقائق', 'بإضافة الغراء الخشبي على الخيط', 'بقص الخيط لقطع صغيرة'],
+        optionsEn: ['Plying 2–3 singles together in the opposite twist direction followed by brief steam-setting of hanks', 'Coating yarn with wood glue', 'Chopping fiber into dust'],
+        correctIndex: 0,
+        explanationAr: 'الزوي المعاكس يعادل عزم الدوران الداخلي، وحمام البخار يريح ألياف الكيراتين ويثبت استقامة الخيط للأبد.',
+        explanationEn: 'Opposite-direction plying neutralizes rotational torque, and moist steaming relaxes keratin memory permanently.',
+      },
+    ],
+  },
 ];
 
 

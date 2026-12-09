@@ -1249,6 +1249,42 @@ export function getFeedingSchedule(species: Species, lang: Language = 'ar'): {
     return { feedingFrequency: 3, feedingTimes: times[lang] || times.en };
   }
 
+  if (species.id === 'wool_yarn_mill') {
+    const times: Record<Language, string[]> = {
+      ar: [
+        'المرحلة 1 (الفرز والتفكيك + الغسل 60°م): إزالة الأجزاء الملوثة ← تفكيك الخصل ← نقع هادئ بـ 3 أحواض 58–62°م بدون فرك وكشط اللانولين (08:00)',
+        'المرحلة 2 (التجفيف والتمشيط Carding): تجفيف في الظل لـ 11% رطوبة ← رش 1% زيت زيتون ← تمرير على أسطوانة التمشيط (كهربائية أو بدّال 0 كهرباء) (11:00)',
+        'المرحلة 3 (الغزل والزوي والتثبيت بالبخار): برم الخيط منفرداً ← زوي 2 أو 3 طيات (Ply) ← لف الشلات وتعريضها للبخار 10 دقائق لثبات الفتل (15:00)',
+      ],
+      en: [
+        'Stage 1 (Sort, Pick & 60°C Still Scour): Skirt tags -> Picker machine -> 3-tub soak at 58–62°C with zero agitation & skim lanolin (8:00 AM)',
+        'Stage 2 (Dry & Drum Card): Shade-dry cleanly to 11% moisture -> mist 1% oil emulsion -> feed electric or pedal drum carder into roving batts (11:00 AM)',
+        'Stage 3 (Spin, Ply & Steam-Set): Spin single bobbin -> ply 2–3 strands counter-twist -> wind hanks & steam-set 10 min so yarn hangs straight (3:00 PM)',
+      ],
+      fr: [
+        'Étape 1 (Triage, Loup & Lavage 60°C) : Éliminer souillures -> Loupeuse -> 3 bacs calmes 58–62°C sans brassage + écrémage lanoline (08:00)',
+        'Étape 2 (Séchage & Cardage) : Sécher à 11% d\'humidité -> brume 1% huile -> carder sur tambour électrique ou pédalier 0 électricité (11:00)',
+        'Étape 3 (Filage, Retordage & Vapeur) : Filer le brin simple -> retordre 2–3 brins en sens inverse -> écheveaux fixés à la vapeur 10 min (15:00)',
+      ],
+      es: [
+        'Fase 1 (Clasificado y Lavado 60°C): Abrir vellón -> 3 tinas quietas a 58–62°C sin agitar para no afieltrar y espumar lanolina (08:00)',
+        'Fase 2 (Secado y Cardado): Secar al 11% -> rociar 1% emulsión oleosa -> pasar por tambor cardador eléctrico o de pedal 0 electricidad (11:00)',
+        'Fase 3 (Hilado, Retorcido y Vapor): Hilar cabo simple -> retorcer 2–3 cabos -> madejas con fijado suave al vapor 10 min (15:00)',
+      ],
+      de: [
+        'Phase 1 (Sortieren, Wolf & 60°C-Wäsche): Öffnen -> 3 ruhige Wannen bei 58–62°C ohne Rühren & Lanolin abschöpfen (08:00)',
+        'Phase 2 (Trocknen & Kardieren): Auf 11% Feuchte trocknen -> 1% Ölnebel -> Elektro- oder Tret-Trommelkarde speisen (11:00)',
+        'Phase 3 (Spinnen, Zwirnen & Dämpfen): Einzelfaden spinnen -> 2–3-fach gegenzwirnen -> Stränge 10 Min. spannungsfrei dämpfen (15:00)',
+      ],
+      zh: [
+        '阶段1（分选开松与60°C静洗）：剔除脏边毛→开松→58–62°C三槽静泡零搅拌去脂并撇取羊毛脂 (08:00)',
+        '阶段2（阴干与滚筒梳理）：晾至11%回潮→喷1%植物油雾→经电动或脚踏梳理机成条成网 (11:00)',
+        '阶段3（纺线、合股与蒸汽定型）：单股纺管→反向加捻2–3股成线→摇绞并蒸汽定型10分钟消除回缩 (15:00)',
+      ],
+    };
+    return { feedingFrequency: 3, feedingTimes: times[lang] || times.en };
+  }
+
   // Default: sheep, beef, layers, rabbits
   const times: Record<Language, string[]> = {
     ar: ['الصباح (7:00)', 'المساء (17:00)'],
@@ -1467,6 +1503,14 @@ export function calculateFeed(
           notes.push(getLocalizedNote(lang, `❄️ شتاء بارد (${tempC}°م): ينخفض إنتاج الغاز ~45% — اعزل الهاضم بالبوليسترين أو سخّنه شمسياً`, `❄️ Cold slurry (${tempC}°C): methane rate drops ~45% — insulate tank or use solar water warming`));
         } else {
           notes.push(getLocalizedNote(lang, `🌡️ نشاط بكتيري متوسط (${tempC}°م): إنتاج مستقر في الهاضم اللاهوائي`, `🌡️ Moderate digester activity (${tempC}°C): steady anaerobic fermentation`));
+        }
+      } else if (species.id === 'wool_yarn_mill') {
+        if (tempC >= 57 && tempC <= 63) {
+          notes.push(getLocalizedNote(lang, `✅ حرارة الغسل مثالية (${tempC}°م): يذوب شمع اللانولين بسهولة دون إتلاف قشور الصوف أو تلبّده`, `✅ Ideal wool scouring temp (${tempC}°C): melts raw lanolin cleanly without felting scales`));
+        } else if (tempC < 52) {
+          notes.push(getLocalizedNote(lang, `❄️ ماء الغسل بارد (${tempC}°م): يتجمد اللانولين على الصوف — ارفع الحرارة إلى 58–62°م لتنظيف ناصع`, `❄️ Scour water too cool (${tempC}°C): lanolin re-sticks to fleece — warm tubs to 58–62°C`));
+        } else if (tempC > 68) {
+          notes.push(getLocalizedNote(lang, `🔥 حرارة الغسل مرتفعة (${tempC}°م): تزيد خطر تلبّد الصوف واصفراره — اخفضها إلى 58–62°م`, `🔥 Scour water too hot (${tempC}°C): risks yellowing and rapid felting — lower to 58–62°C`));
         }
       } else {
         notes.push(getLocalizedNote(lang, `🌡️ حرارة العملية المسجلة: ${tempC}°م`, `🌡️ Process temperature logged: ${tempC}°C`));
@@ -1865,6 +1909,55 @@ export function calculateFeed(
             : `🔍 Prep Reminder: Seal fish layer under a protective brown-sugar cap and always strain at 120-mesh before drip lines.`
         )
       );
+    } else if (species.id === 'wool_yarn_mill') {
+      const plyCount = !isNaN(ageDays) && ageDays >= 1 ? Math.min(4, Math.max(1, Math.round(ageDays))) : 2;
+      const isElectric = feedType.id === 'wool_electric_minimill';
+      const isZeroElec = feedType.id === 'wool_zero_electric_pedal';
+      const isCamelGoat = feedType.id === 'camel_goat_hair_yarn';
+      const isFeltLanolin = feedType.id === 'wool_felt_lanolin_dual';
+      const cleanYieldRatio = isCamelGoat ? 0.65 : isFeltLanolin ? 0.62 : isZeroElec ? 0.56 : 0.58;
+      const estCleanOutKg = batchInputTotalKg * cleanYieldRatio;
+      const lanolinRecoveredKg = isCamelGoat ? batchInputTotalKg * 0.015 : isFeltLanolin ? batchInputTotalKg * 0.09 : batchInputTotalKg * 0.07;
+      const scourWaterL = batchInputTotalKg * 12.0; // ~4L per tub × 3 tubs
+      const neutralDetergentG = batchInputTotalKg * 12.0; // ~12 g mild pH-neutral soap per kg raw wool
+      const metersPerKgBase = isCamelGoat ? 950 : 1850;
+      const yarnMeters = Math.round((estCleanOutKg * metersPerKgBase) / plyCount);
+      const feltSqMeters = Math.round(estCleanOutKg / 0.85); // ~850 g/m² dense 4mm acoustic felt
+      const hoursElectric = Math.max(1, Math.round((batchInputTotalKg / 14) * 10) / 10);
+      const hoursPedal = Math.max(2, Math.round((batchInputTotalKg / 3.5) * 10) / 10);
+      productionMultiplier = cleanYieldRatio / species.feedingRate;
+      stageLabel = isFeltLanolin
+        ? getLocalizedNote(lang, `كبس لبّاد صوفي + لانولين (${lanolinRecoveredKg.toFixed(1)} كجم)`, `Pressed Felt + Lanolin (${lanolinRecoveredKg.toFixed(1)} kg)`)
+        : isZeroElec
+        ? getLocalizedNote(lang, `غزل 0 كهرباء بالدواسة (${plyCount}-Ply)`, `0-Power Pedal Spinning (${plyCount}-Ply)`)
+        : isCamelGoat
+        ? getLocalizedNote(lang, `غزل وبر إبل/ماعز (${plyCount}-Ply)`, `Camel/Goat Hair Yarn (${plyCount}-Ply)`)
+        : getLocalizedNote(lang, `خط ميني-ميل كهربائي (${plyCount}-Ply)`, `Electric Mini-Mill (${plyCount}-Ply)`);
+      notes.push(
+        getLocalizedNote(
+          lang,
+          isFeltLanolin
+            ? `🧶 ناتج اللباد المضغوط من ${batchInputTotalKg.toFixed(0)} كجم صوف خام: ~${estCleanOutKg.toFixed(1)} كجم لبّاد (~${feltSqMeters} م² بسماكة 4 مم) + استرجاع شمع اللانولين الخام: ~${lanolinRecoveredKg.toFixed(1)} كجم من حوض الغسل 1!`
+            : `🧶 صافي الخيوط المبرومة (${plyCount}-Ply) من ${batchInputTotalKg.toFixed(0)} كجم خام: ~${estCleanOutKg.toFixed(1)} كجم خيوط (طول إجمالي ~${(yarnMeters / 1000).toFixed(1)} كم) + استرجاع لانولين من الحوض الأول: ~${lanolinRecoveredKg.toFixed(1)} كجم`,
+          isFeltLanolin
+            ? `🧶 Pressed Wool Felt from ${batchInputTotalKg.toFixed(0)} kg fleece: ~${estCleanOutKg.toFixed(1)} kg dense felt (~${feltSqMeters} m² @ 4mm) PLUS recovered crude Lanolin wax: ~${lanolinRecoveredKg.toFixed(1)} kg from Tub #1!`
+            : `🧶 Clean ${plyCount}-Ply Yarn Output from ${batchInputTotalKg.toFixed(0)} kg greasy fiber: ~${estCleanOutKg.toFixed(1)} kg yarn (~${(yarnMeters / 1000).toFixed(1)} km total length) + recoverable Lanolin wax: ~${lanolinRecoveredKg.toFixed(1)} kg`
+        ),
+        getLocalizedNote(
+          lang,
+          `🛁 تجهيز الغسل والتشغيل: ماء دافئ 60°م (3 أحواض): ${scourWaterL.toLocaleString()} لتر | منظف متعادل pH 7: ${(neutralDetergentG / 1000).toFixed(2)} كجم | ${isZeroElec ? `زمن العمل بدولاب الدواسة والتمشيط الميكانيكي (0 كهرباء): ~${hoursPedal} ساعة` : `قدرة الخط الكهربائي (~14 كجم/سا): ~${hoursElectric} ساعة تشغيل (~${(hoursElectric * 2.2).toFixed(1)} ك.و.سا)`}`,
+          `🛁 Scouring & Machine Run: 3-Tub 60°C Water: ${scourWaterL.toLocaleString()} L | pH-Neutral Soap: ${(neutralDetergentG / 1000).toFixed(2)} kg | ${isZeroElec ? `0-Electricity Pedal Carder & Treadle Wheel time: ~${hoursPedal} hrs` : `Mini-Mill (~14 kg/h electric line): ~${hoursElectric} hrs (~${(hoursElectric * 2.2).toFixed(1)} kWh)`}`
+        )
+      );
+      if (isElectric) {
+        notes.push(
+          getLocalizedNote(
+            lang,
+            `💡 نصيحة الماكينات: رش الصوف المغسول الجاف برذاذ 1% زيت زيتون قبل دخول ماكينة الكاردنج لتفادي الشحنات الساكنة وتقصف الشعيرات!`,
+            `💡 Machine Tip: Mist dried scoured locks lightly with 1% olive-oil emulsion before drum carding to kill static flyaway and fiber snap!`
+          )
+        );
+      }
     }
   } else if (species.id === 'poultry_hatchery') {
     const hatchRate = feedType.id === 'hatch_quail_17d' ? 0.84 : feedType.id === 'hatch_duck_turkey_28d' ? 0.78 : 0.85;
@@ -2230,6 +2323,8 @@ export function calculateFeed(
         ? 0.90
         : species.id === 'fish_amino_acid'
         ? 0.20
+        : species.id === 'wool_yarn_mill'
+        ? 12.0
         : species.id === 'natural_soap_cosmetics'
         ? 0.32
         : species.id === 'botanical_perfumery'
