@@ -103,6 +103,26 @@ export const COURSES_PART_2: IconCourse[] = [
         exerciseAr: 'شغّل حاسبة البلطي أو دجاج البيض واجمع حصتها مع إنتاج حوض الأزولا.',
         exerciseEn: 'Pair Azolla daily output with your Tilapia or Layer feed ration calculation.'
       },
+      {
+        id: 'azolla-m5',
+        titleAr: 'ضبط عمق الحوض، التظليل الصيفي، والتسميد الفوسفاتي (FAO & INRAA)',
+        titleEn: 'FAO & INRAA Pond Depth (15–25 cm), Summer Shade & Phosphorus Balance',
+        durationMin: 12,
+        objectiveAr: 'تطبيق معايير المعهد الوطني INRAA ومنظمة الفاو لإنتاج مستدام قدره ~0.25 كجم/م²/يوم.',
+        objectiveEn: 'Hold 15–25 cm water depth, 25–50% shade cloth, and weekly TSP doses for 3–5 day doubling.',
+        keyPointsAr: [
+          'يُحفظ عمق الماء عند 15–25 سم مع قاعدة تربة طينية 3 سم، وتُجدد 25% من المياه كل شهر لتفادي تراكم الأملاح والطحالب الخيطية.',
+          'أضف 5–10 جم سوبر فوسفات ثلاثي/م² كل 7–10 أيام وركّب تظليل 25–50% لمنع احمرار السرخس فوق 32°م.',
+          'احصد 25–35% من الغطاء كل يومين فقط واغسلها بماء نظيف قبل تقديمها للدواجن أو البلطي.'
+        ],
+        keyPointsEn: [
+          'Maintain 15–25 cm stagnant water depth over a 3 cm soil base and swap 25% water monthly.',
+          'Dose 5–10 g TSP/m² every 7–10 days and install 25–50% shade net above 30°C.',
+          'Skim only 25–35% of mat every 2 days and rinse cleanly before feeding poultry or fish.'
+        ],
+        exerciseAr: 'راجع لوحة FAO/INRAA للأزولا في صفحة النتائج لتقدير مساحة الأحواض واللقاح البدئي.',
+        exerciseEn: 'Open the FAO/INRAA Azolla panel inside ResultsView to verify pond area and starter inoculum kg.'
+      },
     ],
     quiz: [
       {
@@ -122,6 +142,15 @@ export const COURSES_PART_2: IconCourse[] = [
         correctIndex: 0,
         explanationAr: 'الاحمرار استجابة وقائية للإجهاد الحراري أو نقص الفوسفور؛ ويُحل فوراً بتظليل 50% ورفع مستوى الماء لـ 20 سم.',
         explanationEn: 'Red anthocyanin pigment indicates high UV/heat stress or low phosphorus; add 50% shade.',
+      },
+      {
+        questionAr: 'كم نسبة الحصاد المثالية من سطح حوض الأزولا في المرة الواحدة لمنع غزو الطحالب واستدامة النمو؟',
+        questionEn: 'What sustainable fraction of the pond surface should be skimmed per harvest cycle?',
+        optionsAr: ['25–35% فقط مع ترك غطاء متواصل على السطح', '100% تفريغ كامل يومياً', '0% عدم الحصاد'],
+        optionsEn: ['25–35% only to preserve continuous floating cover', '100% stripped bare daily', '0% never harvest'],
+        correctIndex: 0,
+        explanationAr: 'إبقاء 65–75% من السطح مغطى يحجب الضوء عن الطحالب المنافسة ويضمن تضاعف الكتلة خلال 3–5 أيام.',
+        explanationEn: 'Leaving 65–75% mat coverage shades out competing algae and keeps doubling times under 5 days.',
       },
     ],
   },
@@ -227,6 +256,26 @@ export const COURSES_PART_2: IconCourse[] = [
         exerciseAr: 'راجع قسم التنبيهات البيطرية وأوقات الوجبات في التقارير.',
         exerciseEn: 'Review veterinary safety notes inside exported farm reports.'
       },
+      {
+        id: 'alfalfa-m5',
+        titleAr: 'المسار التقني للزراعة والتسميد الفوسفو-بوتاسي (دليل ITGC & ICARDA)',
+        titleEn: 'ITGC (itgc.dz) & ICARDA Seeding Density, P-K Fertilization & Cutting Frequency',
+        durationMin: 12,
+        objectiveAr: 'تطبيق معيار المعهد التقني للمحاصيل الكبرى (ITGC): 20–25 كجم بذور/هـ وتسميد P-K لتحقيق 60–80 طن أخضر/هـ.',
+        objectiveEn: 'Apply 20–25 kg/ha inoculated seed, 90–150 U P-K dressings, and 30–45d cuts at 6–8 cm stubble.',
+        keyPointsAr: [
+          'معدل البذر القياسي في دليل ITGC: 20–25 كجم/هكتار على عمق سطحي 1–1.5 سم مع تطعيم البذور ببكتيريا العقد الجذرية.',
+          'تستغني الفصة الناضجة عن الآزوت المعدني الكبير لكنها تستهلك الفوسفور (90–120 وحدة P₂O₅) والبوتاسيوم (120–150 وحدة K₂O) سنوياً.',
+          'ترك ارتفاع حش 6–8 سم فوق التاج يسرّع النمو ويؤمّن 4–6 حشات بفاصل 30–45 يوماً في الأنظمة المسقية.'
+        ],
+        keyPointsEn: [
+          'ITGC recommends 20–25 kg/ha Rhizobium-inoculated seed sown shallowly (1–1.5 cm) onto a rolled firm bed.',
+          'Supply 90–120 U P₂O₅ and 120–150 U K₂O annually for stand longevity and 60–80 t/ha green yields.',
+          'Cut cleanly 6–8 cm above the crown every 30–45 days at 10% flowering.'
+        ],
+        exerciseAr: 'تفقد بطاقة ITGC/ICARDA أسفل النتائج لمعرفة كمية البذور والمساحة التقديرية.',
+        exerciseEn: 'Inspect the ITGC/ICARDA Alfalfa Telemetry Panel in ResultsView.'
+      },
     ],
     quiz: [
       {
@@ -246,6 +295,15 @@ export const COURSES_PART_2: IconCourse[] = [
         correctIndex: 0,
         explanationAr: 'التبن الجاف يبطّن الكرش ويحفز اللعاب مما يكسر الرغوة الصابونية التي يسببها بروتين البرسيم الأخضر.',
         explanationEn: 'Dry fiber stimulates saliva and prevents stable protein foam from trapping rumen gas.',
+      },
+      {
+        questionAr: 'ما العنصران اللذان تستهلكهما الفصة (البرسيم الحجازي) بكثرة في التسميد السنوي حسب دليل ITGC رغم تثبيتها للنيتروجين؟',
+        questionEn: 'Which two macronutrients require heavy annual replenishment in ITGC alfalfa itineraries?',
+        optionsAr: ['الفوسفور (P₂O₅) والبوتاسيوم (K₂O)', 'الرصاص والكلور', 'السكر واليوريا المفرطة'],
+        optionsEn: ['Phosphorus (P₂O₅) and Potassium (K₂O)', 'Lead and chlorine', 'Heavy nitrogen alone'],
+        correctIndex: 0,
+        explanationAr: 'تثبت الفصة الآزوت حيوياً، لكن كثافة الحشات تستنزف الفوسفور والبوتاسيوم اللازمين لصحة الجذور ومقاومة البرد.',
+        explanationEn: 'Frequent cuts deplete soil P and K reserves rapidly despite biological nitrogen fixation.',
       },
     ],
   },
@@ -475,6 +533,26 @@ export const COURSES_PART_2: IconCourse[] = [
         exerciseAr: 'احسب إجمالي التكاليف عبر زر التصدير لجدول التمويل البحري.',
         exerciseEn: 'Export your mariculture feeding forecast PDF via ResultsView.'
       },
+      {
+        id: 'mar-m5',
+        titleAr: 'كثافة الأقفاص البحرية، صيانة الشباك، والأمونيا (CNRDPA & FAO)',
+        titleEn: 'CNRDPA & FAO Sea-Cage Density (15–25 kg/m³), Net Swap & Strict DO',
+        durationMin: 12,
+        objectiveAr: 'الالتزام بحدود CNRDPA/FAO للكثافة، الأكسجين (>5.5 mg/L)، وتجنب الفيبريو في الصيف.',
+        objectiveEn: 'Hold harvest density at 15–25 kg/m³, swap biofouled nets every 15–30 days, and track DO/NH₃ limits.',
+        keyPointsAr: [
+          'إبقاء الكثافة النهائية في الأقفاص البحرية عند 15–25 كجم/م³ مع نظافة وتبديل الشباك كل 15–30 يوماً لضمان تجدد الأكسجين.',
+          'ضبط الأمونيا غير المتأينة NH₃ أقل من 0.02 mg/L والأكسجين المذاب فوق 5.5 mg/L خاصة عند حرارة >26.5°م.',
+          'التحصين المبكر وإرسال عينات مائية لمخبر CNRDPA أو البيطري عند ملاحظة قرح الزعانف.'
+        ],
+        keyPointsEn: [
+          'Maintain harvest sea-cage biomass at 15–25 kg/m³ and clean/swap nets every 15–30 days.',
+          'Hold NH₃ <0.02 mg/L and DO >5.5 mg/L, cutting feeds 30% during thermal peaks >26.5°C.',
+          'Coordinate juvenile vaccination and rapid fin-lesion diagnostics with a marine veterinarian.'
+        ],
+        exerciseAr: 'افحص لوحة CNRDPA/FAO للاستزراع البحري في صفحة النتائج.',
+        exerciseEn: 'Review the CNRDPA/FAO Mariculture Telemetry Panel in ResultsView.'
+      },
     ],
     quiz: [
       {
@@ -494,6 +572,15 @@ export const COURSES_PART_2: IconCourse[] = [
         correctIndex: 0,
         explanationAr: 'الجمبري يأكل ببطء من القاع؛ لذا يجب ألا يتفتت العلف في الماء سريعاً فتضيع العناصر.',
         explanationEn: 'Shrimp nibble slowly on the bottom, requiring dense, water-stable sinking binders.',
+      },
+      {
+        questionAr: 'كل كم يوم ينصح بتبديل أو تنظيف شباك الأقفاص البحرية وفق إرشادات CNRDPA وFAO لتفادي هبوط الأكسجين؟',
+        questionEn: 'How often should marine cage nets be cleaned or swapped to prevent biofouling hypoxia?',
+        optionsAr: ['كل 15–30 يوماً حسب نمو العوالق', 'مرة كل 10 سنوات', 'لا تنظف أبداً'],
+        optionsEn: ['Every 15–30 days depending on biofouling rate', 'Once every 10 years', 'Never'],
+        correctIndex: 0,
+        explanationAr: 'انسداد مسام الشبكة بالطحالب والمحار يمنع مرور التيار البحري، مما يخفض الأكسجين المذاب داخل القفص بسرعة.',
+        explanationEn: 'Algal biofouling chokes water flow inside cages, causing localized hypoxia during summer calm tides.',
       },
     ],
   },
@@ -599,6 +686,26 @@ export const COURSES_PART_2: IconCourse[] = [
         exerciseAr: 'احسب تكلفة برنامج التسميد والري الشهري عبر تصدير PDF من الحاسبة.',
         exerciseEn: 'Generate a PDF seasonal care budget for your orchard.'
       },
+      {
+        id: 'fruit-m5',
+        titleAr: 'كثافات الغرس الثلاثية، التقليم، ومكافحة عين الطاووس (دليل ITAFV)',
+        titleEn: 'ITAFV Planting Density Tiers, 3-Stage Pruning & Peacock Spot Protection',
+        durationMin: 12,
+        objectiveAr: 'الاختيار بين النظام التقليدي (100 شجرة/هـ) وشبه المكثف والمكثف (400 شجرة/هـ) وتطبيق تقليم التكوين والإثمار والتجديد.',
+        objectiveEn: 'Select 100 vs 200 vs 400 trees/ha spacings, apply 3-stage canopy pruning, and control leaf spot.',
+        keyPointsAr: [
+          'أدلة ITAFV تحدد 100–120 شجرة/هكتار للزيتون البعلي (10×10م)، 150–285 لشبه المكثف، وحوالي 400 شجرة/هـ للمكثف المسقي.',
+          'التقليم (نوفمبر–مارس) ينقسم لـ: تقليم التكوين (سنة 1–3)، الإثمار السنوي لفتح القلب للإضاءة، والتجديد للأشجار الهرمة.',
+          'فتح قلب الشجرة (Gobelet) ومعالجة النحاس خريفاً وربيعاً يقيان من مرض عين الطاووس وتبادل الحمل.'
+        ],
+        keyPointsEn: [
+          'ITAFV spacing guides span 100–120 trees/ha (rainfed 10×10m), 150–285 (semi-intensive), and 400+ (fertigated).',
+          'Schedule November–March pruning across formation, light annual production, and rejuvenation phases.',
+          'Open canopy interiors plus spring/autumn copper protect leaves from peacock-spot defoliation.'
+        ],
+        exerciseAr: 'افتح لوحة ITAFV للأشجار المثمرة في النتائج لمقارنة المساحة البعلية بالمكثفة وعدد القطارات.',
+        exerciseEn: 'Check the ITAFV Orchard panel inside ResultsView for extensive vs intensive area and drip emitters.'
+      },
     ],
     quiz: [
       {
@@ -618,6 +725,15 @@ export const COURSES_PART_2: IconCourse[] = [
         correctIndex: 0,
         explanationAr: 'تتجمع الجذور الشعرية الممتصة عند محيط المظلة لا تحت الجذع الخشبي.',
         explanationEn: 'Active root hairs reside under the canopy outer circle while standing water at the trunk invites Phytophthora.',
+      },
+      {
+        questionAr: 'كم شجرة زيتون يُغرس في الهكتار الواحد في النظام البعلي التقليدي مقابل النظام المكثف وفق دليل ITAFV؟',
+        questionEn: 'What planting densities correspond to extensive rainfed vs intensive fertigated olive orchards in ITAFV guides?',
+        optionsAr: ['100–120 شجرة/هـ تقليدي مقابل ~400 شجرة/هـ مكثف', '5 شجرات/هـ مقابل 10 شجرات', '10,000 شجرة بعلية'],
+        optionsEn: ['100–120 trees/ha extensive vs ~400 trees/ha intensive', '5 vs 10 trees/ha', '10,000 rainfed'],
+        correctIndex: 0,
+        explanationAr: 'النظام البعلي يحتاج مساحة واسعة (10×10م) للتزود بماء الأمطار، بينما يسمح التقطير الموضعي بغرس 400 شجرة/هكتار.',
+        explanationEn: 'Rainfed trees require wide 10×10m moisture catchments whereas fertigated orchards sustain 400+ trees/ha.',
       },
     ],
   },
@@ -723,6 +839,26 @@ export const COURSES_PART_2: IconCourse[] = [
         exerciseAr: 'راجع قائمة العوائد المالية وحسب الميزانية الشهرية للمشروع.',
         exerciseEn: 'Calculate monthly nutrient medium expenditure inside ResultsView.'
       },
+      {
+        id: 'spir-m5',
+        titleAr: 'كثافة الحصاد (0.4–0.6 كجم/م³)، قرص سيشي والدمج مع الأسماك (FAO & CNRDPA)',
+        titleEn: 'FAO & CNRDPA Harvest Density (0.4–0.6 kg/m³), Secchi & Effluent Reuse',
+        durationMin: 12,
+        objectiveAr: 'تحديد توقيت الحصاد بقرص سيشي 1.5–2.5 سم والحماية بالتظليل 30% في ذروة الصيف.',
+        objectiveEn: 'Time morning harvests at 1.5–2.5 cm Secchi depth and protect thin cultures from photo-oxidation.',
+        keyPointsAr: [
+          'أدلة FAO تحدد الكثافة الإنتاجية المستدامة عند 0.4–0.6 كجم/م³ (400–600 ملغم/لتر) وعمق حوض مجرى 20 سم.',
+          'الحصاد الصباحي قبل العاشرة عند شفافية سيشي 1.5–2.5 سم بمصفاة 30–40 ميكرون يعظّم محتوى البروتين.',
+          'تجديد المغذيات (نيتروجين، فوسفات، حديد) يتناسب طردياً مع الوزن الجاف المحصود يومياً.'
+        ],
+        keyPointsEn: [
+          'Maintain 20 cm raceway ponds at 0.4–0.6 kg/m³ biomass to avoid self-shading crashes.',
+          'Skim before 10:00 AM via 30–40 μm screens once Secchi depth reaches 1.5–2.5 cm.',
+          'Dose N, P & Fe strictly proportional to dry weight harvested each morning.'
+        ],
+        exerciseAr: 'افحص لوحة FAO/CNRDPA للسبيرولينا في نتائج الحاسبة لحساب مساحة المجرى وحجمه.',
+        exerciseEn: 'Check the FAO/CNRDPA Spirulina panel in ResultsView for raceway area and pond m³.'
+      },
     ],
     quiz: [
       {
@@ -742,6 +878,15 @@ export const COURSES_PART_2: IconCourse[] = [
         correctIndex: 0,
         explanationAr: 'الوسط شديد القلوية هو الحماية الطبيعية الأهم التي تسمح بإنتاج سبيرولينا نقية تجارياً.',
         explanationEn: 'Extreme alkalinity provides selective ecological protection against contaminants.',
+      },
+      {
+        questionAr: 'ما قراءة قرص سيشي (Secchi Disk) التي تشير إلى جاهزية حوض السبيرولينا للحصاد الصباحي؟',
+        questionEn: 'What Secchi disk reading signals optimal Spirulina density (0.4–0.6 kg/m³) ready for harvest?',
+        optionsAr: ['نحو 1.5 إلى 2.5 سم', '200 سم (ماء صافٍ تماماً)', '0.1 سم أسود'],
+        optionsEn: ['Roughly 1.5 to 2.5 cm visibility', '200 cm crystal clear', '0.1 cm black sludge'],
+        correctIndex: 0,
+        explanationAr: 'تكاثف الخضرة إلى شفافية 1.5–2.5 سم يعني بلوغ كثافة الحصاد 0.4–0.6 كجم/م³ دون حجب للضوء أو تدهور المزرعة.',
+        explanationEn: 'A 1.5–2.5 cm Secchi depth marks peak 0.4–0.6 kg/m³ density ready for 30–40 μm harvesting.',
       },
     ],
   },
@@ -847,6 +992,26 @@ export const COURSES_PART_2: IconCourse[] = [
         exerciseAr: 'احسب القيمة الغذائية المتوقعة لقطيعك مع توفير تكاليف المركزات.',
         exerciseEn: 'Calculate your livestock daily savings when replacing concentrates with sprouts.'
       },
+      {
+        id: 'hydro-m5',
+        titleAr: 'اقتصاديات المياه 95% وهندسة الغرفة المستنبتة (دليل ICARDA & FAO)',
+        titleEn: 'ICARDA & FAO Hydroponic Fodder Room Engineering & 95% Water Economy',
+        durationMin: 12,
+        objectiveAr: 'حساب كمية الشعير الجاف اليومية، عدد الصواني، وميلان الصرف 3–5% لمنع الفطريات.',
+        objectiveEn: 'Calculate dry barley seed inputs (1:6.5 ratio), 3–5% drain slope, and mold prevention.',
+        keyPointsAr: [
+          'يوفر نظام الشعير المستنبت نحو 95% من مياه الري التقليدي (1.5–2 لتر/كجم علف أخضر) وينتج 6–7 أضعاف وزن البذور خلال 7 أيام.',
+          'تصميم الرفوف بميل 3–5% مع نقع وتعقيم البذور قبل التبريد على 18–22°م يقطع الطريق على عفن Pythium.',
+          'يتطلب تجديد الهواء 4 مرات/ساعة مع إضاءة LED من اليوم الثالث لتحسين الكلوروفيل والقيمة الفيتامينية.'
+        ],
+        keyPointsEn: [
+          'Save ~95% water (1.5–2 L/kg fodder) while converting 1 kg dry barley into 6–7 kg fresh green mats in 7 days.',
+          'Slope trays 3–5% for zero standing water, sanitize seeds pre-soak, and cool room below 22°C.',
+          'Provide 4 air changes/hour plus cool-white LEDs from Day 3 to boost chlorophyll & vitamins.'
+        ],
+        exerciseAr: 'افتح لوحة ICARDA/FAO للاستنبات في النتائج لمراجعة وزن البذور اليومي وعدد الصواني الكلي.',
+        exerciseEn: 'Open the ICARDA/FAO Hydroponics panel inside ResultsView for daily seed & total 8-day tray counts.'
+      },
     ],
     quiz: [
       {
@@ -866,6 +1031,15 @@ export const COURSES_PART_2: IconCourse[] = [
         correctIndex: 0,
         explanationAr: 'الماء الراكد والحرارة المرتفعة هما البيئة المباشرة لنمو الفطريات.',
         explanationEn: 'Standing water and temperatures above 24°C rapidly trigger mold outbreaks.',
+      },
+      {
+        questionAr: 'كم ضعفاً ينتج 1 كجم من حبوب الشعير الجافة علفاً مستنبتاً طازجاً خلال دورة 7 أيام في أنظمة ICARDA؟',
+        questionEn: 'Roughly how much fresh green fodder does 1 kg dry barley seed produce over a 7-day ICARDA cycle?',
+        optionsAr: ['6 إلى 7 كجم علف أخضر طازج', '0.5 كجم فقط', '50 كجم'],
+        optionsEn: ['6 to 7 kg fresh green fodder', '0.5 kg only', '50 kg'],
+        correctIndex: 0,
+        explanationAr: 'يرتفع الوزن الطازج 6–7 أضعاف بامتصاص الماء ونمو الجذور والبراعم، مما يوفر إنتاجاً مستمراً على مدار السنة بأقل مساحة.',
+        explanationEn: 'Fresh weight scales 6–7× within 7 days using ~95% less water than field-irrigated forage.',
       },
     ],
   },
@@ -971,6 +1145,26 @@ export const COURSES_PART_2: IconCourse[] = [
         exerciseAr: 'اربط إنتاج BSF اليومي كإضافة طبيعية لحاسبة دجاج التسمين أو البلطي.',
         exerciseEn: 'Combine BSF larvae harvest output with your Broiler or Tilapia protein ration.'
       },
+      {
+        id: 'bsf-m5',
+        titleAr: 'ضبط الحرارة (<36°م)، بيت التزاوج، ومعاملة اليرقات صحياً (FAO & Eawag)',
+        titleEn: 'FAO & Eawag Thermal Control, Love-Cage Lighting & Blanching Safety',
+        durationMin: 12,
+        objectiveAr: 'منع هروب اليرقات بالحفاظ على سمك ≤8 سم بالصينية وضمان أمان التغذية للدواجن والأسماك.',
+        objectiveEn: 'Cap waste tray depth at ≤8 cm, stimulate adult mating at 60–90% RH, and blanch larvae cleanly.',
+        keyPointsAr: [
+          'أدلة FAO وEawag تحدد عمق المخلفات في الصينية بـ ≤8 سم لتفادي سخونة القلب >36°م وهروب اليرقات.',
+          'تزاوج الحشرات البالغة يحتاج رطوبة 60–90% وإضاءة شمسية طبيعية أو مصابيح طيفية خاصة في بيت التزاوج.',
+          'غلي اليرقات سريعاً (Blanching) أو تجفيفها على 70–85°م بعد الحصاد يرفع الصلاحية ويمنع نقل ممرضات المخلفات.'
+        ],
+        keyPointsEn: [
+          'Keep substrate tray layers ≤8 cm thick so core metabolic heat never exceeds 36°C.',
+          'Provide 60–90% RH plus bright natural sunlight or BSF-spectrum LEDs in the adult mating cage.',
+          'Rinse and blanch or oven-dry larvae (70–85°C) to ensure feed hygiene and shelf life.'
+        ],
+        exerciseAr: 'راجع لوحة FAO/Eawag للـ BSF أسفل النتائج لمعرفة مساحة الصواني والمحصول المتوقع.',
+        exerciseEn: 'Review the FAO/Eawag BSF telemetry panel in ResultsView for tray m² and harvest output.'
+      },
     ],
     quiz: [
       {
@@ -990,6 +1184,15 @@ export const COURSES_PART_2: IconCourse[] = [
         correctIndex: 0,
         explanationAr: 'الغرق بالماء يخنق اليرقات ويسبب روائح تعفن، بينما 65-72% تجعلها تتغذى وتنمو بأقصى سرعة.',
         explanationEn: '65-72% moisture allows effortless feeding while keeping bins aerobic and odor-free.',
+      },
+      {
+        questionAr: 'متى يوصى بحصاد يرقات ذبابة الجندي الأسود للحصول على أعلى قيمة من البروتين والدهون القابلة للهضم؟',
+        questionEn: 'At which larval stage does FAO/Eawag recommend harvesting BSF for peak digestible protein & fat?',
+        optionsAr: ['الطور الخامس الكريمي-الفاتح قبيل التحول لعذراء سوداء صلبة', 'بعد خروج الذبابة الطائرة', 'وهي بيض مجهري'],
+        optionsEn: ['Late 5th-instar creamy stage right before black chitin pupation', 'After adults fly away', 'As microscopic eggs'],
+        correctIndex: 0,
+        explanationAr: 'قبل اسوداد القشرة (Chitin) تصل اليرقة لأعلى وزن وتركيز غذائي بأقل نسبة ألياف كيتينية غير مهضومة.',
+        explanationEn: 'Pre-darkening late instars maximize lipid/protein digestibility without tough black chitin shells.',
       },
     ],
   },
@@ -1095,6 +1298,26 @@ export const COURSES_PART_2: IconCourse[] = [
         exerciseAr: 'ادرس دمج الفيرمي مع كورس الفطر والأشجار المثمرة لدائرة إنتاج متكاملة في المزرعة.',
         exerciseEn: 'Connect Vermicompost castings back to the Fruit Trees & Mushroom courses.'
       },
+      {
+        id: 'vermi-m5',
+        titleAr: 'رطوبة 70–80%، العتبة القاتلة >35°م، ونسبة نضج C:N <15 (دليل FAO)',
+        titleEn: 'FAO Moisture Band (70–80%), Lethal Temp Guard & Final C:N <15 Standard',
+        durationMin: 12,
+        objectiveAr: 'تطبيق حدود الفاو لأحواض الدود الأحمر: رطوبة 70–80%، حرارة 15–25°م، وتخمير مسبق 21 يوماً.',
+        objectiveEn: 'Hold 70–80% bed moisture, 15–25°C temp, pre-compost manure 21d, and test maturity at C:N <15.',
+        keyPointsAr: [
+          'أدلة FAO تحدد رطوبة الفرشة عند 70–80% لأن الدود يتنفس عبر جلده الرطب، مع تصريف ميلان 2% لجمع شاي الفيرمي.',
+          'الحرارة المثالية 15–25°م (قاتلة فوق 35°م)، لذا تضاف التغذية على شكل طبقات رقيقة 5–7 سم على السطح فقط.',
+          'ينضج الفيرمي كومبوست خلال 45–60 يوماً عند توازن pH 6.5–7.5 ونسبة كربون إلى نيتروجين أقل من 15:1.'
+        ],
+        keyPointsEn: [
+          'Hold bed moisture strictly at 70–80% (1–2 drops on squeeze) with a 2% floor slope to drain excess vermiwash.',
+          'Keep core temperature 15–25°C (lethal >35°C) by feeding thin 5–7 cm surface ribbons only.',
+          'Mature castings harvest in 45–60 days once neutral pH 6.5–7.5 and C:N <15:1 are reached.'
+        ],
+        exerciseAr: 'راجع لوحة FAO للفيرمي كومبوست في صفحة النتائج لحساب مساحة الحوض وكتلة الدود.',
+        exerciseEn: 'Review the FAO Vermicompost panel in ResultsView for bed footprint and worm starter mass.'
+      },
     ],
     quiz: [
       {
@@ -1114,6 +1337,15 @@ export const COURSES_PART_2: IconCourse[] = [
         correctIndex: 0,
         explanationAr: 'يجب تبريد وتخمير أي سماد حيواني حار هوائياً أولاً لمدة أسابيع وغسله قبل إضافته تدريجياً.',
         explanationEn: 'Hot manures must be pre-composted and leached of ammonia salts before feeding.',
+      },
+      {
+        questionAr: 'ما درجة الحرارة التي تصبح قاتلة لديدان الفيرمي (Eisenia fetida) داخل الحوض وفق دليل FAO؟',
+        questionEn: 'Above what temperature does a worm bed become fatal for Eisenia fetida per FAO standards?',
+        optionsAr: ['فوق 35°م (والمثالية 15–25°م)', 'تحت 20°م', 'عند 18°م'],
+        optionsEn: ['Above 35°C (ideal band is 15–25°C)', 'Below 20°C', 'At 18°C'],
+        correctIndex: 0,
+        explanationAr: 'التسخين فوق 30–35°م يحرق الديدان أو يدفعها للهروب ليلاً؛ يُمنع التخمير الحراري النشط داخل حوض الدود.',
+        explanationEn: 'Temperatures exceeding 35°C desiccate and kill earthworms rapidly; avoid thermophilic feeding loads.',
       },
     ],
   },
@@ -1448,6 +1680,26 @@ export const COURSES_PART_2: IconCourse[] = [
         exerciseAr: 'اختر خيار "تثمين جفت الزيتون" داخل حاسبة زيت الزيتون ثم اربطه بحاسبة الأغنام.',
         exerciseEn: 'Select Olive Pomace Feed Valorization inside the calculator to estimate farm feed recovery.'
       },
+      {
+        id: 'olive-m4',
+        titleAr: 'معايير الجودة للمجلس الدولي للزيتون (IOC) والمعهد ITAFV',
+        titleEn: 'IOC & ITAFV Extra Virgin Standards (<0.8% Acidity, 2-Phase & Crates <24h)',
+        durationMin: 12,
+        objectiveAr: 'الوفاء بمعايير التصدير للبكر الممتاز: حموضة ≤0.8%، بيروكسيد ≤20، وعصر خلال <24 ساعة من الجني.',
+        objectiveEn: 'Achieve IOC Extra Virgin certification: ≤0.8% free acidity, ≤20 meq peroxide, and <24h mill turnaround.',
+        keyPointsAr: [
+          'تجنب تكديس الزيتون في الأكياس البلاستيكية المغلقة؛ استخدم صناديق مثقبة مهواة واعصر خلال 24–48 ساعة لتفادي عيب التخمر (Atrojado).',
+          'الاستخلاص ثنائي الطور (2-Phase) يقلل استهلاك المياه بنسبة 70% ويحتفظ بنسبة بوليفينولات أعلى في الزيت.',
+          'التحقق المخبري بعد العصر من الحموضة الحرة (≤0.8%) ومؤشر البيروكسيد (≤20 meq O₂/kg) يصنّف الزيت كبكر ممتاز.'
+        ],
+        keyPointsEn: [
+          'Transport olives solely in ventilated crates and mill within 24–48h to avoid fusty anaerobic spoilage.',
+          '2-phase decanters slash mill water by 70% while retaining richer polyphenol antioxidants.',
+          'Certify Extra Virgin grade chemically via Free Acidity ≤0.8% and Peroxide ≤20 meq O₂/kg.'
+        ],
+        exerciseAr: 'اختبر إدخال حرارة 29°م في حقل حرارة العصر لمراقبة تنبيه تجاوز حد العصر البارد (<27°م).',
+        exerciseEn: 'Test 29°C press temp in InputForm to trigger the IOC cold-extraction quality alert.'
+      },
     ],
     quiz: [
       {
@@ -1467,6 +1719,15 @@ export const COURSES_PART_2: IconCourse[] = [
         correctIndex: 0,
         explanationAr: 'بقايا الماء واللب في الرواسب تتخمر لا هوائياً وتنقل طعم التزنخ والحموضة لباقي الخزان.',
         explanationEn: 'Water and fruit pulp trapped at the bottom ferment anaerobically and taint clean oil.',
+      },
+      {
+        questionAr: 'ما الحد الأقصى للحموضة الحرة (Free Acidity) المطلوب لاعتماد زيت الزيتون كـ "بكر ممتاز" حسب المجلس الدولي للزيتون (IOC)؟',
+        questionEn: 'What is the maximum IOC free oleic acidity allowed for Extra Virgin Olive Oil?',
+        optionsAr: ['≤ 0.8% (أقل من 0.8 غرام/100 غرام)', '10%', '5.5%'],
+        optionsEn: ['≤ 0.8% oleic acidity', '10%', '5.5%'],
+        correctIndex: 0,
+        explanationAr: 'الحموضة الحرة ≤0.8% هي المقياس الأساسي لسلامة الثمرة وسرعة العصر دون تخمر أو تلف.',
+        explanationEn: 'Free acidity ≤0.8% reflects intact fresh olives milled promptly without enzymatic breakdown.',
       },
     ],
   },
@@ -1952,6 +2213,26 @@ export const COURSES_PART_2: IconCourse[] = [
         exerciseAr: 'بدّل الخيار في الحاسبة بين دبس التمر وخل التمر لمتابعة مراحل التخمير والأحجام.',
         exerciseEn: 'Switch between Dibs Syrup and Date Vinegar inside the calculator to inspect 3-stage fermentation steps.'
       },
+      {
+        id: 'date-m3',
+        titleAr: 'حفظ دقلة نور، عتبة الرطوبة (≤26%)، ومكافحة سوس التمر (دليل ITDAS & UNECE)',
+        titleEn: 'ITDAS & UNECE Deglet Noor Cold Storage (0–4°C), Moisture ≤26% & Pest Control',
+        durationMin: 12,
+        objectiveAr: 'تطبيق معايير المعهد التقني لتنمية الزراعة الصحراوية ITDAS لحفظ التمور 12 شهراً دون كيماويات.',
+        objectiveEn: 'Apply 0–4°C cold storage (65–75% RH), ≤26% moisture thresholds, and -18°C shock-freezing vs Ectomyelois.',
+        keyPointsAr: [
+          'الحد الآمن لرطوبة دقلة نور حسب معيار UNECE وITDAS هو ≤26% (ونشاط مائي aw < 0.65) لمنع التخمر وتبلور السكر.',
+          'التخزين التجاري الطويل يتم على 0–4°م ورطوبة 65–75%، بينما يحفظ التجميد على -18°م التمر طازجاً لمدة سنة كاملة.',
+          'القضاء البيئي على سوسة ودودة التمر (Ectomyelois) يتم بالتجميد الصدمي -18°م لمدة 48 ساعة دون أي غاز سام.'
+        ],
+        keyPointsEn: [
+          'Keep Deglet Noor moisture ≤26% (aw <0.65) to prevent sour fermentation and surface sugar crusting.',
+          'Use 0–4°C at 65–75% RH for commercial cold storage or -18°C freezing for 12-month retention.',
+          'Eradicate Ectomyelois moth larvae cleanly using a 48h -18°C shock-freeze pass.'
+        ],
+        exerciseAr: 'راجع لوحة ITDAS/UNECE في نتائج التمور لحساب سعة غرفة التبريد المطلوبة بالـ م³.',
+        exerciseEn: 'Review the ITDAS/UNECE Date Palm panel in ResultsView for cold-room m³ volume.'
+      },
     ],
     quiz: [
       {
@@ -1971,6 +2252,15 @@ export const COURSES_PART_2: IconCourse[] = [
         correctIndex: 0,
         explanationAr: 'بكتيريا الخل (Acetobacter) كائنات هوائية تحتاج الأكسجين للعمل، بخلاف مرحلة الخميرة الأولى التي تكون لا هوائية.',
         explanationEn: 'Acetobacter bacteria strictly require oxygen to oxidize ethanol into acetic acid while cheesecloth blocks vinegar flies.',
+      },
+      {
+        questionAr: 'ما الدرجة الحرارية المثالية والرطوبة النسبية لغرف التبريد التجارية طويلة الأمد لتمور دقلة نور حسب ITDAS وFAO؟',
+        questionEn: 'What commercial cold-storage temperature and relative humidity preserve Deglet Noor dates cleanly?',
+        optionsAr: ['0 إلى 4°م ورطوبة نسبية 65–75%', '40°م ورطوبة 95%', '-2°م في ماء سائل'],
+        optionsEn: ['0 to 4°C at 65–75% Relative Humidity', '40°C at 95% RH', 'Submerged at -2°C'],
+        correctIndex: 0,
+        explanationAr: 'درجة 0–4°م تحفظ اللون العسلي والطراوة وتوقف تطور الحشرات والاسمرار الإنزيمي شهوراً عديدة.',
+        explanationEn: '0–4°C with 65–75% RH halts enzymatic darkening, sugar hardening, and insect activity.',
       },
     ],
   },
@@ -2376,6 +2666,26 @@ export const COURSES_PART_2: IconCourse[] = [
         exerciseAr: 'جرّب تغيير حرارة الفقاسة في الحاسبة إلى 39.2°م أو 36.2°م لمراقبة إنذارات الجنين الحرجة الفورية.',
         exerciseEn: 'Test 39.2°C or 36.2°C in the Hatchery Temperature field to trigger thermal embryo warnings.'
       },
+      {
+        id: 'hatchery-m5',
+        titleAr: 'تخزين البيض المخصب، الفحص الضوئي (Mirage) ومكافحة التهاب السرة (ITELV)',
+        titleEn: 'ITELV Egg Storage (16–18°C), Candling (D7/D18) & Omphalitis Hygiene',
+        durationMin: 15,
+        objectiveAr: 'ضبط غرفة حفظ البيض المخصب وفقدان الوزن (11–13%) والوقاية من نفوق الأسبوع الأول.',
+        objectiveEn: 'Manage pre-set egg room (16–18°C / 75% RH), track 11–13% weight loss by D18, and prevent yolk-sac omphalitis.',
+        keyPointsAr: [
+          'تخزن بيوض التفقيس قبل الإدخال في غرفة مبردة على 16–18°م ورطوبة 75% لأقل من 7 أيام (مع تقليب خفيف إذا تجاوزت 4 أيام).',
+          'فحص ضوئي باليوم 7 لاستبعاد البيض اللائح (الشفاف) وباليوم 18 لنقل الأجنة السليمة للمفقس والتحقق من فقدان 11–13% من الوزن.',
+          'عدم إدخال بيض متسخ أو ملامس للأرض وتطهير الأدراج بالرباعي أمونيوم/بيروكسيد يمنع التهاب السرة (Omphalitis) ونفوق أول 3 أيام.'
+        ],
+        keyPointsEn: [
+          'Store hatching eggs ≤7 days at 16–18°C and 75–80% RH prior to setting.',
+          'Candle on Day 7 to pull clear infertiles and Day 18 at transfer while verifying 11–13% cumulative moisture loss.',
+          'Reject dirty floor eggs and sanitize trays thoroughly to prevent E. coli omphalitis mortality in days 1–3.'
+        ],
+        exerciseAr: 'افتح لوحة ITELV للمفرخة في صفحة النتائج لمراجعة حرارة الحاضنة مقابل المفقس ومؤشرات جودة الصوص.',
+        exerciseEn: 'Open the ITELV Hatchery panel inside ResultsView to compare setter vs hatcher parameters and hygiene alerts.'
+      },
     ],
     quiz: [
       {
@@ -2395,6 +2705,15 @@ export const COURSES_PART_2: IconCourse[] = [
         correctIndex: 0,
         explanationAr: 'هروب البخار يسحب الرطوبة من الغشاء الداخلي المنقور فيتصلب كالبلاستيك حول الكتكوت، لذا يُترك الكتكوت يجف داخل الفقاسة 12–24 ساعة.',
         explanationEn: 'Sudden humidity loss shrinks the inner membrane onto the chick; wait until chicks fluff out completely before batch pulls.',
+      },
+      {
+        questionAr: 'ما نسبة فقدان الوزن المثالية لبيضة الدجاج المخصبة عند اليوم 18 لضمان تطور الغرفة الهوائية بشكل سليم؟',
+        questionEn: 'What cumulative egg weight loss target by Day 18 confirms ideal setter humidity?',
+        optionsAr: ['1–2% فقط', '11–13% من الوزن الأولي عند الدخول', '40–50%'],
+        optionsEn: ['1–2% only', '11–13% of fresh set weight', '40–50%'],
+        correctIndex: 1,
+        explanationAr: 'فقدان 11–13% من رطوبة البيضة باليوم 18 ينشئ غرفة هوائية بالحجم المناسب ليبدأ الكتكوت التنفس داخلها قبل نقر القشرة.',
+        explanationEn: 'A 11–13% weight loss forms an adequately sized air cell for internal pipping and pulmonary respiration.',
       },
     ],
   },

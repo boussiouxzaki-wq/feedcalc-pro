@@ -1,5 +1,8 @@
 import { Species, FeedType, CalculationInput, CalculationResult, Language } from '../types';
 import { normalizeDigits } from './translations';
+import { computeLayerEngineeringMetrics } from '../data/layerStandards';
+import { isItelvSupportedSpecies, computeItelvLivestockMetrics } from '../data/itelvLivestockStandards';
+import { isInstituteSupportedSpecies, computeInstituteTechnicalMetrics } from '../data/instituteTechnicalStandards';
 
 export function getFeedingSchedule(species: Species, lang: Language = 'ar'): {
   feedingFrequency: number;
@@ -1368,15 +1371,24 @@ export function calculateFeed(
         stageLabel = getLocalizedNote(lang, 'ناهي (25+ يوم)', 'Finisher (25+d)', 'Finition (25+j)', 'Finalizador (25+d)', 'Finisher (25+T)', '育肥期 (25+天)');
       }
     } else if (species.id === 'layer') {
-      if (ageDays < 126) {
-        ageFactor = 0.85;
-        stageLabel = getLocalizedNote(lang, 'رعاية قبل البيض', 'Pullet Rearing', 'Poulette', 'Levante', 'Junghenne', '育成期');
+      if (ageDays <= 28) {
+        ageFactor = 0.72;
+        stageLabel = getLocalizedNote(lang, 'بادي صيصان البياض (0–4 أسابيع)', 'Chick Starter (0–4 wks)', 'Démarrage (0–4 sem)', 'Inicio (0–4 sem)', 'Kükenstarter (0–4 Wo)', '蛋雏开口期 (0–4周)');
+      } else if (ageDays <= 70) {
+        ageFactor = 0.80;
+        stageLabel = getLocalizedNote(lang, 'نامي بوليت (5–10 أسابيع)', 'Pullet Grower (5–10 wks)', 'Poulette croissance (5–10 sem)', 'Pollita crecimiento (5–10 sem)', 'Aufzucht (5–10 Wo)', '育成生长期 (5–10周)');
+      } else if (ageDays <= 112) {
+        ageFactor = 0.86;
+        stageLabel = getLocalizedNote(lang, 'تطوير بوليت (11–16 أسبوعاً)', 'Pullet Developer (11–16 wks)', 'Poulette développement (11–16 sem)', 'Pollita desarrollo (11–16 sem)', 'Entwicklung (11–16 Wo)', '育成后期 (11–16周)');
+      } else if (ageDays <= 130) {
+        ageFactor = 0.94;
+        stageLabel = getLocalizedNote(lang, 'ما قبل التبشير Pre-Lay (17–18 أسبوعاً)', 'Pre-Lay (17–18 wks)', 'Pré-ponte (17–18 sem)', 'Pre-postura (17–18 sem)', 'Vorlegephase (17–18 Wo)', '预产过渡期 (17–18周)');
       } else if (ageDays <= 320) {
         ageFactor = 1.05;
-        stageLabel = getLocalizedNote(lang, 'ذروة إنتاج البيض', 'Peak Lay Phase', 'Pic de ponte', 'Pico de postura', 'Legehochphase', '产蛋高峰期');
+        stageLabel = getLocalizedNote(lang, 'ذروة إنتاج البيض Phase 1', 'Peak Lay Phase 1', 'Pic de ponte Phase 1', 'Pico de postura Fase 1', 'Legehochphase 1', '产蛋高峰期');
       } else {
         ageFactor = 0.97;
-        stageLabel = getLocalizedNote(lang, 'إنتاج متأخر', 'Late Lay Phase', 'Fin de ponte', 'Postura tardía', 'Spätphase', '产蛋后期');
+        stageLabel = getLocalizedNote(lang, 'إنتاج متأخر Phase 2 (46+ أسبوع)', 'Late Lay Phase 2 (46+ wks)', 'Fin de ponte Phase 2', 'Postura tardía Fase 2', 'Spätphase 2 (46+ Wo)', '产蛋后期 (46周+)');
       }
     } else if (species.category === 'aquatic') {
       if (ageDays <= 45 || weightKg < 0.05) {
@@ -2286,9 +2298,79 @@ export function calculateFeed(
         getLocalizedNote(
           lang,
           `🥚 ضبط نسبة البيض (${layClamped}%): معايرة البروتين والطاقة للإنتاج الفعلي`,
-          `🥚 Egg production calibration (${layClamped}% lay rate)`
+          `🥚 Egg production calibration (${layClamped}% lay rate)`,
+          `🥚 Calibrage ponte (${layClamped}% taux de ponte)`,
+          `🥚 Calibración postura (${layClamped}% tasa de postura)`,
+          `🥚 Legeleistungskalibrierung (${layClamped}% Legerate)`,
+          `🥚 实际产蛋率校准 (${layClamped}%)`
         )
       );
+    }
+  }
+
+  if (species.id === 'layer') {
+    const layerStats = computeLayerEngineeringMetrics({
+      ageDays: !isNaN(ageDays) && ageDays > 0 ? ageDays : undefined,
+      weightKg,
+      count,
+      ambientTempC: !isNaN(tempC) ? tempC : undefined,
+      layRatePct: !isNaN(prodYield) && prodYield > 0 ? prodYield : undefined,
+      lang,
+    });
+    notes.push(
+      getLocalizedNote(
+        lang,
+        `📊 معيار ISA Brown (الأسبوع ${layerStats.weekAge}): الوزن المستهدف ${layerStats.targetBodyWeightG} جم (الحالي ${layerStats.actualBodyWeightG} جم | انحراف ${layerStats.weightDeviationPct > 0 ? '+' : ''}${layerStats.weightDeviationPct}%) | إنتاج متوقع ~${layerStats.expectedLayPct}% (${layerStats.estimatedDailyEggs.toLocaleString()} بيضة/يوم)`,
+        `📊 ISA Brown Std (Week ${layerStats.weekAge}): Target ${layerStats.targetBodyWeightG}g (Actual ${layerStats.actualBodyWeightG}g, ${layerStats.weightDeviationPct > 0 ? '+' : ''}${layerStats.weightDeviationPct}%) | Std Lay ~${layerStats.expectedLayPct}% (~${layerStats.estimatedDailyEggs.toLocaleString()} eggs/day)`,
+        `📊 Standard ISA Brown (Sem. ${layerStats.weekAge}) : Poids cible ${layerStats.targetBodyWeightG}g (Réel ${layerStats.actualBodyWeightG}g, ${layerStats.weightDeviationPct}%) | Ponte ~${layerStats.expectedLayPct}% (~${layerStats.estimatedDailyEggs} œufs/j)`,
+        `📊 Estándar ISA Brown (Sem. ${layerStats.weekAge}): Peso meta ${layerStats.targetBodyWeightG}g (Actual ${layerStats.actualBodyWeightG}g) | Postura ~${layerStats.expectedLayPct}% (~${layerStats.estimatedDailyEggs} huevos/día)`,
+        `📊 ISA-Standard (Woche ${layerStats.weekAge}): Zielgewicht ${layerStats.targetBodyWeightG}g (Ist ${layerStats.actualBodyWeightG}g) | Legerate ~${layerStats.expectedLayPct}% (~${layerStats.estimatedDailyEggs} Eier/Tag)`,
+        `📊 ISA海兰标准（第${layerStats.weekAge}周）：标准体重 ${layerStats.targetBodyWeightG}g（实测 ${layerStats.actualBodyWeightG}g）| 参考产蛋率 ${layerStats.expectedLayPct}%（日产约 ${layerStats.estimatedDailyEggs} 枚）`
+      ),
+      getLocalizedNote(
+        lang,
+        `💡 إضاءة وكالسيوم ISA/ITELV: ${layerStats.targetLightHours} ساعة ضوء يومياً بشدة ${layerStats.targetLightLux} لوكس | الكالسيوم المطلوب ${layerStats.targetCalciumPct}% (${layerStats.coarseCalciumSharePct}% منه حبيبات جير خشنة مساءً)${layerStats.midnightFeedingNeeded ? ' + إضاءة ليلية 1.5 ساعة منتصف الليل لتعويض نقص الأكل في الحر!' : ''}`,
+        `💡 Light & Calcium (ISA/ITELV): ${layerStats.targetLightHours}h photoperiod @ ${layerStats.targetLightLux} lux | Calcium ${layerStats.targetCalciumPct}% (${layerStats.coarseCalciumSharePct}% coarse afternoon grit)${layerStats.midnightFeedingNeeded ? ' + 1.5h midnight snack light due to heat!' : ''}`,
+        `💡 Éclairement & Calcium : ${layerStats.targetLightHours}h/j à ${layerStats.targetLightLux} lux | Calcium ${layerStats.targetCalciumPct}% (${layerStats.coarseCalciumSharePct}% granulés grossiers le soir)`,
+        `💡 Luz y Calcio: ${layerStats.targetLightHours}h luz @ ${layerStats.targetLightLux} lux | Calcio ${layerStats.targetCalciumPct}% (${layerStats.coarseCalciumSharePct}% calcita gruesa PM)`,
+        `💡 Licht & Kalzium: ${layerStats.targetLightHours}h bei ${layerStats.targetLightLux} Lux | Kalzium ${layerStats.targetCalciumPct}% (${layerStats.coarseCalciumSharePct}% grober Grit abends)`,
+        `💡 光照与钙质（ISA/ITELV）：每日 ${layerStats.targetLightHours}h 光照（${layerStats.targetLightLux} lux）| 日粮钙 ${layerStats.targetCalciumPct}%（晚间粗粒石粉占 ${layerStats.coarseCalciumSharePct}%）`
+      ),
+      getLocalizedNote(
+        lang,
+        `🏭 مواصفات الأقفاص والتهوية (دليل ITELV): مساحة أقفاص ${layerStats.cageAreaTotalSqm} م² (${layerStats.cageAreaCm2PerHen} سم²/طائر) | طول معالف ${layerStats.feederLengthTotalM} م (${layerStats.feederCmPerHen} سم/طائر) | ${layerStats.nippleDrinkersCount} حلمة نيبل | تهوية ${layerStats.ventilationMinM3h}–${layerStats.ventilationMaxM3h.toLocaleString()} م³/ساعة`,
+        `🏭 ITELV Cage & Ventilation Sizing: ${layerStats.cageAreaTotalSqm} m² cages (${layerStats.cageAreaCm2PerHen} cm²/hen) | ${layerStats.feederLengthTotalM} m feeder (${layerStats.feederCmPerHen} cm/hen) | ${layerStats.nippleDrinkersCount} nipples | Airflow ${layerStats.ventilationMinM3h}–${layerStats.ventilationMaxM3h.toLocaleString()} m³/h`,
+        `🏭 Normes Cages ITELV : ${layerStats.cageAreaTotalSqm} m² de cages (${layerStats.cageAreaCm2PerHen} cm²/poule) | ${layerStats.feederLengthTotalM} m mangeoire | ${layerStats.nippleDrinkersCount} pipettes | Débit d'air ${layerStats.ventilationMinM3h}–${layerStats.ventilationMaxM3h} m³/h`,
+        `🏭 Dimensionamiento Jaulas ITELV: ${layerStats.cageAreaTotalSqm} m² (${layerStats.cageAreaCm2PerHen} cm²/ave) | ${layerStats.feederLengthTotalM} m comedero | ${layerStats.nippleDrinkersCount} niples | Ventilación ${layerStats.ventilationMinM3h}–${layerStats.ventilationMaxM3h} m³/h`,
+        `🏭 ITELV-Käfig- & Lüftungsnorm: ${layerStats.cageAreaTotalSqm} m² Käfigfläche | ${layerStats.feederLengthTotalM} m Troglänge | ${layerStats.nippleDrinkersCount} Nippeltränken | Luftdurchsatz ${layerStats.ventilationMinM3h}–${layerStats.ventilationMaxM3h} m³/h`,
+        `🏭 笼养与通风设计（ITELV规范）：笼底面积 ${layerStats.cageAreaTotalSqm} m²（${layerStats.cageAreaCm2PerHen} cm²/只）| 料槽长度 ${layerStats.feederLengthTotalM} 米 | 乳头饮水器 ${layerStats.nippleDrinkersCount} 个 | 通风量 ${layerStats.ventilationMinM3h}–${layerStats.ventilationMaxM3h} m³/h`
+      )
+    );
+  } else if (isItelvSupportedSpecies(species.id)) {
+    const itelvStats = computeItelvLivestockMetrics({
+      speciesId: species.id,
+      weightKg,
+      count,
+      ageDays: !isNaN(ageDays) && ageDays > 0 ? ageDays : undefined,
+      ambientTempC: !isNaN(tempC) ? tempC : undefined,
+      lang,
+    });
+    notes.push(...itelvStats.summaryNotes);
+    if (itelvStats.heatStressAlert && itelvStats.heatAlertBody) {
+      notes.push(`🚨 ${itelvStats.heatAlertTitle || ''} ${itelvStats.heatAlertBody}`);
+    }
+  } else if (isInstituteSupportedSpecies(species.id)) {
+    const instStats = computeInstituteTechnicalMetrics({
+      speciesId: species.id,
+      weightKg,
+      count,
+      ageDays: !isNaN(ageDays) && ageDays > 0 ? ageDays : undefined,
+      ambientTempC: !isNaN(tempC) ? tempC : undefined,
+      lang,
+    });
+    notes.push(...instStats.summaryNotes);
+    if (instStats.alertTriggered && instStats.alertBody) {
+      notes.push(`🚨 ${instStats.alertTitle || ''} ${instStats.alertBody}`);
     }
   }
 

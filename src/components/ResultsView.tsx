@@ -35,6 +35,11 @@ import { universalSaveOrShare, universalDownloadText } from '../utils/universalD
 import { getCurrencySymbol } from '../data/currencies';
 import { getBreedingSchedule } from '../data/breedingData';
 import { getDomainUiCopy } from '../utils/iconDomain';
+import { LayerEngineeringPanel } from './LayerEngineeringPanel';
+import { ItelvEngineeringPanel } from './ItelvEngineeringPanel';
+import { isItelvSupportedSpecies } from '../data/itelvLivestockStandards';
+import { InstituteEngineeringPanel } from './InstituteEngineeringPanel';
+import { isInstituteSupportedSpecies } from '../data/instituteTechnicalStandards';
 
 interface ResultsViewProps {
   species: Species | null;
@@ -809,6 +814,18 @@ ${devLine}`;
           </div>
         )}
       </div>
+
+      {species.id === 'layer' && (
+        <LayerEngineeringPanel input={input} lang={lang} />
+      )}
+
+      {isItelvSupportedSpecies(species.id) && (
+        <ItelvEngineeringPanel speciesId={species.id} input={input} lang={lang} />
+      )}
+
+      {isInstituteSupportedSpecies(species.id) && (
+        <InstituteEngineeringPanel speciesId={species.id} input={input} lang={lang} />
+      )}
 
       {/* Recommended Feeding / Operations Schedule & Practical Advice */}
       <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm space-y-4">

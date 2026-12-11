@@ -153,6 +153,26 @@ export const COURSES_PART_1: IconCourse[] = [
         exerciseAr: 'راجع جدول مواعيد التغذية الناتج من الحاسبة واضبط أوقات الوجبات لأوقات اعتدال الحرارة.',
         exerciseEn: 'Review the calculator feeding schedule and align peak meals with cooler hours.'
       },
+      {
+        id: 'broiler-m5',
+        titleAr: 'مواصفات العنبر والكثافة والتلقيح حسب دليل المعهد التقني ITELV',
+        titleEn: 'ITELV Broiler Barn Sizing, Thermal Curve & Biosecurity',
+        durationMin: 15,
+        objectiveAr: 'تطبيق الكثافة المثلى (10–11.5 طائر/م²)، التدرج الحراري D1–D42، ومؤشرات أمراض الدواجن المبكرة.',
+        objectiveEn: 'Size barns at 10–11.5 birds/m² (≤30 kg/m²), follow D1–D42 temperature step-downs, and triage litter/respiratory signs early.',
+        keyPointsAr: [
+          'الكثافة النهائية الآمنة حسب ITELV: 10 إلى 11.5 طائر/م² (ولا تتجاوز 9.5 صيفاً) مع معلف دائري كل 55 طائر وحلمة نيبل كل 10 طيور.',
+          'تخفيض الحرارة تدريجياً من 32.5°م يوم الوصول إلى 27.5°م باليوم 14 ثم 20–21°م بالأسبوع الخامس مع إبقاء الأمونيا أقل من 20 ppm.',
+          'تجمع الصيصان يعني برداً وتياراً، بينما تبلل الفرشة والتهاب الأقدام ينذر بخلل ضغط النيبل أو بداية كوكسيديا تستلزم فحصاً بيطرياً.'
+        ],
+        keyPointsEn: [
+          'Target ITELV finisher density of 10–11.5 birds/m² (≤9.5 in summer), 1 pan feeder per 55 birds, and 1 nipple per 10 birds.',
+          'Step down brooding temperature smoothly from 32.5°C (D1) to 20–21°C (D35) while keeping NH₃ below 20 ppm.',
+          'Watch chick distribution and litter dryness daily as early warning triggers before calling your poultry veterinarian.'
+        ],
+        exerciseAr: 'افتح تبويب "المبنى والكثافة ITELV" في لوحة النتائج لمراجعة مساحة العنبر المطلوبة والمنحنى القياسي.',
+        exerciseEn: 'Inspect the ITELV Housing & Biosecurity panel in ResultsView for barn sizing and D1–D42 curves.'
+      },
     ],
     quiz: [
       {
@@ -172,6 +192,15 @@ export const COURSES_PART_1: IconCourse[] = [
         correctIndex: 1,
         explanationAr: 'كلما ارتفع رقم FCR احتجت كمية علف أكبر لإنتاج كل 1 كجم لحم، ما يعني تراجع الكفاءة.',
         explanationEn: 'Higher FCR means more feed is required per kg of live weight gain, lowering profitability.',
+      },
+      {
+        questionAr: 'ما الكثافة القصوى الموصى بها في دليل ITELV لدجاج التسمين عند التسويق لتفادي الاختناق الحراري وتبلل الفرشة؟',
+        questionEn: 'What is the safe ITELV finisher stocking density ceiling for broiler houses?',
+        optionsAr: ['25 طائر/م²', '10 إلى 11.5 طائر/م² (وتخفض إلى ≤9.5 صيفاً)', 'طائر واحد لكل 3 م²'],
+        optionsEn: ['25 birds/m²', '10–11.5 birds/m² (drop to ≤9.5 in summer heat)', '1 bird per 3 m²'],
+        correctIndex: 1,
+        explanationAr: 'التزام كثافة 10–11.5 طائر/م² يمنع تجاوز الكتلة الحيوية 30 كجم/م² ويحافظ على جفاف الفرشة وجودة التهوية.',
+        explanationEn: 'Keeping density at 10–11.5 birds/m² limits biomass ≤30 kg/m², preserving dry litter and thermal comfort.',
       },
     ],
   },
@@ -275,7 +304,27 @@ export const COURSES_PART_1: IconCourse[] = [
           'Calculate daily egg mass to accurately evaluate your feed conversion ratio.'
         ],
         exerciseAr: 'أدخل سعر كيلو العلف في عملتك المحلية داخل الحاسبة لحساب التكلفة الشهرية للقطيع.',
-        exerciseEn: 'Enter local feed price/kg and inspect the 30-day feed budget.'
+        exerciseEn: 'Enter local feed price/kg and inspect the 30-day feed budget.',
+      },
+      {
+        id: 'layer-m5',
+        titleAr: 'التربية في الأقفاص (ITELV) والأمن الحيوي والوقاية من الأمراض',
+        titleEn: 'Battery Cage Norms (ITELV), Ventilation & Poultry Biosecurity',
+        durationMin: 18,
+        objectiveAr: 'تطبيق معايير الكثافة (400–450 سم²/طائر) والتهوية (55–65% رطوبة) واكتشاف الأعراض المبكرة قبل انتشار المرض.',
+        objectiveEn: 'Apply 400–450 cm²/hen cage density, thermal/airflow limits, and spot early disease red flags.',
+        keyPointsAr: [
+          'دليل ITELV للأقفاص: 400–450 سم²/دجاجة بالغة، وطول معلف 10 سم/طائر لتفادي الافتراس وهدر العلف.',
+          'مراقبة المناخ: الحرارة المثالية 15–22°م والرطوبة 55–65%؛ وفوق 27°م يُفعّل التبريد مع إضاءة ليلية 1.5 ساعة.',
+          'المؤشر المبكر للأمراض (مرجع أمراض الدواجن): انخفاض استهلاك الماء >10% يسبق الأعراض بـ 24–48 ساعة، مع مراقبة الزرق والعرف والتنفس.'
+        ],
+        keyPointsEn: [
+          'ITELV cage standard: 400–450 cm² floor area and 10 cm feeder trough per adult hen to curb feed waste.',
+          'Optimal climate: 15–22°C & 55–65% RH; above 27°C add cooling + 1.5h midnight lighting for calcium/feed recovery.',
+          'Early health warning: A >10% drop in daily water intake warns of disease 24–48h early; verify with a poultry veterinarian.'
+        ],
+        exerciseAr: 'افتح تبويب "الأقفاص والبيئة ITELV" و"الأمراض والتحصين" في نتائج حاسبة دجاج البيض وقارن أبعاد عنبرك.',
+        exerciseEn: 'Inspect the ITELV Housing and Biosecurity tabs inside the Layer Results dashboard.'
       },
     ],
     quiz: [
@@ -296,6 +345,24 @@ export const COURSES_PART_1: IconCourse[] = [
         correctIndex: 1,
         explanationAr: '16 ساعة إضاءة مع 8 ساعات راحة توفر تحفيزاً هرمونياً مثالياً دون إجهاد.',
         explanationEn: '16 hours light paired with 8 hours dark optimizes reproductive hormones without stress.',
+      },
+      {
+        questionAr: 'ما هو المؤشر السلوكي الأبكر الذي ينبهك لوجود مرض أو خلل قبل ظهور الأعراض الظاهرية بـ 24–48 ساعة؟',
+        questionEn: 'Which early indicator typically warns of flock illness 24–48 hours before outward symptoms?',
+        optionsAr: ['تغير لون قشرة البيض فقط', 'انخفاض مفاجئ في استهلاك الماء بأكثر من 10%', 'تساقط الريش الطبيعي آخر الموسم'],
+        optionsEn: ['Mild shell tint change alone', 'A sudden >10% drop in water intake', 'Normal end-of-season molt'],
+        correctIndex: 1,
+        explanationAr: 'انخفاض شرب الماء هو أسرع مؤشر إنذار مبكر، ويستوجب فحص خطوط الشرب واستشارة الطبيب البيطري فوراً.',
+        explanationEn: 'Sudden water drop is the earliest warning sign and warrants immediate line inspection and veterinary consultation.',
+      },
+      {
+        questionAr: 'ما هي الكثافة القياسية التقريبية لدجاج البيض البالغ داخل الأقفاص (ITELV)؟',
+        questionEn: 'What is the standard adult cage floor area per hen in battery housing (ITELV)?',
+        optionsAr: ['150–200 سم²/دجاجة', '400–450 سم²/دجاجة', '1200 سم²/دجاجة'],
+        optionsEn: ['150–200 cm²/hen', '400–450 cm²/hen', '1200 cm²/hen'],
+        correctIndex: 1,
+        explanationAr: 'مساحة 400–450 سم² مع 10 سم طول معلف لكل دجاجة تمنع الازدحام وتكسر البيض وهدر العلف.',
+        explanationEn: '400–450 cm²/hen paired with 10 cm linear feeder space prevents crowding and feed wastage.',
       },
     ],
   },
@@ -525,6 +592,26 @@ export const COURSES_PART_1: IconCourse[] = [
         exerciseAr: 'راجع جدول التغذية المسائي في النتائج لضمان عدم تحفيز السرقة نهاراً.',
         exerciseEn: 'Align feeding sessions using evening hours to minimize robbing risk.'
       },
+      {
+        id: 'bee-m5',
+        titleAr: 'خلايا لانغستروث، روزنامة الترحال، وعتبة الفاروا (ITELV)',
+        titleEn: 'ITELV Langstroth Standards, Transhumance & Varroa Threshold (>3%)',
+        durationMin: 15,
+        objectiveAr: 'تطبيق توصيات المعهد التقني لتربية النحل في توجيه المنحل، الترحال الموسمي، والعلاج العضوي خارج الفيض.',
+        objectiveEn: 'Apply ITELV apiary orientation, seasonal citrus-eucalyptus-sidr transhumance, and organic Varroa control at >3%.',
+        keyPointsAr: [
+          'تعتمد نحو 90% من المناحل المهنية خلية لانغستروث (10 إطارات) موجهة للجنوب الشرقي مع رفعها 30–40 سم عن الرطوبة الأرضية.',
+          'ممنوع فتح الخلية وفحص الحضنة إذا كانت الحرارة أقل من 16°م، وتُوقف التغذية السكرية قبل وضع العاسلات بـ 15 يوماً.',
+          'عتبة التدخل للفاروا هي 3 حلمات لكل 100 نحلة (3%): عالج بالأوكساليك أو الثيمول بعد الفرز، وعقّم العتلة باللهب عند الاشتباه بتعفن الحضنة.'
+        ],
+        keyPointsEn: [
+          'Orient Langstroth hives (used by ~90% of professionals) Southeast on 30–40 cm stands away from damp ground.',
+          'Avoid opening brood chambers below 16°C and halt sugar syrup 15 days before placing honey supers.',
+          'Treat Varroa with organic oxalic/thymol outside honey flow once mite load exceeds 3 per 100 bees.'
+        ],
+        exerciseAr: 'استعرض لوحة النحل التقنية (ITELV) في صفحة النتائج للتحقق من مساحة المنحل وعتبات الفحص.',
+        exerciseEn: 'Inspect the ITELV Apiculture Panel inside ResultsView for apiary footprint and Varroa action limits.'
+      },
     ],
     quiz: [
       {
@@ -544,6 +631,15 @@ export const COURSES_PART_1: IconCourse[] = [
         correctIndex: 0,
         explanationAr: 'المحلول 2:1 يحتوي ماءً أقل، ما يسهّل على النحل تجفيفه وختمه بسرعة كمخزون للشتاء.',
         explanationEn: '2:1 syrup has less water to evaporate, making it ideal for fast autumn winter-store storage.',
+      },
+      {
+        questionAr: 'ما عتبة الإصابة بحلم الفاروا التي تستدعي تدخلاً علاجياً فورياً حسب مراجع النحل ITELV؟',
+        questionEn: 'At what Varroa infestation rate is immediate post-harvest treatment mandatory?',
+        optionsAr: ['أكثر من 3 حلمات لكل 100 نحلة (3%)', '50% فقط', 'حلمة واحدة في كل المنحل'],
+        optionsEn: ['More than 3 mites per 100 bees (3%)', '50% only', '1 mite in the entire apiary'],
+        correctIndex: 0,
+        explanationAr: 'تجاوز عتبة 3% يؤدي لانتشار فيروس تشوه الأجنحة وانهيار الطوائف شتاءً إذا لم تُعالج عضوياً بعد الفرز.',
+        explanationEn: 'Exceeding 3 mites/100 bees accelerates viral wing deformities and winter colony collapse.',
       },
     ],
   },
@@ -649,6 +745,26 @@ export const COURSES_PART_1: IconCourse[] = [
         exerciseAr: 'استخدم زر تصدير PDF من نتائج الحاسبة لطباعة جدول الحصص للعمال.',
         exerciseEn: 'Export a PDF ration schedule from ResultsView for daily barn feeding staff.'
       },
+      {
+        id: 'sheep-m5',
+        titleAr: 'هندسة الحظائر (Bergerie) والتدفيق الغذائي حسب دليل ITELV',
+        titleEn: 'ITELV Sheep Bergerie Sizing & Reproductive Flushing',
+        durationMin: 15,
+        objectiveAr: 'تطبيق معايير المساحة المغطاة (1.2–1.5 م²/نعجة)، طول المعلف المتزامن، وبروتوكول Flushing لرفع نسبة التوائم.',
+        objectiveEn: 'Size barns at 1.2–1.5 m²/ewe with 35–40 cm bunk access and run 3-week pre/post-mating barley flushing.',
+        keyPointsAr: [
+          'تحتاج النعجة البالغة 1.2 إلى 1.5 م² مساحة مغطاة وحظيرة خارجية مضاعفة، مع 35–40 سم طول معلف لكل رأس لمنع التدافع والإجهاض.',
+          'تطبيق التدفيق (Flushing): رفع الشعير/المركز بنحو +300–450 جم/رأس يومياً قبل الطلوقة بـ 3 أسابيع وبعدها بـ 3 أسابيع لزيادة التبويض والتوائم.',
+          'راقب بؤر تعفن الظلف (Piétin) في الفرشة الرطبة ونفوق الحملان المفاجئ، والتزم بتلقيح الكلوستريديا قبل الولادة بـ 4–6 أسابيع.'
+        ],
+        keyPointsEn: [
+          'Provide 1.2–1.5 m² covered pen area per mature ewe plus 35–40 cm linear feeder space so all ewes eat simultaneously.',
+          'Run Flushing (+300–450 g/day barley/concentrate) 3 weeks pre- and post-mating to lift ovulation and twinning rates.',
+          'Keep straw bedding bone-dry to stop foot rot and administer pre-lambing clostridial boosters 4–6 weeks before birth.'
+        ],
+        exerciseAr: 'افحص بطاقة ITELV للأغنام في صفحة النتائج لمعرفة طول المعلف وبروتوكول التدفيق حسب عدد رؤوسك.',
+        exerciseEn: 'Check the ITELV Sheep panel in ResultsView for trough length and flushing supplement by herd size.'
+      },
     ],
     quiz: [
       {
@@ -668,6 +784,15 @@ export const COURSES_PART_1: IconCourse[] = [
         correctIndex: 0,
         explanationAr: 'العلف الخشن يحفز إفراز اللعاب القاعدي الذي يبطّن الكرش ويمنع هبوط الأس الهيدروجيني pH عند أكل الحبوب.',
         explanationEn: 'Long-fiber forage triggers alkaline saliva production, buffering rumen acidity before grain fermentation.',
+      },
+      {
+        questionAr: 'ما الهدف من بروتوكول التدفيق الغذائي (Flushing) قبل موسم التلقيح في دليل ITELV للأغنام؟',
+        questionEn: 'What is the primary goal of ITELV pre-mating Flushing in breeding ewes?',
+        optionsAr: ['تنشيط المبيض ورفع نسبة التوائم وتثبيت الأجنة', 'إزالة الصوف فقط', 'منع شرب الماء'],
+        optionsEn: ['Boost ovulation, twinning percentage, and embryo implantation', 'Shear wool faster', 'Reduce water intake'],
+        correctIndex: 0,
+        explanationAr: 'الدفعة الطاقية بالشعير أو المركز (+20–30%) قبل الطلوقة وبعدها بـ 3 أسابيع ترفع معدل التبويض وإنتاجية القطيع.',
+        explanationEn: 'A 20–30% energy/barley boost around mating elevates ovulation rate and twin lambing.',
       },
     ],
   },
@@ -773,6 +898,26 @@ export const COURSES_PART_1: IconCourse[] = [
         exerciseAr: 'راقب مؤشر كفاءة الحلابة (kg milk/kg DM) في نتائج الحاسبة عند تغيير السلالة/الوزن.',
         exerciseEn: 'Inspect milk efficiency ratio directly inside ResultsView.'
       },
+      {
+        id: 'dairy-m5',
+        titleAr: 'مؤشر الإجهاد الحراري THI وتخطيط الإسطبلات (دليل ITELV)',
+        titleEn: 'ITELV Dairy Étable Layout, THI>=72 & SARA Acidosis Guard',
+        durationMin: 15,
+        objectiveAr: 'تطبيق أبعاد الإسطبل (7.5 م²/بقرة، 70 سم معلف)، عتبة THI=72، والوقاية من الحماض والتهاب الضرع.',
+        objectiveEn: 'Design stalls (7.5 m²/cow, 70 cm bunk), monitor Heat Index THI >= 72, and prevent subacute ruminal acidosis (SARA).',
+        keyPointsAr: [
+          'مساحة التربية الحرة حسب ITELV: 6–8 م² للبقرة (أو مربط 2.4×1.2 م) مع 70 سم طول معلف و10 سم حوض شرب نظيف لكل بقرة.',
+          'بمجرد بلوغ مؤشر الحرارة والرطوبة THI = 72 تنخفض الشهية والحليب 15–25%: شغّل التبريد بالرذاذ والمراوح وأضف بيكربونات الصوديوم 150–200 جم.',
+          'تجنب الحماض الكرشي (SARA) بالحفاظ على حصة الأعلاف الخشنة ≥40% من المادة الجافة وفحص الحليب دورياً باختبار كاليفورنيا (CMT).'
+        ],
+        keyPointsEn: [
+          'Provide 7.5 m²/cow loose housing (2.4×1.2 m cubicles), 70 cm feed bunk, and 10 cm clean water trough access per cow.',
+          'Above THI 72 run fan-soaker cooling cycles, supplement 150–200 g sodium bicarbonate, and feed 65% of TMR at night.',
+          'Keep forage ≥40% of dry matter to prevent SARA acidosis and run routine CMT checks with your vet.'
+        ],
+        exerciseAr: 'أدخل حرارة الصيف (مثلاً 31°م) في الحاسبة لملاحظة تفعيل إنذار THI في لوحة ITELV للأبقار.',
+        exerciseEn: 'Test 31°C ambient temp in InputForm to observe automatic THI >= 72 cooling alerts in ResultsView.'
+      },
     ],
     quiz: [
       {
@@ -792,6 +937,15 @@ export const COURSES_PART_1: IconCourse[] = [
         correctIndex: 1,
         explanationAr: 'فترة 55-60 يوماً تتيح تجدد الأنسجة الحلبية وبناء اللبأ الجيد وتحضير الكرش.',
         explanationEn: 'A 55-60 day dry period allows mammary involution, colostrum quality, and close-up prep.',
+      },
+      {
+        questionAr: 'عند أي قيمة لمؤشر الحرارة والرطوبة (THI) تبدأ البقرة الحلوب في الدخول بمرحلة الإجهاد الحراري وهبوط الحليب؟',
+        questionEn: 'At which THI (Temperature-Humidity Index) threshold do dairy cows enter heat stress?',
+        optionsAr: ['THI = 45', 'THI >= 72 (يبدأ التبريد من 68–72)', 'THI = 110 فقط'],
+        optionsEn: ['THI = 45', 'THI >= 72 (cooling begins around 68–72)', 'THI = 110 only'],
+        correctIndex: 1,
+        explanationAr: 'تبدأ الأبقار الحلوب بالتأثر الحراري عند THI 68–72، مما يستلزم تبريدها ومنحها 65% من العليقة ليلاً.',
+        explanationEn: 'High-yielding cows experience thermal strain starting at THI 68–72, requiring active cooling and night feeding.',
       },
     ],
   },
@@ -897,6 +1051,26 @@ export const COURSES_PART_1: IconCourse[] = [
         exerciseAr: 'أدخل وزن 520 كجم وسعر العلف لترى التكلفة الشهرية ومقارنة الجدوى.',
         exerciseEn: 'Run a 520 kg weight check with feed pricing to assess marginal monthly feeding cost.'
       },
+      {
+        id: 'beef-m5',
+        titleAr: 'مواصفات حظائر التسمين ومراقبة الحماض والظلف (ITELV)',
+        titleEn: 'ITELV Feedlot Pen Sizing, Bunk Space & Acidosis Control',
+        durationMin: 12,
+        objectiveAr: 'تطبيق كثافة العجول (3.8–5.5 م²/رأس)، التهوية، والتوقي من الحماض الكرشي.',
+        objectiveEn: 'Apply 3.8–5.5 m²/head feedlot space, 70 cm bunk length, and 25–30% roughage minimum to prevent grain bloat.',
+        keyPointsAr: [
+          'خصص 3.8 م² للعجل المتوسط و5.5 م² للعجول الثقيلة (>350 كجم) مع 70 سم طاولة علفية عند التغذية المحدودة.',
+          'لا تنزل الألياف الفعالة عن 25–30% من المادة الجافة، وراقب الروث الرغوي أو العرج الدال على التهاب الصفائح (Laminitis).',
+          'الالتزام بحمامات الظلف الأسبوعية وبرامج التلقيح الرسمية (الحمى القلاعية والكلوستريديا) تحت إشراف البيطري.'
+        ],
+        keyPointsEn: [
+          'Allocate 3.8–5.5 m² per feedlot animal and 70 cm feed bunk length for equal access.',
+          'Never drop effective forage below 25–30% of DM; monitor frothy watery manure or arched-back lameness.',
+          'Run weekly copper-sulfate footbaths and stay aligned with national FMD & clostridial vaccination schedules.'
+        ],
+        exerciseAr: 'راجع مساحة الحظيرة وطول الطاولة العلفية في لوحة ITELV داخل صفحة النتائج.',
+        exerciseEn: 'Review feedlot barn area and bunk sizing in the ITELV panel inside ResultsView.'
+      },
     ],
     quiz: [
       {
@@ -916,6 +1090,15 @@ export const COURSES_PART_1: IconCourse[] = [
         correctIndex: 0,
         explanationAr: 'بناء اللحم يحتوي ماءً كثيراً وتكلفته الحرارية أقل من الدهون؛ لذا كلما زاد التسمين زاد استهلاك العلف لكل 1 كجم وزن.',
         explanationEn: 'Fat tissue contains far less water and more energy per kg than lean muscle, raising FCR.',
+      },
+      {
+        questionAr: 'ما العلامة الحقلية التي تحذّر من إصابة عجول التسمين بحماض الكرش تحت الحاد (SARA)؟',
+        questionEn: 'Which field sign warns of subacute ruminal acidosis (SARA) in finishing beef cattle?',
+        optionsAr: ['روث مائي رغوي بفقاعات وحبوب غير مهضومة مع عرج الصفائح', 'زيادة الاجترار المريح', 'شرب الماء بانتظام'],
+        optionsEn: ['Bubbly watery manure with undigested grain & laminitis', 'Steady relaxed rumination', 'Normal drinking'],
+        correctIndex: 0,
+        explanationAr: 'الإفراط في الحبوب المطحونة يخفض pH الكرش ويسبب إسهالاً رغوياً والتهاباً في الظلف؛ العلاج بالرفع التدريجي للتبن الطويل والبيكربونات.',
+        explanationEn: 'Excess finely ground grain crashes rumen pH, causing bubbly scours and laminitis.',
       },
     ],
   },
@@ -1021,6 +1204,26 @@ export const COURSES_PART_1: IconCourse[] = [
         exerciseAr: 'تصفّح بطاقة جدول التكاثر والحمل للإبل أسفل نتائج الحاسبة.',
         exerciseEn: 'Check the Camel gestation and breeding timeline card in ResultsView.'
       },
+      {
+        id: 'camel-m5',
+        titleAr: 'مرض الكراف (نقص الفوسفور)، الذباب (Trypanosoma) ومعايير الحظائر الصحراوية',
+        titleEn: 'ITELV/ITDAS Camel Health: Krafft, Surra (El-Debab) & Yard Standards',
+        durationMin: 12,
+        objectiveAr: 'تشخيص مؤشرات أمراض الإبل الصحراوية المبكرة (الكراف، الذباب، الجرب) وتخطيط المربض الرملي.',
+        objectiveEn: 'Recognize early signs of Krafft disease, trypanosomiasis (El-Debab), and sarcoptic mange, and size arid-zone yards.',
+        keyPointsAr: [
+          'مساحة المربض الموصى بها 15–20 م² للرأس البالغة بأرضية رملية جافة مرتفعة وسياج ≥1.8 م وتظليل جزئي.',
+          'مكعبات الملح + الفوسفور + النحاس (NaCl + P + Cu) تمنع مرض "الكراف" (لين العظام والعرج وقرض العظام/Pica).',
+          'فحص مسحات الدم قبل وبعد موسم الذباب للوقاية من داء المثقبيات (الذباب/Surra) المسبب للهزال والإجهاض، مع استشارة البيطري فوراً.'
+        ],
+        keyPointsEn: [
+          'Provide 15–20 m² per adult camel on well-drained dry sand pads with ≥1.8 m fencing and partial shade.',
+          'Supply NaCl + Phosphorus + Copper mineral licks year-round to prevent Krafft osteomalacia and bone chewing.',
+          'Screen blood smears for Trypanosomiasis (El-Debab) before and after fly season with a licensed camel vet.'
+        ],
+        exerciseAr: 'راجع لوحة ITELV/ITDAS للإبل في النتائج لمطالعة مساحة المربض والوقاية الصحراوية.',
+        exerciseEn: 'Open the ITELV/ITDAS Camel tab in ResultsView to review mineral blocks and early health triage.'
+      },
     ],
     quiz: [
       {
@@ -1040,6 +1243,15 @@ export const COURSES_PART_1: IconCourse[] = [
         correctIndex: 2,
         explanationAr: 'تمتد فترة حمل الناقة قرابة 380-395 يوماً (قرابة 13 شهراً).',
         explanationEn: 'Dromedary gestation lasts roughly 380-395 days (about 13 months).',
+      },
+      {
+        questionAr: 'ما السبب الرئيسي وراء "مرض الكراف" وقرض العظام والرمل (Pica) عند الإبل في الصحراء؟',
+        questionEn: 'What causes Krafft osteomalacia and bone-chewing (Pica) in desert camels?',
+        optionsAr: ['نقص الفوسفور والكالسيوم والنحاس والملح', 'شرب ماء بارد', 'أكل الشعير'],
+        optionsEn: ['Deficiency of Phosphorus, Calcium, Copper & Salt', 'Cold drinking water', 'Eating barley'],
+        correctIndex: 0,
+        explanationAr: 'المراعي الصحراوية فقيرة بالفوسفور والنحاس، مما يوجب توفير قوالب أملاح NaCl+P+Cu بانتظام.',
+        explanationEn: 'Arid browse lacks P and Cu, making daily P-Cu-NaCl mineral blocks mandatory.',
       },
     ],
   },
@@ -1145,6 +1357,26 @@ export const COURSES_PART_1: IconCourse[] = [
         exerciseAr: 'احسب التكلفة الشهرية لقطيع ماعز مكون من 30 رأس في الحاسبة.',
         exerciseEn: 'Calculate monthly feed cost for a 30-doe herd in your local currency.'
       },
+      {
+        id: 'goat-m5',
+        titleAr: 'مساحة حظيرة الماعز، نسبة الفحول، والتحصين (ITELV)',
+        titleEn: 'ITELV Dairy Goat Barn Density, Flushing & Biosecurity',
+        durationMin: 12,
+        objectiveAr: 'تجهيز الحظيرة بـ 1.5 م²/عنزة ومنع تيارات الهواء والرطوبة.',
+        objectiveEn: 'Provide 1.5 m²/doe covered pen area, 1:30 buck ratio, and dry draft-free bedding.',
+        keyPointsAr: [
+          'خصص 1.5 م² مساحة مغطاة للعنزة البالغة + 38–40 سم طول معلف + فحل (تيس) واحد لكل 25–30 عنزة.',
+          'الماعز شديد الحساسية للرطوبة والبرد وتيارات الهواء: ارفع الشبابيك فوق 1.8 م وحافظ على جفاف الفرشة تماماً.',
+          'تحضير الماعز في آخر 6 أسابيع قبل الولادة (Steaming-up) يمنع تسمم الحمل ويرفع إنتاج السرسوب.'
+        ],
+        keyPointsEn: [
+          'Provide 1.5 m² covered space per mature doe, 38–40 cm trough length, and a 1:30 buck-to-doe breeding ratio.',
+          'Goats are highly sensitive to damp drafts: use high ventilation louvers (>1.8 m) and deep dry straw.',
+          'Gradual late-gestation steaming-up protects twin-bearing does against ketosis and boosts colostrum quality.'
+        ],
+        exerciseAr: 'تفقد بطاقة ITELV للماعز الحلوب أسفل نتائج الحاسبة لمراجعة المساحة والوقاية.',
+        exerciseEn: 'Check the ITELV panel under ResultsView for dairy goat stall area and prophylaxis timing.'
+      },
     ],
     quiz: [
       {
@@ -1164,6 +1396,15 @@ export const COURSES_PART_1: IconCourse[] = [
         correctIndex: 0,
         explanationAr: 'حجم الأجنة يضغط على الكرش مما يقلل السعة؛ إن لم تكن الطاقة مركزة في العلف تحلّلت دهون الأم مسببة تسمم الحمل.',
         explanationEn: 'Limited rumen space plus high fetal energy demand causes rapid fat mobilization and fatal ketosis.',
+      },
+      {
+        questionAr: 'ما المساحة المغطاة الموصى بها للعنزة الحلوب البالغة في حظائر ITELV؟',
+        questionEn: 'What covered barn area per mature dairy doe does ITELV recommend?',
+        optionsAr: ['0.3 م² فقط', '1.5 م² مع حوش خارجي وتهوية مرتفعة خالية من التيارات', '12 م²'],
+        optionsEn: ['0.3 m² only', '1.5 m² plus outdoor run & high draft-free vents', '12 m²'],
+        correctIndex: 1,
+        explanationAr: 'تحتاج العنزة الحلوب نحو 1.5 م² داخل الحظيرة لتفادي التزاحم والانزلاق على الأرضية الرطبة.',
+        explanationEn: '1.5 m² indoor space per doe avoids crowding, udder bruising, and damp pneumonia.',
       },
     ],
   },
@@ -1269,6 +1510,26 @@ export const COURSES_PART_1: IconCourse[] = [
         exerciseAr: 'اضبط وجبة المساء المتأخرة باستخدام نتائج الحاسبة لدعم الأكل أثناء اعتدال الجو.',
         exerciseEn: 'Schedule primary dusk feeding via ResultsView timing table.'
       },
+      {
+        id: 'rabbit-m5',
+        titleAr: 'بطاريات الأرانب، التهوية والأمونيا، وتلقيح VHD/Myxomatosis (دليل ITELV)',
+        titleEn: 'ITELV Cuniculture Battery Cages, Airflow & VHD Biosecurity',
+        durationMin: 15,
+        objectiveAr: 'تطبيق أبعاد أقفاص الأمهات (85×55×45 سم)، التهوية (2–4 م³/ساعة/كجم)، وبروتوكول VHD1/VHD2.',
+        objectiveEn: 'Apply ITELV 85×55×45 cm maternity cage norms, 2–4 m³/h/kg airflow (NH₃ <15 ppm), and VHD vaccination timing.',
+        keyPointsAr: [
+          'مقاس قفص الأم والولادة القياسي عند ITELV: 85×55×45 سم مع إدخال صندوق الولادة يوم 28 من الحمل، وكثافة 15–18 أرنب/م² للتسمين.',
+          'الحرارة المثالية 15–20°م (خطر ضربة الشمس >28°م)، مع تجديد هواء 2–4 م³/ساعة/كجم وإبقاء الأمونيا < 10–15 ppm لحماية الجهاز التنفسي من الباستوريلا.',
+          'الالتزام بعد الفطام (يوم 35–42) بالتلقيح ضد التسمم الفيروسي النزفي VHD1/VHD2 والميكسوماتوز بإشراف البيطري.'
+        ],
+        keyPointsEn: [
+          'Use 85×55×45 cm maternity cages (insert nest box at Day 28 gestation) and limit growers to 15–18 rabbits/m².',
+          'Maintain 15–20°C (heatstroke >28°C) and 2–4 m³/h/kg ventilation keeping NH₃ <15 ppm to prevent Pasteurella snuffles.',
+          'Administer RHDV1/RHDV2 and Myxomatosis vaccines post-weaning (D35–42) with a veterinarian.'
+        ],
+        exerciseAr: 'افحص تبويب "المبنى والكثافة ITELV" و"الأمراض والوقاية" في نتائج الأرانب لحساب مساحة الأقفاص والتهوية.',
+        exerciseEn: 'Inspect the ITELV Rabbit Housing & Biosecurity tabs in ResultsView for exact cage area and airflow.'
+      },
     ],
     quiz: [
       {
@@ -1288,6 +1549,15 @@ export const COURSES_PART_1: IconCourse[] = [
         correctIndex: 1,
         explanationAr: 'حليب الأرانب أغنى بـ 3 أضعاف من حليب البقر، فتكفي رضعة قصيرة في الفجر/الليل.',
         explanationEn: 'Doe milk is extremely nutrient-dense; brief dawn/night nursing sessions are completely normal.',
+      },
+      {
+        questionAr: 'في أي عمر يُدخل صندوق الولادة للأرنبة الحامل وما هي أقصى درجة حرارة قبل خطر ضربة الشمس؟',
+        questionEn: 'When is the kindling nest box added, and what temperature triggers acute heatstroke risk in rabbits?',
+        optionsAr: ['يوم 5 من الحمل — والخطر عند 45°م', 'يوم 28 من الحمل (قبل الولادة بـ 3 أيام) — والخطر فوق 28°م', 'بعد الفطام — والخطر تحت 15°م'],
+        optionsEn: ['Day 5 — heat risk 45°C', 'Day 28 of gestation — acute heatstroke risk >28°C', 'Post-weaning — cold risk <15°C'],
+        correctIndex: 1,
+        explanationAr: 'حمل الأرنبة 31 يوماً؛ إدخال بيت الولادة يوم 28 يمنع اتساخه، كما أن الأرانب لا تتعرق وتصاب بالإجهاد الحرج فوق 27–28°م.',
+        explanationEn: 'Adding the nest box at Day 28 keeps bedding clean before Day 31 birth; rabbits lack sweat glands and overheat quickly above 28°C.',
       },
     ],
   },
@@ -1393,6 +1663,26 @@ export const COURSES_PART_1: IconCourse[] = [
         exerciseAr: 'اختبر استخدام نظام الطاقة الشمسية في التطبيق لحساب تشغيل مضخات أو هوايات الحوض.',
         exerciseEn: 'Switch to the Solar Pump tab to size water pumping for pond exchange.'
       },
+      {
+        id: 'tilapia-m5',
+        titleAr: 'الاستزراع الصحراوي المتكامل، كثافة الأحواض وجودة المياه (CNRDPA & FAO)',
+        titleEn: 'CNRDPA & FAO Irrigation-Basin Integration, Stocking Density & DO/NH₃ Limits',
+        durationMin: 15,
+        objectiveAr: 'تطبيق معايير المركز الوطني CNRDPA للكثافة (1–2 سمكة/م² بساتين أو 25 كجم/م³ مكثف) وضبط الأكسجين والأمونيا.',
+        objectiveEn: 'Size integrated farm basins (1–2 fish/m²) or RAS tanks (20–30 kg/m³) and hold DO >4.5 mg/L & NH₃ <0.05 mg/L.',
+        keyPointsAr: [
+          'في السقي الفلاحي الصحراوي حسب CNRDPA: يُستزرع البلطي بكثافة 1–2 سمكة/م² في أحواض الري لإثراء مياه المحاصيل بالنيترات العضوية.',
+          'في النظام المكثف (20–30 كجم/م³): يلزم إبقاء الأكسجين المذاب فوق 4.5–5.0 mg/L والأمونيا الحرة NH₃ تحت 0.05 mg/L.',
+          'طفو الأسماك فجراً للسطح (Piping) أو جحوظ العين ينذر بهبوط الأكسجين أو تسمم بكتيري يتطلب تدخلاً فورياً مع بيطري مائي.'
+        ],
+        keyPointsEn: [
+          'Integrate Nile tilapia in farm irrigation reservoirs at 1–2 fish/m² (CNRDPA model) to enrich crop irrigation water naturally.',
+          'For intensive 20–30 kg/m³ tanks, guarantee DO >4.5–5.0 mg/L and un-ionized NH₃ <0.05 mg/L.',
+          'Dawn surface gasping signals acute DO depletion; cut feed immediately and boost mechanical aeration.'
+        ],
+        exerciseAr: 'افتح لوحة المركز الوطني CNRDPA / FAO أسفل نتائج البلطي لمراجعة حجم الحوض المكثف وحوض السقي.',
+        exerciseEn: 'Review the CNRDPA/FAO Telemetry Panel in ResultsView for tank volume and water-chemistry guardrails.'
+      },
     ],
     quiz: [
       {
@@ -1412,6 +1702,15 @@ export const COURSES_PART_1: IconCourse[] = [
         correctIndex: 0,
         explanationAr: 'الالتزام بـ 10-15 دقيقة يمنع تحلل العلف في الماء وتسمم الأمونيا ويبقي FCR منخفضاً.',
         explanationEn: 'A 10-15 minute clean-up time prevents feed leaching, ammonia spikes, and high FCR.',
+      },
+      {
+        questionAr: 'ما الحد الأقصى الآمن للأمونيا الحرة غير المتأينة (NH₃) في أحواض البلطي حسب دليل CNRDPA وFAO؟',
+        questionEn: 'What is the maximum safe un-ionized ammonia (NH₃) threshold in intensive Nile tilapia tanks?',
+        optionsAr: ['5.0 mg/L', 'أقل من 0.05 mg/L', '2.5 mg/L'],
+        optionsEn: ['5.0 mg/L', '< 0.05 mg/L', '2.5 mg/L'],
+        correctIndex: 1,
+        explanationAr: 'تجاوز الأمونيا 0.05 mg/L يتلف خياشيم الأسماك ويوقف الأكل ويرفع النفوق خاصة مع ارتفاع pH والحرارة.',
+        explanationEn: 'Un-ionized NH₃ above 0.05 mg/L burns gill filaments, suppresses intake, and invites bacterial mortality.',
       },
     ],
   },
@@ -1517,6 +1816,26 @@ export const COURSES_PART_1: IconCourse[] = [
         exerciseAr: 'صدّر التقرير المالي السنوي لجدول تغذية الكارب واحتفظ به في هاتفك.',
         exerciseEn: 'Generate the PDF feed budget report from ResultsView.'
       },
+      {
+        id: 'carp-m5',
+        titleAr: 'الاستزراع متعدد الطبقات وتطهير البرك بالجير الحي (FAO & CNRDPA)',
+        titleEn: 'FAO & CNRDPA Polyculture Guilds, Quicklime Prep & Secchi Control',
+        durationMin: 12,
+        objectiveAr: 'رفع إنتاجية البرك الترابية بالمزج بين الكارب الشائع والفضي والعاشب مع الحفاظ على شفافية 25–35 سم.',
+        objectiveEn: 'Combine Common, Silver, and Grass carp to utilize every pond layer cleanly with 25–35 cm Secchi depth.',
+        keyPointsAr: [
+          'الكثافة القياسية بالبرك السمادية 0.8–1.5 كجم/م² بعمق 1.2–1.5 م، مع تجفيف القاع وتطهيره بالجير الحي 500 كجم/هكتار قبل التحضين بـ 15 يوماً.',
+          'مراقبة قرص سيشي (Secchi 25–35 سم): الازدهار الطحلبي المفرط (<20 سم) يرفع خطر هبوط الأكسجين المذاب ليلاً.',
+          'الاستزراع المختلط يستثمر العوالق والحشائش والقاع معاً ويخفض تكلفة العلف التجاري بنسبة 30–40%.'
+        ],
+        keyPointsEn: [
+          'Maintain 0.8–1.5 kg/m² polyculture biomass at 1.2–1.5 m depth after 15d sun-drying and 500 kg/ha quicklime sanitation.',
+          'Keep Secchi disk transparency at 25–35 cm; dense green water (<20 cm) risks overnight oxygen collapse.',
+          'Balanced Common + Silver + Grass carp stocking cuts commercial pellet spending by 30–40%.'
+        ],
+        exerciseAr: 'افحص بطاقة FAO/CNRDPA للكارب أسفل نتائج الحاسبة لمساحة البركة المثالية.',
+        exerciseEn: 'Review the FAO/CNRDPA Carp sizing panel inside ResultsView.'
+      },
     ],
     quiz: [
       {
@@ -1536,6 +1855,15 @@ export const COURSES_PART_1: IconCourse[] = [
         correctIndex: 0,
         explanationAr: 'أسفل 10 درجات مئوية ينخفض نشاط الإنزيمات الهاضمة جداً ويدخل الكارب شبه سكون شتوي.',
         explanationEn: 'Below 10°C metabolic enzyme activity stalls and feed stays undigested.',
+      },
+      {
+        questionAr: 'ما الهدف من تجفيف بركة الكارب الترابية ونثر الجير الحي قبل إدخال الإصبعيات بـ 15 يوماً؟',
+        questionEn: 'Why are earthen carp ponds drained, sun-dried, and limed 15 days before stocking?',
+        optionsAr: ['لتطهير القاع من بيض الطفيليات والأسماك الدخيلة وتثبيت pH التربة', 'لجعل الماء مالحاً مثل البحر', 'لتقليل عمق البركة'],
+        optionsEn: ['To eliminate parasite eggs/wild competitors and buffer soil pH', 'To turn the pond into saltwater', 'To shrink pond depth'],
+        correctIndex: 0,
+        explanationAr: 'التشميس والجير الحي يقضيان على الطفيليات والجراثيم اللاهوائية ويحفزان نمو العوالق الطبيعية المفيدة.',
+        explanationEn: 'Sun-drying plus quicklime eradicates wild predators/parasites and primes healthy natural plankton blooms.',
       },
     ],
   },
@@ -1641,6 +1969,26 @@ export const COURSES_PART_1: IconCourse[] = [
         exerciseAr: 'احسب إجمالي التكلفة للدورة كاملة عبر أداة الحساب الشهري في الحاسبة.',
         exerciseEn: 'Track 30-day feed spend using your local seabass pellet price.'
       },
+      {
+        id: 'seabass-m5',
+        titleAr: 'كثافة الأقفاص البحرية، حد الأكسجين (>5.5 mg/L)، وخطر الفيبريو (CNRDPA)',
+        titleEn: 'CNRDPA & FAO Seabass Density (15–30 kg/m³), Strict DO & Vibriosis Guard',
+        durationMin: 12,
+        objectiveAr: 'إبقاء كثافة القاروص ضمن 15–25 كجم/م³ وحماية القطيع الصيفي عند حرارة >26.5°م.',
+        objectiveEn: 'Hold harvest density at 15–25 kg/m³, NH₃ <0.02 mg/L, and prevent summer Vibriosis blooms.',
+        keyPointsAr: [
+          'مياه البحر المالحة تحمل أكسجيناً مذاباً أقل من المياه العذبة؛ لذا يجب إبقاء DO فوق 5.5 mg/L وتنظيف الشباك كل 15–30 يوماً.',
+          'حساسية القاروص للأمونيا السامة شديدة جداً (NH₃ < 0.02 mg/L) وتبرز بؤر الـ Vibriosis عند حرارة البحر فوق 26.5°م.',
+          'التحصين المبكر في وزن 5–15 جم ضد Vibriosis وPhotobacteriosis تحت إشراف البيطري المائي يرفع النجاة بالأقفاص.'
+        ],
+        keyPointsEn: [
+          'Seawater holds less dissolved O₂; maintain DO >5.5 mg/L and swap biofouled cage nets every 15–30 days.',
+          'Keep un-ionized NH₃ <0.02 mg/L and cut feeding 30% during heat spikes above 26.5°C to suppress Vibriosis.',
+          'Vaccinate 5–15g juveniles against Vibriosis/Pasteurellosis before sea-cage transfer.'
+        ],
+        exerciseAr: 'أدخل حرارة ماء 27°م في الحاسبة لمعاينة تنبيه الإجهاد الحراري البحري في لوحة CNRDPA.',
+        exerciseEn: 'Test 27°C water temp in InputForm to view automated marine Vibriosis & DO alerts in ResultsView.'
+      },
     ],
     quiz: [
       {
@@ -1660,6 +2008,15 @@ export const COURSES_PART_1: IconCourse[] = [
         correctIndex: 0,
         explanationAr: 'الأسماك اللاحمة تعتمد على الأحماض الأمينية والدهون كمصدر طاقة وتُصاب بتضخم الكبد مع ارتفاع الكربوهيدرات.',
         explanationEn: 'Carnivorous fish metabolize protein and lipid efficiently while excess starch stresses the liver.',
+      },
+      {
+        questionAr: 'لماذا يجب الحفاظ على أكسجين مذاب أعلى (>5.5 mg/L) في القاروص البحري مقارنة بالكارب أو البلطي؟',
+        questionEn: 'Why does marine Seabass culture require stricter DO (>5.5 mg/L) than freshwater carp or tilapia?',
+        optionsAr: ['لأن الملوحة العالية تقلل ذوبان الأكسجين بالماء والقاروص نشط وسريع الأيض', 'لأنه لا يتنفس بالأكسجين', 'لتغيير لون العلف'],
+        optionsEn: ['High salinity lowers O₂ saturation and active marine predators have high oxygen demand', 'It does not breathe O₂', 'To color pellets'],
+        correctIndex: 0,
+        explanationAr: 'كلما زادت الملوحة والحرارة قلت قدرة الماء على حمل الأكسجين، مما يجعل نظافة الشباك والتهوية أساسية لبقاء القاروص.',
+        explanationEn: 'Salinity plus warmth shrinks water oxygen capacity, requiring clean nets and higher DO floors.',
       },
     ],
   },
@@ -1765,6 +2122,26 @@ export const COURSES_PART_1: IconCourse[] = [
         exerciseAr: 'تعرّف على كورس "الفيرمي كومبوست" المرتبط لاستثمار مخلفات المزرعة بالكامل.',
         exerciseEn: 'Check out the linked Vermicomposting course to recycle spent mushroom bags.'
       },
+      {
+        id: 'mush-m5',
+        titleAr: 'دمج ألياف النخيل، نسبة C:N، ومكافحة العفن الأخضر (FAO & ARC)',
+        titleEn: 'FAO & ARC Date-Palm Fiber Blending, pH/C:N Balance & Trichoderma Control',
+        durationMin: 12,
+        objectiveAr: 'استغلال ألياف النخيل والتبن المحلي مع الحفاظ على pH 5.5–6.5 ومنع ارتفاع حرارة التحضين فوق 27°م.',
+        objectiveEn: 'Blend straw with 10–20% palm fiber, balance C:N 25–35:1, and block green-mold outbreaks.',
+        keyPointsAr: [
+          'أثبتت أبحاث FAO إمكانية دمج 10–20% من ألياف النخيل المقطعة مع تبن القمح + 2% جبس/كربونات كالسيوم لضبط pH عند 5.5–6.5.',
+          'التلقيح بنسبة 3% من وزن البيئة المبسترة والرطوبة 65% (اختبار العصر بدون تقطير ماء مستمر) يمنع التعفن البكتيري الحامضي.',
+          'تجاوز الحرارة 27°م داخل غرفة التحضين يحفز فطر التريكوديرما الأخضر؛ يجب إخراج أي كيس ملوث فوراً وتبريد الغرفة لـ 22–24°م.'
+        ],
+        keyPointsEn: [
+          'FAO trials support blending 10–20% shredded date-palm fiber with wheat straw plus 2% gypsum/CaCO₃ at pH 5.5–6.5.',
+          'Inoculate cleanly at 3% spawn rate on 65% moisture pasteurized substrate (squeeze-test dry to stop sour rot).',
+          'Keep spawn rooms below 26°C so Trichoderma green mold does not outcompete Pleurotus mycelium.'
+        ],
+        exerciseAr: 'راجع لوحة معايير FAO/ARC للفطر المحاري في صفحة النتائج لحساب عدد الأكياس وكمية التقاوي.',
+        exerciseEn: 'Open the FAO/ARC Mushroom telemetry card in ResultsView to size bag counts and 3% spawn mass.'
+      },
     ],
     quiz: [
       {
@@ -1784,6 +2161,15 @@ export const COURSES_PART_1: IconCourse[] = [
         correctIndex: 1,
         explanationAr: 'البسترة عند 65-75°م تقضي على أبواغ العفن الأخضر وتُبقي البكتيريا المفيدة التي تحمي الركيزة.',
         explanationEn: '65-75°C selectively kills mold spores while keeping beneficial microbes that block contamination.',
+      },
+      {
+        questionAr: 'ما الإجراء الفوري الصحيح عند ظهور بقع عفن أخضر (Trichoderma) داخل كيس الفطر أو تجاوز الحرارة 27°م؟',
+        questionEn: 'What is the mandatory action if Trichoderma green mold appears in mushroom bags or room temp exceeds 27°C?',
+        optionsAr: ['عزل وإخراج الكيس الملوث فوراً خارج الغرفة وتخفيض الحرارة والتهوية', 'فتح الكيس ورشه في نفس الغرفة', 'إغلاق كل المنافذ لترتفع الحرارة'],
+        optionsEn: ['Remove/quarantine infected bags outside immediately, cool chamber & boost fresh air', 'Open bag inside growing room', 'Seal vents to raise heat'],
+        correctIndex: 0,
+        explanationAr: 'أبواغ العفن الأخضر تنتشر بالهواء وتدمر باقي الأكياس، لذا يُستبعد الكيس فوراً وتُخفض الحرارة دون مساس بميسليوم الأكياس السليمة.',
+        explanationEn: 'Trichoderma spores spread explosively if opened indoors; remove sealed contaminated bags and drop room temp below 25°C.',
       },
     ],
   },
