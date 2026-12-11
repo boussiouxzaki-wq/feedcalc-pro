@@ -174,25 +174,25 @@ export const InstitutesReferenceSection: React.FC<InstitutesReferenceSectionProp
             {pick(lang, 'لا توجد مراجع مطابقة لبحثك. جرّب كلمة أخرى.', 'No institutes matched your search filter.')}
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
             {filteredEntries.map((entry) => (
               <article
                 key={entry.id}
-                className="rounded-xl border border-slate-200 bg-slate-50/40 p-4 flex flex-col justify-between gap-4"
+                className="min-w-0 w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-50/40 p-4 flex flex-col justify-between gap-4"
               >
-                <div className="space-y-2.5">
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="space-y-0.5 min-w-0">
-                      <div className="text-xs font-mono font-bold text-emerald-700 tracking-wide">
+                <div className="space-y-2.5 min-w-0">
+                  <div className="flex flex-wrap items-start justify-between gap-2">
+                    <div className="space-y-0.5 min-w-0 flex-1">
+                      <div className="text-xs font-mono font-bold text-emerald-700 tracking-wide truncate">
                         {entry.acronym}
                       </div>
                       <h3 className="text-sm font-bold text-slate-900 leading-snug">
                         {entry.name}
                       </h3>
                     </div>
-                    <span className="text-[11px] font-mono text-slate-500 shrink-0 flex items-center gap-1">
-                      <ExternalLink className="size-3 text-slate-400" />
-                      {entry.officialNote}
+                    <span className="text-[11px] font-mono text-slate-500 max-w-full flex items-center gap-1">
+                      <ExternalLink className="size-3 text-slate-400 shrink-0" />
+                      <span className="truncate">{entry.officialNote}</span>
                     </span>
                   </div>
 
@@ -218,19 +218,19 @@ export const InstitutesReferenceSection: React.FC<InstitutesReferenceSectionProp
                 </div>
 
                 {/* Clickable Connected Icons / Modules */}
-                <div className="pt-2 border-t border-slate-200/70 space-y-1.5">
+                <div className="pt-2 border-t border-slate-200/70 space-y-1.5 min-w-0">
                   <div className="text-[11px] font-semibold text-slate-500">
                     {pick(lang, 'الأيقونات والحاسبات المرتبطة بهذه المرجعية:', 'Connected App Modules & Benchmarks:')}
                   </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 w-full">
                     {entry.modules.map((mod) => (
                       <button
                         key={mod.id}
                         type="button"
                         onClick={() => onOpenModule(mod.id)}
-                        className="min-h-[44px] group text-start rounded-lg border border-slate-200 bg-white hover:border-emerald-400 hover:bg-emerald-50/40 px-2.5 py-2 transition flex items-center justify-between gap-2 cursor-pointer"
+                        className="min-h-[44px] min-w-0 w-full group text-start rounded-lg border border-slate-200 bg-white hover:border-emerald-400 hover:bg-emerald-50/40 px-2.5 py-2 transition flex items-center justify-between gap-2 cursor-pointer"
                       >
-                        <div className="min-w-0">
+                        <div className="min-w-0 flex-1">
                           <div className="text-xs font-semibold text-slate-800 group-hover:text-emerald-800 truncate">
                             {mod.label}
                           </div>

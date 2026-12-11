@@ -220,7 +220,7 @@ export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
   };
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+    <div className="w-full min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-5 shadow-sm">
       <div className="flex flex-col gap-3 pb-4 border-b border-slate-100">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
@@ -365,7 +365,7 @@ export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
           </button>
         </div>
       ) : (
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 pt-4">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-3 pt-4 w-full">
         {filteredSpecies.map((species) => {
           const isSelected = species.id === selectedSpeciesId;
           // فحص حالة الفتح الدقيقة للسلالة (دجاج اللحم والبلطي مجاناً، أو سلالة تم شراؤها بـ 3$)
@@ -398,7 +398,7 @@ export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
                   handleClick();
                 }
               }}
-              className={`group relative flex flex-col items-start rounded-xl border p-3 text-start transition-all cursor-pointer ${
+              className={`group relative flex flex-col items-start min-w-0 w-full overflow-hidden rounded-xl border p-2.5 sm:p-3 text-start transition-all cursor-pointer ${
                 isSelected
                   ? 'border-emerald-600 bg-emerald-50/50 shadow-xs ring-2 ring-emerald-600/20'
                   : isFlagship && isLocked
@@ -408,9 +408,9 @@ export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
                   : 'border-slate-200 bg-white hover:border-emerald-400 hover:bg-slate-50/70'
               }`}
             >
-              <div className="flex w-full items-center justify-between gap-2 mb-2">
+              <div className="flex w-full min-w-0 items-center justify-between gap-1.5 mb-2">
                 <div
-                  className={`flex size-9 shrink-0 items-center justify-center rounded-lg transition-colors ${
+                  className={`flex size-8 sm:size-9 shrink-0 items-center justify-center rounded-lg transition-colors ${
                     isSelected
                       ? 'bg-emerald-600 text-white'
                       : isFlagship && isLocked
@@ -420,13 +420,13 @@ export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
                       : 'bg-slate-100 text-slate-600 group-hover:bg-emerald-100 group-hover:text-emerald-700'
                   }`}
                 >
-                  {getSpeciesIcon(species.iconName, 'size-5')}
+                  {getSpeciesIcon(species.iconName, 'size-4.5 sm:size-5')}
                 </div>
 
                 {isLocked ? (
                   <div
                     title={servicePricing.badge}
-                    className={`inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[10px] font-black shadow-2xs shrink-0 max-w-[110px] truncate ${
+                    className={`inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[10px] font-black shadow-2xs min-w-0 max-w-[calc(100%-2.5rem)] truncate ${
                       isFlagship
                         ? 'bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-300 text-slate-950 border border-amber-200'
                         : 'bg-amber-400 text-slate-950'
@@ -450,78 +450,78 @@ export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
                       : 'FREE'}
                   </span>
                 ) : (
-                  <span className="text-[11px] font-medium text-slate-400 truncate">
+                  <span className="text-[11px] font-medium text-slate-400 min-w-0 truncate">
                     {getSpeciesUnit(species)}
                   </span>
                 )}
               </div>
 
-              <div className={`font-bold text-sm line-clamp-1 ${isFlagship && isLocked ? 'text-amber-300' : 'text-slate-900'}`}>
+              <div className={`w-full min-w-0 font-bold text-xs sm:text-sm line-clamp-1 ${isFlagship && isLocked ? 'text-amber-300' : 'text-slate-900'}`}>
                 {getSpeciesName(species)}
               </div>
 
-              <div className={`text-[11px] line-clamp-1 mt-0.5 ${isFlagship && isLocked ? 'text-slate-300' : 'text-slate-500'}`}>
+              <div className={`w-full min-w-0 text-[11px] line-clamp-1 mt-0.5 ${isFlagship && isLocked ? 'text-slate-300' : 'text-slate-500'}`}>
                 {getSpeciesDesc(species)}
               </div>
 
-              <div className={`mt-2.5 flex w-full items-center justify-between border-t pt-1.5 text-[10px] ${isFlagship && isLocked ? 'border-slate-700 text-amber-200/80' : 'border-slate-100/80 text-slate-400'}`}>
+              <div className={`mt-2.5 flex w-full min-w-0 items-center justify-between gap-1.5 border-t pt-1.5 text-[10px] ${isFlagship && isLocked ? 'border-slate-700 text-amber-200/80' : 'border-slate-100/80 text-slate-400'}`}>
                 {isFlagship && isLocked ? (
                   <>
-                    <span>{lang === 'ar' ? 'حصري سري' : 'EXCLUSIVE'}</span>
-                    <span>{servicePricing.priceText}</span>
+                    <span className="truncate">{lang === 'ar' ? 'حصري سري' : 'EXCLUSIVE'}</span>
+                    <span className="shrink-0">{servicePricing.priceText}</span>
                   </>
                 ) : isFeedRationIcon(species) ? (
                   <>
-                    <span>FCR: {species.defaultFcr}</span>
-                    <span>{species.proteinRange[0]}-{species.proteinRange[1]}% P</span>
+                    <span className="truncate">FCR: {species.defaultFcr}</span>
+                    <span className="shrink-0">{species.proteinRange[0]}-{species.proteinRange[1]}% P</span>
                   </>
                 ) : getIconDomain(species) === 'offgrid' ? (
                   <>
-                    <span>{lang === 'ar' ? '0 كهرباء / هندسي' : '0-Power Engineering'}</span>
-                    <span>{getSpeciesUnit(species)}</span>
+                    <span className="truncate">{lang === 'ar' ? '0 كهرباء / هندسي' : '0-Power Engineering'}</span>
+                    <span className="truncate">{getSpeciesUnit(species)}</span>
                   </>
                 ) : species.id === 'beekeeper_calendar' ? (
                   <>
-                    <span>{lang === 'ar' ? 'روزنامة + تنبيهات' : lang === 'fr' ? 'Calendrier + Alertes' : lang === 'zh' ? '工作历 + 智能提醒' : 'Almanac & Alerts'}</span>
-                    <span>{getSpeciesUnit(species)}</span>
+                    <span className="truncate">{lang === 'ar' ? 'روزنامة + تنبيهات' : lang === 'fr' ? 'Calendrier + Alertes' : lang === 'zh' ? '工作历 + 智能提醒' : 'Almanac & Alerts'}</span>
+                    <span className="truncate">{getSpeciesUnit(species)}</span>
                   </>
                 ) : species.id === 'circular_farm_hub' ? (
                   <>
-                    <span>{lang === 'ar' ? 'دائرة متكاملة + تقويم' : 'Circular Loop & Calendar'}</span>
-                    <span>{getSpeciesUnit(species)}</span>
+                    <span className="truncate">{lang === 'ar' ? 'دائرة متكاملة + تقويم' : 'Circular Loop & Calendar'}</span>
+                    <span className="truncate">{getSpeciesUnit(species)}</span>
                   </>
                 ) : species.id === 'protected_vegetables' ? (
                   <>
-                    <span>{lang === 'ar' ? 'دفيئة وخضر ITCMI' : 'ITCMI Protected Veg'}</span>
-                    <span>{getSpeciesUnit(species)}</span>
+                    <span className="truncate">{lang === 'ar' ? 'دفيئة وخضر ITCMI' : 'ITCMI Protected Veg'}</span>
+                    <span className="truncate">{getSpeciesUnit(species)}</span>
                   </>
                 ) : getIconDomain(species) === 'agro' ? (
                   <>
-                    <span>{lang === 'ar' ? 'تصنيع ومردود' : 'Agro-Processing'}</span>
-                    <span>{getSpeciesUnit(species)}</span>
+                    <span className="truncate">{lang === 'ar' ? 'تصنيع ومردود' : 'Agro-Processing'}</span>
+                    <span className="truncate">{getSpeciesUnit(species)}</span>
                   </>
                 ) : getIconDomain(species) === 'hatchery' ? (
                   <>
-                    <span>{lang === 'ar' ? 'تفقيس وحضانة' : 'Hatchery'}</span>
-                    <span>{getSpeciesUnit(species)}</span>
+                    <span className="truncate">{lang === 'ar' ? 'تفقيس وحضانة' : 'Hatchery'}</span>
+                    <span className="truncate">{getSpeciesUnit(species)}</span>
                   </>
                 ) : (
                   <>
-                    <span>{lang === 'ar' ? 'زراعة وإنتاج حيوي' : 'Bio-Production'}</span>
-                    <span>{getSpeciesUnit(species)}</span>
+                    <span className="truncate">{lang === 'ar' ? 'زراعة وإنتاج حيوي' : 'Bio-Production'}</span>
+                    <span className="truncate">{getSpeciesUnit(species)}</span>
                   </>
                 )}
               </div>
 
               {course && (
                 isLocked ? (
-                  <div className={`mt-2 w-full inline-flex items-center justify-between gap-1.5 rounded-lg border px-2 py-1.5 text-[11px] font-bold ${
+                  <div className={`mt-2 w-full min-w-0 inline-flex items-center justify-between gap-1.5 rounded-lg border px-2 py-1.5 text-[11px] font-bold ${
                     isFlagship
                       ? 'border-amber-400/50 bg-slate-800 text-amber-200'
                       : 'border-amber-300/90 bg-amber-50/90 text-amber-950'
                   }`}>
-                    <span className="inline-flex items-center gap-1.5 truncate">
-                      <GraduationCap className={`size-5 shrink-0 ${isFlagship ? 'text-amber-300' : 'text-slate-950 fill-slate-900'}`} />
+                    <span className="inline-flex min-w-0 flex-1 items-center gap-1">
+                      <GraduationCap className={`size-4 sm:size-5 shrink-0 ${isFlagship ? 'text-amber-300' : 'text-slate-950 fill-slate-900'}`} />
                       <span className="truncate">
                         {isFlagship
                           ? (lang === 'ar' ? 'المخطط السري الحصري' : lang === 'zh' ? '绝密旗舰工程方案' : 'Exclusive Secret Blueprint')
@@ -537,14 +537,14 @@ export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
                       e.stopPropagation();
                       onOpenCourse(species.id);
                     }}
-                    className={`mt-2 w-full inline-flex items-center justify-between gap-1.5 rounded-lg border px-2 py-1.5 text-[11px] font-bold transition cursor-pointer ${
+                    className={`mt-2 w-full min-w-0 inline-flex items-center justify-between gap-1.5 rounded-lg border px-2 py-1.5 text-[11px] font-bold transition cursor-pointer ${
                       coursePct === 100
                         ? 'border-emerald-300 bg-emerald-50 text-emerald-900 hover:bg-emerald-100'
                         : 'border-violet-200 bg-violet-50/90 text-violet-900 hover:border-violet-400 hover:bg-violet-100'
                     }`}
                   >
-                    <span className="inline-flex items-center gap-1.5 truncate">
-                      <GraduationCap className="size-5 text-slate-950 fill-slate-900 shrink-0" />
+                    <span className="inline-flex min-w-0 flex-1 items-center gap-1">
+                      <GraduationCap className="size-4 sm:size-5 text-slate-950 fill-slate-900 shrink-0" />
                       <span className="truncate">
                         {lang === 'ar' ? 'الكورس المدمج' : lang === 'zh' ? '内置专业课程' : 'Icon Course'}
                       </span>

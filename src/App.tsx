@@ -802,7 +802,7 @@ export default function App() {
   return (
     <div
       dir={lang === 'ar' ? 'rtl' : 'ltr'}
-      className="min-h-screen overflow-x-clip bg-slate-50/70 text-slate-900 font-sans flex flex-col justify-between selection:bg-emerald-500 selection:text-white"
+      className="w-full max-w-full min-h-screen bg-slate-50/70 text-slate-900 font-sans selection:bg-emerald-500 selection:text-white"
     >
       {eyeMode === 'warm' && (
         <div
@@ -810,55 +810,56 @@ export default function App() {
           className="eye-comfort-shield fixed inset-0 pointer-events-none z-[90] bg-amber-300/20 mix-blend-multiply transition-opacity duration-300"
         />
       )}
-      <div>
-        <OfflineScreen
-          lang={lang}
-          isOnline={isOnline}
-          dismissed={offlineDismissed}
-          onRetry={handleRetryConnection}
-          onContinueOffline={() => setOfflineDismissed(true)}
-        />
-
-        {/* Native-style compact Top App Bar in standalone app / mobile */}
-        <div className={isStandaloneApp ? 'block' : 'md:hidden'}>
-          <AppTopBar
+      <div className="w-full min-w-0 flex flex-col justify-between min-h-screen overflow-x-clip">
+        <div className="w-full min-w-0">
+          <OfflineScreen
             lang={lang}
-            onSelectLang={handleSelectLang}
-            onSelectPreset={handleSelectPreset}
-            onOpenAdmin={() => setIsAdminModalOpen(true)}
-            onGoToAccountTab={() => handleSwitchBottomTab('account')}
-            isActivated={isActivated}
-            activeTab={activeTab}
-            eyeMode={eyeMode}
-            onCycleEyeMode={handleCycleEyeMode}
+            isOnline={isOnline}
+            dismissed={offlineDismissed}
+            onRetry={handleRetryConnection}
+            onContinueOffline={() => setOfflineDismissed(true)}
           />
-        </div>
 
-        {/* Full web header only on desktop browser when not running inside installed app */}
-        {!isStandaloneApp && (
-          <div className="hidden md:block">
-            <Header
+          {/* Native-style compact Top App Bar in standalone app / mobile */}
+          <div className={isStandaloneApp ? 'block w-full' : 'md:hidden w-full'}>
+            <AppTopBar
               lang={lang}
               onSelectLang={handleSelectLang}
               onSelectPreset={handleSelectPreset}
-              onOpenExportModal={() => setIsExportModalOpen(true)}
-              onOpenPricingModal={() => setIsPricingModalOpen(true)}
-              onOpenIpModal={() => setIsIpModalOpen(true)}
-              onOpenActivationModal={() => {
-                setIsAdminDirectMode(false);
-                setIsActivationModalOpen(true);
-              }}
               onOpenAdmin={() => setIsAdminModalOpen(true)}
-              onOpenSolarCalc={() => setIsSolarModalOpen(true)}
-              onOpenClimateAlerts={() => handleSwitchBottomTab('climate')}
+              onGoToAccountTab={() => handleSwitchBottomTab('account')}
               isActivated={isActivated}
+              activeTab={activeTab}
               eyeMode={eyeMode}
               onCycleEyeMode={handleCycleEyeMode}
             />
           </div>
-        )}
 
-        <main className="mx-auto max-w-6xl px-4 py-4 sm:py-6 sm:px-6 lg:px-8 pb-24">
+          {/* Full web header only on desktop browser when not running inside installed app */}
+          {!isStandaloneApp && (
+            <div className="hidden md:block w-full">
+              <Header
+                lang={lang}
+                onSelectLang={handleSelectLang}
+                onSelectPreset={handleSelectPreset}
+                onOpenExportModal={() => setIsExportModalOpen(true)}
+                onOpenPricingModal={() => setIsPricingModalOpen(true)}
+                onOpenIpModal={() => setIsIpModalOpen(true)}
+                onOpenActivationModal={() => {
+                  setIsAdminDirectMode(false);
+                  setIsActivationModalOpen(true);
+                }}
+                onOpenAdmin={() => setIsAdminModalOpen(true)}
+                onOpenSolarCalc={() => setIsSolarModalOpen(true)}
+                onOpenClimateAlerts={() => handleSwitchBottomTab('climate')}
+                isActivated={isActivated}
+                eyeMode={eyeMode}
+                onCycleEyeMode={handleCycleEyeMode}
+              />
+            </div>
+          )}
+
+          <main className="w-full min-w-0 mx-auto max-w-6xl px-3 sm:px-6 lg:px-8 py-4 sm:py-6 pb-28">
           {activeTab === 'climate' ? (
             <ClimateAlertsWorkspace
               lang={lang}
@@ -1247,7 +1248,7 @@ export default function App() {
                       </p>
                     </div>
                   </div>
-                  <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto sm:shrink-0">
                     <button
                       type="button"
                       onClick={() => openCheckoutForSpecies()}
@@ -1345,21 +1346,22 @@ export default function App() {
               />
             </>
           )}
-        </main>
-      </div>
-
-      {/* Hide web footer inside standalone app and mobile bottom-nav shell */}
-      {!isStandaloneApp && (
-        <div className="hidden md:block pb-16">
-          <Footer
-            lang={lang}
-            onOpenExportModal={() => setIsExportModalOpen(true)}
-            onOpenIpModal={() => setIsIpModalOpen(true)}
-            onOpenAdmin={() => setIsAdminModalOpen(true)}
-            onOpenSolarCalc={() => setIsSolarModalOpen(true)}
-          />
+          </main>
         </div>
-      )}
+
+        {/* Hide web footer inside standalone app and mobile bottom-nav shell */}
+        {!isStandaloneApp && (
+          <div className="hidden md:block pb-20 w-full min-w-0">
+            <Footer
+              lang={lang}
+              onOpenExportModal={() => setIsExportModalOpen(true)}
+              onOpenIpModal={() => setIsIpModalOpen(true)}
+              onOpenAdmin={() => setIsAdminModalOpen(true)}
+              onOpenSolarCalc={() => setIsSolarModalOpen(true)}
+            />
+          </div>
+        )}
+      </div>
 
       <BottomNav
         activeTab={activeTab}

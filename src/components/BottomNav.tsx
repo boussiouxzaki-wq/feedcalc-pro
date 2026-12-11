@@ -149,9 +149,9 @@ export const BottomNav: React.FC<BottomNavProps> = ({
   return (
     <nav
       aria-label="Primary Bottom Navigation"
-      className="fixed bottom-0 inset-x-0 z-40 border-t border-slate-200 bg-white/95 backdrop-blur-md pb-[env(safe-area-inset-bottom)] no-print"
+      className="fixed bottom-0 left-0 right-0 w-full z-40 border-t border-slate-200 bg-white/95 backdrop-blur-md pb-[env(safe-area-inset-bottom)] no-print"
     >
-      <div className="mx-auto max-w-2xl grid grid-cols-4 h-16 px-1.5 sm:px-3 gap-1">
+      <div className="mx-auto w-full max-w-2xl grid grid-cols-4 min-h-[64px] py-1.5 px-1.5 sm:px-3 gap-1 items-stretch">
         {items.map((item) => {
           const Icon = item.icon;
           const isActive = activeTab === item.id;
@@ -164,7 +164,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
               onClick={() => onChangeTab(item.id)}
               aria-label={LABELS[item.id][lang]}
               aria-current={isActive ? 'page' : undefined}
-              className="group relative flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-2 min-h-[44px] px-1 sm:px-2 text-[11px] sm:text-xs font-bold transition-colors duration-150 cursor-pointer"
+              className="group relative flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 min-w-0 w-full min-h-[46px] px-1 sm:px-2 py-1 text-[11px] sm:text-xs font-bold transition-colors duration-150 cursor-pointer overflow-hidden"
             >
               <span
                 className={`absolute top-0 h-[3px] w-10 sm:w-14 rounded-b-full transition-transform duration-150 ${
@@ -172,19 +172,19 @@ export const BottomNav: React.FC<BottomNavProps> = ({
                 }`}
               />
               <div
-                className={`relative flex items-center justify-center rounded-xl px-3 sm:px-2 py-1 sm:py-1.5 transition-all duration-150 ${
+                className={`relative flex items-center justify-center rounded-xl px-2.5 sm:px-2 py-1 sm:py-1.5 shrink-0 transition-all duration-150 ${
                   isActive
                     ? `${theme.activeBg} ${theme.activeRing}`
                     : `${theme.idleBg} ${theme.idleIcon}`
                 }`}
               >
-                <Icon className="size-4.5" />
+                <Icon className="size-4 sm:size-4.5" />
                 {item.id === 'account' && !isActivated && (
                   <span className="sr-only">Demo</span>
                 )}
               </div>
               <span
-                className={`leading-none whitespace-nowrap truncate max-w-full transition-colors ${
+                className={`leading-tight whitespace-nowrap truncate max-w-full transition-colors ${
                   isActive ? theme.activeText : theme.idleText
                 }`}
               >

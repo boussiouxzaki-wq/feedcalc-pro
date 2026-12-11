@@ -122,41 +122,41 @@ export const AppTopBar: React.FC<AppTopBarProps> = ({
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-md no-print">
-      <div className="mx-auto max-w-6xl px-3.5 h-14 flex items-center justify-between gap-2">
+    <header className="sticky top-0 z-40 w-full border-b border-slate-200/80 bg-white/95 backdrop-blur-md pt-[env(safe-area-inset-top)] no-print">
+      <div className="mx-auto w-full max-w-6xl px-2.5 sm:px-3.5 h-14 flex items-center justify-between gap-1.5 sm:gap-2">
         {/* App Identity */}
         <button
           type="button"
           onClick={handleTitleTap}
-          className="flex items-center gap-2.5 text-start cursor-pointer select-none min-w-0"
+          className="flex items-center gap-2 text-start cursor-pointer select-none min-w-0 flex-1"
         >
           <img
             src="/icon.svg"
             alt="Smart Feed Calculator"
-            className="size-9 rounded-xl border border-emerald-600/20 shadow-xs shrink-0"
+            className="size-8 sm:size-9 rounded-xl border border-emerald-600/20 shadow-xs shrink-0"
           />
           <div className="min-w-0">
-            <div className="font-extrabold text-sm sm:text-base tracking-tight text-slate-900 truncate">
+            <div className="font-extrabold text-xs sm:text-base tracking-tight text-slate-900 truncate">
               Smart Feed <span className="text-emerald-600">Calculator</span>
             </div>
-            <div className="text-[11px] font-medium text-slate-500 truncate">
+            <div className="text-[10px] sm:text-[11px] font-medium text-slate-500 truncate">
               {tabSubtitle[activeTab][lang]}
             </div>
           </div>
         </button>
 
         {/* Native-style Actions */}
-        <div className="flex items-center gap-1.5 shrink-0">
+        <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
           {activeTab === 'calculator' && (
             <div className="relative" ref={presetsRef}>
               <button
                 type="button"
                 onClick={() => setPresetsOpen(!presetsOpen)}
                 aria-label="Quick Presets"
-                className="inline-flex items-center gap-1 rounded-xl border border-emerald-200 bg-emerald-50/80 px-2.5 py-1.5 text-xs font-bold text-emerald-800 hover:bg-emerald-100 transition cursor-pointer"
+                className="min-h-[38px] inline-flex items-center gap-1 rounded-xl border border-emerald-200 bg-emerald-50/80 px-2 sm:px-2.5 py-1.5 text-xs font-bold text-emerald-800 hover:bg-emerald-100 transition cursor-pointer"
               >
                 <Zap className="size-3.5 text-emerald-600" />
-                <span className="hidden xs:inline sm:inline">
+                <span className="hidden sm:inline">
                   {lang === 'ar' ? 'نماذج' : 'Presets'}
                 </span>
               </button>
