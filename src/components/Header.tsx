@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Wheat, Globe, Sparkles, Phone, Check, ChevronDown, Smartphone, ShieldCheck, Download, ExternalLink, KeyRound, Sun, Eye, Moon } from 'lucide-react';
+import { Wheat, Globe, Sparkles, Phone, Check, ChevronDown, Smartphone, ShieldCheck, Download, ExternalLink, KeyRound, Sun, Eye, Moon, CloudSun } from 'lucide-react';
 import { QUICK_PRESETS, QuickPreset } from '../data/speciesData';
 import { EyeComfortMode, Language } from '../types';
 import { TRANSLATIONS } from '../utils/translations';
@@ -15,6 +15,7 @@ interface HeaderProps {
   onOpenActivationModal?: () => void;
   onOpenAdmin?: () => void;
   onOpenSolarCalc?: () => void;
+  onOpenClimateAlerts?: () => void;
   isActivated?: boolean;
   eyeMode?: EyeComfortMode;
   onCycleEyeMode?: () => void;
@@ -39,6 +40,7 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenActivationModal,
   onOpenAdmin,
   onOpenSolarCalc,
+  onOpenClimateAlerts,
   isActivated = false,
   eyeMode = 'off',
   onCycleEyeMode,
@@ -305,6 +307,20 @@ export const Header: React.FC<HeaderProps> = ({
             >
               <Sun className="size-3.5 text-amber-600" />
               <span>{lang === 'ar' ? 'طاقة شمسية للآبار ☀️' : 'Solar Well Pump ☀️'}</span>
+            </button>
+          )}
+
+          {/* Climate Alerts Shortcut */}
+          {onOpenClimateAlerts && (
+            <button
+              type="button"
+              id="btn-header-climate-alerts"
+              onClick={onOpenClimateAlerts}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-sky-300/80 bg-sky-50 hover:bg-sky-100 text-sky-900 px-2.5 py-1.5 text-xs font-bold shadow-2xs transition cursor-pointer whitespace-nowrap"
+              title={lang === 'ar' ? 'تنبيهات المناخ ونصائح الأنشطة الفلاحية' : 'Agricultural Climate Alerts'}
+            >
+              <CloudSun className="size-3.5 text-sky-600" />
+              <span>{lang === 'ar' ? 'تنبيهات المناخ' : 'Climate Alerts'}</span>
             </button>
           )}
 

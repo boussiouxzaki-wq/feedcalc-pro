@@ -359,8 +359,8 @@ export function isExclusiveFlagshipService(speciesId: string): boolean {
  * Check if a specific animal/species icon is unlocked and active
  */
 export function isSpeciesUnlocked(speciesId: string): boolean {
-  // 1. Core staple species are free for all farmers to attract & prove accuracy
-  if (FREE_CORE_SPECIES_IDS.includes(speciesId)) return true;
+  // 1. Core staple species and standalone Beekeeper Almanac utility are free for all users
+  if (FREE_CORE_SPECIES_IDS.includes(speciesId) || speciesId === 'beekeeper_calendar') return true;
 
   // 2. Master Admin Developer VIP mode
   if (isMasterAdminActive()) return true;
@@ -401,7 +401,7 @@ export function isProToolsUnlocked(speciesId?: string): boolean {
  * Returns a list of all unlocked species IDs for the current user
  */
 export function getUnlockedSpeciesIds(): string[] {
-  const unlocked = [...FREE_CORE_SPECIES_IDS];
+  const unlocked = [...FREE_CORE_SPECIES_IDS, 'beekeeper_calendar'];
 
   if (isMasterAdminActive()) {
     return Array.from(new Set(LOCKABLE_SERVICES.map(s => s.id).concat(unlocked)));

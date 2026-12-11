@@ -26,6 +26,8 @@ import { AdminDashboard } from './components/AdminDashboard';
 import { AdminModal } from './components/AdminModal';
 import { SolarPumpCalculator } from './components/SolarPumpCalculator';
 import { SolarReportPage } from './components/SolarReportPage';
+import { BeekeeperCalendarWorkspace } from './components/BeekeeperCalendarWorkspace';
+import { ClimateAlertsWorkspace } from './components/ClimateAlertsWorkspace';
 import { getLicenseStatus, resetToVisitorMode, isSpeciesUnlocked, FREE_CORE_SPECIES_IDS, SPECIALTY_PAID_COUNT } from './utils/license';
 import { isFeedRationIcon, getDomainUiCopy } from './utils/iconDomain';
 import { isMasterAdminUrl } from './utils/adminSecret';
@@ -848,6 +850,7 @@ export default function App() {
               }}
               onOpenAdmin={() => setIsAdminModalOpen(true)}
               onOpenSolarCalc={() => setIsSolarModalOpen(true)}
+              onOpenClimateAlerts={() => handleSwitchBottomTab('climate')}
               isActivated={isActivated}
               eyeMode={eyeMode}
               onCycleEyeMode={handleCycleEyeMode}
@@ -855,8 +858,38 @@ export default function App() {
           </div>
         )}
 
-        <main className={`mx-auto max-w-6xl px-4 py-4 sm:py-6 sm:px-6 lg:px-8 ${isStandaloneApp ? 'pb-24' : 'pb-24 md:pb-8'}`}>
-          {activeTab === 'solar' ? (
+        <main className="mx-auto max-w-6xl px-4 py-4 sm:py-6 sm:px-6 lg:px-8 pb-24">
+          {activeTab === 'climate' ? (
+            <ClimateAlertsWorkspace
+              lang={lang}
+              selectedSpeciesId={input.speciesId}
+              onToast={showToast}
+              onOpenActivityModule={(activityId) => {
+                if (activityId === 'offgrid_solar') {
+                  handleSwitchBottomTab('solar');
+                  return;
+                }
+                const targetMap: Record<string, string> = {
+                  poultry: 'broiler',
+                  ruminants: 'sheep',
+                  rabbits: 'rabbit',
+                  beekeeping: 'beekeeper_calendar',
+                  aquaculture: 'tilapia',
+                  greenhouse_veg: 'protected_vegetables',
+                  orchards: 'fruit_trees',
+                  forage_crops: 'alfalfa',
+                  agro_processing: 'circular_farm_hub',
+                };
+                const targetSpeciesId = targetMap[activityId] || 'broiler';
+                if (isSpeciesUnlocked(targetSpeciesId)) {
+                  handleSelectSpecies(targetSpeciesId, 'inputs');
+                } else {
+                  setIsIconWorkspaceOpen(false);
+                  handleSwitchBottomTab('calculator');
+                }
+              }}
+            />
+          ) : activeTab === 'solar' ? (
             <SolarPumpCalculator
               lang={lang}
               isModal={false}
@@ -883,6 +916,15 @@ export default function App() {
               onOpenAdmin={() => setIsAdminModalOpen(true)}
               eyeMode={eyeMode}
               onChangeEyeMode={setEyeMode}
+            />
+          ) : isIconWorkspaceOpen && selectedSpecies && selectedSpecies.id === 'beekeeper_calendar' ? (
+            <BeekeeperCalendarWorkspace
+              lang={lang}
+              onBack={() => {
+                setIsIconWorkspaceOpen(false);
+                window.scrollTo(0, 0);
+              }}
+              onToast={showToast}
             />
           ) : isIconWorkspaceOpen && selectedSpecies ? (
             /* -------------------- FOCUSED ICON WORKSPACE (DIRECT VIEW, NO SCROLLING) -------------------- */
@@ -1308,7 +1350,7 @@ export default function App() {
 
       {/* Hide web footer inside standalone app and mobile bottom-nav shell */}
       {!isStandaloneApp && (
-        <div className="hidden md:block">
+        <div className="hidden md:block pb-16">
           <Footer
             lang={lang}
             onOpenExportModal={() => setIsExportModalOpen(true)}

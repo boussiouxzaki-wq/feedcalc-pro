@@ -1,5 +1,5 @@
 import React from 'react';
-import { Calculator, Sun, ShieldCheck } from 'lucide-react';
+import { Calculator, CloudSun, Sun, ShieldCheck } from 'lucide-react';
 import { Language } from '../types';
 import { AppTab } from './AppTopBar';
 
@@ -19,6 +19,14 @@ const LABELS: Record<AppTab, Record<Language, string>> = {
     es: 'Calculadora',
     de: 'Rechner',
     zh: '计算器',
+  },
+  climate: {
+    ar: 'تنبيهات المناخ',
+    en: 'Climate Alerts',
+    fr: 'Météo & Alertes',
+    es: 'Clima y Alertas',
+    de: 'Wetteralarme',
+    zh: '气象预警',
   },
   solar: {
     ar: 'الطاقة الشمسية',
@@ -50,31 +58,40 @@ interface TabTheme {
 
 const TAB_THEMES: Record<AppTab, TabTheme> = {
   calculator: {
-    activeBg: 'bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-lg shadow-emerald-500/35',
-    activeText: 'text-emerald-700 font-extrabold',
-    activeRing: 'ring-2 ring-emerald-200',
+    activeBg: 'bg-emerald-600 text-white shadow-sm',
+    activeText: 'text-emerald-800 font-extrabold',
+    activeRing: 'ring-1 ring-emerald-200',
     idleBg: 'bg-emerald-50 group-hover:bg-emerald-100',
-    idleIcon: 'text-emerald-600',
-    idleText: 'text-emerald-700/85 group-hover:text-emerald-900',
-    indicator: 'bg-emerald-500',
+    idleIcon: 'text-emerald-700',
+    idleText: 'text-slate-700 group-hover:text-emerald-900',
+    indicator: 'bg-emerald-600',
+  },
+  climate: {
+    activeBg: 'bg-sky-600 text-white shadow-sm',
+    activeText: 'text-sky-800 font-extrabold',
+    activeRing: 'ring-1 ring-sky-200',
+    idleBg: 'bg-sky-50 group-hover:bg-sky-100',
+    idleIcon: 'text-sky-700',
+    idleText: 'text-slate-700 group-hover:text-sky-900',
+    indicator: 'bg-sky-600',
   },
   solar: {
-    activeBg: 'bg-gradient-to-br from-amber-400 via-orange-500 to-orange-600 text-white shadow-lg shadow-orange-500/35',
-    activeText: 'text-orange-700 font-extrabold',
-    activeRing: 'ring-2 ring-amber-200',
+    activeBg: 'bg-amber-600 text-white shadow-sm',
+    activeText: 'text-amber-800 font-extrabold',
+    activeRing: 'ring-1 ring-amber-200',
     idleBg: 'bg-amber-50 group-hover:bg-amber-100',
-    idleIcon: 'text-amber-600',
-    idleText: 'text-amber-700/85 group-hover:text-orange-800',
-    indicator: 'bg-orange-500',
+    idleIcon: 'text-amber-700',
+    idleText: 'text-slate-700 group-hover:text-amber-900',
+    indicator: 'bg-amber-600',
   },
   account: {
-    activeBg: 'bg-gradient-to-br from-rose-500 to-pink-600 text-white shadow-lg shadow-rose-500/35',
-    activeText: 'text-rose-700 font-extrabold',
-    activeRing: 'ring-2 ring-rose-200',
-    idleBg: 'bg-rose-50 group-hover:bg-rose-100',
-    idleIcon: 'text-rose-600',
-    idleText: 'text-rose-700/85 group-hover:text-rose-900',
-    indicator: 'bg-rose-500',
+    activeBg: 'bg-slate-800 text-white shadow-sm',
+    activeText: 'text-slate-900 font-extrabold',
+    activeRing: 'ring-1 ring-slate-300',
+    idleBg: 'bg-slate-100 group-hover:bg-slate-200',
+    idleIcon: 'text-slate-700',
+    idleText: 'text-slate-700 group-hover:text-slate-900',
+    indicator: 'bg-slate-800',
   },
 };
 
@@ -82,27 +99,24 @@ export const BottomNav: React.FC<BottomNavProps> = ({
   activeTab,
   onChangeTab,
   lang,
-  isStandaloneApp,
   isActivated,
 }) => {
-  const visibilityClass = isStandaloneApp ? 'block' : 'md:hidden';
-
   const items: {
     id: AppTab;
     icon: React.ComponentType<{ className?: string }>;
-    badge?: boolean;
   }[] = [
     { id: 'calculator', icon: Calculator },
+    { id: 'climate', icon: CloudSun },
     { id: 'solar', icon: Sun },
-    { id: 'account', icon: ShieldCheck, badge: !isActivated },
+    { id: 'account', icon: ShieldCheck },
   ];
 
   return (
     <nav
-      aria-label="Primary Navigation"
-      className={`${visibilityClass} fixed bottom-0 inset-x-0 z-40 border-t border-slate-200/90 bg-white/95 backdrop-blur-lg shadow-[0_-6px_24px_rgba(15,23,42,0.08)] pb-[env(safe-area-inset-bottom)] no-print`}
+      aria-label="Primary Bottom Navigation"
+      className="fixed bottom-0 inset-x-0 z-40 border-t border-slate-200 bg-white/95 backdrop-blur-md pb-[env(safe-area-inset-bottom)] no-print"
     >
-      <div className="mx-auto max-w-lg grid grid-cols-3 h-[68px] px-2">
+      <div className="mx-auto max-w-2xl grid grid-cols-4 h-16 px-2 gap-1">
         {items.map((item) => {
           const Icon = item.icon;
           const isActive = activeTab === item.id;
@@ -110,29 +124,31 @@ export const BottomNav: React.FC<BottomNavProps> = ({
           return (
             <button
               key={item.id}
+              id={`bottom-nav-${item.id}`}
               type="button"
               onClick={() => onChangeTab(item.id)}
-              className="group relative flex flex-col items-center justify-center gap-1 px-1 text-[11px] font-bold transition-all duration-200 cursor-pointer"
+              aria-current={isActive ? 'page' : undefined}
+              className="group relative flex flex-col items-center justify-center gap-1 min-h-[44px] px-1 text-[11px] font-bold transition-colors duration-150 cursor-pointer"
             >
               <span
-                className={`absolute top-0 h-[3px] w-10 rounded-b-full transition-all duration-200 ${
-                  isActive ? `${theme.indicator} opacity-100 scale-x-100` : 'opacity-0 scale-x-50'
+                className={`absolute top-0 h-[3px] w-10 rounded-b-full transition-transform duration-150 ${
+                  isActive ? `${theme.indicator} opacity-100 scale-x-100` : 'opacity-0 scale-x-0'
                 }`}
               />
               <div
-                className={`relative flex items-center justify-center rounded-2xl px-4 py-1.5 transition-all duration-200 ${
+                className={`relative flex items-center justify-center rounded-xl px-3.5 py-1 transition-all duration-150 ${
                   isActive
-                    ? `${theme.activeBg} ${theme.activeRing} -translate-y-0.5 scale-105`
+                    ? `${theme.activeBg} ${theme.activeRing}`
                     : `${theme.idleBg} ${theme.idleIcon}`
                 }`}
               >
-                <Icon className="size-5" />
-                {item.badge && (
-                  <span className="absolute -top-0.5 -right-0.5 size-2.5 rounded-full bg-amber-400 ring-2 ring-white animate-pulse" />
+                <Icon className="size-4.5" />
+                {item.id === 'account' && !isActivated && (
+                  <span className="sr-only">Demo</span>
                 )}
               </div>
               <span
-                className={`leading-none truncate max-w-full transition-colors ${
+                className={`leading-none whitespace-nowrap truncate max-w-full transition-colors ${
                   isActive ? theme.activeText : theme.idleText
                 }`}
               >

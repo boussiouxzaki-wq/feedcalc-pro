@@ -3,7 +3,7 @@ import { Globe, Check, ChevronDown, Zap, KeyRound, ShieldCheck, Eye, Moon } from
 import { QUICK_PRESETS, QuickPreset } from '../data/speciesData';
 import { EyeComfortMode, Language } from '../types';
 
-export type AppTab = 'calculator' | 'solar' | 'account';
+export type AppTab = 'calculator' | 'climate' | 'solar' | 'account';
 
 interface AppTopBarProps {
   lang: Language;
@@ -94,6 +94,14 @@ export const AppTopBar: React.FC<AppTopBarProps> = ({
       es: 'Calculadora y Cursos Integrados',
       de: 'Futterrechner & Kurse',
       zh: '饲料计算与内置课程',
+    },
+    climate: {
+      ar: 'تنبيهات المناخ ونصائح الأنشطة الفلاحية',
+      en: 'Climate Alerts & Farm Advisories',
+      fr: 'Alertes Météo & Conseils Agricoles',
+      es: 'Alertas Climáticas y Consejos Agrícolas',
+      de: 'Wetteralarme & Agrarberatung',
+      zh: '农业气象预警与作业指导',
     },
     solar: {
       ar: 'الضخ الشمسي والكورس التدريبي',

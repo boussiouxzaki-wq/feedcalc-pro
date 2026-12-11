@@ -188,6 +188,7 @@ export function getInstitutesDirectory(lang: Language): InstituteDirectoryEntry[
         { id: 'rabbit', label: pick(lang, 'الأرانب والأمهات', 'Rabbits & Breeding Does'), benchmark: 'Vital >28°C heat alert' },
         { id: 'swine', label: pick(lang, 'تربية الخنازير', 'Swine Herd'), benchmark: 'FCR 2.6 · Phase protein' },
         { id: 'honeybee', label: pick(lang, 'المناحل وإنتاج العسل', 'Honeybee Colonies'), benchmark: 'Varroa check · 1:1 / 2:1 syrup' },
+        { id: 'beekeeper_calendar', label: pick(lang, 'روزنامة النحال الـ 12 شهراً + التنبيهات', '12-Month Beekeeper Almanac & Alerts'), benchmark: 'Jan–Dec · Weekly / 15d Alerts' },
         { id: 'snail', label: pick(lang, 'تربية الحلزون (الهليسيكولتور)', 'Snail Farming (Heliciculture)'), benchmark: '75–85% RH · 25% CaCO₃ grit' },
       ],
     },
