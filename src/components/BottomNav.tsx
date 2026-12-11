@@ -95,6 +95,41 @@ const TAB_THEMES: Record<AppTab, TabTheme> = {
   },
 };
 
+const SHORT_LABELS: Record<AppTab, Record<Language, string>> = {
+  calculator: {
+    ar: 'الحاسبة',
+    en: 'Calc',
+    fr: 'Calcul',
+    es: 'Calc.',
+    de: 'Rechner',
+    zh: '计算',
+  },
+  climate: {
+    ar: 'المناخ',
+    en: 'Climate',
+    fr: 'Météo',
+    es: 'Clima',
+    de: 'Wetter',
+    zh: '气象',
+  },
+  solar: {
+    ar: 'الشمسية',
+    en: 'Solar',
+    fr: 'Solaire',
+    es: 'Solar',
+    de: 'Solar',
+    zh: '光伏',
+  },
+  account: {
+    ar: 'التفعيل',
+    en: 'License',
+    fr: 'Licence',
+    es: 'Licencia',
+    de: 'Lizenz',
+    zh: '授权',
+  },
+};
+
 export const BottomNav: React.FC<BottomNavProps> = ({
   activeTab,
   onChangeTab,
@@ -116,7 +151,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
       aria-label="Primary Bottom Navigation"
       className="fixed bottom-0 inset-x-0 z-40 border-t border-slate-200 bg-white/95 backdrop-blur-md pb-[env(safe-area-inset-bottom)] no-print"
     >
-      <div className="mx-auto max-w-2xl grid grid-cols-4 h-16 px-2 gap-1">
+      <div className="mx-auto max-w-2xl grid grid-cols-4 h-16 px-1.5 sm:px-3 gap-1">
         {items.map((item) => {
           const Icon = item.icon;
           const isActive = activeTab === item.id;
@@ -127,16 +162,17 @@ export const BottomNav: React.FC<BottomNavProps> = ({
               id={`bottom-nav-${item.id}`}
               type="button"
               onClick={() => onChangeTab(item.id)}
+              aria-label={LABELS[item.id][lang]}
               aria-current={isActive ? 'page' : undefined}
-              className="group relative flex flex-col items-center justify-center gap-1 min-h-[44px] px-1 text-[11px] font-bold transition-colors duration-150 cursor-pointer"
+              className="group relative flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-2 min-h-[44px] px-1 sm:px-2 text-[11px] sm:text-xs font-bold transition-colors duration-150 cursor-pointer"
             >
               <span
-                className={`absolute top-0 h-[3px] w-10 rounded-b-full transition-transform duration-150 ${
+                className={`absolute top-0 h-[3px] w-10 sm:w-14 rounded-b-full transition-transform duration-150 ${
                   isActive ? `${theme.indicator} opacity-100 scale-x-100` : 'opacity-0 scale-x-0'
                 }`}
               />
               <div
-                className={`relative flex items-center justify-center rounded-xl px-3.5 py-1 transition-all duration-150 ${
+                className={`relative flex items-center justify-center rounded-xl px-3 sm:px-2 py-1 sm:py-1.5 transition-all duration-150 ${
                   isActive
                     ? `${theme.activeBg} ${theme.activeRing}`
                     : `${theme.idleBg} ${theme.idleIcon}`
@@ -152,7 +188,8 @@ export const BottomNav: React.FC<BottomNavProps> = ({
                   isActive ? theme.activeText : theme.idleText
                 }`}
               >
-                {LABELS[item.id][lang]}
+                <span className="sm:hidden">{SHORT_LABELS[item.id][lang]}</span>
+                <span className="hidden sm:inline">{LABELS[item.id][lang]}</span>
               </span>
             </button>
           );

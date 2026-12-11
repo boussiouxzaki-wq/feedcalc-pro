@@ -417,7 +417,7 @@ export const BeekeeperCalendarWorkspace: React.FC<BeekeeperCalendarWorkspaceProp
               onClick={() =>
                 setState((prev) => ({ ...prev, alertsEnabled: !prev.alertsEnabled }))
               }
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold border transition cursor-pointer ${
+              className={`min-h-[42px] inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold border transition cursor-pointer ${
                 state.alertsEnabled
                   ? 'bg-emerald-600 text-white border-emerald-600'
                   : 'bg-slate-100 text-slate-700 border-slate-200'
@@ -440,7 +440,7 @@ export const BeekeeperCalendarWorkspace: React.FC<BeekeeperCalendarWorkspaceProp
               onClick={() =>
                 setState((prev) => ({ ...prev, soundEnabled: !prev.soundEnabled }))
               }
-              className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-semibold border transition cursor-pointer ${
+              className={`min-h-[42px] inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold border transition cursor-pointer ${
                 state.soundEnabled
                   ? 'bg-amber-50 text-amber-900 border-amber-300'
                   : 'bg-slate-50 text-slate-500 border-slate-200'
@@ -456,7 +456,7 @@ export const BeekeeperCalendarWorkspace: React.FC<BeekeeperCalendarWorkspaceProp
                 type="button"
                 id="btn-enable-browser-notifications"
                 onClick={handleRequestNotificationPermission}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-800 transition cursor-pointer"
+                className="min-h-[42px] inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-800 transition cursor-pointer"
               >
                 <Bell className="size-3.5 text-amber-600" />
                 <span>{pick(lang, 'إشعارات المتصفح', 'Push Permissions')}</span>
@@ -467,7 +467,7 @@ export const BeekeeperCalendarWorkspace: React.FC<BeekeeperCalendarWorkspaceProp
               type="button"
               id="btn-test-beekeeper-alert"
               onClick={handleTestAlertNow}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-amber-300 bg-amber-400 hover:bg-amber-500 px-3 py-2 text-xs font-bold text-slate-950 transition cursor-pointer"
+              className="min-h-[42px] inline-flex items-center gap-1.5 rounded-lg border border-amber-300 bg-amber-400 hover:bg-amber-500 px-3 py-2 text-xs font-bold text-slate-950 transition cursor-pointer"
             >
               <BellRing className="size-3.5" />
               <span>{pick(lang, 'اختبار التنبيه الآن', 'Test Alert')}</span>
@@ -507,7 +507,7 @@ export const BeekeeperCalendarWorkspace: React.FC<BeekeeperCalendarWorkspaceProp
             <button
               type="button"
               onClick={handleMarkWeeklyDone}
-              className="text-start text-[11px] font-semibold text-emerald-700 hover:text-emerald-800 cursor-pointer"
+              className="min-h-[38px] inline-flex items-center justify-center rounded-lg border border-emerald-200/80 bg-emerald-50 hover:bg-emerald-100 px-2.5 py-1.5 text-[11px] font-bold text-emerald-800 transition cursor-pointer"
             >
               ✓ {pick(lang, 'سجّل فحص الخلايا اليوم', 'Mark weekly check done today')}
             </button>
@@ -530,7 +530,7 @@ export const BeekeeperCalendarWorkspace: React.FC<BeekeeperCalendarWorkspaceProp
             <button
               type="button"
               onClick={handleMarkWaterDone}
-              className="text-start text-[11px] font-semibold text-emerald-700 hover:text-emerald-800 cursor-pointer"
+              className="min-h-[38px] inline-flex items-center justify-center rounded-lg border border-emerald-200/80 bg-emerald-50 hover:bg-emerald-100 px-2.5 py-1.5 text-[11px] font-bold text-emerald-800 transition cursor-pointer"
             >
               ✓ {pick(lang, 'سجّل تجديد الماء اليوم', 'Mark 15-day check done today')}
             </button>
@@ -550,7 +550,7 @@ export const BeekeeperCalendarWorkspace: React.FC<BeekeeperCalendarWorkspaceProp
               <button
                 type="button"
                 onClick={handleResetAllTasks}
-                className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-500 hover:text-slate-800 cursor-pointer"
+                className="min-h-[38px] inline-flex items-center justify-center gap-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 px-2.5 py-1.5 text-[11px] font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer"
               >
                 <RotateCcw className="size-3" />
                 <span>{pick(lang, 'تصفير مهام الموسم', 'Reset season tasks')}</span>
@@ -586,13 +586,13 @@ export const BeekeeperCalendarWorkspace: React.FC<BeekeeperCalendarWorkspaceProp
             {pendingCurrentTasks.map((t) => (
               <div
                 key={t.id}
-                className="rounded-xl border border-amber-200 bg-white px-3 py-2 text-xs text-slate-800 flex items-center justify-between gap-2"
+                className="rounded-xl border border-amber-200 bg-white px-3 py-2.5 text-xs text-slate-800 flex items-center justify-between gap-2"
               >
                 <span className="leading-snug">{t.alertMessage}</span>
                 <button
                   type="button"
                   onClick={() => handleToggleTask(t.id)}
-                  className="shrink-0 rounded-md border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 px-2 py-1 text-[11px] font-semibold text-emerald-800 cursor-pointer"
+                  className="min-h-[36px] shrink-0 rounded-md border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 px-2.5 py-1 text-[11px] font-semibold text-emerald-800 cursor-pointer"
                 >
                   {pick(lang, 'تم التنفيذ', 'Mark Done')}
                 </button>
@@ -617,7 +617,7 @@ export const BeekeeperCalendarWorkspace: React.FC<BeekeeperCalendarWorkspaceProp
                     setSeasonFilter(s.id);
                     if (s.id !== 'all') setSelectedMonth('all');
                   }}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer ${
+                  className={`min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer ${
                     active
                       ? 'bg-slate-900 text-white border-slate-900'
                       : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
@@ -636,7 +636,7 @@ export const BeekeeperCalendarWorkspace: React.FC<BeekeeperCalendarWorkspaceProp
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={pick(lang, 'ابحث في الرزنامة (فاروا، كاندي، عاسلة، ورور)...', 'Search almanac (Varroa, candy, super)...')}
-              className="w-full rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:border-amber-500 focus:outline-none py-2 ps-9 pe-3 text-xs text-slate-800 placeholder:text-slate-400"
+              className="w-full min-h-[42px] rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:border-amber-500 focus:outline-none py-2 ps-9 pe-3 text-xs text-slate-800 placeholder:text-slate-400"
             />
           </div>
         </div>
@@ -654,7 +654,7 @@ export const BeekeeperCalendarWorkspace: React.FC<BeekeeperCalendarWorkspaceProp
                 setSeasonFilter('all');
                 setSelectedMonth(selectedMonth === 'all' ? currentMonth : 'all');
               }}
-              className={`px-2.5 py-1 rounded-md text-xs font-semibold border transition cursor-pointer ${
+              className={`min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer ${
                 selectedMonth === 'all' && seasonFilter === 'all'
                   ? 'bg-amber-500 text-slate-950 border-amber-500'
                   : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
@@ -681,7 +681,7 @@ export const BeekeeperCalendarWorkspace: React.FC<BeekeeperCalendarWorkspaceProp
                     setSearchQuery('');
                     setSelectedMonth(m.monthIndex);
                   }}
-                  className={`rounded-lg border px-2 py-2 text-center transition cursor-pointer ${
+                  className={`min-h-[54px] rounded-lg border px-1.5 py-2 text-center transition cursor-pointer ${
                     isSelected
                       ? 'bg-amber-500 text-slate-950 border-amber-600 font-bold'
                       : isNow
@@ -807,29 +807,29 @@ export const BeekeeperCalendarWorkspace: React.FC<BeekeeperCalendarWorkspaceProp
           </p>
         </div>
 
-        <form onSubmit={handleAddCustomReminder} className="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+        <form onSubmit={handleAddCustomReminder} className="grid grid-cols-1 md:grid-cols-12 gap-2.5">
           <input
             type="text"
             value={newReminderTitle}
             onChange={(e) => setNewReminderTitle(e.target.value)}
             placeholder={pick(lang, 'مثال: وضع مصارف النحل قبل الفرز بـ 24 ساعة...', 'e.g., Install bee escapes 24h before harvest...')}
-            className="sm:col-span-6 rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:border-amber-500 focus:outline-none px-3 py-2 text-xs text-slate-800"
+            className="md:col-span-5 min-h-[42px] rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:border-amber-500 focus:outline-none px-3 py-2 text-xs text-slate-800"
           />
           <input
             type="date"
             value={newReminderDate}
             onChange={(e) => setNewReminderDate(e.target.value)}
-            className="sm:col-span-3 rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:border-amber-500 focus:outline-none px-2.5 py-2 text-xs font-mono text-slate-800"
+            className="md:col-span-3 min-h-[42px] rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:border-amber-500 focus:outline-none px-2.5 py-2 text-xs font-mono text-slate-800"
           />
           <input
             type="time"
             value={newReminderTime}
             onChange={(e) => setNewReminderTime(e.target.value)}
-            className="sm:col-span-1 rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:border-amber-500 focus:outline-none px-2 py-2 text-xs font-mono text-slate-800"
+            className="md:col-span-2 min-h-[42px] rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:border-amber-500 focus:outline-none px-2.5 py-2 text-xs font-mono text-slate-800"
           />
           <button
             type="submit"
-            className="sm:col-span-2 inline-flex items-center justify-center gap-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-3 py-2 transition cursor-pointer"
+            className="md:col-span-2 min-h-[42px] inline-flex items-center justify-center gap-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-3 py-2 transition cursor-pointer"
           >
             <Plus className="size-3.5" />
             <span>{pick(lang, 'إضافة تنبيه', 'Add Alert')}</span>

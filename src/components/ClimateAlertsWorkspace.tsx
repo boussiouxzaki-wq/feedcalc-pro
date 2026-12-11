@@ -649,7 +649,7 @@ export const ClimateAlertsWorkspace: React.FC<ClimateAlertsWorkspaceProps> = ({
               </div>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
               <label className="text-[11px] font-semibold text-slate-700 space-y-1">
                 <span>{pick(lang, 'الصغرى ليلاً (°م)', 'Min Temp (°C)')}</span>
                 <input
@@ -862,7 +862,7 @@ export const ClimateAlertsWorkspace: React.FC<ClimateAlertsWorkspaceProps> = ({
         </div>
 
         {/* Interactive Activity Selector Buttons (10 farm domains) */}
-        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
           {activities.map((act) => {
             const isSelected = act.id === prefs.activityId;
             return (

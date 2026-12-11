@@ -254,7 +254,7 @@ export const AccountTab: React.FC<AccountTabProps> = ({
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
           <a
             href="tel:+213655870392"
-            className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-2.5 text-xs font-bold text-white hover:bg-emerald-700 transition"
+            className="min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-2.5 text-xs font-bold text-white hover:bg-emerald-700 transition"
           >
             <Phone className="size-3.5" />
             <span className="dir-ltr tabular-nums">+213655870392</span>
@@ -264,7 +264,7 @@ export const AccountTab: React.FC<AccountTabProps> = ({
             href="https://wa.me/213655870392"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2.5 text-xs font-bold text-emerald-800 hover:bg-emerald-100 transition"
+            className="min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2.5 text-xs font-bold text-emerald-800 hover:bg-emerald-100 transition"
           >
             <MessageSquare className="size-3.5 text-emerald-600" />
             <span>{t.whatsapp}</span>
@@ -272,7 +272,7 @@ export const AccountTab: React.FC<AccountTabProps> = ({
 
           <a
             href="mailto:boussiouxzaki@gmail.com"
-            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-100 transition"
+            className="min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-100 transition"
           >
             <Mail className="size-3.5 text-emerald-600" />
             <span>{isAr ? 'البريد' : 'Email'}</span>
@@ -284,7 +284,7 @@ export const AccountTab: React.FC<AccountTabProps> = ({
           <button
             type="button"
             onClick={onOpenAdmin}
-            className="text-slate-500 hover:text-slate-800 font-semibold cursor-pointer"
+            className="min-h-[36px] px-2 text-slate-500 hover:text-slate-800 font-semibold cursor-pointer"
           >
             {isAr ? 'لوحة المطور 🔑' : 'Developer Admin 🔑'}
           </button>

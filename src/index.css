@@ -79,7 +79,8 @@ html.eye-warm .bg-slate-50\/70,
 html.eye-warm .bg-slate-50\/60,
 html.eye-warm .bg-slate-50\/50,
 html.eye-warm .bg-slate-50\/40,
-html.eye-warm .bg-slate-50\/90 {
+html.eye-warm .bg-slate-50\/90,
+html.eye-warm .bg-slate-50\/80 {
   background-color: #f3ead4 !important;
 }
 
@@ -108,6 +109,7 @@ html.eye-night footer {
 html.eye-night .bg-white,
 html.eye-night .bg-white\/95,
 html.eye-night .bg-white\/90,
+html.eye-night .bg-white\/70,
 html.eye-night .bg-white\/60 {
   background-color: #131e33 !important;
   color: #e2e8f0;
@@ -118,6 +120,7 @@ html.eye-night .bg-slate-50\/70,
 html.eye-night .bg-slate-50\/60,
 html.eye-night .bg-slate-50\/50,
 html.eye-night .bg-slate-50\/40,
+html.eye-night .bg-slate-50\/80,
 html.eye-night .bg-slate-50\/90 {
   background-color: #17233a !important;
 }
@@ -134,8 +137,23 @@ html.eye-night .bg-emerald-50\/70,
 html.eye-night .bg-emerald-50\/60,
 html.eye-night .bg-emerald-50\/50,
 html.eye-night .bg-emerald-50\/40,
+html.eye-night .bg-emerald-50\/30,
 html.eye-night .bg-emerald-50\/25 {
   background-color: #0c2b24 !important;
+}
+
+html.eye-night .bg-sky-50,
+html.eye-night .bg-sky-50\/80,
+html.eye-night .bg-sky-50\/70,
+html.eye-night .bg-sky-50\/60 {
+  background-color: #0c263b !important;
+}
+
+html.eye-night .bg-rose-50,
+html.eye-night .bg-rose-50\/60,
+html.eye-night .bg-rose-50\/50,
+html.eye-night .bg-rose-50\/40 {
+  background-color: #361321 !important;
 }
 
 html.eye-night .bg-violet-50,
@@ -145,11 +163,35 @@ html.eye-night .bg-violet-50\/40 {
   background-color: #1d183b !important;
 }
 
+html.eye-night .bg-emerald-100 {
+  background-color: #0f362c !important;
+}
+
+html.eye-night .bg-sky-100 {
+  background-color: #0e344f !important;
+}
+
+html.eye-night .bg-rose-100 {
+  background-color: #4c1425 !important;
+}
+
+html.eye-night .bg-violet-100,
+html.eye-night .bg-indigo-100 {
+  background-color: #261f4d !important;
+}
+
+html.eye-night .bg-amber-100 {
+  background-color: #3a2c10 !important;
+}
+
 html.eye-night .bg-amber-50,
 html.eye-night .bg-amber-50\/95,
 html.eye-night .bg-amber-50\/90,
 html.eye-night .bg-amber-50\/80,
-html.eye-night .bg-amber-50\/70 {
+html.eye-night .bg-amber-50\/70,
+html.eye-night .bg-amber-50\/50,
+html.eye-night .bg-amber-50\/40,
+html.eye-night .bg-amber-50\/30 {
   background-color: #2b210d !important;
 }
 
@@ -172,14 +214,28 @@ html.eye-night .text-slate-400 {
   color: #94a3b8 !important;
 }
 
+html.eye-night .text-emerald-950,
 html.eye-night .text-emerald-900,
 html.eye-night .text-emerald-800 {
   color: #6ee7b7 !important;
 }
 
+html.eye-night .text-sky-900,
+html.eye-night .text-sky-800,
+html.eye-night .text-sky-700 {
+  color: #7dd3fc !important;
+}
+
+html.eye-night .text-rose-950,
+html.eye-night .text-rose-900,
+html.eye-night .text-rose-800 {
+  color: #fda4af !important;
+}
+
 html.eye-night .text-violet-900,
 html.eye-night .text-violet-800,
-html.eye-night .text-violet-700 {
+html.eye-night .text-violet-700,
+html.eye-night .text-indigo-900 {
   color: #c4b5fd !important;
 }
 
@@ -189,6 +245,17 @@ html.eye-night .text-amber-800,
 html.eye-night .text-amber-950\/90,
 html.eye-night .text-amber-800\/85 {
   color: #fde68a !important;
+}
+
+/* Preserve dark high-contrast text on bright solid amber action buttons/badges in Night Mode */
+html.eye-night .bg-amber-400,
+html.eye-night .bg-amber-500,
+html.eye-night .bg-amber-300,
+html.eye-night .bg-amber-400 .text-slate-950,
+html.eye-night .bg-amber-500 .text-slate-950,
+html.eye-night .bg-amber-400 span,
+html.eye-night .bg-amber-500 span {
+  color: #0f172a !important;
 }
 
 html.eye-night .border-slate-200,
@@ -203,6 +270,16 @@ html.eye-night .border-emerald-300 {
   border-color: #145341 !important;
 }
 
+html.eye-night .border-sky-200,
+html.eye-night .border-sky-300 {
+  border-color: #164e63 !important;
+}
+
+html.eye-night .border-rose-200,
+html.eye-night .border-rose-300 {
+  border-color: #7f1d1d !important;
+}
+
 html.eye-night .border-violet-200,
 html.eye-night .border-violet-300 {
   border-color: #3b2d70 !important;
@@ -214,7 +291,8 @@ html.eye-night .border-amber-300 {
 }
 
 html.eye-night input,
-html.eye-night select {
+html.eye-night select,
+html.eye-night textarea {
   background-color: #0f172a !important;
   color: #f8fafc !important;
   border-color: #334155 !important;

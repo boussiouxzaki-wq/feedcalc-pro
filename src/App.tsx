@@ -802,7 +802,7 @@ export default function App() {
   return (
     <div
       dir={lang === 'ar' ? 'rtl' : 'ltr'}
-      className="min-h-screen bg-slate-50/70 text-slate-900 font-sans flex flex-col justify-between selection:bg-emerald-500 selection:text-white"
+      className="min-h-screen overflow-x-clip bg-slate-50/70 text-slate-900 font-sans flex flex-col justify-between selection:bg-emerald-500 selection:text-white"
     >
       {eyeMode === 'warm' && (
         <div
@@ -1044,14 +1044,14 @@ export default function App() {
                 </div>
 
                 {/* Mobile & Tablet Instant Sub-Tabs (Zero Scrolling Needed) */}
-                <div className={`grid ${mobileTabGridClass} gap-1 lg:hidden p-1 rounded-xl bg-slate-100 text-[10px] font-extrabold`}>
+                <div className={`grid ${mobileTabGridClass} gap-1 lg:hidden p-1 rounded-xl bg-slate-100 text-[11px] font-extrabold`}>
                   <button
                     type="button"
                     onClick={() => {
                       setIconSubTab('inputs');
                       window.scrollTo(0, 0);
                     }}
-                    className={`flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 rounded-lg py-1.5 px-1 transition cursor-pointer ${
+                    className={`min-h-[44px] flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 rounded-lg py-1.5 px-1 transition cursor-pointer ${
                       iconSubTab === 'inputs'
                         ? 'bg-emerald-600 text-white shadow-xs'
                         : 'text-slate-600 hover:text-slate-900'
@@ -1067,7 +1067,7 @@ export default function App() {
                       setIconSubTab('results');
                       window.scrollTo(0, 0);
                     }}
-                    className={`flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 rounded-lg py-1.5 px-1 transition cursor-pointer ${
+                    className={`min-h-[44px] flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 rounded-lg py-1.5 px-1 transition cursor-pointer ${
                       iconSubTab === 'results'
                         ? 'bg-emerald-700 text-white shadow-xs'
                         : 'text-slate-600 hover:text-slate-900'
@@ -1084,7 +1084,7 @@ export default function App() {
                         setIconSubTab('ration');
                         window.scrollTo(0, 0);
                       }}
-                      className={`flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 rounded-lg py-1.5 px-1 transition cursor-pointer ${
+                      className={`min-h-[44px] flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 rounded-lg py-1.5 px-1 transition cursor-pointer ${
                         iconSubTab === 'ration'
                           ? 'bg-amber-500 text-slate-950 shadow-xs'
                           : 'text-slate-700 hover:text-slate-900'
@@ -1101,7 +1101,7 @@ export default function App() {
                       setIconSubTab('batch');
                       window.scrollTo(0, 0);
                     }}
-                    className={`flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 rounded-lg py-1.5 px-1 transition cursor-pointer ${
+                    className={`min-h-[44px] flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 rounded-lg py-1.5 px-1 transition cursor-pointer ${
                       iconSubTab === 'batch'
                         ? 'bg-sky-600 text-white shadow-xs'
                         : 'text-slate-700 hover:text-slate-900'
@@ -1118,7 +1118,7 @@ export default function App() {
                         setIconSubTab('course');
                         window.scrollTo(0, 0);
                       }}
-                      className={`flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 rounded-lg py-1.5 px-1 transition cursor-pointer ${
+                      className={`min-h-[44px] flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 rounded-lg py-1.5 px-1 transition cursor-pointer ${
                         iconSubTab === 'course'
                           ? 'bg-violet-600 text-white shadow-xs'
                           : 'text-violet-800 hover:bg-violet-50'

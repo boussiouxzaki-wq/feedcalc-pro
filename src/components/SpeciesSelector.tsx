@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Bird, Egg, Wheat, Milestone, TrendingUp, Fish, PiggyBank, Hexagon, Sparkles, Sun, Milk, Lock, Sprout, Leaf, Flower2, Snail, Waves, Trees, Dna, Droplets, Bug, Worm, GraduationCap, Check, CookingPot, Citrus, GlassWater, FlaskConical, Apple, Factory, Gem, Palmtree, SprayCan, Bath, Nut, Flame, Thermometer, Gauge, Snowflake, Wind, SunMedium, Cog, Orbit, Recycle, CloudRain, ThermometerSun, Spool, Tent, RefreshCw, CalendarDays } from 'lucide-react';
+import React, { useMemo, useState } from 'react';
+import { Bird, Egg, Wheat, Milestone, TrendingUp, Fish, PiggyBank, Hexagon, Sparkles, Sun, Milk, Lock, Sprout, Leaf, Flower2, Snail, Waves, Trees, Dna, Droplets, Bug, Worm, GraduationCap, Check, CookingPot, Citrus, GlassWater, FlaskConical, Apple, Factory, Gem, Palmtree, SprayCan, Bath, Nut, Flame, Thermometer, Gauge, Snowflake, Wind, SunMedium, Cog, Orbit, Recycle, CloudRain, ThermometerSun, Spool, Tent, RefreshCw, CalendarDays, Search, X } from 'lucide-react';
 import { Species, Language } from '../types';
 import { SPECIES_LIST } from '../data/speciesData';
 import { TRANSLATIONS } from '../utils/translations';
@@ -30,13 +30,31 @@ export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
   courseProgress = {},
 }) => {
   const [filter, setFilter] = useState<'all' | 'land' | 'aquatic' | 'specialty' | 'crops' | 'agro' | 'offgrid'>('all');
+  const [searchQuery, setSearchQuery] = useState('');
   const t = TRANSLATIONS[lang];
   const planPricing = getLocalizedPlanPricing(lang, undefined, currency);
 
-  const filteredSpecies = SPECIES_LIST.filter((s) => {
-    if (filter === 'all') return true;
-    return s.category === filter;
-  });
+  const filteredSpecies = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return SPECIES_LIST.filter((s) => {
+      if (filter !== 'all' && s.category !== filter) return false;
+      if (!q) return true;
+      const haystack = [
+        s.id,
+        s.name,
+        s.nameEn,
+        s.nameFr,
+        s.nameEs,
+        s.nameDe || '',
+        s.nameZh,
+        s.description,
+        s.descriptionEn,
+      ]
+        .join(' ')
+        .toLowerCase();
+      return haystack.includes(q);
+    });
+  }, [filter, searchQuery]);
 
   const getSpeciesName = (s: Species) => {
     switch (lang) {
@@ -203,23 +221,56 @@ export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
 
   return (
     <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
-        <div>
-          <h2 className="flex items-center gap-2 text-base font-bold text-slate-900">
-            <Wheat className="size-4 text-emerald-600" />
-            <span>{t.step1Title}</span>
-          </h2>
-          <p className="text-xs text-slate-500 mt-0.5">
-            {t.step1Desc}
-          </p>
+      <div className="flex flex-col gap-3 pb-4 border-b border-slate-100">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h2 className="flex items-center gap-2 text-base font-bold text-slate-900">
+              <Wheat className="size-4 text-emerald-600 shrink-0" />
+              <span>{t.step1Title}</span>
+              <span className="text-xs font-mono font-semibold text-slate-400 tabular-nums">
+                ({filteredSpecies.length})
+              </span>
+            </h2>
+            <p className="text-xs text-slate-500 mt-0.5">
+              {t.step1Desc}
+            </p>
+          </div>
+
+          <div className="relative w-full md:w-72 shrink-0">
+            <Search className="size-4 text-slate-400 absolute top-1/2 -translate-y-1/2 start-3 pointer-events-none" />
+            <input
+              type="text"
+              id="input-species-search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder={
+                lang === 'ar'
+                  ? 'ابحث عن أي مشروع (نحل، دجاج، أزولا، طماطم...)'
+                  : lang === 'fr'
+                  ? 'Rechercher un module (abeilles, poulet, tomate...)'
+                  : 'Search any module (poultry, bees, tomato...)'
+              }
+              className="w-full min-h-[42px] rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-emerald-500 focus:outline-none ps-9 pe-8 text-xs font-medium text-slate-900 placeholder:text-slate-400"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                aria-label="Clear search"
+                className="absolute top-1/2 -translate-y-1/2 end-2 p-1 rounded-md text-slate-400 hover:text-slate-700 cursor-pointer"
+              >
+                <X className="size-3.5" />
+              </button>
+            )}
+          </div>
         </div>
 
-        {/* Filter categories */}
-        <div className="flex flex-wrap items-center rounded-lg bg-slate-100 p-1 text-xs">
+        {/* Filter categories — spacious touch targets */}
+        <div className="flex flex-wrap items-center gap-1 rounded-xl bg-slate-100 p-1 text-xs">
           <button
             type="button"
             onClick={() => setFilter('all')}
-            className={`rounded-md px-2.5 py-1 font-semibold transition-all cursor-pointer ${
+            className={`min-h-[38px] rounded-lg px-3 py-1.5 font-semibold transition-all cursor-pointer whitespace-nowrap ${
               filter === 'all'
                 ? 'bg-white text-slate-900 shadow-2xs'
                 : 'text-slate-600 hover:text-slate-900'
@@ -230,7 +281,7 @@ export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
           <button
             type="button"
             onClick={() => setFilter('land')}
-            className={`rounded-md px-2.5 py-1 font-semibold transition-all cursor-pointer ${
+            className={`min-h-[38px] rounded-lg px-3 py-1.5 font-semibold transition-all cursor-pointer whitespace-nowrap ${
               filter === 'land'
                 ? 'bg-white text-slate-900 shadow-2xs'
                 : 'text-slate-600 hover:text-slate-900'
@@ -241,7 +292,7 @@ export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
           <button
             type="button"
             onClick={() => setFilter('aquatic')}
-            className={`rounded-md px-2.5 py-1 font-semibold transition-all cursor-pointer ${
+            className={`min-h-[38px] rounded-lg px-3 py-1.5 font-semibold transition-all cursor-pointer whitespace-nowrap ${
               filter === 'aquatic'
                 ? 'bg-white text-slate-900 shadow-2xs'
                 : 'text-slate-600 hover:text-slate-900'
@@ -252,7 +303,7 @@ export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
           <button
             type="button"
             onClick={() => setFilter('specialty')}
-            className={`rounded-md px-2.5 py-1 font-semibold transition-all cursor-pointer ${
+            className={`min-h-[38px] rounded-lg px-3 py-1.5 font-semibold transition-all cursor-pointer whitespace-nowrap ${
               filter === 'specialty'
                 ? 'bg-white text-slate-900 shadow-2xs'
                 : 'text-slate-600 hover:text-slate-900'
@@ -263,7 +314,7 @@ export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
           <button
             type="button"
             onClick={() => setFilter('crops')}
-            className={`rounded-md px-2.5 py-1 font-semibold transition-all cursor-pointer ${
+            className={`min-h-[38px] rounded-lg px-3 py-1.5 font-semibold transition-all cursor-pointer whitespace-nowrap ${
               filter === 'crops'
                 ? 'bg-white text-emerald-700 shadow-2xs'
                 : 'text-slate-600 hover:text-slate-900'
@@ -274,7 +325,7 @@ export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
           <button
             type="button"
             onClick={() => setFilter('agro')}
-            className={`rounded-md px-2.5 py-1 font-semibold transition-all cursor-pointer ${
+            className={`min-h-[38px] rounded-lg px-3 py-1.5 font-semibold transition-all cursor-pointer whitespace-nowrap ${
               filter === 'agro'
                 ? 'bg-white text-amber-700 shadow-2xs'
                 : 'text-slate-600 hover:text-slate-900'
@@ -285,7 +336,7 @@ export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
           <button
             type="button"
             onClick={() => setFilter('offgrid')}
-            className={`rounded-md px-2.5 py-1 font-semibold transition-all cursor-pointer ${
+            className={`min-h-[38px] rounded-lg px-3 py-1.5 font-semibold transition-all cursor-pointer whitespace-nowrap ${
               filter === 'offgrid'
                 ? 'bg-white text-sky-700 shadow-2xs'
                 : 'text-slate-600 hover:text-slate-900'
@@ -297,7 +348,24 @@ export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
       </div>
 
       {/* Grid of species options */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4">
+      {filteredSpecies.length === 0 ? (
+        <div className="py-10 text-center space-y-2">
+          <p className="text-xs font-semibold text-slate-500">
+            {lang === 'ar' ? 'لا توجد أيقونة مطابقة لبحثك.' : 'No icons match your search.'}
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              setSearchQuery('');
+              setFilter('all');
+            }}
+            className="min-h-[40px] rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-100 cursor-pointer"
+          >
+            {lang === 'ar' ? 'عرض جميع الأيقونات' : 'Show all icons'}
+          </button>
+        </div>
+      ) : (
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 pt-4">
         {filteredSpecies.map((species) => {
           const isSelected = species.id === selectedSpeciesId;
           // فحص حالة الفتح الدقيقة للسلالة (دجاج اللحم والبلطي مجاناً، أو سلالة تم شراؤها بـ 3$)
@@ -340,37 +408,9 @@ export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
                   : 'border-slate-200 bg-white hover:border-emerald-400 hover:bg-slate-50/70'
               }`}
             >
-              {isLocked ? (
+              <div className="flex w-full items-center justify-between gap-2 mb-2">
                 <div
-                  title={servicePricing.badge}
-                  className={`absolute top-2.5 end-2.5 flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[10px] font-black shadow-2xs ${
-                    isFlagship
-                      ? 'bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-300 text-slate-950 border border-amber-200'
-                      : 'bg-amber-400 text-slate-950'
-                  }`}
-                >
-                  <Lock className="size-2.5 text-slate-950" />
-                  <span>{isFlagship ? `👑 ${servicePricing.badge}` : servicePricing.badge}</span>
-                </div>
-              ) : !isActivated ? (
-                <div className="absolute top-2.5 end-2.5 rounded-md bg-emerald-600 text-white px-1.5 py-0.5 text-[10px] font-black shadow-2xs">
-                  {lang === 'ar'
-                    ? 'مجاني'
-                    : lang === 'zh'
-                    ? '免费'
-                    : lang === 'fr'
-                    ? 'GRATUIT'
-                    : lang === 'es'
-                    ? 'GRATIS'
-                    : lang === 'de'
-                    ? 'FREI'
-                    : 'FREE'}
-                </div>
-              ) : null}
-
-              <div className="flex w-full items-center justify-between mb-2">
-                <div
-                  className={`flex size-9 items-center justify-center rounded-lg transition-colors ${
+                  className={`flex size-9 shrink-0 items-center justify-center rounded-lg transition-colors ${
                     isSelected
                       ? 'bg-emerald-600 text-white'
                       : isFlagship && isLocked
@@ -382,8 +422,35 @@ export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
                 >
                   {getSpeciesIcon(species.iconName, 'size-5')}
                 </div>
-                {!isLocked && (
-                  <span className="text-[11px] font-medium text-slate-400">
+
+                {isLocked ? (
+                  <div
+                    title={servicePricing.badge}
+                    className={`inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[10px] font-black shadow-2xs shrink-0 max-w-[110px] truncate ${
+                      isFlagship
+                        ? 'bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-300 text-slate-950 border border-amber-200'
+                        : 'bg-amber-400 text-slate-950'
+                    }`}
+                  >
+                    <Lock className="size-2.5 text-slate-950 shrink-0" />
+                    <span className="truncate">{isFlagship ? `👑 ${servicePricing.badge}` : servicePricing.badge}</span>
+                  </div>
+                ) : !isActivated ? (
+                  <span className="rounded-md bg-emerald-600 text-white px-1.5 py-0.5 text-[10px] font-black shadow-2xs shrink-0">
+                    {lang === 'ar'
+                      ? 'مجاني'
+                      : lang === 'zh'
+                      ? '免费'
+                      : lang === 'fr'
+                      ? 'GRATUIT'
+                      : lang === 'es'
+                      ? 'GRATIS'
+                      : lang === 'de'
+                      ? 'FREI'
+                      : 'FREE'}
+                  </span>
+                ) : (
+                  <span className="text-[11px] font-medium text-slate-400 truncate">
                     {getSpeciesUnit(species)}
                   </span>
                 )}
@@ -498,6 +565,7 @@ export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
           );
         })}
       </div>
+      )}
     </div>
   );
 };

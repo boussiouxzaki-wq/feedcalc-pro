@@ -126,38 +126,26 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
 
         {/* Developer info badge & Language Selector */}
-        <div className="flex items-center gap-2 sm:gap-3">
-          {/* Visitor Mode Indicator */}
-          {!isActivated && (
-            <span className="hidden md:inline-flex items-center gap-1.5 rounded-lg bg-amber-50 border border-amber-200/80 px-2.5 py-1 text-xs font-bold text-amber-800 shadow-2xs">
-              <span className="size-2 rounded-full bg-amber-500 animate-pulse" />
-              <span>{lang === 'ar' ? 'وضع الزائر (تجريبي)' : 'Visitor Mode'}</span>
-            </span>
-          )}
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
 
-          {/* Author info pill */}
-          <div className="flex items-center gap-1.5 rounded-lg border border-emerald-200/80 bg-white/95 px-2.5 py-1 text-xs font-medium text-slate-700 shadow-2xs">
-            <span className="text-[11px] text-slate-500 hidden md:inline">{t.devBy}</span>
-            <span className="font-bold text-slate-900">
-              {t.devName}
-            </span>
-            <a
-              href="tel:+213655870392"
-              className="inline-flex items-center gap-1 text-emerald-700 hover:text-emerald-800 font-semibold transition-colors px-1 py-0.5 rounded hover:bg-emerald-50"
-              title={`${t.call}: +213655870392`}
-            >
-              <Phone className="size-3 text-emerald-600" />
-              <span className="text-[11px] dir-ltr tabular-nums">+213655870392</span>
-            </a>
-          </div>
+          {/* Author contact link (compact on medium screens) */}
+          <a
+            href="tel:+213655870392"
+            className="hidden xl:inline-flex items-center gap-1.5 rounded-lg border border-emerald-200/80 bg-white/95 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-emerald-50 transition-colors shadow-2xs whitespace-nowrap"
+            title={`${t.devBy} ${t.devName} · ${t.call}: +213655870392`}
+          >
+            <Phone className="size-3.5 text-emerald-600" />
+            <span className="font-bold text-slate-900">{t.devName}</span>
+            <span className="text-[11px] dir-ltr tabular-nums text-emerald-700 font-semibold">+213655870392</span>
+          </a>
 
-          {/* Eye Protection Mode Toggle */}
+            {/* Eye Protection Mode Toggle */}
           {onCycleEyeMode && (
             <button
               type="button"
               id="btn-header-eye-comfort"
               onClick={onCycleEyeMode}
-              className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-bold shadow-2xs transition cursor-pointer ${
+              className={`min-h-[38px] inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-bold shadow-2xs transition cursor-pointer whitespace-nowrap ${
                 eyeMode === 'warm'
                   ? 'border-amber-400 bg-amber-100 text-amber-950'
                   : eyeMode === 'night'
@@ -171,17 +159,17 @@ export const Header: React.FC<HeaderProps> = ({
               ) : (
                 <Eye className={`size-3.5 ${eyeMode === 'warm' ? 'text-amber-700' : 'text-emerald-600'}`} />
               )}
-              <span>
+              <span className="hidden lg:inline">
                 {lang === 'ar'
                   ? eyeMode === 'warm'
-                    ? 'حماية العين: دافئ 👁️'
+                    ? 'دافئ'
                     : eyeMode === 'night'
-                    ? 'حماية العين: ليلي 🌙'
-                    : 'حماية العينين 👁️'
+                    ? 'ليلي'
+                    : 'حماية العين'
                   : eyeMode === 'warm'
-                  ? 'Eye Care: Warm'
+                  ? 'Warm'
                   : eyeMode === 'night'
-                  ? 'Eye Care: Night'
+                  ? 'Night'
                   : 'Eye Care'}
               </span>
             </button>
@@ -193,12 +181,12 @@ export const Header: React.FC<HeaderProps> = ({
               type="button"
               id="btn-language-dropdown"
               onClick={() => setLangMenuOpen(!langMenuOpen)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white/95 px-2.5 py-1.5 text-xs font-semibold text-slate-700 shadow-2xs hover:bg-slate-50 hover:text-slate-900 transition-colors cursor-pointer"
+              className="min-h-[38px] inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white/95 px-2.5 py-1.5 text-xs font-semibold text-slate-700 shadow-2xs hover:bg-slate-50 hover:text-slate-900 transition-colors cursor-pointer whitespace-nowrap"
               title="Select Language / اختيار اللغة"
             >
               <Globe className="size-3.5 text-emerald-600" />
               <span className="text-xs">{currentLangObj.flag}</span>
-              <span className="font-medium">{currentLangObj.label}</span>
+              <span className="hidden lg:inline font-medium">{currentLangObj.label}</span>
               <ChevronDown className="size-3 text-slate-400" />
             </button>
 
@@ -212,7 +200,7 @@ export const Header: React.FC<HeaderProps> = ({
                       onSelectLang(item.code);
                       setLangMenuOpen(false);
                     }}
-                    className={`w-full flex items-center justify-between rounded-lg px-2.5 py-1.5 text-xs font-medium text-left rtl:text-right transition-colors cursor-pointer ${
+                    className={`w-full flex items-center justify-between rounded-lg px-2.5 py-2 text-xs font-medium text-left rtl:text-right transition-colors cursor-pointer ${
                       lang === item.code
                         ? 'bg-emerald-50 text-emerald-800 font-bold'
                         : 'text-slate-700 hover:bg-slate-50'
@@ -237,12 +225,12 @@ export const Header: React.FC<HeaderProps> = ({
               type="button"
               id="btn-header-open-ip"
               onClick={onOpenIpModal}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-300/80 bg-white/95 px-2.5 py-1.5 text-xs font-bold text-emerald-800 shadow-2xs hover:bg-emerald-50 hover:text-emerald-900 transition cursor-pointer"
+              className="min-h-[38px] inline-flex items-center gap-1.5 rounded-lg border border-emerald-300/80 bg-white/95 px-2.5 py-1.5 text-xs font-bold text-emerald-800 shadow-2xs hover:bg-emerald-50 hover:text-emerald-900 transition cursor-pointer whitespace-nowrap"
               title={t.ipModalTitle}
             >
               <ShieldCheck className="size-3.5 text-emerald-600" />
-              <span className="hidden sm:inline">{t.ipBtn}</span>
-              <span className="sm:hidden">IP</span>
+              <span className="hidden xl:inline">{t.ipBtn}</span>
+              <span className="xl:hidden">IP</span>
             </button>
           )}
 
@@ -252,18 +240,18 @@ export const Header: React.FC<HeaderProps> = ({
               type="button"
               id="btn-header-activation"
               onClick={onOpenActivationModal}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-bold shadow-xs transition cursor-pointer ${
+              className={`min-h-[38px] inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-bold shadow-xs transition cursor-pointer whitespace-nowrap ${
                 isActivated
                   ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
-                  : 'bg-amber-400 hover:bg-amber-500 text-slate-950 ring-2 ring-amber-300/60 animate-pulse'
+                  : 'bg-amber-400 hover:bg-amber-500 text-slate-950'
               }`}
               title={isActivated ? 'النسخة الاحترافية مفعلة برقم ترخيص' : 'تفعيل ترخيص التطبيق / إدخال الكود'}
             >
               <KeyRound className="size-3.5" />
               <span>
-                {isActivated 
-                  ? (lang === 'ar' ? 'PRO مفعل' : 'PRO Active') 
-                  : (lang === 'ar' ? 'تفعيل الترخيص 🔑' : 'Activate 🔑')}
+                {isActivated
+                  ? (lang === 'ar' ? 'PRO مفعل' : 'PRO')
+                  : (lang === 'ar' ? 'تفعيل' : 'Activate')}
               </span>
             </button>
           )}
@@ -274,11 +262,12 @@ export const Header: React.FC<HeaderProps> = ({
               type="button"
               id="btn-global-pro-pricing"
               onClick={onOpenPricingModal}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-emerald-600 to-teal-700 px-2.5 py-1.5 text-xs font-bold text-white shadow-xs hover:from-emerald-700 hover:to-teal-800 transition cursor-pointer"
+              className="min-h-[38px] inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-emerald-600 to-teal-700 px-2.5 py-1.5 text-xs font-bold text-white shadow-xs hover:from-emerald-700 hover:to-teal-800 transition cursor-pointer whitespace-nowrap"
               title="Global Commercial License / ترخيص النسخة العالمية"
             >
               <Sparkles className="size-3 text-amber-300 fill-amber-300" />
-              <span>{t.goProBtn}</span>
+              <span className="hidden lg:inline">{t.goProBtn}</span>
+              <span className="lg:hidden">Pro</span>
             </button>
           )}
 
@@ -288,35 +277,35 @@ export const Header: React.FC<HeaderProps> = ({
               type="button"
               id="btn-open-export-modal"
               onClick={onOpenExportModal}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white/95 px-2.5 py-1.5 text-xs font-semibold text-slate-700 shadow-2xs hover:bg-slate-50 transition cursor-pointer"
+              className="min-h-[38px] inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white/95 px-2.5 py-1.5 text-xs font-semibold text-slate-700 shadow-2xs hover:bg-slate-50 transition cursor-pointer whitespace-nowrap"
               title={t.apkZipModalTitle}
             >
               <Smartphone className="size-3.5 text-emerald-600" />
-              <span>{t.apkZipBtn}</span>
+              <span className="hidden lg:inline">{t.apkZipBtn}</span>
+              <span className="lg:hidden">APK</span>
             </button>
           )}
 
-          {/* Solar Well Pumping Calculator Tool */}
+          {/* Solar Well Pumping & Climate shortcuts shown on extra-wide screens; BottomNav already houses both across all sizes */}
           {onOpenSolarCalc && (
             <button
               type="button"
               id="btn-header-solar-pump"
               onClick={onOpenSolarCalc}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-amber-300/80 bg-amber-50 hover:bg-amber-100 text-amber-900 px-2.5 py-1.5 text-xs font-bold shadow-2xs transition cursor-pointer"
+              className="hidden xl:inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-amber-300/80 bg-amber-50 hover:bg-amber-100 text-amber-900 px-2.5 py-1.5 text-xs font-bold shadow-2xs transition cursor-pointer whitespace-nowrap"
               title={lang === 'ar' ? 'حاسبة الطاقة الشمسية للآبار الفلاحية' : 'Solar Well Pumping Calculator'}
             >
               <Sun className="size-3.5 text-amber-600" />
-              <span>{lang === 'ar' ? 'طاقة شمسية للآبار ☀️' : 'Solar Well Pump ☀️'}</span>
+              <span>{lang === 'ar' ? 'الطاقة الشمسية' : 'Solar Pump'}</span>
             </button>
           )}
 
-          {/* Climate Alerts Shortcut */}
           {onOpenClimateAlerts && (
             <button
               type="button"
               id="btn-header-climate-alerts"
               onClick={onOpenClimateAlerts}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-sky-300/80 bg-sky-50 hover:bg-sky-100 text-sky-900 px-2.5 py-1.5 text-xs font-bold shadow-2xs transition cursor-pointer whitespace-nowrap"
+              className="hidden xl:inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-sky-300/80 bg-sky-50 hover:bg-sky-100 text-sky-900 px-2.5 py-1.5 text-xs font-bold shadow-2xs transition cursor-pointer whitespace-nowrap"
               title={lang === 'ar' ? 'تنبيهات المناخ ونصائح الأنشطة الفلاحية' : 'Agricultural Climate Alerts'}
             >
               <CloudSun className="size-3.5 text-sky-600" />
@@ -340,9 +329,9 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
       </div>
 
-      {/* Hero content */}
-      <div className="relative mx-auto max-w-5xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
-        <div className="flex flex-col items-center text-center gap-2.5">
+      {/* Compact Hero content */}
+      <div className="relative mx-auto max-w-5xl px-4 py-4 sm:px-6 lg:px-8 lg:py-5">
+        <div className="flex flex-col items-center text-center gap-2">
           <div className="inline-flex items-center gap-2 rounded-full border border-emerald-600/20 bg-emerald-50 px-4 py-1 text-xs font-medium text-emerald-800 shadow-2xs">
             <Wheat className="size-3.5 text-emerald-600" />
             <span>{t.appSubtitle}</span>

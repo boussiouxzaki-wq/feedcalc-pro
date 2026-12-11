@@ -132,8 +132,18 @@ export const InstitutesReferenceSection: React.FC<InstitutesReferenceSectionProp
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={pick(lang, 'ابحث بمعهد، كتاب، أو أيقونة (مثل CDER, صوف, طماطم)...', 'Filter by institute, topic or module...')}
-              className="w-full rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:border-emerald-500 focus:outline-none py-2 ps-9 pe-3 text-xs text-slate-800 placeholder:text-slate-400"
+              className="w-full min-h-[42px] rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:border-emerald-500 focus:outline-none py-2 ps-9 pe-8 text-xs text-slate-800 placeholder:text-slate-400"
             />
+            {query && (
+              <button
+                type="button"
+                onClick={() => setQuery('')}
+                aria-label="Clear search"
+                className="absolute top-1/2 -translate-y-1/2 end-2 px-1.5 py-0.5 text-xs font-bold text-slate-400 hover:text-slate-700 cursor-pointer"
+              >
+                ×
+              </button>
+            )}
           </div>
         </div>
 
@@ -146,7 +156,7 @@ export const InstitutesReferenceSection: React.FC<InstitutesReferenceSectionProp
                 key={tab.id}
                 type="button"
                 onClick={() => setDomainFilter(tab.id)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                className={`min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                   active
                     ? 'bg-slate-900 text-white'
                     : 'bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 border border-slate-200'
@@ -218,7 +228,7 @@ export const InstitutesReferenceSection: React.FC<InstitutesReferenceSectionProp
                         key={mod.id}
                         type="button"
                         onClick={() => onOpenModule(mod.id)}
-                        className="group text-start rounded-lg border border-slate-200 bg-white hover:border-emerald-400 hover:bg-emerald-50/40 px-2.5 py-1.5 transition flex items-center justify-between gap-2 cursor-pointer"
+                        className="min-h-[44px] group text-start rounded-lg border border-slate-200 bg-white hover:border-emerald-400 hover:bg-emerald-50/40 px-2.5 py-2 transition flex items-center justify-between gap-2 cursor-pointer"
                       >
                         <div className="min-w-0">
                           <div className="text-xs font-semibold text-slate-800 group-hover:text-emerald-800 truncate">
