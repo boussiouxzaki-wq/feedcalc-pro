@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Bird, Egg, Wheat, Milestone, TrendingUp, Fish, PiggyBank, Hexagon, Sparkles, Sun, Milk, Lock, Sprout, Leaf, Flower2, Snail, Waves, Trees, Dna, Droplets, Bug, Worm, GraduationCap, Check, CookingPot, Citrus, GlassWater, FlaskConical, Apple, Factory, Gem, Palmtree, SprayCan, Bath, Nut, Flame, Thermometer, Gauge, Snowflake, Wind, SunMedium, Cog, Orbit, Recycle, CloudRain, ThermometerSun, Spool } from 'lucide-react';
+import { Bird, Egg, Wheat, Milestone, TrendingUp, Fish, PiggyBank, Hexagon, Sparkles, Sun, Milk, Lock, Sprout, Leaf, Flower2, Snail, Waves, Trees, Dna, Droplets, Bug, Worm, GraduationCap, Check, CookingPot, Citrus, GlassWater, FlaskConical, Apple, Factory, Gem, Palmtree, SprayCan, Bath, Nut, Flame, Thermometer, Gauge, Snowflake, Wind, SunMedium, Cog, Orbit, Recycle, CloudRain, ThermometerSun, Spool, Tent, RefreshCw } from 'lucide-react';
 import { Species, Language } from '../types';
 import { SPECIES_LIST } from '../data/speciesData';
 import { TRANSLATIONS } from '../utils/translations';
@@ -190,6 +190,10 @@ export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
         return <Dna className={className} />;
       case 'wool_yarn_mill':
         return <Spool className={className} />;
+      case 'protected_vegetables':
+        return <Tent className={className} />;
+      case 'circular_farm_hub':
+        return <RefreshCw className={className} />;
       default:
         return <Wheat className={className} />;
     }
@@ -405,6 +409,16 @@ export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
                 ) : getIconDomain(species) === 'offgrid' ? (
                   <>
                     <span>{lang === 'ar' ? '0 كهرباء / هندسي' : '0-Power Engineering'}</span>
+                    <span>{getSpeciesUnit(species)}</span>
+                  </>
+                ) : species.id === 'circular_farm_hub' ? (
+                  <>
+                    <span>{lang === 'ar' ? 'دائرة متكاملة + تقويم' : 'Circular Loop & Calendar'}</span>
+                    <span>{getSpeciesUnit(species)}</span>
+                  </>
+                ) : species.id === 'protected_vegetables' ? (
+                  <>
+                    <span>{lang === 'ar' ? 'دفيئة وخضر ITCMI' : 'ITCMI Protected Veg'}</span>
                     <span>{getSpeciesUnit(species)}</span>
                   </>
                 ) : getIconDomain(species) === 'agro' ? (

@@ -1850,6 +1850,80 @@ export const BREEDING_SCHEDULES: Record<string, BreedingSchedule> = {
     adviceZh: '零电改造秘诀：用废旧自行车链盘按1:4传动比驱动梳理滚筒，配合重飞轮脚踏纺车，纺好的线轴用温蒸汽定型即可永不打结卷曲！',
     adviceDe: 'Stromlos-Tipp: Trommelkarde über 1:4 Fahrradketten-Antrieb betreiben und fertige Spulen kurz dämpfen, damit sich das gezwirnte Garn nicht kringelt!',
   },
+
+  protected_vegetables: {
+    cycle: 'طماطم وفلفل محمية (دورة 110–150 يوماً) | بطاطس حقلية (90–120 يوماً) | فول وبقوليات شتوية (120–140 يوماً)',
+    cycleEn: 'Greenhouse Tomato/Pepper (110–150d cycle) | Field Potato (90–120d) | Winter Fava Beans (120–140d)',
+    cycleFr: 'Tomate/Poivron serre (110–150 j) | Pomme de terre plein champ (90–120 j) | Fève d\'hiver (120–140 j)',
+    cycleEs: 'Tomate/Pimiento invernadero (110–150 d) | Patata campo (90–120 d) | Haba invierno (120–140 d)',
+    cycleZh: '大棚番茄/辣椒（110–150天）| 露地马铃薯（90–120天）| 越冬蚕豆（120–140天）',
+    cycleDe: 'Gewächshaustomate/Paprika (110–150T) | Freilandkartoffel (90–120T) | Ackerbohne (120–140T)',
+
+    optimalTime: 'المعيار المرجعي ITCMI: نفق بلاستيكي قياسي (50×8م = 400 م²) بكثافة 2.5 شتلة طماطم/م²، شتل خريفي في سبتمبر–أكتوبر أو مبكر في فيفري، والتسميد بالتنقيط في الصباح الباكر والعصر.',
+    optimalTimeEn: 'ITCMI Standard: 50×8m plastic tunnel (400 m²) @ 2.5 tomato plants/m²; transplant Feb (spring) or Sep–Oct (autumn) with dawn & late-afternoon drip fertigation.',
+    optimalTimeFr: 'Norme ITCMI : Tunnel 50×8m (400 m²) à 2,5 plants tomate/m² ; repiquage février ou sept–oct avec fertigation matin et fin d\'après-midi.',
+    optimalTimeEs: 'Norma ITCMI: Túnel 50×8m (400 m²) a 2.5 plantas tomate/m²; trasplante febrero o sept–oct con fertirriego matutino y vespertino.',
+    optimalTimeZh: 'ITCMI规范：50×8米标准大棚（400m²）按2.5株/m²定植番茄；2月早春或9–10月秋茬移栽，早晚双脉冲滴灌水肥。',
+    optimalTimeDe: 'ITCMI-Standard: 50×8m Folientunnel (400 m²) mit 2,5 Tomatenpflanzen/m²; Auspflanzung Feb oder Sept–Okt mit Morgen- & Abendfertigation.',
+
+    gestation: 'توزيع التسميد المتوازن (طماطم 180-100-320 NPK): فوسفور في التجذير ← متوازن في النمو ← عالي البوتاسيوم + نترات الكالسيوم عند العقد والتلوين لمنع تعفن طرف الزهرة.',
+    gestationEn: 'Targeted NPK (180-100-320 Tomato): High-P rooting starter -> Balanced vegetative -> High-K + Calcium Nitrate through fruit bulking to stop Blossom End Rot.',
+    gestationFr: 'Équilibre NPK (180-100-320) : Démarrage phosphaté -> Croissance équilibrée -> Forte potasse + Nitrate de calcium contre la nécrose apicale.',
+    gestationEs: 'Programa NPK (180-100-320): Arranque fosfatado -> Crecimiento equilibrado -> Alto K + Nitrato de calcio para evitar pudrición apical.',
+    gestationZh: '分期水肥（番茄180-100-320）：定植促根高磷 → 营养期平衡肥 → 膨果转色期高钾加硝酸钙防脐腐病。',
+    gestationDe: 'NPK-Verlauf (180-100-320): Wurzelstart P-betont -> Ausgewogen -> Kalibetont + Kalziumnitrat gegen Blütenendfäule.',
+
+    signs: 'EC ماء التنقيط بين 1.8 و2.4 mS/cm وpH عند 5.8–6.4؛ رطوبة النفق دون 80% لمنع العفن الرمادي Botrytis والندوة المتأخرة، وخلو القمم النامية من حفر Tuta absoluta.',
+    signsEn: 'Drip EC 1.8–2.4 mS/cm & pH 5.8–6.4; keep tunnel RH <80% against Botrytis & Late Blight, and inspect upper shoot tips for Tuta absoluta larval mines.',
+    signsFr: 'EC goutteur 1,8–2,4 mS/cm et pH 5,8–6,4 ; HR <80% contre Botrytis/Mildiou, et veille hebdomadaire des pièges Tuta absoluta.',
+    signsEs: 'CE gotero 1.8–2.4 mS/cm y pH 5.8–6.4; HR <80% contra Botrytis y Mildiu; revisión continua de trampas Tuta absoluta.',
+    signsZh: '滴灌EC值1.8–2.4 mS/cm、pH 5.8–6.4；棚内湿度<80%防灰霉与晚疫病；定期巡检潜叶蛾诱捕器。',
+    signsDe: 'Tropf-EC 1,8–2,4 mS/cm, pH 5,8–6,4; Luftfeuchte <80% gegen Grauschimmel/Krautfäule; Pheromonfallen gegen Tuta absoluta prüfen.',
+
+    advice: 'نصيحة ITCMI الحاسمة: غطِّ أبواب ونوافذ البيت بشباك مانع للحشرات (50 مش) مع مصائد صفراء وفيرومونية، ولا تتأخر عن تبييض البلاستيك صيفاً (>34°م تقتل حبوب اللقاح).',
+    adviceEn: 'ITCMI Golden Guard: Fit 50-mesh insect screens on all doors/vents + pheromone water traps, and whitewash tunnel plastic before summer (>34°C sterilizes pollen).',
+    adviceFr: 'Règle ITCMI : Équipez les ouvrants de filets insect-proof 50 mesh + pièges phéromones, et blanchissez la serre en été (>34°C stérilise le pollen).',
+    adviceEs: 'Clave ITCMI: Instale malla antitrips (50 mesh) + trampas feromonas y encalado estival sobre plástico (>34°C esteriliza el polen).',
+    adviceZh: 'ITCMI关键防线：棚门风口加装50目防虫网并配合性诱捕器；夏季棚温>34°C会使花粉败育，需及时喷涂大棚降温白灰泥。',
+    adviceDe: 'ITCMI-Tipp: Alle Öffnungen mit 50-Mesh-Insektenschutznetz sichern, Pheromonfallen hängen und Dach im Sommer weißen (>34°C schädigt Pollen).',
+  },
+
+  circular_farm_hub: {
+    cycle: 'دائرة يومية مستمرة (روث ← غاز حيوي خلال 25–35 يوماً + فيرمي 45 يوماً + أزولا كل 3–5 أيام + شعير مستنبت 7 أيام + يرقات BSF كل 14 يوماً)',
+    cycleEn: 'Continuous Daily Loop (Manure -> 30d Biogas + 45d Castings -> 3–5d Azolla + 7d Hydroponic Barley + 14d BSF Larvae -> -28% Feed Bill)',
+    cycleFr: 'Boucle Continue (Fumier -> Biogaz 30j + Lombricompost 45j -> Azolla 3–5j + Orge Hydro 7j + BSF 14j -> -28% sur l\'aliment)',
+    cycleEs: 'Ciclo Continuo (Estiércol -> Biogás 30d + Humus 45d -> Azolla 3–5d + Hidroponía 7d + BSF 14d -> -28% costo pienso)',
+    cycleZh: '连续闭环周期（粪污 → 30天沼气与45天蚯蚓肥 → 3–5天满江红 + 7天水培大麦 + 14天黑水虻 → 节省约28%精料）',
+    cycleDe: 'Durchgehender Kreislauf (Mist -> 30T Biogas + 45T Wurmhumus -> 3–5T Azolla + 7T Hydro-Gerste + 14T BSF -> -28% Futterkosten)',
+
+    optimalTime: 'المعادلة الدائرية: 100 كجم روث رطب يومياً تولّد ~3.5–4.4 م³ بيوغاز + ~130 لتر سماد سائل + ~35 كجم فيرمي، وتغذي إنتاج ~24–38 كجم أزولا + ~48 كجم شعير مستنبت!',
+    optimalTimeEn: 'Circular Ratio: Each 100 kg/day wet manure yields ~3.5–4.4 m³ biogas + ~130 L clean slurry + ~35 kg castings, powering ~24–38 kg Azolla & ~48 kg green sprouts!',
+    optimalTimeFr: 'Ratio Circulaire : 100 kg/j de fumier donnent ~3,5–4,4 m³ biogaz + ~130 L digestat + ~35 kg lombricompost alimentant ~24–38 kg d\'Azolla !',
+    optimalTimeEs: 'Ratio Circular: Cada 100 kg/d estiércol produce ~3.5–4.4 m³ biogás + ~130 L biol + ~35 kg humus, alimentando ~24–38 kg Azolla y brotes.',
+    optimalTimeZh: '循环当量：每日100kg鲜粪可产3.5–4.4m³沼气 + 130L洁净沼液 + 35kg蚯蚓肥，联动产出24–38kg鲜满江红与48kg水培青草！',
+    optimalTimeDe: 'Kreislauf-Faktor: Je 100 kg/Tag Mist entstehen ~3,5–4,4 m³ Biogas + ~130 L Digestat + ~35 kg Wurmhumus für ~24–38 kg Azolla!',
+
+    gestation: 'توفير اقتصادي مباشر: استرجاع البروتين الحي والأعلاف الخضراء يقلص فاتورة العلف المركز 26–34% سنوياً مع إلغاء مصاريف قوارير الغاز والأسمدة الكيميائية بنسب كبيرة.',
+    gestationEn: 'Direct P&L Impact: Closing manure -> algae/fodder/insect loops replaces 26–34% of commercial concentrates yearly while offsetting LPG cooking fuel & synthetic NPK.',
+    gestationFr: 'Impact Économique : Réduire les concentrés achetés de 26 à 34%/an tout en supprimant une large part du gaz butane et des engrais chimiques.',
+    gestationEs: 'Impacto Económico: Ahorra 26–34% anual en concentrados comerciales mientras sustituye gas LPG y fertilizantes NPK sintéticos.',
+    gestationZh: '直接经济效益：生态闭环可降低全年26–34%的商品精料采购成本，并大幅替代液化石油气和化肥支出。',
+    gestationDe: 'Direkte Ersparnis: Senkt den Zukauf teurer Kraftfutter um 26–34% pro Jahr und ersetzt Propangas sowie Mineraldünger.',
+
+    signs: 'مؤشر نجاح التكامل: ثبات ضغط البيوغاز وعدم تعفن أحواض الأزولا (<50% ظل) واستهلاك الحيوانات لخلطة العلف البديلة بشهية ودون إسهال.',
+    signsEn: 'Integration Health Signs: Steady digester flame pressure, lush bright-green Azolla mats (zero red winter/sun scorch), and eager livestock acceptance of mixed green rations.',
+    signsFr: 'Signes de Réussite : Flamme biogaz régulière, tapis d\'Azolla bien verts sans brunissement et bonne appétence du troupeau sans diarrhée.',
+    signsEs: 'Signos de Éxito: Presión constante de biogás, Azolla verde brillante y consumo ávido de raciones mixtas sin trastornos digestivos.',
+    signsZh: '闭环健康标志：沼气气压稳定，满江红翠绿高产（无强光晒红），畜禽采食替代混合日粮积极且粪便成形。',
+    signsDe: 'Erfolgszeichen: Konstanter Biogasdruck, sattgrüne Azolla-Matten und problemlose Aufnahme der Grünfutter-Mischration.',
+
+    advice: 'اتبع تبويب "التقويم (12 شهراً)" داخل الأيقونة لمزامنة مواعيد حش الفصة وتلقيح النخيل والوقاية من الحر (أوت/يوليو) وتطعيم الأغنام طوال السنة.',
+    adviceEn: 'Open the 12-Month Calendar tab above to synchronize ITELV livestock vaccinations, ITGC alfalfa cuts, ITCMI greenhouse planting & ITDAS palm pollination year-round.',
+    adviceFr: 'Utilisez l\'onglet Calendrier 12 Mois ci-dessus pour synchroniser vaccins ITELV, coupes luzerne ITGC, semis ITCMI et pollinisation palmiers ITDAS.',
+    adviceEs: 'Use la pestaña Calendario 12 Meses arriba para coordinar vacunas ITELV, cortes de alfalfa ITGC, invernaderos ITCMI y palmeras ITDAS.',
+    adviceZh: '请配合上方"12个月全季农事历"标签页，全年同步规划疫苗免疫、苜蓿刈割、温室定植与暑期防热应激。',
+    adviceDe: 'Nutzen Sie den Tab 12-Monats-Kalender oben, um Impfungen, Luzerneschnitte, Gewächshauspflege und Hitzeschutz perfekt abzustimmen.',
+  },
 };
 
 export function getBreedingSchedule(speciesId: string): BreedingSchedule | null {

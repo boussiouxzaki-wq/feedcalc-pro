@@ -40,6 +40,7 @@ import { ItelvEngineeringPanel } from './ItelvEngineeringPanel';
 import { isItelvSupportedSpecies } from '../data/itelvLivestockStandards';
 import { InstituteEngineeringPanel } from './InstituteEngineeringPanel';
 import { isInstituteSupportedSpecies } from '../data/instituteTechnicalStandards';
+import { CircularFarmPanel } from './CircularFarmPanel';
 
 interface ResultsViewProps {
   species: Species | null;
@@ -825,6 +826,10 @@ ${devLine}`;
 
       {isInstituteSupportedSpecies(species.id) && (
         <InstituteEngineeringPanel speciesId={species.id} input={input} lang={lang} />
+      )}
+
+      {species.id === 'circular_farm_hub' && (
+        <CircularFarmPanel input={input} lang={lang} />
       )}
 
       {/* Recommended Feeding / Operations Schedule & Practical Advice */}

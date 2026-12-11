@@ -3879,6 +3879,172 @@ export const COURSES_PART_2: IconCourse[] = [
       },
     ],
   },
+  {
+    iconId: 'protected_vegetables',
+    category: 'crops',
+    emoji: '🍅',
+    levelAr: 'مبتدئ ← مشرف بيوت محمية ITCMI',
+    levelEn: 'Beginner → ITCMI Protected Horticulture Supervisor',
+    durationMinutes: 30,
+    learnAnythingSlug: 'horticulture',
+    learnAnythingTitleEn: 'Greenhouse Tunnel Fertigation, Density & Integrated Pest Guard',
+    titleAr: 'دليل الزراعة المحمية والخضر الحقلية (معايير ITCMI)',
+    titleEn: 'Protected Greenhouse & Field Vegetables: ITCMI Density, Drip NPK & Pest Control',
+    summaryAr: 'تطبيق عملي لدلائل المعهد التقني للزراعات الخضرية (ITCMI): حساب سعة الأنفاق البلاستيكية 50×8م، الكثافة، التسميد بالتنقيط EC/pH، والوقاية من حافرة الطماطم والندوة المتأخرة.',
+    summaryEn: 'Practical mastery of ITCMI vegetable manuals: 50×8m plastic tunnel capacity, stand density, drip NPK fertigation (EC/pH), and guarding tomatoes/potatoes against Tuta absoluta & Botrytis.',
+    prerequisitesAr: ['حساب مساحة البيت المحمي بالمتر المربع (نفق قياسي = 400 م²)', 'توفر جهاز قياس الحموضة والملوحة pH/EC'],
+    prerequisitesEn: ['Greenhouse tunnel or plot area in m² (standard 50×8m = 400 m²)', 'Basic EC and pH meter for drip water'],
+    conceptNodes: [
+      { id: 'veg-1', labelAr: 'النفق البلاستيكي وكثافة الشتل', labelEn: 'Tunnel Sizing & Stand Density', tagAr: 'تأسيس', tagEn: 'Layout', learnAnythingTopic: 'agriculture' },
+      { id: 'veg-2', labelAr: 'التسميد بالتنقيط NPK وEC/pH', labelEn: 'Drip Fertigation & Ca Balance', tagAr: 'تغذية', tagEn: 'Fertigation', learnAnythingTopic: 'soil-science' },
+      { id: 'veg-3', labelAr: 'Tuta absoluta والندوة المتأخرة', labelEn: 'IPM: Tuta & Blight Control', tagAr: 'وقاية', tagEn: 'IPM', learnAnythingTopic: 'entomology' },
+    ],
+    modules: [
+      {
+        id: 'veg-m1',
+        titleAr: 'هندسة النفق 50×8م، الكثافة، وتفادي العفن الطرفي بالماء والكالسيوم',
+        titleEn: '50×8m Tunnel Layout, Stand Density & Stopping Blossom End Rot via Drip Stability',
+        durationMin: 15,
+        objectiveAr: 'ضبط عدد الشتلات في المتر المربع واستقرار رطوبة منطقة الجذور والـ EC.',
+        objectiveEn: 'Size plant stands accurately and hold dripper EC 1.8–2.4 mS/cm without moisture swings.',
+        keyPointsAr: [
+          'النفق البلاستيكي القياسي (50م × 8م = 400 م²) يستوعب نحو 1,000 شتلة طماطم (2.5 شتلة/م²) أو 1,200 شتلة فلفل، مع ترك ممرات تهوية تمنع تكدس الرطوبة.',
+          'التذبذب الحاد في مياه التنقيط (عطش ثم غمر) يقطع صعود الكالسيوم لقمة الثمرة فيظهر السواد القاعدي (Blossom End Rot) حتى لو كانت التربة غنية بالكالسيوم!',
+          'راقب ملوحة المحلول المغذي عند النقاطات (**EC 1.8–2.4 mS/cm**) والحموضة (**pH 5.8–6.4**) وحافظ على التشميس الصيفي (Solarization) 45 يوماً قبل الموسم.'
+        ],
+        keyPointsEn: [
+          'A standard 50×8m ITCMI plastic tunnel (400 m²) holds ~1,000 staked tomato plants (2.5 plants/m²) or ~1,200 peppers cleanly with healthy airflow rows.',
+          'Erratic irrigation (dry-out followed by heavy flooding) blocks internal Calcium transport to fruit tips, triggering Blossom End Rot even in chalky soils.',
+          'Keep dripper solution strictly within **EC 1.8–2.4 mS/cm** and **pH 5.8–6.4**, and solarize wet soil under clear plastic for 45 days in August to neutralize nematodes naturally.'
+        ],
+        exerciseAr: 'أدخل 800 م² في حاسبة الخضر المحمية ولاحظ عدد الأنفاق القياسية وكمية ماء التنقيط اليومية.',
+        exerciseEn: 'Enter 800 m² inside the calculator to verify tunnel equivalents and daily drip liter targets.'
+      },
+      {
+        id: 'veg-m2',
+        titleAr: 'حماية المحصول من حافرة الطماطم Tuta absoluta والعفن الرمادي',
+        titleEn: 'Tuta absoluta Pheromone Traps, 50-Mesh Screens & Morning Humidity Purging',
+        durationMin: 15,
+        objectiveAr: 'تطبيق الوقاية المندمجة لتقليص الخسائر الحشرية والفطرية بأقل مبيدات ممكنة.',
+        objectiveEn: 'Cut tunnel pest & fungus losses via screens, pheromone trapping, and thermal venting.',
+        keyPointsAr: [
+          'ركّب شباكاً ناعماً (50 مش) على أبواب ونوافذ البيت المحمي، وضع مصائد مائية وفيرومونية لمراقبة فراشات **Tuta absoluta** قبل تكاثر اليرقات داخل الأوراق.',
+          'افتح النوافذ فور شروق الشمس لطرد الرطوبة المتكثفة ليلاً (<80% RH) لأن بقاء قطرات الماء على الأوراق في جو بارد يطلق وباء العفن الرمادي (Botrytis) والندوة المتأخرة.',
+          'في أوج الحر (>34°م) يجب تبييض سطح البلاستيك بالجير الفلاحي لخفض الإشعاع ~30% ومنع عقم حبوب اللقاح.'
+        ],
+        keyPointsEn: [
+          'Seal tunnel doors/vents with 50-mesh insect netting and run pheromone water traps continuously to intercept adult **Tuta absoluta** moths.',
+          'Open side vents aggressively at sunrise to drop humidity <80% RH—trapped leaf dew under cool nights sparks Botrytis gray mold and Late Blight.',
+          'Whitewash tunnel roofs by ~30% as soon as internal temperature climbs above 34°C so tomato pollen remains fertile.'
+        ],
+        exerciseAr: 'اختبر إدخال حرارة 37°م ثم 8°م في الحاسبة لملاحظة التنبيهات الفورية لنقص اللقاح أو الرطوبة الفطرية.',
+        exerciseEn: 'Test 37°C and 8°C ambient temperatures in the calculator to trigger heat and blight advisories.'
+      },
+    ],
+    quiz: [
+      {
+        questionAr: 'ما السبب الفعلي الأكثر شيوعاً لتعفن طرف ثمرة الطماطم الأسود (Blossom End Rot)؟',
+        questionEn: 'What is the #1 field cause of black Blossom End Rot at the bottom of greenhouse tomatoes?',
+        optionsAr: ['تذبذب فترات الري بالتنقيط أو ارتفاع الملوحة (EC) مما يعيق صعود الكالسيوم للثمرة', 'زيادة التهوية الصباحية', 'نقص الحديد في الأوراق المسنة'],
+        optionsEn: ['Irregular drip irrigation moisture swings or excessive salt EC blocking Calcium transport to fruit tips', 'Morning tunnel ventilation', 'Excess oxygen around roots'],
+        correctIndex: 0,
+        explanationAr: 'الكالسيوم يتحرك فقط مع تيار النتح المائي، لذلك يسبب العطش المتقطع أو الملوحة العالية نقصه الموضعي بالثمرة.',
+        explanationEn: 'Calcium moves strictly via continuous transpiration flow; irregular water supply or high EC causes localized tip deficiency.',
+      },
+      {
+        questionAr: 'متى يجب فتح نوافذ البيت المحمي لطرد الرطوبة والوقاية من العفن الرمادي Botrytis؟',
+        questionEn: 'When should plastic tunnel vents be opened to keep humidity below 80% against Botrytis?',
+        optionsAr: ['صباحاً فور شروق الشمس لتبديد الندى الليلي المتكثف داخل النفق', 'منتصف الليل في الشتاء', 'إغلاقها تماماً طوال الأسبوع'],
+        optionsEn: ['Early morning at sunrise to flush condensed night dew before leaves warm up', 'Midnight during winter frost', 'Keep vents sealed all week'],
+        correctIndex: 0,
+        explanationAr: 'تهوية الصباح الباكر تخرج الهواء المشبع ببخار الماء المتراكم ليلاً قبل أن تتكاثر أبواغ الفطريات على الأوراق.',
+        explanationEn: 'Dawn venting rapidly exhausts cold saturated air before condensation fuels fungal spore germination.',
+      },
+    ],
+  },
+  {
+    iconId: 'circular_farm_hub',
+    category: 'agro',
+    emoji: '♻️',
+    levelAr: 'متقدم ← مدير مزرعة مستدامة متكاملة',
+    levelEn: 'Advanced → Integrated Circular Farm Director',
+    durationMinutes: 35,
+    learnAnythingSlug: 'permaculture',
+    learnAnythingTitleEn: 'Closed-Loop Waste-to-Feed Economics & Seasonal Farm Planning',
+    titleAr: 'هندسة المزرعة الدائرية وتقليص تكلفة العلف والوقود + التقويم السنوي',
+    titleEn: 'Circular Farm Economics: Manure -> Biogas, Azolla & BSF Feed Offset + 12-Month Calendar',
+    summaryAr: 'تصميم دورة مزرعة صفر-مخلفات تربط بين روث الأبقار والدواجن، وحدات الغاز الحيوي والفيرمي كومبوست، وأحواض الأزولا والشعير المستنبت لخفض فاتورة العلف المركز 26–34% على مدار 12 شهراً.',
+    summaryEn: 'Design a zero-waste circular farm uniting manure biodigesters, vermicompost beds, Azolla protein basins, hydroponic barley & BSF larvae to slash concentrate feed costs 26–34% guided by a 12-month calendar.',
+    prerequisitesAr: ['معرفة وزن الروث والمخلفات العضوية اليومية المتوفرة بالمزرعة', 'إلمام أساسي بأي من وحدات الدواجن أو المواشي أو الخضر'],
+    prerequisitesEn: ['Estimated daily wet manure/organic waste weight (kg/day)', 'Familiarity with at least one livestock or crop unit'],
+    conceptNodes: [
+      { id: 'cir-1', labelAr: 'موازنة الكتلة: روث ← بيوغاز + سماد سائل', labelEn: 'Mass Balance: Manure -> Biogas + Slurry', tagAr: 'طاقة وسماد', tagEn: 'Biogas', learnAnythingTopic: 'renewable-energy' },
+      { id: 'cir-2', labelAr: 'استرجاع البروتين (أزولا + شعير + BSF)', labelEn: 'Feed Offset (Azolla + Hydro + BSF)', tagAr: 'توفير علف', tagEn: 'Feed Loop', learnAnythingTopic: 'ecology' },
+      { id: 'cir-3', labelAr: 'تخطيط التقويم الزراعي الـ 12 شهراً', labelEn: '12-Month Multi-Institute Calendar', tagAr: 'تخطيط سنوي', tagEn: 'Calendar', learnAnythingTopic: 'agriculture' },
+    ],
+    modules: [
+      {
+        id: 'cir-m1',
+        titleAr: 'ربط الروث والسماد السائل بإنتاج البروتين البديل (الأزولا، الفصة وBSF)',
+        titleEn: 'Linking Manure & Bio-Slurry to Azolla, Alfalfa & BSF Concentrate Replacement',
+        durationMin: 18,
+        objectiveAr: 'حساب العائد الكمي للمزرعة الدائرية وتفادي أخطاء التخمير أو التسمم بالروث الطازج.',
+        objectiveEn: 'Quantify daily concentrate replacement while preventing fresh-manure toxicity in worms or ponds.',
+        keyPointsAr: [
+          'كل **100 كجم من الروث الرطب يومياً** تغذي هاضم بيوغاز لإنتاج ~3.5–4.4 م³ غاز طهي/تدفئة يومياً (~4 إلى 5 قوارير غاز شهرياً) مع إخراج ~130 لتر سماد سائل معقم من بذور الأعشاب.',
+          'السماد السائل المستخرج يروي حقول الفصة والذرة أو أحواض الأزولا (التي تضاعف كتلتها كل 3–5 أيام وتوفر بروتيناً علفياً بـ ~25% مادة جافة).',
+          'إضافة مسار الديدان الحمراء (الفيرمي) والـ BSF يعيد تدوير بقايا الدواجن والخضر ويقلص فاتورة العلف التجاري بنسبة **26–34%**.'
+        ],
+        keyPointsEn: [
+          'Each **100 kg/day wet manure** charges a biogas unit yielding ~3.5–4.4 m³ clean fuel daily (4–5 LPG cylinders/mo) plus ~130 L weed-free liquid digestate.',
+          'Routing that filtered bio-slurry into Alfalfa fields or shaded Azolla ponds multiplies low-cost green protein (~25% DM crude protein).',
+          'Integrating vermicompost beds and BSF trays closes nutrient loops and sustainably replaces **26–34%** of bought concentrate feed.'
+        ],
+        exerciseAr: 'جرّب إدخال 250 كجم روث يومياً في حاسبة المزرعة الدائرية وبدّل بين دائرة المواشي ودائرة الدواجن-الأزولا-BSF.',
+        exerciseEn: 'Enter 250 kg/day manure inside Circular Farm Hub and switch between Ruminant Loop and Poultry-Azolla-BSF presets.'
+      },
+      {
+        id: 'cir-m2',
+        titleAr: 'تطبيق التقويم السنوي الشامل (12 شهراً عبر جميع المعاهد)',
+        titleEn: 'Executing the 12-Month Agricultural Calendar Across Livestock, Crops & Energy',
+        durationMin: 17,
+        objectiveAr: 'مواءمة التوقيتات الموسمية الحرجة مثل تلقيح النخيل (مارس)، إجهاد الصيف (جويلية) وبذر الفصة (سبتمبر).',
+        objectiveEn: 'Synchronize seasonal operations from March palm pollination to July heat defense and autumn cereal/alfalfa sowing.',
+        keyPointsAr: [
+          'فصل الربيع (مارس–ماي): ذروة تلقيح النخيل (ITDAS) والتسميد الآزوتي وبذر الفصة الربيعية، مع انطلاق تسمين البلطي فور دفء الماء >22°م (CNRDPA).',
+          'فصل الصيف (جوان–أوت): الإجهاد الحراري وتفعيل الإضاءة الليلية للبياض والمبرد التبخيري (ITELV/ISA) مع التشميس الصيفي لتربة البيوت المحمية في أوت (ITCMI).',
+          'فصل الخريف والشتاء (سبتمبر–فيفري): بذر الفصة الخريفية، قطاف الزيتون <27°م (أكتوبر)، حملة بذر القمح والشعير (نوفمبر)، وتدفئة المفرخات بالبيوغاز (ديسمبر).'
+        ],
+        keyPointsEn: [
+          'Spring (Mar–May): ITDAS palm pollination window, spring cereal top-dressing, alfalfa sowing & CNRDPA pond tilapia stocking once water passes 22°C.',
+          'Summer (Jun–Aug): Layer/rabbit heat-stress defense (midnight lighting + evaporative pads) followed by August greenhouse soil solarization.',
+          'Autumn–Winter (Sep–Feb): Prime autumn alfalfa seeding, October <27°C cold-press olive harvest, November durum/barley sowing & December biogas brooder heating.'
+        ],
+        exerciseAr: 'افتح تبويب "التقويم (12 شهراً)" في لوحة النتائج وجرّب فلترة الأشهر 3 و7 و10 لكل قطاع.',
+        exerciseEn: 'Open the 12-Month Calendar tab in ResultsView and filter Months 3, 7, and 10 across sectors.'
+      },
+    ],
+    quiz: [
+      {
+        questionAr: 'ما الفائدة المزدوجة التي يوفرها هاضم الغاز الحيوي (Biogas Digester) داخل المزرعة الدائرية؟',
+        questionEn: 'What dual benefit does an anaerobic biogas digester deliver inside a circular farm loop?',
+        optionsAr: ['إنتاج غاز ميثان للطهي والتدفئة + سماد سائل متوازن خالٍ من بذور الأعشاب يروي الأعلاف والخضر', 'تحويل الماء إلى رمل', 'رفع ملوحة التربة إلى أقصى حد'],
+        optionsEn: ['Clean methane energy for heating/brooders PLUS weed-free liquid bio-slurry NPK for fodder and orchards', 'Turning water into dry sand', 'Maximizing soil salinity'],
+        correctIndex: 0,
+        explanationAr: 'الهضم اللاهوائي يستخرج الطاقة الحرارية من الروث مع الاحتفاظ بالنيتروجين والفوسفور والبوتاسيوم في صورة ذائبة سهلة الامتصاص.',
+        explanationEn: 'Anaerobic digestion captures methane fuel while preserving 100% of N-P-K nutrients in odor-free liquid digestate.',
+      },
+      {
+        questionAr: 'ما الشهر الأمثل في التقويم الزراعي لبذر الفصة الخريفية أو التشميس الصيفي للبيوت المحمية قبل الشتل؟',
+        questionEn: 'In the 12-month farm calendar, when are soil solarization and prime autumn alfalfa sowing scheduled?',
+        optionsAr: ['التشميس الصيفي في أوت (أغسطس) وبذر الفصة الخريفية في سبتمبر قبل أمطار الخريف', 'التشميس في جانفي وسط الجليد', 'زراعة الفصة في ذروة حر جولاي بدون ماء'],
+        optionsEn: ['August solarization to sterilize tunnel soil, followed by prime September autumn alfalfa sowing', 'Solarizing soil under January frost', 'Seeding unirrigated alfalfa in peak July heat'],
+        correctIndex: 0,
+        explanationAr: 'حرارة أغسطس تعقم التربة مجاناً تحت البلاستيك، بينما يضمن بذر سبتمبر جذوراً قوية للفصة قبل برودة الشتاء.',
+        explanationEn: 'August solar radiation sterilizes pathogens naturally under clear film, and September sowing establishes deep alfalfa roots before winter.',
+      },
+    ],
+  },
 ];
 
 

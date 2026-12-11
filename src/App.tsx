@@ -15,6 +15,7 @@ import { SpeciesSelector } from './components/SpeciesSelector';
 import { InputForm } from './components/InputForm';
 import { ResultsView } from './components/ResultsView';
 import { Footer } from './components/Footer';
+import { InstitutesReferenceSection } from './components/InstitutesReferenceSection';
 import { ToastContainer, ToastMessage } from './components/Toast';
 import { AppExportModal } from './components/AppExportModal';
 import { GlobalPricingModal } from './components/GlobalPricingModal';
@@ -210,7 +211,7 @@ export default function App() {
   const handleSelectSpecies = (speciesId: string, initialSubTab: 'inputs' | 'results' | 'ration' | 'batch' | 'course' = 'inputs') => {
     const feeds = FEEDS_BY_SPECIES[speciesId] || [];
     const firstFeed = feeds.length > 0 ? feeds[0] : null;
-    const isAgro = ['cheese_making', 'olive_oil', 'dairy_butter_ghee', 'essential_oils', 'agro_preserves', 'feed_pelleting', 'bee_products', 'date_palm_processing', 'botanical_perfumery', 'natural_soap_cosmetics', 'cold_oil_seeds', 'biogas_biofertilizer', 'animal_manure_fertilizer', 'charcoal_all_methods', 'vinegar_probiotic_em', 'fish_amino_acid', 'wool_yarn_mill'].includes(speciesId);
+    const isAgro = ['cheese_making', 'olive_oil', 'dairy_butter_ghee', 'essential_oils', 'agro_preserves', 'feed_pelleting', 'bee_products', 'date_palm_processing', 'botanical_perfumery', 'natural_soap_cosmetics', 'cold_oil_seeds', 'biogas_biofertilizer', 'animal_manure_fertilizer', 'charcoal_all_methods', 'vinegar_probiotic_em', 'fish_amino_acid', 'wool_yarn_mill', 'circular_farm_hub'].includes(speciesId);
     const isOffgrid = ['hydraulic_ram_pump', 'vortex_cold_room', 'evaporative_cooler', 'solar_chimney_dryer', 'olla_coil_irrigation', 'vortex_hybrid_plant', 'trompe_air_compressor', 'fog_dew_harvester', 'thermal_egg_incubator'].includes(speciesId);
     const isHatchery = speciesId === 'poultry_hatchery';
     const agroDefaultWeight =
@@ -218,6 +219,8 @@ export default function App() {
         ? '1000'
         : speciesId === 'date_palm_processing' || speciesId === 'cold_oil_seeds' || speciesId === 'biogas_biofertilizer' || speciesId === 'charcoal_all_methods'
         ? '500'
+        : speciesId === 'circular_farm_hub'
+        ? '250'
         : speciesId === 'vinegar_probiotic_em' || speciesId === 'wool_yarn_mill'
         ? '200'
         : speciesId === 'bee_products' || speciesId === 'natural_soap_cosmetics'
@@ -311,11 +314,13 @@ export default function App() {
       if (speciesId === 'hydroponics') return '4';
       if (speciesId === 'mariculture') return '2';
       if (speciesId === 'snail') return '1.5';
+      if (speciesId === 'protected_vegetables') return '400';
+      if (speciesId === 'circular_farm_hub') return '250';
       if (targetSpecies?.category === 'aquatic') return '0.35';
       if (targetSpecies?.category === 'crops') return '1.0';
       return '2.0';
     })();
-    const isPrevNonBiologic = ['cheese_making', 'olive_oil', 'dairy_butter_ghee', 'essential_oils', 'agro_preserves', 'feed_pelleting', 'bee_products', 'date_palm_processing', 'botanical_perfumery', 'natural_soap_cosmetics', 'cold_oil_seeds', 'biogas_biofertilizer', 'animal_manure_fertilizer', 'charcoal_all_methods', 'vinegar_probiotic_em', 'fish_amino_acid', 'wool_yarn_mill', 'hydraulic_ram_pump', 'vortex_cold_room', 'evaporative_cooler', 'solar_chimney_dryer', 'olla_coil_irrigation', 'vortex_hybrid_plant', 'trompe_air_compressor', 'fog_dew_harvester', 'thermal_egg_incubator', 'poultry_hatchery'].includes(input.speciesId);
+    const isPrevNonBiologic = ['cheese_making', 'olive_oil', 'dairy_butter_ghee', 'essential_oils', 'agro_preserves', 'feed_pelleting', 'bee_products', 'date_palm_processing', 'botanical_perfumery', 'natural_soap_cosmetics', 'cold_oil_seeds', 'biogas_biofertilizer', 'animal_manure_fertilizer', 'charcoal_all_methods', 'vinegar_probiotic_em', 'fish_amino_acid', 'wool_yarn_mill', 'protected_vegetables', 'circular_farm_hub', 'hydraulic_ram_pump', 'vortex_cold_room', 'evaporative_cooler', 'solar_chimney_dryer', 'olla_coil_irrigation', 'vortex_hybrid_plant', 'trompe_air_compressor', 'fog_dew_harvester', 'thermal_egg_incubator', 'poultry_hatchery'].includes(input.speciesId);
 
     setInput((prev) => {
       const prevTempNum = parseFloat(prev.ambientTemp || '24');
@@ -326,10 +331,10 @@ export default function App() {
         feedTypeId: firstFeed ? firstFeed.id : '',
         customFcr: '',
         useCustomFcr: false,
-        weightUnit: isOffgrid || speciesId === 'vinegar_probiotic_em' ? 'kg' : prev.weightUnit,
-        age: isOffgrid ? offgridDefaultAge : speciesId === 'animal_manure_fertilizer' ? '21' : speciesId === 'wool_yarn_mill' ? '2' : isHatchery ? '10' : isPrevNonBiologic ? '30' : prev.age,
-        weight: isOffgrid ? offgridDefaultWeight : isAgro ? agroDefaultWeight : isHatchery ? '0.06' : isPrevNonBiologic ? defaultSpeciesWeight : prev.weight,
-        count: isOffgrid ? offgridDefaultCount : isAgro ? '1' : isHatchery ? '1000' : isPrevNonBiologic ? '100' : prev.count,
+        weightUnit: isOffgrid || speciesId === 'vinegar_probiotic_em' || speciesId === 'protected_vegetables' ? 'kg' : prev.weightUnit,
+        age: isOffgrid ? offgridDefaultAge : speciesId === 'protected_vegetables' ? '60' : speciesId === 'circular_farm_hub' ? '3' : speciesId === 'animal_manure_fertilizer' ? '21' : speciesId === 'wool_yarn_mill' ? '2' : isHatchery ? '10' : isPrevNonBiologic ? '30' : prev.age,
+        weight: isOffgrid ? offgridDefaultWeight : isAgro ? agroDefaultWeight : speciesId === 'protected_vegetables' ? '400' : isHatchery ? '0.06' : isPrevNonBiologic ? defaultSpeciesWeight : prev.weight,
+        count: isOffgrid ? offgridDefaultCount : isAgro || speciesId === 'protected_vegetables' ? '1' : isHatchery ? '1000' : isPrevNonBiologic ? '100' : prev.count,
         ambientTemp: isOffgrid ? offgridDefaultTemp : isAgro ? agroDefaultTemp : isHatchery ? '37.7' : keepPrevTemp ? prev.ambientTemp : '24',
         productionYield: '',
         isCustomFeed: false,
@@ -1280,6 +1285,21 @@ export default function App() {
                 onRequireActivation={(speciesId) => openCheckoutForSpecies(speciesId)}
                 onOpenCourse={handleOpenIconCourse}
                 courseProgress={courseProgress}
+              />
+
+              <InstitutesReferenceSection
+                lang={lang}
+                onOpenModule={(moduleId) => {
+                  if (moduleId === 'solar_pump') {
+                    if (isStandaloneApp || window.innerWidth < 768) {
+                      handleSwitchBottomTab('solar');
+                    } else {
+                      setIsSolarModalOpen(true);
+                    }
+                    return;
+                  }
+                  handleSelectSpecies(moduleId, 'inputs');
+                }}
               />
             </>
           )}

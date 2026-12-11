@@ -3,6 +3,7 @@ import { normalizeDigits } from './translations';
 import { computeLayerEngineeringMetrics } from '../data/layerStandards';
 import { isItelvSupportedSpecies, computeItelvLivestockMetrics } from '../data/itelvLivestockStandards';
 import { isInstituteSupportedSpecies, computeInstituteTechnicalMetrics } from '../data/instituteTechnicalStandards';
+import { computeCircularFarmMetrics } from '../data/circularFarmData';
 
 export function getFeedingSchedule(species: Species, lang: Language = 'ar'): {
   feedingFrequency: number;
@@ -1288,6 +1289,78 @@ export function getFeedingSchedule(species: Species, lang: Language = 'ar'): {
     return { feedingFrequency: 3, feedingTimes: times[lang] || times.en };
   }
 
+  if (species.id === 'protected_vegetables') {
+    const times: Record<Language, string[]> = {
+      ar: [
+        'الصباح الباكر (06:30): فتح التهوية لطرد رطوبة الليل وفحص شاش التوتا أسبوعياً + الدورة 1 للتنقيط والتسميد',
+        'منتصف النهار (12:30): مراقبة حرارة النفق (<32°م) والظل + نبضة ري خفيفة عند الحاجة',
+        'العصر (17:00): الدورة 2 للتنقيط بالكالسيوم/البوتاسيوم ثم إغلاق الستائر قبل الغروب في الشتاء',
+      ],
+      en: [
+        'Early Morning (6:30 AM): Open vents to purge night dew, inspect Tuta traps & run Drip Fertigation Pulse #1',
+        'Midday (12:30 PM): Monitor tunnel temp (<32°C) & shade curtains + short cooling drip pulse in peak summer',
+        'Late Afternoon (5:00 PM): Run Drip Pulse #2 (K/Ca balance) & lower side curtains before cold sunset',
+      ],
+      fr: [
+        'Tôt le matin (06:30) : Aérer pour chasser la rosée nocturne, relever les pièges Tuta & lancer Fertigation #1',
+        'Midi (12:30) : Surveiller la température serre (<32°C) + courte impulsion goutte-à-goutte si besoin',
+        'Fin d\'après-midi (17:00) : Lancer Fertigation #2 (K/Ca) & fermer les ouvrants avant la fraîcheur nocturne',
+      ],
+      es: [
+        'Mañana temprano (06:30): Ventilar humedad nocturna, revisar trampas Tuta y activar Pulso de Fertirriego #1',
+        'Mediodía (12:30): Vigilar temperatura del túnel (<32°C) + pulso breve de riego en días calurosos',
+        'Tarde (17:00): Activar Pulso #2 (equilibrio K/Ca) y cerrar cortinas antes del atardecer frío',
+      ],
+      de: [
+        'Frühmorgens (06:30): Lüften gegen Nachtkondensat, Tuta-Fallen prüfen & Tropfdüngung Puls 1 starten',
+        'Mittags (12:30): Tunneltemperatur (<32°C) kontrollieren + kurzer Kühl-Bewässerungsimpuls im Sommer',
+        'Spätnachmittags (17:00): Fertigation Puls 2 (K/Ca) starten & Seitenlüftung vor kühler Nacht schließen',
+      ],
+      zh: [
+        '清晨 (06:30)：通风排湿防灰霉病、巡检潜叶蛾诱捕器并启动首轮滴灌施肥',
+        '午间 (12:30)：监测棚温 (<32°C) 与遮阳网，高温季补充短脉冲滴灌',
+        '傍晚 (17:00)：执行第二轮钾钙水肥滴灌，冬季日落前及时闭棚保温',
+      ],
+    };
+    return { feedingFrequency: 3, feedingTimes: times[lang] || times.en };
+  }
+
+  if (species.id === 'circular_farm_hub') {
+    const times: Record<Language, string[]> = {
+      ar: [
+        '07:30 صباحاً (جمع الروث وتغذية الهاضم): تجميع المخلفات ← شحن خزان البيوغاز (ماء 1:1) وتبريد دفعة للفيرمي/BSF',
+        '13:00 ظهراً (حصاد البروتين الحي): قشط 25–30% أزولا + قص صواني الشعير المستنبت لخلطتها مع العلف',
+        '17:00 مساءً (استرجاع السماد السائل): سحب السماد السائل Digestat إلى خطوط الفصة والبساتين لحفظ المياه',
+      ],
+      en: [
+        '7:30 AM (Manure Harvest & Digester Feed): Load daily manure + warm water (1:1) to biodigester & feed BSF/worm beds',
+        '1:00 PM (Green Protein Harvest): Skim 25–30% Azolla ponds + slice fresh hydroponic barley mats to cut concentrate ration',
+        '5:00 PM (Digestate Return Loop): Route biogas bio-slurry back into Alfalfa, Cactus & Orchard drip tanks',
+      ],
+      fr: [
+        '07:30 (Collecte Fumier & Digesteur) : Charger le biodigesteur (1:1 eau) + alimenter lits lombrics/BSF',
+        '13:00 (Récolte Protéines Vertes) : Écrémer 25–30% d\'Azolla + couper tapis d\'orge hydroponique pour le cheptel',
+        '17:00 (Bouclage Digestat) : Injecter le digestat liquide vers la luzerne, les serres et le verger',
+      ],
+      es: [
+        '07:30 (Carga Estiércol y Biodigestor): Alimentar digestor (1:1 agua) y camas de lombriz/larva BSF',
+        '13:00 (Cosecha Proteína Verde): Extraer 25–30% Azolla + cortar forraje hidropónico para bajar concentrado',
+        '17:00 (Retorno de Biol): Canalizar bioabono líquido hacia alfalfa, hortalizas y frutales',
+      ],
+      de: [
+        '07:30 (Mist-Eintrag & Biogas): Fermenter (1:1 Wasser) füttern + Wurm-/BSF-Beete beschicken',
+        '13:00 (Grünprotein-Ernte): 25–30% Azolla abschöpfen + Hydroponik-Gerstenmatten an Tiere verfüttern',
+        '17:00 (Gärrest-Rückführung): Flüssigdigestat direkt in Luzerne-, Gemüse- und Obsttropfbewässerung leiten',
+      ],
+      zh: [
+        '07:30（清粪入沼）：收集鲜粪按1:1加水投喂沼气池，并将部分堆料投入蚯蚓/黑水虻床',
+        '13:00（青绿蛋白采收）：捞取25–30%鲜满江红并收割水培大麦草替代精料投喂畜禽',
+        '17:00（沼液还田闭环）：将洁净沼液引流回苜蓿、大棚蔬菜及果园滴灌系统',
+      ],
+    };
+    return { feedingFrequency: 3, feedingTimes: times[lang] || times.en };
+  }
+
   // Default: sheep, beef, layers, rabbits
   const times: Record<Language, string[]> = {
     ar: ['الصباح (7:00)', 'المساء (17:00)'],
@@ -1345,7 +1418,10 @@ export function calculateFeed(
 
   // Convert weight to kg internally for thermal/production/water physiology, keep output in selected weightUnit.
   // Non-mass volumetric/unit species (offgrid L/s, m³, m², eggs, pts & liquid EM/vinegar L) are never lb-scaled.
-  const isNonMassInput = species.category === 'offgrid' || species.id === 'vinegar_probiotic_em';
+  const isNonMassInput =
+    species.category === 'offgrid' ||
+    species.id === 'vinegar_probiotic_em' ||
+    species.id === 'protected_vegetables';
   const isLb = !isNonMassInput && input.weightUnit === 'lb';
   const weightKg = isLb ? rawWeight * 0.45359237 : rawWeight;
 
@@ -1356,7 +1432,8 @@ export function calculateFeed(
   const isBiologicalFeedingSpecies =
     species.category !== 'agro' &&
     species.category !== 'offgrid' &&
-    species.id !== 'poultry_hatchery';
+    species.id !== 'poultry_hatchery' &&
+    species.id !== 'protected_vegetables';
 
   if (isBiologicalFeedingSpecies && !isNaN(ageDays) && ageDays > 0) {
     if (species.id === 'broiler') {
@@ -1977,7 +2054,34 @@ export function calculateFeed(
           )
         );
       }
+    } else if (species.id === 'circular_farm_hub') {
+      const circStats = computeCircularFarmMetrics({
+        loopId: feedType.id,
+        manureKgPerUnit: weightKg,
+        unitsCount: count,
+        ambientTempC: !isNaN(tempC) ? tempC : undefined,
+        lang,
+      });
+      productionMultiplier =
+        (circStats.concentrateReplacedKgDay / Math.max(1, batchInputTotalKg)) /
+        Math.max(0.01, species.feedingRate);
+      stageLabel = getLocalizedNote(
+        lang,
+        `توفير علف -${circStats.concentrateSavingsPct}% | ${circStats.biogasM3Day} م³ بيوغاز`,
+        `Feed Saved -${circStats.concentrateSavingsPct}% | ${circStats.biogasM3Day} m³ Biogas`
+      );
+      notes.push(...circStats.summaryNotes);
     }
+  } else if (species.id === 'protected_vegetables') {
+    const cropDay = !isNaN(ageDays) && ageDays > 0 ? Math.round(ageDays) : 60;
+    const isPotato = feedType.id === 'itcmi_field_potato';
+    const isLegume = feedType.id === 'itcmi_legumes_fava';
+    productionMultiplier = isPotato ? 1.15 : isLegume ? 0.72 : cropDay > 75 ? 1.2 : 1.0;
+    stageLabel = cropDay <= 30
+      ? getLocalizedNote(lang, `تأسيس وتجذير (اليوم ${cropDay})`, `Rooting & Vegetative (Day ${cropDay})`)
+      : cropDay <= 70
+      ? getLocalizedNote(lang, `إزهار وعقد الثمار (اليوم ${cropDay})`, `Flowering & Fruit Set (Day ${cropDay})`)
+      : getLocalizedNote(lang, `تضخم الثمار والحصاد (اليوم ${cropDay})`, `Bulking & Harvest Peak (Day ${cropDay})`);
   } else if (species.id === 'poultry_hatchery') {
     const hatchRate = feedType.id === 'hatch_quail_17d' ? 0.84 : feedType.id === 'hatch_duck_turkey_28d' ? 0.78 : 0.85;
     const totalDays = feedType.id === 'hatch_quail_17d' ? 17 : feedType.id === 'hatch_duck_turkey_28d' ? 28 : 21;
@@ -2393,6 +2497,7 @@ export function calculateFeed(
   if (species.id === 'broiler' || species.id === 'layer') waterRatioPerKgDm = 2.0;
   else if (species.id === 'dairy_cow' || species.id === 'dairy_goat') waterRatioPerKgDm = 3.8;
   else if (species.category === 'aquatic') waterRatioPerKgDm = 0; // fish live in water
+  else if (species.id === 'protected_vegetables') waterRatioPerKgDm = 84.0; // scales to ~3.8 L/m² drip daily
   else if (species.category === 'crops') waterRatioPerKgDm = 1.8;
   else if (species.category === 'agro') {
     waterRatioPerKgDm =
@@ -2404,6 +2509,8 @@ export function calculateFeed(
         ? 1.5
         : species.id === 'biogas_biofertilizer'
         ? 1.2
+        : species.id === 'circular_farm_hub'
+        ? 4.2
         : species.id === 'animal_manure_fertilizer'
         ? 0.25
         : species.id === 'charcoal_all_methods'

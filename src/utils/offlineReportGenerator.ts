@@ -419,14 +419,14 @@ export function generateFeedOfflineHtmlReport(
   });
   const refCode = `${isFeed ? 'FEED-CALC' : domainUi.domain === 'offgrid' ? 'OFFGRID-CALC' : 'PRO-CALC'}-${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}-${Math.floor(1000 + Math.random() * 9000)}`;
 
-  const isNonMass = species.category === 'offgrid' || species.id === 'vinegar_probiotic_em';
+  const isNonMass = species.category === 'offgrid' || species.id === 'vinegar_probiotic_em' || species.id === 'protected_vegetables';
   const weightUnitStr = !isNonMass && input.weightUnit === 'lb' ? 'lb' : 'kg';
   const inputUnitStr =
     species.id === 'hydraulic_ram_pump' || species.id === 'trompe_air_compressor'
       ? 'L/s'
       : species.id === 'vortex_cold_room' || species.id === 'vortex_hybrid_plant' || species.id === 'evaporative_cooler'
       ? 'm³'
-      : species.id === 'fog_dew_harvester'
+      : species.id === 'fog_dew_harvester' || species.id === 'protected_vegetables'
       ? 'm²'
       : species.id === 'thermal_egg_incubator'
       ? (isAr ? 'بيضة' : 'eggs')

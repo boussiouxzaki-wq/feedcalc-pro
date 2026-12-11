@@ -200,6 +200,10 @@ export const InputForm: React.FC<InputFormProps> = ({
                   ? lang === 'ar' ? 'وزن مخلفات الأسماك أو العظام (كجم)' : 'Fish Offal or Bone Mass (kg)'
                   : species.id === 'wool_yarn_mill'
                   ? lang === 'ar' ? 'كمية الصوف أو الوبر الخام (كجم)' : 'Raw Wool or Fiber Batch (kg)'
+                  : species.id === 'protected_vegetables'
+                  ? lang === 'ar' ? 'مساحة البيت المحمي أو الحقل (م²)' : 'Greenhouse / Field Area (m²)'
+                  : species.id === 'circular_farm_hub'
+                  ? lang === 'ar' ? 'إجمالي الروث والمخلفات العضوية (كجم/يوم)' : 'Daily Manure & Organic Waste (kg/day)'
                   : t.weightLabel}
               </span>
               <span className="text-rose-600">*</span>
@@ -246,7 +250,7 @@ export const InputForm: React.FC<InputFormProps> = ({
               id="input-weight"
               type="text"
               inputMode="decimal"
-              placeholder={species.id === 'hydraulic_ram_pump' ? '2.5' : species.id === 'trompe_air_compressor' ? '40' : species.id === 'fog_dew_harvester' ? '20' : species.id === 'thermal_egg_incubator' ? '200' : species.id === 'vortex_hybrid_plant' ? '6.0' : species.id === 'vortex_cold_room' ? '4.0' : species.id === 'evaporative_cooler' ? '2.0' : species.id === 'olla_coil_irrigation' ? '100' : (species.id === 'olive_oil' || species.id === 'feed_pelleting' || species.id === 'botanical_perfumery' || species.id === 'animal_manure_fertilizer') ? '1000' : (species.id === 'date_palm_processing' || species.id === 'cold_oil_seeds' || species.id === 'biogas_biofertilizer' || species.id === 'charcoal_all_methods') ? '500' : (species.id === 'vinegar_probiotic_em' || species.id === 'wool_yarn_mill') ? '200' : species.id === 'fish_amino_acid' ? '100' : (species.id === 'bee_products' || species.id === 'natural_soap_cosmetics') ? '10' : species.id === 'poultry_hatchery' ? '0.06' : (species.category === 'agro' || species.id === 'solar_chimney_dryer') ? '100' : species.id === 'fruit_trees' ? '50.0' : species.id === 'bsf_insects' ? '5.0' : species.id === 'hydroponics' ? '4.0' : species.id === 'mariculture' ? '2.0' : species.id === 'snail' ? '1.5' : (species.id === 'spirulina' || species.id === 'vermicompost') ? '1.0' : species.category === 'aquatic' ? '0.35' : species.category === 'crops' ? '1.0' : '2.0'}
+              placeholder={species.id === 'hydraulic_ram_pump' ? '2.5' : species.id === 'trompe_air_compressor' ? '40' : species.id === 'fog_dew_harvester' ? '20' : species.id === 'thermal_egg_incubator' ? '200' : species.id === 'vortex_hybrid_plant' ? '6.0' : species.id === 'vortex_cold_room' ? '4.0' : species.id === 'evaporative_cooler' ? '2.0' : species.id === 'olla_coil_irrigation' ? '100' : species.id === 'protected_vegetables' ? '400' : species.id === 'circular_farm_hub' ? '250' : (species.id === 'olive_oil' || species.id === 'feed_pelleting' || species.id === 'botanical_perfumery' || species.id === 'animal_manure_fertilizer') ? '1000' : (species.id === 'date_palm_processing' || species.id === 'cold_oil_seeds' || species.id === 'biogas_biofertilizer' || species.id === 'charcoal_all_methods') ? '500' : (species.id === 'vinegar_probiotic_em' || species.id === 'wool_yarn_mill') ? '200' : species.id === 'fish_amino_acid' ? '100' : (species.id === 'bee_products' || species.id === 'natural_soap_cosmetics') ? '10' : species.id === 'poultry_hatchery' ? '0.06' : (species.category === 'agro' || species.id === 'solar_chimney_dryer') ? '100' : species.id === 'fruit_trees' ? '50.0' : species.id === 'bsf_insects' ? '5.0' : species.id === 'hydroponics' ? '4.0' : species.id === 'mariculture' ? '2.0' : species.id === 'snail' ? '1.5' : (species.id === 'spirulina' || species.id === 'vermicompost') ? '1.0' : species.category === 'aquatic' ? '0.35' : species.category === 'crops' ? '1.0' : '2.0'}
               value={input.weight}
               onChange={(e) => onChange('weight', normalizeDigits(e.target.value))}
               className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-3 focus:ring-emerald-500/15 transition-all"
@@ -256,7 +260,7 @@ export const InputForm: React.FC<InputFormProps> = ({
                 ? 'L/s'
                 : species.id === 'vortex_cold_room' || species.id === 'vortex_hybrid_plant' || species.id === 'evaporative_cooler'
                 ? 'm³'
-                : species.id === 'fog_dew_harvester'
+                : species.id === 'fog_dew_harvester' || species.id === 'protected_vegetables'
                 ? 'm²'
                 : species.id === 'thermal_egg_incubator'
                 ? lang === 'ar' ? 'بيضة' : 'eggs'
@@ -288,6 +292,10 @@ export const InputForm: React.FC<InputFormProps> = ({
               ? lang === 'ar' ? 'عدد الشبكات / الأسطح' : 'Number of Nets / Panels'
               : species.id === 'thermal_egg_incubator'
               ? lang === 'ar' ? 'عدد المفرّخات الحرارية' : 'Number of Incubators'
+              : species.id === 'protected_vegetables'
+              ? lang === 'ar' ? 'عدد البيوت البلاستيكية / القطع' : 'Number of Tunnels / Plots'
+              : species.id === 'circular_farm_hub'
+              ? lang === 'ar' ? 'عدد المزارع / الوحدات المرتبطة' : 'Number of Linked Farm Loops'
               : species.category === 'offgrid'
               ? lang === 'ar' ? 'عدد الوحدات / الأنظمة' : 'Number of Units'
               : t.countLabel(speciesUnit)}
@@ -337,6 +345,10 @@ export const InputForm: React.FC<InputFormProps> = ({
                 ? lang === 'ar' ? 'أيام الهضم/النقع (يوم)' : 'Digestion / Steep Days'
                 : species.id === 'wool_yarn_mill'
                 ? lang === 'ar' ? 'عدد طيات الخيط المبروم (1–3 Ply)' : 'Yarn Strand Count (1–3 Ply)'
+                : species.id === 'protected_vegetables'
+                ? lang === 'ar' ? 'عمر المحصول بعد الشتل/البذر (يوم)' : 'Days Since Transplant / Sowing'
+                : species.id === 'circular_farm_hub'
+                ? lang === 'ar' ? 'الشهر في التقويم السنوي (1–12)' : 'Calendar Month (1–12)'
                 : t.ageLabel}
             </span>
             <span className="text-[10px] text-slate-400">
@@ -366,6 +378,10 @@ export const InputForm: React.FC<InputFormProps> = ({
                 ? '14 - 28 d'
                 : species.id === 'wool_yarn_mill'
                 ? '1 - 3 Ply'
+                : species.id === 'protected_vegetables'
+                ? '1 - 150 d'
+                : species.id === 'circular_farm_hub'
+                ? '1 - 12 Mo'
                 : lang === 'ar' ? 'يضبط مرحلة النمو' : 'Stage curve'}
             </span>
           </label>
@@ -373,7 +389,7 @@ export const InputForm: React.FC<InputFormProps> = ({
             id="input-age"
             type="text"
             inputMode="numeric"
-            placeholder={species.id === 'hydraulic_ram_pump' ? '3' : species.id === 'trompe_air_compressor' ? '8' : species.id === 'vortex_hybrid_plant' ? '7' : species.id === 'vortex_cold_room' ? '6' : species.id === 'evaporative_cooler' ? '25' : species.id === 'solar_chimney_dryer' ? '75' : species.id === 'fog_dew_harvester' ? '14' : species.id === 'thermal_egg_incubator' ? '18' : species.id === 'charcoal_all_methods' ? '18' : species.id === 'vinegar_probiotic_em' ? '10' : species.id === 'fish_amino_acid' ? '60' : species.id === 'wool_yarn_mill' ? '2' : species.id === 'olla_coil_irrigation' ? '8' : species.id === 'animal_manure_fertilizer' ? '21' : '30'}
+            placeholder={species.id === 'hydraulic_ram_pump' ? '3' : species.id === 'trompe_air_compressor' ? '8' : species.id === 'vortex_hybrid_plant' ? '7' : species.id === 'vortex_cold_room' ? '6' : species.id === 'evaporative_cooler' ? '25' : species.id === 'solar_chimney_dryer' ? '75' : species.id === 'fog_dew_harvester' ? '14' : species.id === 'thermal_egg_incubator' ? '18' : species.id === 'charcoal_all_methods' ? '18' : species.id === 'vinegar_probiotic_em' ? '10' : species.id === 'fish_amino_acid' ? '60' : species.id === 'wool_yarn_mill' ? '2' : species.id === 'protected_vegetables' ? '60' : species.id === 'circular_farm_hub' ? '3' : species.id === 'olla_coil_irrigation' ? '8' : species.id === 'animal_manure_fertilizer' ? '21' : '30'}
             value={input.age}
             onChange={(e) => onChange('age', normalizeDigits(e.target.value))}
             className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-3 focus:ring-emerald-500/15 transition-all"
@@ -467,6 +483,14 @@ export const InputForm: React.FC<InputFormProps> = ({
                 ? lang === 'ar'
                   ? 'حرارة الفقاسة (°م)'
                   : 'Incubator Temp (°C)'
+                : species.id === 'protected_vegetables'
+                ? lang === 'ar'
+                  ? 'حرارة البيت المحمي / الحقل (°م)'
+                  : 'Tunnel / Field Temp (°C)'
+                : species.id === 'circular_farm_hub'
+                ? lang === 'ar'
+                  ? 'متوسط حرارة المزرعة (°م)'
+                  : 'Farm Ambient Temp (°C)'
                 : species.category === 'agro'
                 ? lang === 'ar'
                   ? 'حرارة التصنيع / الحليب (°م)'
@@ -486,7 +510,7 @@ export const InputForm: React.FC<InputFormProps> = ({
               id="input-ambient-temp"
               type="text"
               inputMode="decimal"
-              placeholder={species.id === 'hydraulic_ram_pump' ? '25' : species.id === 'trompe_air_compressor' ? '18' : species.id === 'fog_dew_harvester' ? '16' : species.id === 'thermal_egg_incubator' ? '22' : species.id === 'vortex_cold_room' || species.id === 'vortex_hybrid_plant' ? '32' : species.id === 'evaporative_cooler' ? '38' : species.id === 'solar_chimney_dryer' ? '36' : species.id === 'olla_coil_irrigation' ? '32' : species.id === 'animal_manure_fertilizer' || species.id === 'wool_yarn_mill' ? '60' : species.id === 'charcoal_all_methods' ? '480' : species.id === 'vinegar_probiotic_em' ? '32' : species.id === 'fish_amino_acid' ? '24' : species.id === 'feed_pelleting' ? '80' : species.id === 'natural_soap_cosmetics' ? '40' : species.id === 'cold_oil_seeds' ? '38' : species.id === 'poultry_hatchery' ? '37.7' : species.id === 'biogas_biofertilizer' ? '37' : species.id === 'cheese_making' ? '35' : species.id === 'olive_oil' ? '25' : species.id === 'botanical_perfumery' ? '14' : species.category === 'agro' ? '20' : species.category === 'aquatic' ? '26' : '24'}
+              placeholder={species.id === 'hydraulic_ram_pump' ? '25' : species.id === 'trompe_air_compressor' ? '18' : species.id === 'fog_dew_harvester' ? '16' : species.id === 'thermal_egg_incubator' ? '22' : species.id === 'vortex_cold_room' || species.id === 'vortex_hybrid_plant' ? '32' : species.id === 'evaporative_cooler' ? '38' : species.id === 'solar_chimney_dryer' ? '36' : species.id === 'olla_coil_irrigation' ? '32' : species.id === 'animal_manure_fertilizer' || species.id === 'wool_yarn_mill' ? '60' : species.id === 'charcoal_all_methods' ? '480' : species.id === 'vinegar_probiotic_em' ? '32' : species.id === 'fish_amino_acid' ? '24' : species.id === 'feed_pelleting' ? '80' : species.id === 'natural_soap_cosmetics' ? '40' : species.id === 'cold_oil_seeds' ? '38' : species.id === 'poultry_hatchery' ? '37.7' : species.id === 'biogas_biofertilizer' ? '37' : species.id === 'cheese_making' ? '35' : species.id === 'olive_oil' ? '25' : species.id === 'botanical_perfumery' ? '14' : species.id === 'protected_vegetables' || species.id === 'circular_farm_hub' ? '24' : species.category === 'agro' ? '20' : species.category === 'aquatic' ? '26' : '24'}
               value={input.ambientTemp || ''}
               onChange={(e) => onChange('ambientTemp', normalizeDigits(e.target.value))}
               className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-3 focus:ring-emerald-500/15 transition-all"

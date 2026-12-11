@@ -14,7 +14,8 @@ export type InstituteSupportedSpeciesId =
   | 'date_palm_processing'
   | 'mushroom'
   | 'vermicompost'
-  | 'bsf_insects';
+  | 'bsf_insects'
+  | 'protected_vegetables';
 
 const INSTITUTE_SUPPORTED_SET = new Set<string>([
   'tilapia',
@@ -31,6 +32,7 @@ const INSTITUTE_SUPPORTED_SET = new Set<string>([
   'mushroom',
   'vermicompost',
   'bsf_insects',
+  'protected_vegetables',
 ]);
 
 export function isInstituteSupportedSpecies(
@@ -694,6 +696,109 @@ export function computeInstituteTechnicalMetrics(params: {
       ],
       summaryNotes: [
         pick(lang, `🪱 معيار FAO للفيرمي كومبوست: حوض ${bedAreaSqm} م² (${wormsKg} كجم دود) | رطوبة 70–80% | حرارة 15–25°م | تخمير مسبق للروث 21 يوم`, `🪱 FAO Vermicompost: ${bedAreaSqm} m² beds (${wormsKg} kg worms) | 70–80% moisture | 15–25°C | Pre-compost manure 21d`),
+      ],
+    };
+  }
+
+  if (speciesId === 'protected_vegetables') {
+    const areaSqm = Math.max(10, Math.round(totalKg));
+    const tunnelsEq = Number((areaSqm / 400).toFixed(2)); // 1 ITCMI standard tunnel = 50m × 8m = 400 m²
+    const plantsTomato = Math.round(areaSqm * 2.5); // 2.5 plants/m² (staked 80×50 cm)
+    const plantsPepper = Math.round(areaSqm * 3.0);
+    const dripLitersPerDay = Math.round(areaSqm * (temp > 30 ? 5.2 : temp < 16 ? 2.6 : 3.8));
+    const estYieldTon = Number(((areaSqm * 11.5) / 1000).toFixed(2)); // ~11.5 kg/m² protected tomato benchmark
+    const tempAlert = temp > 34 || temp < 10;
+
+    return {
+      speciesId,
+      instituteSourceTitle: pick(
+        lang,
+        'المعهد التقني للزراعات الصناعية والخضرية (ITCMI) + مرجع FAO للزراعة المحمية',
+        'ITCMI Protected Horticulture & FAO Greenhouse Vegetable Standards',
+        'ITCMI Cultures Maraîchères & Serres Plastiques (Algérie / FAO)',
+        'Estándares ITCMI de Horticultura Protegida y Campo (FAO)',
+        'ITCMI-Richtwerte für Gewächshaus- & Feldgemüse (FAO)',
+        'ITCMI 设施大棚与露地蔬菜种植技术规范（参考 FAO）'
+      ),
+      stageTitle: pick(
+        lang,
+        'سعة النفق البلاستيكي، الكثافة المثلى، التسميد بالتنقيط والإنذار الفطري والحشري',
+        'Tunnel Area Sizing, Stand Density, Drip Fertigation (EC/pH) & Pest Guard',
+        'Dimensionnement Tunnel, Densité de Plantation, Fertigation & Alertes',
+        'Dimensionamiento Túnel, Densidad, Fertirriego NPK y Control Fúngico',
+        'Tunnel-Auslegung, Pflanzdichte, Tropffertigation & Pflanzenschutz',
+        '标准拱棚配置、定植密度、水肥滴灌及病虫害预警'
+      ),
+      kpi1Label: pick(lang, 'مكافئ البيوت المحمية (50×8م)', 'Standard Tunnels (50×8m)', 'Équivalent Tunnels (50×8m)', 'Túneles Estándar', 'Folientunnel-Äquiv.', '标准拱棚折算 (50×8m)'),
+      kpi1Value: `${tunnelsEq} ${pick(lang, 'بيوت', 'tunnels', 'serres', 'túneles', 'Tunnel', '棚')}`,
+      kpi1Sub: `${areaSqm.toLocaleString()} m² (${plantsTomato.toLocaleString()} tomato / ${plantsPepper.toLocaleString()} pepper)`,
+      kpi2Label: pick(lang, 'الري والتسميد اليومي بالتنقيط', 'Daily Drip Volume & EC', 'Volume Goutte-à-Goutte', 'Riego por Goteo Diario', 'Tages-Tropfbewässerung', '每日滴灌需水量与EC'),
+      kpi2Value: `${dripLitersPerDay.toLocaleString()} L/d`,
+      kpi2Sub: 'EC 1.8–2.4 mS/cm · pH 5.8–6.4',
+      kpi3Label: pick(lang, 'برنامج NPK المرجعي (طماطم)', 'Reference NPK Ration', 'Plan NPK Référence', 'Programa NPK Base', 'NPK-Düngeschema', '参考水肥NPK总量'),
+      kpi3Value: '180-100-320',
+      kpi3Sub: pick(lang, 'وحدة/هكتار (عالي البوتاسيوم)', 'kg/ha (High-K fruiting)', 'u/ha (Forte potasse)', 'u/ha (Alto K)', 'kg/ha (Kalibetont)', 'kg/ha 膨果高钾配方'),
+      kpi4Label: pick(lang, 'المردود الموسمي المتوقع', 'Est. Tunnel Harvest', 'Rendement Attendu', 'Cosecha Estimada', 'Erwarteter Ertrag', '单季预期总产量'),
+      kpi4Value: `${estYieldTon} t`,
+      kpi4Sub: pick(lang, 'طماطم محمية (~11.5 كجم/م²)', 'Protected tomato (~11.5 kg/m²)', 'Tomate serre (~11,5 kg/m²)', 'Tomate (~11.5 kg/m²)', 'Tomate (~11,5 kg/m²)', '设施番茄 (~11.5 kg/m²)'),
+      alertTriggered: tempAlert,
+      alertTitle:
+        temp > 34
+          ? pick(lang, 'حرارة >34°م داخل البيت المحمي — عقم حبوب اللقاح وتكاثر Tuta absoluta!', 'Tunnel >34°C — Pollen Sterility & Tuta absoluta Surge!', 'Serre >34°C — Stérilité Pollinique & Pullulation Tuta absoluta !')
+          : pick(lang, 'برودة (<10°م) ورطوبة ليلية — خطر الندوة المتأخرة والعفن الرمادي!', 'Cold Night (<10°C) — Late Blight & Botrytis Risk!', 'Froid (<10°C) — Risque Mildiou & Pourriture Grise Botrytis !'),
+      alertBody:
+        temp > 34
+          ? pick(
+              lang,
+              'بيّض غطاء البلاستيك بالجير الفلاحي (تظليل 30%)، افتح الأبواب والنوافذ الجانبية عند الفجر، ونشّط مصائد التوتا الفيرومونية.',
+              'Apply 30% roof whitewash shade, open side curtains/roof vents at dawn & boost Tuta pheromone traps.'
+            )
+          : pick(
+              lang,
+              'أغلق النوافذ قبل الغروب بساعة للاحتفاظ بالدفء، وافتح للتهوية صباحاً فور شروق الشمس لطرد التكثف عن الأوراق.',
+              'Close tunnel vents 1h before sunset to trap heat, and vent aggressively at sunrise to dry leaf dew.'
+            ),
+      facilitySpecs: [
+        {
+          label: pick(lang, 'أبعاد النفق القياسي وتباعد الخطوط', 'Tunnel footprint & row spacing'),
+          value: `${areaSqm.toLocaleString()} m² · ${tunnelsEq}× (50×8m) · ${pick(lang, 'خطوط 1.2م × 0.4م', '1.2m rows × 0.4m')}`,
+        },
+        {
+          label: pick(lang, 'منظومة التنقيط والتظليل الصيفي', 'Drip emitters & summer shade'),
+          value: pick(lang, 'نقاطات 2 لتر/ساعة كل 30 سم + شباك مانع للحشرات 50 مش على النوافذ', '2 L/h emitters @ 30 cm + 50-mesh anti-thrips side screens'),
+        },
+      ],
+      protocolSpecs: [
+        {
+          label: pick(lang, 'توازن التسميد (نمو خضري ← إزهار ← عقد)', 'Stage NPK shifts (Vegetative -> Fruit)'),
+          value: pick(lang, 'بداية فوسفور (10-52-10) ثم متوازن (20-20-20) ثم بوتاسيوم + كالسيوم للعفن الطرفي', 'Rooting High-P -> Balanced -> High-K + Calcium Nitrate vs BER'),
+        },
+        {
+          label: pick(lang, 'المكافحة المندمجة للآفات (IPM / ITCMI)', 'ITCMI Integrated Pest Guard'),
+          value: pick(lang, 'مصائد صفراء للذبابة البيضاء + مصائد فيرومونية ومائية لحافرة الطماطم (Tuta)', 'Yellow sticky cards (Bemisia) + pheromone water traps (Tuta absoluta)'),
+        },
+      ],
+      warnings: [
+        {
+          signal: pick(lang, 'تعفن طرف الثمرة الأسود (Blossom End Rot) أو أنفاق شفافة بالأوراق', 'Black tomato bottom rot (BER) or papery leaf mines'),
+          cause: pick(lang, 'تذبذب الري المسبّب لنقص الكالسيوم الموضعي، أو فقس يرقات Tuta absoluta', 'Irregular drip moisture blocking Calcium uptake, or Tuta absoluta larvae'),
+          action: pick(lang, 'ثبّت جدول الري اليومي بإضافة نترات الكالسيوم، وأزل الأوراق المصابة بـ Tuta مع الرش بـ Bacillus thuringiensis', 'Stabilize daily drip schedule with Calcium Nitrate & prune mined leaves + Bt spray'),
+        },
+      ],
+      qualityRoadmap: [
+        {
+          timing: pick(lang, 'أسبوعياً (مياه التنقيط والتربة)', 'Weekly Drip & Root Check'),
+          control: pick(lang, 'قياس EC (1.8–2.4) وpH (6.0)', 'Verify dripper EC (1.8–2.4) & pH (6.0)'),
+          details: pick(lang, 'تجاوز الملوحة 3.0 mS/cm يوقف امتصاص الكالسيوم ويحرق الجذور الفتية', 'EC >3.0 mS/cm locks out Calcium and stunts young feeders'),
+        },
+      ],
+      summaryNotes: [
+        pick(
+          lang,
+          `🍅 معيار ITCMI للخضر المحمية (${areaSqm.toLocaleString()} م² ≈ ${tunnelsEq} نفق 50×8م): ${plantsTomato.toLocaleString()} شتلة طماطم | ري تنقيط ${dripLitersPerDay.toLocaleString()} ل/يوم (EC 1.8–2.4 · pH 5.8–6.4) | NPK مرجعي 180-100-320`,
+          `🍅 ITCMI Protected Veg (${areaSqm.toLocaleString()} m² ≈ ${tunnelsEq}× 50×8m tunnels): ${plantsTomato.toLocaleString()} tomato plants | Drip ${dripLitersPerDay.toLocaleString()} L/d (EC 1.8–2.4 · pH 5.8–6.4) | NPK 180-100-320`,
+          `🍅 Norme ITCMI Serres (${areaSqm.toLocaleString()} m² ≈ ${tunnelsEq} tunnels) : ${plantsTomato.toLocaleString()} plants tomate | Goutte-à-goutte ${dripLitersPerDay.toLocaleString()} L/j | NPK 180-100-320`
+        ),
       ],
     };
   }
