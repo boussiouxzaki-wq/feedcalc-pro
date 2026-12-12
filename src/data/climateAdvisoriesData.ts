@@ -125,6 +125,9 @@ export function mapSpeciesIdToActivity(speciesId?: string): FarmActivityId {
     case 'seabass':
     case 'mariculture':
     case 'spirulina':
+    case 'marine_fishing':
+    case 'inland_fishing':
+    case 'aquaponics':
       return 'aquaculture';
     case 'protected_vegetables':
     case 'mushroom':
@@ -633,15 +636,15 @@ export function getActivityClimateAdvice(
       return {
         activityId,
         activityName: getFarmActivities(lang).find(a => a.id === 'aquaculture')!.label,
-        comfortRange: 'بلطي 24–30°م · سبيرولينا pH 9.5–10.5',
+        comfortRange: 'بلطي/أكوابونيك 24–28°م · pH 6.8–7.0',
         riskLevel,
         headline: riskLevel === 'critical'
-          ? pick(lang, 'تنبيه حرج لأحواض السمك (أكسجين/برودة)', 'Critical Pond Oxygen / Temperature Alert')
+          ? pick(lang, 'تنبيه حرج لأحواض السمك والأكوابونيك (أكسجين/برودة)', 'Critical Pond & Aquaponics Oxygen / Temp Alert')
           : riskLevel === 'warning'
-          ? pick(lang, 'تنبيه ضبط التغذية والتهوية المائية', 'Adjust Pond Feeding & Aeration')
-          : pick(lang, 'أحواض مستقرة وملائمة للنمو', 'Optimal Pond Water Climate'),
+          ? pick(lang, 'تنبيه ضبط التغذية والتهوية المائية والأكوابونيك', 'Adjust Pond/Aquaponics Feeding & Aeration')
+          : pick(lang, 'أحواض مائية وأكوابونيك مستقرة وملائمة للنمو', 'Optimal Pond & Aquaponics Climate'),
         actions,
-        criticalThresholdNote: pick(lang, 'CNRDPA: البلطي يتوقف عن الأكل <15°م وينفق <10°م | الحر يرفع سمية الأمونيا NH₃.', 'CNRDPA: Tilapia stops feeding <15°C & risks mortality <10°C | High heat spikes toxic NH₃.'),
+        criticalThresholdNote: pick(lang, 'CNRDPA/FAO: البلطي يتوقف عن الأكل <15°م وبكتيريا النترجة بالأكوابونيك تضعف <18°م | الحر يرفع سمية NH₃.', 'CNRDPA/FAO: Tilapia stops feeding <15°C & aquaponic nitrifiers slow <18°C | High heat spikes toxic NH₃.'),
       };
     }
 

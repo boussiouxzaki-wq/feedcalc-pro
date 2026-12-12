@@ -318,15 +318,19 @@ export default function App() {
       if (speciesId === 'snail') return '1.5';
       if (speciesId === 'protected_vegetables') return '400';
       if (speciesId === 'circular_farm_hub') return '250';
+      if (speciesId === 'marine_fishing') return '350';
+      if (speciesId === 'inland_fishing') return '120';
+      if (speciesId === 'aquaponics') return '0.4';
       if (targetSpecies?.category === 'aquatic') return '0.35';
       if (targetSpecies?.category === 'crops') return '1.0';
       return '2.0';
     })();
-    const isPrevNonBiologic = ['cheese_making', 'olive_oil', 'dairy_butter_ghee', 'essential_oils', 'agro_preserves', 'feed_pelleting', 'bee_products', 'date_palm_processing', 'botanical_perfumery', 'natural_soap_cosmetics', 'cold_oil_seeds', 'biogas_biofertilizer', 'animal_manure_fertilizer', 'charcoal_all_methods', 'vinegar_probiotic_em', 'fish_amino_acid', 'wool_yarn_mill', 'protected_vegetables', 'circular_farm_hub', 'hydraulic_ram_pump', 'vortex_cold_room', 'evaporative_cooler', 'solar_chimney_dryer', 'olla_coil_irrigation', 'vortex_hybrid_plant', 'trompe_air_compressor', 'fog_dew_harvester', 'thermal_egg_incubator', 'poultry_hatchery'].includes(input.speciesId);
+    const isPrevNonBiologic = ['cheese_making', 'olive_oil', 'dairy_butter_ghee', 'essential_oils', 'agro_preserves', 'feed_pelleting', 'bee_products', 'date_palm_processing', 'botanical_perfumery', 'natural_soap_cosmetics', 'cold_oil_seeds', 'biogas_biofertilizer', 'animal_manure_fertilizer', 'charcoal_all_methods', 'vinegar_probiotic_em', 'fish_amino_acid', 'wool_yarn_mill', 'protected_vegetables', 'circular_farm_hub', 'marine_fishing', 'inland_fishing', 'hydraulic_ram_pump', 'vortex_cold_room', 'evaporative_cooler', 'solar_chimney_dryer', 'olla_coil_irrigation', 'vortex_hybrid_plant', 'trompe_air_compressor', 'fog_dew_harvester', 'thermal_egg_incubator', 'poultry_hatchery'].includes(input.speciesId);
 
     setInput((prev) => {
       const prevTempNum = parseFloat(prev.ambientTemp || '24');
       const keepPrevTemp = !isPrevNonBiologic && !isNaN(prevTempNum) && prevTempNum >= 0 && prevTempNum <= 45;
+      const isCaptureFishery = speciesId === 'marine_fishing' || speciesId === 'inland_fishing';
       return {
         ...prev,
         speciesId,
@@ -334,10 +338,10 @@ export default function App() {
         customFcr: '',
         useCustomFcr: false,
         weightUnit: isOffgrid || speciesId === 'vinegar_probiotic_em' || speciesId === 'protected_vegetables' ? 'kg' : prev.weightUnit,
-        age: isOffgrid ? offgridDefaultAge : speciesId === 'protected_vegetables' ? '60' : speciesId === 'circular_farm_hub' ? '3' : speciesId === 'animal_manure_fertilizer' ? '21' : speciesId === 'wool_yarn_mill' ? '2' : isHatchery ? '10' : isPrevNonBiologic ? '30' : prev.age,
-        weight: isOffgrid ? offgridDefaultWeight : isAgro ? agroDefaultWeight : speciesId === 'protected_vegetables' ? '400' : isHatchery ? '0.06' : isPrevNonBiologic ? defaultSpeciesWeight : prev.weight,
-        count: isOffgrid ? offgridDefaultCount : isAgro || speciesId === 'protected_vegetables' ? '1' : isHatchery ? '1000' : isPrevNonBiologic ? '100' : prev.count,
-        ambientTemp: isOffgrid ? offgridDefaultTemp : isAgro ? agroDefaultTemp : isHatchery ? '37.7' : keepPrevTemp ? prev.ambientTemp : '24',
+        age: isOffgrid ? offgridDefaultAge : speciesId === 'aquaponics' ? '90' : speciesId === 'marine_fishing' ? '2' : speciesId === 'inland_fishing' ? '1' : speciesId === 'protected_vegetables' ? '60' : speciesId === 'circular_farm_hub' ? '3' : speciesId === 'animal_manure_fertilizer' ? '21' : speciesId === 'wool_yarn_mill' ? '2' : isHatchery ? '10' : isPrevNonBiologic ? '30' : prev.age,
+        weight: isOffgrid ? offgridDefaultWeight : isAgro ? agroDefaultWeight : speciesId === 'protected_vegetables' ? '400' : speciesId === 'aquaponics' ? '0.4' : isCaptureFishery ? defaultSpeciesWeight : isHatchery ? '0.06' : isPrevNonBiologic ? defaultSpeciesWeight : prev.weight,
+        count: isOffgrid ? offgridDefaultCount : isAgro || speciesId === 'protected_vegetables' || isCaptureFishery ? '1' : speciesId === 'aquaponics' ? '250' : isHatchery ? '1000' : isPrevNonBiologic ? '100' : prev.count,
+        ambientTemp: isOffgrid ? offgridDefaultTemp : isAgro ? agroDefaultTemp : speciesId === 'aquaponics' ? '25' : speciesId === 'marine_fishing' ? '24' : speciesId === 'inland_fishing' ? '22' : isHatchery ? '37.7' : keepPrevTemp ? prev.ambientTemp : '24',
         productionYield: '',
         isCustomFeed: false,
         customFeedName: '',

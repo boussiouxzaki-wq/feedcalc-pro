@@ -547,7 +547,25 @@ ${devLine}`;
                 {domainUi.resultsCardTitle}
               </h2>
               <p className="text-xs text-slate-500">
-                {(species.id === 'mariculture' || species.id === 'spirulina') ? t.filterAquatic : species.category === 'aquatic' ? t.aquacultureTank : species.category === 'crops' ? t.filterCrops : species.category === 'specialty' ? t.filterSpecialty : species.category === 'agro' ? t.filterAgro : species.category === 'offgrid' ? t.filterOffgrid : t.farmLot}
+                {species.id === 'aquaponics'
+                  ? (lang === 'ar' ? 'الأكوابونيك — المائيات المدمجة مع الفلاحة' : lang === 'fr' ? 'Aquaponie — Pisciculture & Plantes' : 'Integrated Aquaponics System')
+                  : species.id === 'marine_fishing'
+                  ? (lang === 'ar' ? 'الصيد البحري والمصايد الساحلية' : lang === 'fr' ? 'Pêche Maritime & Côtière' : 'Marine Capture Fishery')
+                  : species.id === 'inland_fishing'
+                  ? (lang === 'ar' ? 'الصيد القاري والسدود والأودية' : lang === 'fr' ? 'Pêche Continentale & Barrages' : 'Inland / Reservoir Fishery')
+                  : (species.id === 'mariculture' || species.id === 'spirulina')
+                  ? t.filterAquatic
+                  : species.category === 'aquatic'
+                  ? t.aquacultureTank
+                  : species.category === 'crops'
+                  ? t.filterCrops
+                  : species.category === 'specialty'
+                  ? t.filterSpecialty
+                  : species.category === 'agro'
+                  ? t.filterAgro
+                  : species.category === 'offgrid'
+                  ? t.filterOffgrid
+                  : t.farmLot}
                 {' — '}
                 <span className="tabular-nums">{input.count}</span> {speciesUnit} {t.atWeight}{' '}
                 <span className="tabular-nums">{input.weight}</span> {inputUnitStr}

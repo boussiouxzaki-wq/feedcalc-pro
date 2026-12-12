@@ -204,19 +204,22 @@ export function getInstitutesDirectory(lang: Language): InstituteDirectoryEntry[
         'Aquakultur-Forschungszentrum CNRDPA & FAO-Handbücher',
         '国家渔业与水产养殖研发中心 (CNRDPA) 与 FAO 水产规范'
       ),
-      regionScope: pick(lang, 'الأسماك القارية والبحرية، الدمج الفلاحي المائي والسبيرولينا', 'Tilapia, Carp, Seabass, IMTA Mariculture & Spirulina'),
+      regionScope: pick(lang, 'الأكوابونيك، الصيد البحري والقاري، الأسماك القارية والبحرية والسبيرولينا', 'Aquaponics, Marine & Inland Fisheries, Tilapia, Carp, Seabass, IMTA & Spirulina'),
       domainGroup: 'livestock_aqua',
       publications: [
-        pick(lang, 'الدليل التقني للبلطي المدمج مع مياه السقي الفلاحي (CNRDPA الجزائر)', 'CNRDPA Integrated Tilapia-Irrigation Pond Operations Manual'),
-        pick(lang, 'دليل الفاو لزراعة السبيرولينا والأنظمة البحرية المتعددة المستويات (IMTA)', 'FAO Fisheries Technical Papers: Spirulina Culture & IMTA Marine Farming'),
+        pick(lang, 'مدونة السلوك للصيد الرشيد FAO، دليل FAO 589 للأكوابونيك، ودلائل CNRDPA للمصايد بالسدود والبحار', 'FAO Code of Conduct, FAO Paper 589 Small-Scale Aquaponics & CNRDPA Marine/Reservoir Manuals'),
+        pick(lang, 'الدليل التقني للبلطي المدمج وسلسلة التبريد السمكية بالثلج المجروش (0–2°م)', 'CNRDPA Integrated Tilapia-Irrigation & Cold-Chain Flake Ice Handling Guides'),
       ],
       summary: pick(
         lang,
-        'يضبط حدود الأكسجين الذائب (>4.5–6 ملغ/ل)، تجنب سمية الأمونيا، معدلات التغذية اليومية حسب حرارة الماء (% BW)، وتوازن أملاح وسط زاروق القلوي لإنتاج السبيرولينا.',
-        'Establishes dissolved oxygen minimums (>4.5–6 mg/L), unionized ammonia safeguards, water-temperature % BW feeding tables, and Zarrouk alkaline medium balance for Spirulina raceways.'
+        'يغطي موازنة الأكوابونيك المغلق (السمك ← الفلتر الحيوي ← الخضر المائية بمعدل 45–70 جم علف/م² وتوفير 90% من الماء)، معايير الصيد المستدام (الراحة البيولوجية، الشباك ≥40–60 ملم، الثلج 1.2–1.6:1)، وجودة المياه المائية.',
+        'Covers closed-loop Aquaponics sizing (fish -> biofilter -> hydroponic beds at 45–70 g feed/m² with 90% water savings), sustainable capture fisheries, and aquaculture DO/water-quality standards.'
       ),
       officialNote: 'cnrdpa.dz · fao.org/fishery',
       modules: [
+        { id: 'aquaponics', label: pick(lang, 'الأكوابونيك (المائيات المدمجة بالفلاحة)', 'Aquaponics (Integrated Fish + Crops)'), benchmark: 'pH 6.8–7.0 · 45–70 g/m² · FAO 589' },
+        { id: 'marine_fishing', label: pick(lang, 'الصيد البحري والمصايد الساحلية', 'Marine & Coastal Capture Fishery'), benchmark: 'Ice 1.2–1.6:1 · Mesh ≥40mm · <2°C' },
+        { id: 'inland_fishing', label: pick(lang, 'الصيد القاري والسدود والبحيرات', 'Inland / Reservoir Capture Fishery'), benchmark: 'Mesh ≥60mm · Spawning rest' },
         { id: 'tilapia', label: pick(lang, 'البلطي النيلي (مندمج بالسقي)', 'Tilapia (Agri-Integrated)'), benchmark: '26–30°C · DO >4.5 mg/L' },
         { id: 'carp', label: pick(lang, 'سمك الكارب في البرك', 'Carp Pond Culture'), benchmark: '20–26°C · Semi-intensive' },
         { id: 'seabass', label: pick(lang, 'الدينيس / القاروص البحري', 'Marine Seabass & Bream'), benchmark: '45–48% protein · 32–38 ppt' },

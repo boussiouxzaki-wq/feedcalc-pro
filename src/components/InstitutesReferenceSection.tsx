@@ -85,8 +85,8 @@ export const InstitutesReferenceSection: React.FC<InstitutesReferenceSectionProp
       <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 space-y-5">
         {/* Header & Search */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-4">
-          <div className="space-y-1">
-            <div className="text-xs font-medium text-slate-500 flex items-center gap-1.5">
+          <div className="space-y-1 min-w-0 flex-1">
+            <div className="text-xs font-medium text-slate-500 flex flex-wrap items-center gap-1.5">
               <Landmark className="size-3.5 text-emerald-600 shrink-0" />
               <span>
                 {pick(
@@ -115,7 +115,7 @@ export const InstitutesReferenceSection: React.FC<InstitutesReferenceSectionProp
                 '技术研究院、田间操作手册与权威基准库'
               )}
             </h2>
-            <p className="text-xs text-slate-600 max-w-3xl leading-relaxed">
+            <p className="text-xs text-slate-600 leading-relaxed">
               {pick(
                 lang,
                 'تجد هنا المصادر التقنية والأكاديمية خلف كل حاسبة في التطبيق (بما في ذلك الغابات INRF، الطاقات المتجددة CDER، الدستور الغذائي Codex، الصوف IWTO، الزراعة الطبيعية KNF، إضافة إلى ITELV وCNRDPA وITGC وITCMI وITAFV وITDAS وISA). اضغط على أي أيقونة أدناه لفتح حاسبتها مباشرة.',
@@ -168,84 +168,79 @@ export const InstitutesReferenceSection: React.FC<InstitutesReferenceSectionProp
           })}
         </div>
 
-        {/* Institute Cards Grid */}
+        {/* Full-Width Natural Horizontal Bibliography List */}
         {filteredEntries.length === 0 ? (
           <div className="rounded-xl border border-slate-200 bg-slate-50 p-6 text-center text-xs text-slate-500">
             {pick(lang, 'لا توجد مراجع مطابقة لبحثك. جرّب كلمة أخرى.', 'No institutes matched your search filter.')}
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
-            {filteredEntries.map((entry) => (
-              <article
+          <ol className="w-full min-w-0 border-t border-b border-slate-200">
+            {filteredEntries.map((entry, idx) => (
+              <li
                 key={entry.id}
-                className="min-w-0 w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-50/40 p-4 flex flex-col justify-between gap-4"
+                className="w-full min-w-0 py-4 px-1 sm:px-2 space-y-2 border-b border-slate-200 last:border-b-0 hover:bg-slate-50/60 transition-colors"
               >
-                <div className="space-y-2.5 min-w-0">
-                  <div className="flex flex-wrap items-start justify-between gap-2">
-                    <div className="space-y-0.5 min-w-0 flex-1">
-                      <div className="text-xs font-mono font-bold text-emerald-700 tracking-wide truncate">
-                        {entry.acronym}
-                      </div>
-                      <h3 className="text-sm font-bold text-slate-900 leading-snug">
-                        {entry.name}
-                      </h3>
-                    </div>
-                    <span className="text-[11px] font-mono text-slate-500 max-w-full flex items-center gap-1">
-                      <ExternalLink className="size-3 text-slate-400 shrink-0" />
-                      <span className="truncate">{entry.officialNote}</span>
+                {/* Line 1: Full-width horizontal title line */}
+                <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 w-full">
+                  <h3 className="text-sm font-bold text-slate-900 leading-relaxed">
+                    <span className="font-mono text-emerald-700 tabular-nums me-1.5">
+                      {idx + 1}.
                     </span>
-                  </div>
-
-                  <p className="text-xs text-slate-600 leading-relaxed">
-                    {entry.summary}
-                  </p>
-
-                  {/* Core Publications List */}
-                  <div className="rounded-lg border border-slate-200/80 bg-white p-2.5 space-y-1">
-                    <div className="text-[11px] font-semibold text-slate-500 flex items-center gap-1">
-                      <BookOpen className="size-3 text-emerald-600" />
-                      <span>{pick(lang, 'الوثائق والدلائل المرجعية:', 'Core Technical Manuals:')}</span>
-                    </div>
-                    <ul className="space-y-1 text-xs text-slate-700">
-                      {entry.publications.map((pub, idx) => (
-                        <li key={idx} className="leading-snug flex items-start gap-1.5">
-                          <span className="text-emerald-600 font-mono text-[11px] mt-0.5">—</span>
-                          <span>{pub}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                    <span className="font-mono text-emerald-700 me-1.5">
+                      {entry.acronym}
+                    </span>
+                    <span className="text-slate-400 mx-1">—</span>
+                    <span>{entry.name}</span>
+                  </h3>
+                  <span className="inline-flex items-center gap-1 text-[11px] font-mono text-slate-500 shrink-0">
+                    <ExternalLink className="size-3 text-slate-400 shrink-0" />
+                    <span>{entry.officialNote}</span>
+                  </span>
                 </div>
 
-                {/* Clickable Connected Icons / Modules */}
-                <div className="pt-2 border-t border-slate-200/70 space-y-1.5 min-w-0">
-                  <div className="text-[11px] font-semibold text-slate-500">
-                    {pick(lang, 'الأيقونات والحاسبات المرتبطة بهذه المرجعية:', 'Connected App Modules & Benchmarks:')}
-                  </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 w-full">
-                    {entry.modules.map((mod) => (
-                      <button
-                        key={mod.id}
-                        type="button"
-                        onClick={() => onOpenModule(mod.id)}
-                        className="min-h-[44px] min-w-0 w-full group text-start rounded-lg border border-slate-200 bg-white hover:border-emerald-400 hover:bg-emerald-50/40 px-2.5 py-2 transition flex items-center justify-between gap-2 cursor-pointer"
-                      >
-                        <div className="min-w-0 flex-1">
-                          <div className="text-xs font-semibold text-slate-800 group-hover:text-emerald-800 truncate">
-                            {mod.label}
-                          </div>
-                          <div className="text-[10px] font-mono tabular-nums text-slate-500 truncate">
-                            {mod.benchmark}
-                          </div>
-                        </div>
-                        <ArrowUpRight className="size-3.5 text-slate-400 group-hover:text-emerald-600 shrink-0" />
-                      </button>
-                    ))}
-                  </div>
+                {/* Line 2: Full-width normal horizontal prose */}
+                <p className="text-xs sm:text-[13px] text-slate-700 leading-relaxed w-full">
+                  <span className="font-bold text-slate-800">
+                    {entry.regionScope}:{' '}
+                  </span>
+                  <span>{entry.summary}</span>
+                </p>
+
+                {/* Line 3: Horizontal inline citation list */}
+                <p className="text-xs text-slate-600 leading-relaxed w-full flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                  <span className="inline-flex items-center gap-1 font-semibold text-slate-700 shrink-0">
+                    <BookOpen className="size-3.5 text-emerald-600 shrink-0" />
+                    <span>{pick(lang, 'الدلائل المرجعية:', 'Manuals:', 'Manuels :', 'Manuales:', 'Handbücher:', '参考文献：')}</span>
+                  </span>
+                  <span>{entry.publications.join(' · ')}</span>
+                </p>
+
+                {/* Line 4: Horizontal inline clickable module links */}
+                <div className="flex flex-wrap items-center gap-1.5 pt-1 w-full">
+                  <span className="text-[11px] font-semibold text-slate-500 me-1">
+                    {pick(lang, 'الأيقونات المرتبطة:', 'Modules:', 'Modules :', 'Módulos:', 'Module:', '关联模块：')}
+                  </span>
+                  {entry.modules.map((mod) => (
+                    <button
+                      key={mod.id}
+                      type="button"
+                      onClick={() => onOpenModule(mod.id)}
+                      title={mod.benchmark}
+                      className="min-h-[36px] group inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50/80 hover:border-emerald-400 hover:bg-emerald-50/60 px-2.5 py-1 text-xs transition cursor-pointer"
+                    >
+                      <span className="font-semibold text-slate-800 group-hover:text-emerald-800">
+                        {mod.label}
+                      </span>
+                      <span className="text-[10px] font-mono tabular-nums text-slate-500">
+                        ({mod.benchmark})
+                      </span>
+                      <ArrowUpRight className="size-3 text-slate-400 group-hover:text-emerald-600 shrink-0" />
+                    </button>
+                  ))}
                 </div>
-              </article>
+              </li>
             ))}
-          </div>
+          </ol>
         )}
 
         {/* Explicit Practical Disclaimer */}

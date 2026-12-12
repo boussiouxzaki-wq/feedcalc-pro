@@ -4045,6 +4045,237 @@ export const COURSES_PART_2: IconCourse[] = [
       },
     ],
   },
+  {
+    iconId: 'marine_fishing',
+    category: 'aquatic',
+    emoji: '⚓',
+    levelAr: 'مبتدئ ← محترف',
+    levelEn: 'Beginner → Pro',
+    durationMinutes: 45,
+    learnAnythingSlug: 'fisheries',
+    learnAnythingTitleEn: 'Sustainable Marine Capture Fisheries & Cold-Chain',
+    titleAr: 'دورة الصيد البحري المستدام وسلسلة التبريد على متن القوارب (CNRDPA/FAO)',
+    titleEn: 'Marine Capture Fisheries: Gear Selectivity, Cold-Chain & Histamine Defense',
+    summaryAr: 'تعلم تقنين شباك الصيد البحري (≥40 ملم)، احترام الراحة البيولوجية، حساب الثلج المجروش 1.2–1.6:1، ومنع تكون الهيستامين في الأسماك الزرقاء.',
+    summaryEn: 'Master FAO/CNRDPA capture fishery rules: legal mesh sizes, biological rest closures, 1.2–1.6:1 flake ice cold-chain, and pelagic histamine prevention.',
+    prerequisitesAr: ['حساب نسبة الثلج للمصيد والرحلة', 'معايير الفرز والصناديق المعزولة 30 كجم'],
+    prerequisitesEn: ['Flake ice sizing per trip', 'Histamine control below 4°C'],
+    conceptNodes: [
+      { id: 'mrf-1', labelAr: 'سلسلة التبريد 0–2°م على السطح', labelEn: 'On-Board 0–2°C Flake Ice Chain', tagAr: 'تبريد', tagEn: 'Cold-Chain', learnAnythingTopic: 'food-preservation' },
+      { id: 'mrf-2', labelAr: 'منع الهيستامين في السردين والتونة', labelEn: 'Pelagic Histamine Prevention', tagAr: 'سلامة', tagEn: 'Safety', learnAnythingTopic: 'food-safety' },
+      { id: 'mrf-3', labelAr: 'انتقائية الشباك والراحة البيولوجية', labelEn: 'Mesh Selectivity & Biological Rest', tagAr: 'استدامة', tagEn: 'Sustainability', learnAnythingTopic: 'marine-biology' },
+    ],
+    modules: [
+      {
+        id: 'mrf-m1',
+        titleAr: 'ضبط سلسلة التبريد بالثلج المجروش والماء المبرد (Slurry Ice)',
+        titleEn: 'Sizing Flake Ice (1.2–1.6:1) & Seawater Slurry Pre-Chilling',
+        durationMin: 20,
+        objectiveAr: 'خفض حرارة لب السمك من +22°م إلى <2°م خلال أقل من 45 دقيقة بعد السحب.',
+        objectiveEn: 'Pull fish core temperature down from 22°C to <2°C within 45 minutes of hauling.',
+        keyPointsAr: [
+          'السردين والماكريل والتونة تنتج الهيستامين السام بسرعة إذا بقيت فوق 4°م — غطّها فوراً بخليط ماء بحر نقي وثلج مجروش 0°م.',
+          'تعبئة الصناديق المعزولة بسمك لا يتجاوز 30 كجم مع طبقات متبادلة (ثلج-سمك-ثلج) تمنع تهشم البطن وتضاعف السعر في الميناء.',
+          'الثلج القشري (Flake Ice) أنعم ولا يجرح جلد السمك مقارنة بقطع الثلج الحادة.'
+        ],
+        keyPointsEn: [
+          'Oily pelagics accumulate histamine rapidly above 4°C; drop immediately into 0°C ice-seawater slurry.',
+          'Limit crate loads to 30 kg in alternating fish/flake-ice layers so bottom layers never crush.',
+          'Soft flake ice maximizes contact cooling without puncturing delicate pelagic skin.'
+        ],
+        exerciseAr: 'شغّل حاسبة الصيد البحري وأدخل 350 كجم لرحلة يومين في حرارة 28°م لمراقبة نسبة الثلج والصناديق.',
+        exerciseEn: 'Enter 350 kg catch for 2 days at 28°C inside Marine Fishing to inspect ice ratio and insulated crate counts.'
+      },
+      {
+        id: 'mrf-m2',
+        titleAr: 'انتقائية الشباك، الراحة البيولوجية، وسجل الصيد اليومي',
+        titleEn: 'Legal Mesh Compliance, Biological Rest & Catch Logbooks',
+        durationMin: 25,
+        objectiveAr: 'حماية الأمهات والأسماك الصغيرة لضمان وفرة المصيد في المواسم القادمة.',
+        objectiveEn: 'Protect spawning juveniles via legal mesh sizes and seasonal fishery closures.',
+        keyPointsAr: [
+          'التقيد بفتحة عين الشبكة القانونية (20 ملم للسردين السطحي و40–50 ملم لشباك الجر القاعية) يسمح بهروب الصغار للتكاثر.',
+          'الالتزام بالراحة البيولوجية السنوية وسجل الصيد (Logbook) يحفظ حق البحار في الدعم والتأمين وتجدد المخزون.',
+          'تجنب الإبحار عند هبوب رياح تتجاوز 4–5 بوفورت وراجع تبويب تنبيهات المناخ قبل كل رحلة.'
+        ],
+        keyPointsEn: [
+          'Honoring min mesh openings (20mm sardine, 40–50mm bottom trawl) lets juveniles escape to spawn.',
+          'Biological rest closures and daily zone logbooks safeguard biomass recovery and fleet profitability.',
+          'Always check wind gusts and sea advisories in the Climate Alerts tab before leaving harbor.'
+        ],
+        exerciseAr: 'بدّل بين الصيد السطحي بالجياب والصيد القاعي وشاهد اختلاف احتياج التبريد وفتحة الشبكة.',
+        exerciseEn: 'Compare Purse Seine vs Bottom Trawl vs Longline methods inside the calculator.'
+      },
+    ],
+    quiz: [
+      {
+        questionAr: 'ما درجة حرارة اللب المطلوبة لمنع تكون الهيستامين في الأسماك السطحية (السردين والتونة)؟',
+        questionEn: 'Below what core temperature must oily pelagics (sardines/tuna) be held to prevent histamine buildup?',
+        optionsAr: ['0 إلى 2 درجة مئوية (وأقل من 4°م دائماً)', '15 درجة مئوية في الهواء الطلق', '25 درجة مئوية تحت الشمس'],
+        optionsEn: ['0 to 2°C (always strictly below 4°C)', '15°C in open air crates', '25°C under direct sun'],
+        correctIndex: 0,
+        explanationAr: 'تكوّن الهيستامين يتسارع فوق 4°م ولا يزول بالطبخ لاحقاً؛ التبريد الفوري للثلج 0–2°م هو الحل الوحيد.',
+        explanationEn: 'Histamine forms quickly >4°C and is heat-stable even after cooking; rapid icing to 0–2°C is essential.',
+      },
+    ],
+  },
+  {
+    iconId: 'inland_fishing',
+    category: 'aquatic',
+    emoji: '🛶',
+    levelAr: 'مبتدئ ← متوسط',
+    levelEn: 'Beginner → Intermediate',
+    durationMinutes: 40,
+    learnAnythingSlug: 'freshwater-fisheries',
+    learnAnythingTitleEn: 'Inland Reservoir & Dam Fisheries Management',
+    titleAr: 'دورة الصيد القاري المستدام بالسدود والبحيرات العذبة (CNRDPA)',
+    titleEn: 'Inland Capture Fisheries: Selective Nets, Spawning Rest & Ice Preservation',
+    summaryAr: 'تطبيق تقنيات الصيد الرشيد في السدود والبحيرات: الشباك الانتقائية ≥60 ملم، تحرير الزريعة الحية، احترام موسم التكاثر الربيعي، والتثليج الصحي.',
+    summaryEn: 'Manage reservoir and river fisheries sustainably with ≥60 mm selective nets, live juvenile release, spring spawning closures, and clean freshwater icing.',
+    prerequisitesAr: ['مبادئ استدامة المخزون في السدود', 'نظافة غسل وحفظ سمك المياه العذبة'],
+    prerequisitesEn: ['Reservoir stock sustainability', 'Clean freshwater catch sanitation'],
+    conceptNodes: [
+      { id: 'inf-1', labelAr: 'الشباك الانتقائية ≥60 ملم وإطلاق الصغار', labelEn: 'Selective ≥60mm Nets & Release', tagAr: 'حماية المخزون', tagEn: 'Stock', learnAnythingTopic: 'fisheries' },
+      { id: 'inf-2', labelAr: 'الوقاية من الشباك المهملة Ghost Nets', labelEn: 'Zero Ghost-Net Recovery', tagAr: 'بيئة', tagEn: 'Ecology', learnAnythingTopic: 'ecology' },
+      { id: 'inf-3', labelAr: 'التثليج النظيف بعيداً عن طين الشاطئ', labelEn: 'Clean Freshwater Icing (0–2°C)', tagAr: 'جودة', tagEn: 'Hygiene', learnAnythingTopic: 'food-safety' },
+    ],
+    modules: [
+      {
+        id: 'inf-m1',
+        titleAr: 'إدارة مخزون السدود والشباك الانتقائية ومواسم التكاثر',
+        titleEn: 'Reservoir Stock Stewardship, Selective ≥60mm Gear & Spawning Bans',
+        durationMin: 20,
+        objectiveAr: 'رفع متوسط وزن السمكة المصطادة وحفظ التكاثر الطبيعي للكارب والشبوط والساندر.',
+        objectiveEn: 'Increase average harvest weight while protecting natural spring carp and pikeperch spawning.',
+        keyPointsAr: [
+          'اعتماد فتحات شباك ≥60 ملم يمنع صيد الأسماك الصغيرة قبل بلوغها سن التكاثر ويضمن أسماكاً ذات وزن وقيمة تسويقية أعلى.',
+          'تعليق الصيد في فترة التكاثر الربيعية (غالباً أفريل–جوان) أساسي لعدم استنزاف السد.',
+          'عدم ترك أي شباك تالفة داخل السد لأنها تستمر في قتل الأسماك بصمت لسنوات (Ghost Fishing).'
+        ],
+        keyPointsEn: [
+          'Using ≥60 mm mesh lets immature fish escape and grow into higher-value harvest sizes.',
+          'Honoring April–June spawning closures prevents collapsing the reservoir broodstock.',
+          'Recover 100% of nets after each haul so lost webbing never continues ghost-killing stocks.'
+        ],
+        exerciseAr: 'شغّل حاسبة الصيد القاري واحسب كمية الثلج اللازمة لـ 120 كجم مصيد من السد في جو صيفي.',
+        exerciseEn: 'Test 120 kg catch inside Inland Fishing calculator and inspect crate and ice requirements.'
+      },
+      {
+        id: 'inf-m2',
+        titleAr: 'غسل وتثليج سمك المياه العذبة وتسويقه طازجاً دون تلوث',
+        titleEn: 'Clean Washing, Chilled Packaging & Traceable Freshwater Sales',
+        durationMin: 20,
+        objectiveAr: 'منع التلوث البكتيري الناتج عن الطين أو الماء الراكد قرب ضفاف السدود.',
+        objectiveEn: 'Eliminate muddy off-flavors and bacterial contamination during shoreline landing.',
+        keyPointsAr: [
+          'ممنوع غسل السمك بماء ضفة السد العكر بالطين — استعمل ماءً نظيفاً جارياً أو مفلْتراً قبل وضع الثلج.',
+          'استخدم نسبة 1.0 إلى 1.3 كجم ثلج مجروش لكل 1 كجم سمك داخل حافظات مغلقة وبعيداً عن الشمس.',
+          'الاستزراع التكميلي (Restocking) بالإصبعيات المرخصة من CNRDPA يضاعف إنتاج السد بالتعاون بين جمعيات الصيادين.'
+        ],
+        keyPointsEn: [
+          'Never rinse gutted fish in muddy shallow shoreline water; use clean water prior to icing.',
+          'Pack 1.0–1.3 kg flake ice per kg catch inside shaded insulated coolers immediately.',
+          'Coordinate authorized fingerling restocking with fishery associations to boost sustainable annual tonnage.'
+        ],
+        exerciseAr: 'اطبع التقرير الفني للصيد القاري وتحقق من إرشادات الغسيل والشباك الانتقائية.',
+        exerciseEn: 'Check the CNRDPA/FAO technical standard notes inside ResultsView for your catch plan.'
+      },
+    ],
+    quiz: [
+      {
+        questionAr: 'لماذا يُمنع غسل سمك السدود في ماء الشاطئ العكر قبل وضعه في الثلج؟',
+        questionEn: 'Why must reservoir fish never be washed in muddy shoreline water before icing?',
+        optionsAr: ['لأن ماء الطين الراكد ينقل البكتيريا ويفسد النكهة ويسرّع التلف حتى مع الثلج', 'لأنه يثقب الصندوق', 'لأنه يغير لون الثلج إلى أزرق'],
+        optionsEn: ['Muddy stagnant water introduces bacteria and off-flavors that speed spoilage', 'It melts plastic crates', 'It freezes fish faster'],
+        correctIndex: 0,
+        explanationAr: 'بكتيريا الطين والرواسب على سطح السد تلوث الغلاصم واللحم وتقصر مدة الصلاحية بسرعة.',
+        explanationEn: 'Shoreline silt carries spoilage bacteria that taint gills and shorten chilled shelf life.',
+      },
+    ],
+  },
+  {
+    iconId: 'aquaponics',
+    category: 'aquatic',
+    emoji: '🐟',
+    levelAr: 'مبتدئ ← خبير أكوابونيك',
+    levelEn: 'Beginner → Aquaponics Pro',
+    durationMinutes: 60,
+    learnAnythingSlug: 'aquaponics',
+    learnAnythingTitleEn: 'Integrated Aquaponics & Biofilter Engineering',
+    titleAr: 'دورة الأكوابونيك المتكاملة (تربية المائيات مع الزراعة بدون تربة — FAO 589)',
+    titleEn: 'Aquaponics Mastery: Nitrification, Feeding Rate Ratios & Coupled Crop Design',
+    summaryAr: 'صمّم مزرعة أكوابونيك متوازنة توفّر 90% من الماء: دورة النيتروجين وتدوير الفلتر الحيوي، حساب مساحة الخضر من علف الأسماك (45–70 جم/م²)، وحل لغز pH 6.8–7.0 والحديد المخلبي.',
+    summaryEn: 'Design balanced closed-loop farms saving 90% water: biofilter cycling, sizing DWC/media/fruiting beds by FAO feeding-rate ratio (45–70 g/m²), and managing pH 6.8–7.0 + chelated iron.',
+    prerequisitesAr: ['أساسيات تربية أسماك البلطي', 'الزراعة المائية NFT وDWC'],
+    prerequisitesEn: ['Freshwater tilapia basics', 'Hydroponic plant nutrition'],
+    conceptNodes: [
+      { id: 'aqp-1', labelAr: 'الترشيح الميكانيكي والحيوي (النترجة)', labelEn: 'Swirl Solids + Biofilter Nitrification', tagAr: 'بكتيريا', tagEn: 'Biofilter', learnAnythingTopic: 'microbiology' },
+      { id: 'aqp-2', labelAr: 'نسبة العلف للمساحة (45–70 جم/م²)', labelEn: 'FAO Feeding Rate Ratio (45–70 g/m²)', tagAr: 'تصميم', tagEn: 'Sizing', learnAnythingTopic: 'agriculture' },
+      { id: 'aqp-3', labelAr: 'توازن pH 6.8–7.0 والحديد والكالسيوم', labelEn: 'pH 6.8–7.0 Compromise & Fe/Ca/K', tagAr: 'كيمياء الماء', tagEn: 'Chemistry', learnAnythingTopic: 'aquaponics' },
+    ],
+    modules: [
+      {
+        id: 'aqp-m1',
+        titleAr: 'الثالوث الحيوي في الأكوابونيك وتدوير الفلتر الحيوي (Cycling)',
+        titleEn: 'The Aquaponic Triad & 21–35 Day Biofilter Nitrification Cycling',
+        durationMin: 20,
+        objectiveAr: 'بناء مستعمرة بكتيريا Nitrosomonas وNitrobacter لتحويل أمونيا الأسماك السامة إلى نترات سماد نباتي.',
+        objectiveEn: 'Establish Nitrosomonas & Nitrobacter biofilms converting toxic fish ammonia into clean plant nitrate.',
+        keyPointsAr: [
+          'ممنوع إدخال كامل كمية الأسماك قبل اكتمال دورة النترجة (انخفاض NH₃ و NO₂⁻ دون 0.5 ملغ/ل وارتفاع النترات NO₃⁻).',
+          'الفاصل الدوامي (Swirl Separator) ضروري لالتقاط رواسب الفضلات قبل الفلتر الحيوي منعاً لاختناق البكتيريا ونقص الأكسجين.',
+          'بكتيريا النترجة تحتاج أكسجيناً مذاباً >5.5 ملغ/ل وحرارة 20–30°م وتنجو في الظلام بعيداً عن أشعة الشمس المباشرة.'
+        ],
+        keyPointsEn: [
+          'Never stock full fish load until ammonia and nitrite drop <0.5 mg/L and nitrates rise steadily.',
+          'Always install a mechanical solids swirl separator BEFORE the biofilter so sludge never smothers nitrifiers.',
+          'Keep biofilter aerated (>5.5 mg/L DO), shaded from UV sunlight, and within 20–30°C.'
+        ],
+        exerciseAr: 'شغّل حاسبة الأكوابونيك بـ 250 سمكة (0.4 كجم) وشاهد حجم حوض السمك وحشوة الفلتر الحيوي K1.',
+        exerciseEn: 'Run Aquaponics with 250 tilapia (0.4 kg) to inspect fish tank m³ and K1 biofilter media sizing.'
+      },
+      {
+        id: 'aqp-m2',
+        titleAr: 'حساب مساحة الخضر من علف الأسماك، وتوازن pH 6.8–7.0 والعناصر النادرة',
+        titleEn: 'Feeding-Rate Ratio Sizing, pH Compromise (6.8–7.0) & Chelated Iron',
+        durationMin: 25,
+        objectiveAr: 'تجنب تجويع النباتات أو تسميم الأسماك وضمان إنتاج طماطم وورقيات خضراء زاهية.',
+        objectiveEn: 'Balance daily fish pellets cleanly to plant area and fix iron/calcium/potassium deficiencies safely.',
+        keyPointsAr: [
+          'القاعدة الذهبية لـ FAO 589: كل 40–50 جم علف/يوم تكفي 1 م² ورقيات (خس/ريحان)، و60–80 جم علف/يوم تكفي 1 م² ثمرية (طماطم/خيار/فلفل).',
+          'الأسماك تفضل pH 7.5 والنباتات 6.0 والبكتيريا 7.8 — لذا نقطة الحل الوسط المثالية هي pH 6.8–7.0!',
+          'الحديد المخلبي DTPA/EDDHA (2 ملغ/ل) وكربونات الكالسيوم/البوتاسيوم هما سر نجاح الإثمار ومنع اصفرار الأوراق دون الإضرار بالسمك.'
+        ],
+        keyPointsEn: [
+          'FAO 589 Rule: 40–50 g fish feed/day feeds 1 m² leafy greens; 60–80 g/day feeds 1 m² fruiting tomatoes/cucumbers.',
+          'Compromise pH 6.8–7.0 keeps fish, plants, and nitrifying bacteria thriving simultaneously.',
+          'Supplement chelated Fe (DTPA/EDDHA at 2 mg/L) and alternate Ca(OH)₂ / KOH buffers when pH naturally drifts down.'
+        ],
+        exerciseAr: 'قارن في الحاسبة بين نظام طوافات DWC (45 جم/م²) ونظام الثمريات (70 جم/م²) لنفس وزن الأسماك.',
+        exerciseEn: 'Switch between DWC Leafy Rafts and Fruiting Crops inside Aquaponics to compare grow-bed m² sizing.'
+      },
+    ],
+    quiz: [
+      {
+        questionAr: 'ما درجة الحموضة (pH) التوافقية المثالية التي تجمع بين راحة الأسماك والنباتات وبكتيريا النترجة في الأكوابونيك؟',
+        questionEn: 'What is the ideal compromise water pH balancing fish, hydroponic plants, and nitrifying bacteria in Aquaponics?',
+        optionsAr: ['pH 6.8 إلى 7.0', 'pH 4.0 حامضي جداً', 'pH 10.0 مثل السبيرولينا'],
+        optionsEn: ['pH 6.8 to 7.0', 'pH 4.0 strongly acidic', 'pH 10.0 like Spirulina'],
+        correctIndex: 0,
+        explanationAr: 'درجة pH 6.8–7.0 تمنح البكتيريا كفاءة نترجة عالية مع الحفاظ على امتصاص المغذيات للنبات وسلامة الأسماك.',
+        explanationEn: 'pH 6.8–7.0 sustains strong nitrification while keeping plant nutrients soluble and fish ammonia mostly non-toxic.',
+      },
+      {
+        questionAr: 'لماذا يُحظر استخدام المبيدات الحشرية الكيميائية أو النحاس داخل نظام الأكوابونيك؟',
+        questionEn: 'Why are synthetic chemical pesticides and copper strictly banned inside Aquaponics systems?',
+        optionsAr: ['لأن نفس الماء يدور بين النبات والسمك والبكتيريا فيسبب نفوق الأسماك وموت الفلتر الحيوي فوراً', 'لأنه يجمد الماء', 'لأنه يلون الجذور بالأحمر'],
+        optionsEn: ['Because recirculating water connects plants directly to fish gills and biofilter bacteria, killing both', 'It freezes water', 'It turns roots red'],
+        correctIndex: 0,
+        explanationAr: 'النحاس والمبيدات تقضي على الأسماك ومستعمرات النترجة في دقائق؛ لذا تعتمد الزراعة المدمجة على المكافحة الحيوية فقط.',
+        explanationEn: 'Copper and pesticides rapidly kill both fish and nitrifiers in the closed loop; only biological pest control is safe.',
+      },
+    ],
+  },
 ];
 
 

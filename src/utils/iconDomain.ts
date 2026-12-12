@@ -1,6 +1,6 @@
 import { AnimalCategory, Language, Species } from '../types';
 
-export type IconDomain = 'feed' | 'agro' | 'offgrid' | 'crops' | 'hatchery';
+export type IconDomain = 'feed' | 'agro' | 'offgrid' | 'crops' | 'hatchery' | 'fisheries';
 
 const FEED_RATION_IDS = new Set([
   'broiler',
@@ -15,12 +15,15 @@ const FEED_RATION_IDS = new Set([
   'tilapia',
   'carp',
   'seabass',
+  'aquaponics',
   'snail',
   'bsf_insects',
   'feed_pelleting',
 ]);
 
 const HATCHERY_IDS = new Set(['poultry_hatchery', 'thermal_egg_incubator']);
+
+const FISHERIES_IDS = new Set(['marine_fishing', 'inland_fishing']);
 
 const BIOLOGICAL_ANIMAL_IDS = new Set([
   'broiler',
@@ -35,6 +38,7 @@ const BIOLOGICAL_ANIMAL_IDS = new Set([
   'tilapia',
   'carp',
   'seabass',
+  'aquaponics',
   'honeybee',
   'snail',
   'bsf_insects',
@@ -63,6 +67,7 @@ export function isBiologicalAnimalIcon(species?: Pick<Species, 'id' | 'category'
 
 export function getIconDomain(species?: Pick<Species, 'id' | 'category'> | null): IconDomain {
   if (!species) return 'feed';
+  if (FISHERIES_IDS.has(species.id)) return 'fisheries';
   if (HATCHERY_IDS.has(species.id)) return 'hatchery';
   if (species.category === 'offgrid') return 'offgrid';
   if (isFeedRationIcon(species)) return 'feed';
@@ -149,6 +154,178 @@ export function getDomainUiCopy(
   const domain = getIconDomain(species);
   const isFeed = isFeedRationIcon(species);
   const isAnimal = isBiologicalAnimalIcon(species);
+
+  if (domain === 'fisheries') {
+    return {
+      domain,
+      isFeed,
+      isAnimal,
+      workspaceSubtitle: pick(
+        lang,
+        'حاسبة الصيد البحري والقاري (كمية الثلج، الصناديق المعزولة والاستدامة) والكورس المدمج',
+        'Capture fisheries calculator (cold-chain flake ice, insulated boxes & sustainability) + course',
+        'Calculateur pêche (glace écaille, caisses isothermes, chaîne du froid) & cours intégré',
+        'Calculadora pesquera (hielo en escamas, cajas isotérmicas y cadena fría) + curso',
+        'Fischerei-Rechner (Eisbedarf, Kühlkette, Fangplanung) & Fachkurs',
+        '海洋与内陆捕捞计算器（碎冰冷链、保温箱与可持续捕捞）及课程'
+      ),
+      step2Desc: pick(
+        lang,
+        'أدخل الصيد المستهدف للرحلة، عدد القوارب، مدة الإبحار وحرارة السطح لحساب الثلج والحفظ بدقة',
+        'Enter target catch per trip, vessel/crew count, trip days & ambient temp for cold-chain ice sizing',
+        'Saisissez la capture cible, le nombre d\'unités, les jours en mer et la température pour calculer la glace',
+        'Ingrese captura objetivo, embarcaciones, días de faena y temperatura ambiente para calcular el hielo',
+        'Zielfang, Bootsanzahl, Reisetage und Temperatur für exakten Eisbedarf eingeben',
+        '输入单船目标渔获量、船只数量、航次天数与环境温度以核算碎冰与冷藏量'
+      ),
+      methodSelectorLabel: pick(
+        lang,
+        'اختر نوع الصيد ومعدات الإبحار / السد',
+        'Select Fishing Gear & Fishery Segment',
+        'Choisir l\'engin de pêche et la pêcherie',
+        'Seleccione arte de pesca y segmento',
+        'Fanggerät & Fischereisektor wählen',
+        '选择捕捞渔具与作业类型'
+      ),
+      methodCountSuffix: pick(lang, 'حِرف ومصايد', 'gears', 'métiers', 'artes', 'Fangarten', '种作业'),
+      advancedOptionsLabel: pick(
+        lang,
+        'خيارات متقدمة (تخصيص نسبة الثلج للصيد وتكلفة الكيلوجرام/التشغيل)',
+        'Advanced Options (Custom Ice/Catch Ratio & Trip Operating Cost)',
+        'Options avancées (Ratio glace personnalisé & coût d\'exploitation)',
+        'Opciones avanzadas (Ratio de hielo y costo operativo por kg)',
+        'Erweiterte Optionen (Eis-Fisch-Verhältnis & Betriebskosten)',
+        '高级选项（自定义冰渔比与单位作业成本）'
+      ),
+      customFactorToggle: pick(
+        lang,
+        'تخصيص معامل الحفظ بالثلج يدوياً (Ice-to-Fish)',
+        'Manually override Ice-to-Fish cold-chain factor',
+        'Ajuster manuellement le ratio glace/poisson',
+        'Ajustar manualmente el factor hielo/captura',
+        'Eis-zu-Fisch-Faktor manuell anpassen',
+        '手动自定义冰渔比系数'
+      ),
+      costLabel: pick(
+        lang,
+        'متوسط التكلفة التشغيلية/التبريدية لكل كجم صيد لحساب الميزانية',
+        'Estimated ice, fuel & gear cost per kg catch for trip budget projection',
+        'Coût estimé (glace, carburant, logistique) par kg capturé',
+        'Costo estimado de hielo y operación por kg capturado',
+        'Geschätzte Eis- & Betriebskosten pro kg Fang',
+        '每公斤渔获物的制冰及运营成本估算'
+      ),
+      calculateBtn: pick(
+        lang,
+        'احسب احتياج الثلج وخطة الحفظ والإنزال',
+        'Calculate Flake Ice Load, Boxes & Cold-Chain Plan',
+        'Calculer la glace, caisses isothermes et plan de marée',
+        'Calcular carga de hielo, cajas y plan de captura',
+        'Eisbedarf, Kühlboxen & Fangplan berechnen',
+        '计算碎冰需求量、保温箱数与保鲜作业方案'
+      ),
+      resultsCardTitle: pick(
+        lang,
+        'احتياج السلسلة الباردة والإنزال المحسوب',
+        'Calculated Cold-Chain Ice & Landing Plan',
+        'Besoins Glace & Chaîne du Froid Calculés',
+        'Plan de Hielo y Cadena de Frío Calculado',
+        'Berechneter Eisbedarf & Kühlkette',
+        '冷链碎冰与渔获保鲜核算结果'
+      ),
+      resultsHeroTitle: pick(
+        lang,
+        'كمية الثلج المجروش المطلوبة للحفظ (0–2°م)',
+        'Required Flake Ice for 0–2°C Preservation',
+        'Glace Écaille Requise (Conservation 0–2°C)',
+        'Hielo en Escamas Requerido (0–2°C)',
+        'Benötigtes Scherbeneis (Lagerung 0–2°C)',
+        '0–2°C 保鲜所需片冰/碎冰总量'
+      ),
+      economicValuationTitle: pick(
+        lang,
+        'التقدير الاقتصادي لتكلفة التبريد والرحلة:',
+        'Estimated Cold-Chain & Trip Cost:',
+        'Estimation du coût froid et marée :',
+        'Estimación de costo operativo de captura:',
+        'Geschätzte Reise- & Kühlkosten:',
+        '捕捞及冷链作业成本估算：'
+      ),
+      scheduleTitle: pick(
+        lang,
+        'مراحل رحلة الصيد والسلسلة الباردة (0–2°م)',
+        'Trip Execution & 0–2°C Cold-Chain Workflow',
+        'Étapes de Marée & Chaîne du Froid (0–2°C)',
+        'Fases de Faena y Cadena de Frío (0–2°C)',
+        'Fangreise & Kühlketten-Ablauf (0–2°C)',
+        '捕捞航次与 0–2°C 冷链操作流程'
+      ),
+      scheduleStepsUnit: pick(lang, 'مراحل تشغيلية', 'trip stages', 'étapes/marée', 'etapas/faena', 'Reise-Phasen', '个作业阶段'),
+      schedulePerStepLabel: pick(lang, 'معدل التبريد/المرحلة:', 'Ice allocation:', 'Glace/étape :', 'Hielo por fase:', 'Eisanteil:', '单阶段配冰:'),
+      methodCardTitle: pick(
+        lang,
+        'مواصفات الحرفة البحرية / القارية المحددة',
+        'Selected Capture Fishery Gear Specs',
+        'Spécifications du Métier de Pêche',
+        'Detalles del Arte de Pesca',
+        'Gewählte Fangmethode',
+        '所选捕捞方式与渔具参数'
+      ),
+      factorLabel: pick(lang, 'نسبة الثلج للصيد', 'Ice Ratio', 'Ratio glace', 'Factor hielo', 'Eisfaktor', '冰渔比系数'),
+      efficiencyLabel: pick(lang, 'نسبة الصافي القابل للأكل', 'Fillet / Yield %', 'Rendement filet', 'Rendimiento neto', 'Filetausbeute', '净肉率参考'),
+      batchInputMetricLabel: pick(lang, 'كمية الصيد المستهدفة', 'Target Gross Catch', 'Capture brute cible', 'Captura bruta meta', 'Ziel-Fangmenge', '目标总渔获量'),
+      thermalEnergyMetricLabel: pick(lang, 'المرجع الحراري / البروتيني', 'Nutritive / Thermal Ref.', 'Réf. calorique', 'Ref. nutricional', 'Nährwert-Ref.', '营养/热能参考'),
+      fieldGuideTitle: pick(
+        lang,
+        'دليل الصيد المستدام، الراحة البيولوجية وحفظ الجودة:',
+        'Sustainable Fishery, Biological Rest & Cold-Chain Guide:',
+        'Guide de Pêche Durable, Repos Biologique & Chaîne du Froid :',
+        'Guía de Pesca Sostenible, Veda Biológica y Cadena Fría:',
+        'Leitfaden für nachhaltige Fischerei & Kühlkette:',
+        '可持续捕捞、休渔期与冷链保鲜指南：'
+      ),
+      fieldGuideCycleLabel: pick(lang, 'فترة الراحة البيولوجية / الموسم:', 'Biological Rest & Season:', 'Repos biologique & saison :', 'Veda biológica y ciclo:', 'Schonzeit & Saison:', '休渔期与作业周期:'),
+      fieldGuideOptimalTimeLabel: pick(lang, 'أفضل توقيت للإبحار أو السد:', 'Optimal Fishing Window:', 'Fenêtre de pêche optimale :', 'Ventana óptima de captura:', 'Optimales Fangfenster:', '最佳作业时段:'),
+      fieldGuideYieldLabel: pick(lang, 'مقاس العيون والشباك القانونية:', 'Legal Mesh & Gear Spec:', 'Maillage réglementaire :', 'Luz de malla legal:', 'Gesetzl. Maschenweite:', '合规网目与渔具规范:'),
+      fieldGuideSignsLabel: pick(lang, 'مؤشرات الطزاجة الفائقة والاستدامة:', 'Prime Freshness & Stock Signs:', 'Signes de fraîcheur & durabilité :', 'Indicadores de frescura y stock:', 'Frische- & Bestandszeichen:', '高鲜度与资源健康特征:'),
+      fieldGuideAdviceLabel: pick(lang, 'إرشادات المضاعفة الربحية وجودة الإنزال:', 'Quality & Revenue Tips:', 'Conseils qualité et valeur :', 'Consejos de calidad y valor:', 'Qualitäts- & Ertragstipps:', '提质增效与冷链建议:'),
+      safetyTitle: pick(
+        lang,
+        'تنبيه السلامة البحرية والقانونية واستدامة المصايد:',
+        'Maritime Safety, Cold-Chain & Fishery Regulation Notice:',
+        'Avis de Sécurité Maritime, Chaîne du Froid & Réglementation :',
+        'Aviso de Seguridad Marítima, Frío y Normativa Pesquera:',
+        'Hinweis zu Seesicherheit, Kühlkette & Fischereirecht:',
+        '水上航行安全、冷链卫生与渔业法规提示：'
+      ),
+      safetyText: pick(
+        lang,
+        'الحسابات التبريدية استرشادية لحفظ الأسماك عند 0–2°م ومنع الهستامين والفساد. يُرجى متابعة نشرات الأحوال الجوية والرياح قبل الإبحار، والالتزام الصارم بمواسم الراحة البيولوجية والأحجام الدنيا القانونية للأسماك وفتحات الشباك لحماية المخزون السمكي.',
+        'Cold-chain ice estimates target 0–2°C fish core temperatures to prevent histamine and spoilage. Always verify marine/lake wind warnings before departure, equip life-saving gear, and strictly respect official biological rest closures and minimum catch sizes.',
+        'Ces estimations visent 0–2°C au cœur du poisson contre l\'altération et l\'histamine. Vérifiez la météo marine avant toute sortie et respectez strictement les fermetures biologiques et tailles minimales légales.',
+        'Estos cálculos buscan mantener 0–2°C en la captura contra histamina y deterioro. Verifique el clima antes de zarpar y respete vedas biológicas y tallas mínimas.',
+        'Die Eisberechnung zielt auf 0–2°C Kerntemperatur gegen Verderb. Vor Ausfahrt stets Wetter-/Windwarnungen prüfen und gesetzliche Schonzeiten sowie Mindestmaße einhalten.',
+        '碎冰测算旨在维持鱼体中心0–2°C以防组胺与腐败。出海或下湖前请务必核查大风预警、配备救生设备，并严格遵守休渔期及最小网目、最小可捕规格法规。'
+      ),
+      batchTabDesktop: pick(lang, 'سجل المصيد والرحلات', 'Catch & Trip Log', 'Journal Marées & Captures', 'Registro Capturas', 'Fang- & Reiselog', '渔获与航次账本'),
+      batchTabMobile: pick(lang, 'المصيد', 'Catch', 'Marées', 'Capturas', 'Fang', '渔获账'),
+      batchPageTitle: pick(lang, 'سجل رحلات الصيد والإنزال والأرباح', 'Fishing Trips, Catch & Profit Logbook', 'Journal des Marées, Captures & Revenus', 'Libro de Capturas, Hielo y Rentabilidad', 'Fangreisen-, Eis- & Ertragslogbuch', '捕捞航次、冰耗与收益账本'),
+      batchPageDesc: pick(
+        lang,
+        'سجّل كمية الإنزال اليومية، استهلاك الثلج والوقود، ونقطة التعادل وصافي الربح بدون إنترنت.',
+        'Track daily landed catch, ice & fuel costs, spoilage loss, break-even & net profit offline.',
+        'Suivez vos débarquements, coûts glace/carburant, pertes et bénéfice net hors ligne.',
+        'Controle capturas diarias, costos de hielo/combustible, mermas y ganancia sin conexión.',
+        'Tägliche Anlandungen, Eis-/Treibstoffkosten, Verluste & Gewinn offline verfolgen.',
+        '离线记录每日上岸渔获、用冰用油成本、损耗与航次净利润。'
+      ),
+      batchDailyMaterialLabel: pick(lang, 'استهلاك الثلج والوقود (كجم/لتر)', 'Daily Ice & Fuel Used', 'Glace & Carburant/jour', 'Hielo y combustible', 'Eis & Treibstoff', '每日冰与油消耗'),
+      batchLossLabel: pick(lang, 'الفاقد / التالف (كجم)', 'Spoiled / Rejected Catch', 'Pertes / Rebuts', 'Descarte / Merma', 'Verderb / Rückwurf', '腐败/弃获损耗'),
+      batchUnitCostLabel: pick(lang, 'تكلفة الثلج والوقود/كجم صيد', 'Trip Cost per kg Catch', 'Coût / kg pêché', 'Costo / kg captura', 'Kosten / kg Fang', '每公斤渔获成本'),
+      batchCreateTitle: pick(lang, 'تسجيل رحلة صيد / موسم جديد', 'Start New Fishing Trip Log', 'Nouvelle marée / campagne', 'Nuevo registro de faena', 'Neue Fangreise anlegen', '新建捕捞航次记录'),
+      batchNamePlaceholder: pick(lang, 'اسم القارب أو السد أو الرحلة', 'Vessel, Dam or Trip Name', 'Nom du navire ou barrage', 'Nombre de barco o embalse', 'Schiffs- oder Gewässername', '渔船、水库或航次名称'),
+    };
+  }
 
   if (domain === 'offgrid') {
     return {

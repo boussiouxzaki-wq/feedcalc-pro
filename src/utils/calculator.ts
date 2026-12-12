@@ -25,6 +25,82 @@ export function getFeedingSchedule(species: Species, lang: Language = 'ar'): {
   }
 
   if (species.category === 'aquatic') {
+    if (species.id === 'marine_fishing') {
+      const times: Record<Language, string[]> = {
+        ar: [
+          'قبل الإبحار (04:00): تعبئة الثلج المجروش 1.2–1.5× داخل الصناديق المعزولة وفحص الشباك (≥40 ملم)',
+          'فور السحب على السطح: نزع الأحشاء/الغسل بماء بحر نظيف ودفن السمك بطبقات ثلج 0–2°م مباشرة',
+          'الإنزال بالميناء: إبقاء الحفظ تحت 2°م لمنع الهيستامين مع تسجيل كمية الصيد (Logbook)',
+        ],
+        en: [
+          'Pre-Departure (04:00): Load 1.2–1.5× flake ice into insulated boxes & verify min mesh (≥40 mm)',
+          'On-Deck Hauling: Rinse with clean seawater & alternate layers of fish + flake ice (0–2°C) immediately',
+          'Port Landing: Maintain core <2°C to block histamine buildup & log catch tonnage/zone',
+        ],
+        fr: [
+          'Avant départ (04:00) : Embarquer glace écaille 1,2–1,5× et contrôler maillage min (≥40 mm)',
+          'À bord dès halage : Rincer à l\'eau de mer propre et glacer en couches alternées (0–2°C)',
+          'Débarquement au port : Maintenir cœur <2°C anti-histamine et renseigner le journal de pêche',
+        ],
+        es: [
+          'Pre-zarpe (04:00): Cargar hielo en escamas 1.2–1.5× y verificar malla mínima (≥40 mm)',
+          'En cubierta: Lavar con agua de mar limpia y enhielar por capas alternas (0–2°C)',
+          'Desembarque: Mantener núcleo <2°C anti-histamina y registrar captura por zona',
+        ],
+        de: [
+          'Vor Auslaufen (04:00): 1,2–1,5× Scherbeneis laden & Mindestmaschenweite (≥40 mm) prüfen',
+          'An Deck: Mit sauberem Meerwasser spülen und sofort schichtweise auf 0–2°C vereisen',
+          'Anlandung: Kerntemperatur <2°C gegen Histamin halten & Fang loggen',
+        ],
+        zh: [
+          '出港前 (04:00)：装足1.2–1.5倍碎冰于保温箱并核验合法网目(≥40mm)',
+          '甲板起网：洁净海水冲洗后立即鱼冰交错层叠速冷至0–2°C',
+          '靠港卸鱼：全程中心温度<2°C防组胺积累并登记渔获台账',
+        ],
+      };
+      return {
+        feedingFrequency: 3,
+        feedingTimes: times[lang] || times.en,
+      };
+    }
+    if (species.id === 'inland_fishing') {
+      const times: Record<Language, string[]> = {
+        ar: [
+          'الفجر (05:30): تجهيز حافظات الثلج وفحص شباك الصيد الانتقائية (≥60 ملم) بعيداً عن مواسم التكاثر',
+          'أثناء الرفع: غسل السمك بماء عذب جارٍ غير راكد وإعادة صغار السمك الحية تحت الحجم القانوني للماء فوراً',
+          'التفريغ والتسويق: خلط طبقات ثلج كافية (0–2°م) والبيع طازجاً أو تفريغ فوري مبرد',
+        ],
+        en: [
+          'Dawn Setup (05:30): Pack clean flake ice chests & deploy selective nets (≥60 mm) outside spawning closures',
+          'Haul & Sorting: Rinse catch in clean non-stagnant water & release undersized juveniles alive immediately',
+          'Landing & Dispatch: Layer catch in 0–2°C flake ice & move rapidly to chilled market or processing',
+        ],
+        fr: [
+          'Aube (05:30) : Préparer caisses isothermes et filets sélectifs (≥60 mm) hors repos biologique',
+          'Remontée & tri : Rincer à l\'eau propre et relâcher vivants les juvéniles sous taille légale',
+          'Débarquement : Glacer en couches 0–2°C et acheminer rapidement vers la chaîne du froid',
+        ],
+        es: [
+          'Alba (05:30): Preparar neveras con hielo y redes selectivas (≥60 mm) fuera de veda',
+          'Cobrado y triaje: Lavar con agua limpia y devolver vivos los juveniles bajo talla mínima',
+          'Desembarque: Enhielar a 0–2°C en capas y distribuir en cadena de frío',
+        ],
+        de: [
+          'Morgengrauen (05:30): Eisboxen packen & selektive Netze (≥60 mm) außerhalb der Schonzeit ausbringen',
+          'Einholen: Sauber abspülen und untermaßige Jungfische sofort lebend zurücksetzen',
+          'Anlandung: Auf 0–2°C vereisen und zügig gekühlt vermarkten',
+        ],
+        zh: [
+          '清晨 (05:30)：备好清洁碎冰保温箱，严格在非禁渔期布设≥60mm选择性网具',
+          '起网分选：用清洁流水冲洗，未达合法体长幼鱼立即活体放流',
+          '上岸转运：0–2°C冰鲜层叠保鲜并快速冷链销售',
+        ],
+      };
+      return {
+        feedingFrequency: 3,
+        feedingTimes: times[lang] || times.en,
+      };
+    }
     if (species.id === 'seabass') {
       const times: Record<Language, string[]> = {
         ar: ['الصباح (7:00)', 'المساء (17:00)'],
@@ -1433,7 +1509,9 @@ export function calculateFeed(
     species.category !== 'agro' &&
     species.category !== 'offgrid' &&
     species.id !== 'poultry_hatchery' &&
-    species.id !== 'protected_vegetables';
+    species.id !== 'protected_vegetables' &&
+    species.id !== 'marine_fishing' &&
+    species.id !== 'inland_fishing';
 
   if (isBiologicalFeedingSpecies && !isNaN(ageDays) && ageDays > 0) {
     if (species.id === 'broiler') {
@@ -1509,7 +1587,11 @@ export function calculateFeed(
   let waterTempMultiplier = 1.0;
 
   if (!isNaN(tempC)) {
-    if (species.category === 'aquatic') {
+    if (
+      species.category === 'aquatic' &&
+      species.id !== 'marine_fishing' &&
+      species.id !== 'inland_fishing'
+    ) {
       if (tempC < 16) {
         tempFactor = 0.45;
         notes.push(getLocalizedNote(lang, `⚠️ حرارة الماء منخفضة (${tempC}°م): خفض العلف لـ 45% لتفادي تعفن الأعلاف`, `⚠️ Cold water (${tempC}°C): ration reduced to 45% to prevent feed waste`));
@@ -2082,6 +2164,55 @@ export function calculateFeed(
       : cropDay <= 70
       ? getLocalizedNote(lang, `إزهار وعقد الثمار (اليوم ${cropDay})`, `Flowering & Fruit Set (Day ${cropDay})`)
       : getLocalizedNote(lang, `تضخم الثمار والحصاد (اليوم ${cropDay})`, `Bulking & Harvest Peak (Day ${cropDay})`);
+  } else if (species.id === 'marine_fishing' || species.id === 'inland_fishing') {
+    const isMarine = species.id === 'marine_fishing';
+    const tripDays = !isNaN(ageDays) && ageDays > 0 ? Math.min(14, Math.max(0.5, ageDays)) : (isMarine ? 2 : 1);
+    const ambientC = !isNaN(tempC) ? tempC : (isMarine ? 24 : 22);
+    const gearFactor =
+      feedType.id === 'marine_purse_seine'
+        ? 1.15
+        : feedType.id === 'marine_artisanal_longline'
+        ? 1.05
+        : feedType.id === 'marine_trawl_demersal'
+        ? 1.25
+        : feedType.id === 'inland_dam_reservoir'
+        ? 1.05
+        : feedType.id === 'inland_river_wetland'
+        ? 0.95
+        : 1.0;
+    const heatFactor = ambientC >= 32 ? 1.35 : ambientC >= 26 ? 1.18 : ambientC <= 14 ? 0.85 : 1.0;
+    const tripFactor = 1 + Math.max(0, tripDays - 1) * 0.22;
+    const iceRatio = Number((gearFactor * heatFactor * tripFactor).toFixed(2));
+    productionMultiplier = iceRatio / Math.max(0.1, species.feedingRate);
+    const totalCatchKg = weightKg * count;
+    const totalIceKg = Math.round(totalCatchKg * iceRatio);
+    const boxesNeeded = Math.max(1, Math.ceil(totalCatchKg / 30));
+    const edibleYieldKg = Math.round(totalCatchKg * (isMarine ? 0.62 : 0.56));
+    const minMeshMm = isMarine ? (feedType.id === 'marine_trawl_demersal' ? '40–50 mm' : '20–40 mm') : '≥ 60 mm';
+    stageLabel = isMarine
+      ? getLocalizedNote(lang, `رحلة بحرية (${tripDays} يوم | ثلج ${iceRatio}:1)`, `Marine Trip (${tripDays}d | Ice ${iceRatio}:1)`, `Marée (${tripDays}j | Glace ${iceRatio}:1)`, `Marea (${tripDays}d | Hielo ${iceRatio}:1)`, `Fangfahrt (${tripDays}T | Eis ${iceRatio}:1)`, `出海作业 (${tripDays}天 | 冰鱼比 ${iceRatio}:1)`)
+      : getLocalizedNote(lang, `صيد قاري (${tripDays} يوم | ثلج ${iceRatio}:1)`, `Inland Trip (${tripDays}d | Ice ${iceRatio}:1)`, `Pêche Continentale (${tripDays}j | Glace ${iceRatio}:1)`, `Pesca Continental (${tripDays}d | Hielo ${iceRatio}:1)`, `Binnenfischerei (${tripDays}T | Eis ${iceRatio}:1)`, `内陆捕捞 (${tripDays}天 | 冰鱼比 ${iceRatio}:1)`);
+    notes.push(
+      getLocalizedNote(
+        lang,
+        `🧊 سلسلة التبريد (CNRDPA/FAO): لـ ${Math.round(totalCatchKg)} كجم مصيد على ${tripDays} يوم (${ambientC}°م) يلزم ~${totalIceKg} كجم ثلج مجروش (نسبة ${iceRatio}:1) و~${boxesNeeded} صندوق معزول (سعة 30 كجم/صندوق) لحفظ لب السمك عند 0–2°م.`,
+        `🧊 Cold-Chain Sizing (FAO/CNRDPA): For ${Math.round(totalCatchKg)} kg catch over ${tripDays}d (${ambientC}°C), load ~${totalIceKg} kg flake ice (${iceRatio}:1) & ~${boxesNeeded} insulated 30-kg boxes to lock core temp at 0–2°C.`
+      ),
+      getLocalizedNote(
+        lang,
+        `⚖️ الصافي التسويقي وتنظيم المصايد: صافي لحم قابل للاستهلاك ~${edibleYieldKg} كجم | حد أدنى لعين الشبكة ${minMeshMm} مع احترام فترة الراحة البيولوجية ومنع إرجاع الصيد المخالف دون تسجيل.`,
+        `⚖️ Net Edible Yield & Gear Compliance: Est. fillet/edible yield ~${edibleYieldKg} kg | Respect min codend/gillnet mesh ${minMeshMm} & seasonal biological rest closures.`
+      )
+    );
+    if (ambientC >= 28 && isMarine && feedType.id === 'marine_purse_seine') {
+      notes.push(
+        getLocalizedNote(
+          lang,
+          `⚠️ تنبيه الهيستامين للأسماك السطحية (${ambientC}°م): السردين والماكريل والتونة تفرز الهيستامين بسرعة فوق 4°م — استخدم التبريد المسبق بمزيج الثلج وماء البحر (Slurry Ice 0°م) فور انتشال الشبكة!`,
+          `⚠️ Histamine Alert for Oily Pelagics (${ambientC}°C): Sardines/mackerel accumulate toxic histamine rapidly >4°C — pre-chill immediately in 0°C seawater-ice slurry!`
+        )
+      );
+    }
   } else if (species.id === 'poultry_hatchery') {
     const hatchRate = feedType.id === 'hatch_quail_17d' ? 0.84 : feedType.id === 'hatch_duck_turkey_28d' ? 0.78 : 0.85;
     const totalDays = feedType.id === 'hatch_quail_17d' ? 17 : feedType.id === 'hatch_duck_turkey_28d' ? 28 : 21;
@@ -2491,6 +2622,28 @@ export function calculateFeed(
   const dailyFeedTotalKg = isLb ? dailyFeedTotal * 0.45359237 : dailyFeedTotal;
   const dailyEnergy = dailyFeedTotalKg * (feedType.energy / 1000);
   const feedConversionEfficiency = (1 / fcr) * 100;
+
+  if (species.id === 'aquaponics') {
+    const ratioGPerSqm =
+      feedType.id === 'aquaponics_fruiting_coupled'
+        ? 70
+        : feedType.id === 'aquaponics_media_bed'
+        ? 55
+        : 45;
+    const dailyFeedG = dailyFeedTotalKg * 1000;
+    const coupledPlantSqm = Math.max(0.5, Number((dailyFeedG / ratioGPerSqm).toFixed(1)));
+    const totalBiomassKg = weightKg * count;
+    const recommendedTankM3 = Math.max(0.5, Number((totalBiomassKg / 22).toFixed(1)));
+    const biofilterK1L = Math.max(25, Math.round(((dailyFeedG * 0.032) / 0.35 / 500) * 1000 * 1.35));
+    const estMonthlyVegKg = Math.round(coupledPlantSqm * (ratioGPerSqm === 70 ? 5.8 : 4.5));
+    notes.push(
+      getLocalizedNote(
+        lang,
+        `🌿 ربط الأكوابونيك الفعلي (${ratioGPerSqm} جم علف/م²/يوم): علف الأسماك اليومي (${dailyFeedTotalKg.toFixed(2)} كجم) يغذّي ${coupledPlantSqm} م² خضر مائية، ينتج ~${estMonthlyVegKg} كجم خضر/شهر، ويحتاج فلتر K1 حيوي ${biofilterK1L} لتر وحوض ${recommendedTankM3} م³ عند pH 6.8–7.0.`,
+        `🌿 Coupled Aquaponics Balance (${ratioGPerSqm} g/m²/day): ${dailyFeedTotalKg.toFixed(2)} kg daily fish pellets sustain ${coupledPlantSqm} m² hydroponic crops (~${estMonthlyVegKg} kg veg/mo) with ${biofilterK1L} L K1 biofilter & ${recommendedTankM3} m³ tank @ pH 6.8–7.0.`
+      )
+    );
+  }
 
   // 4. Daily Drinking / Process Water Requirement (Liters)
   let waterRatioPerKgDm = 2.4;

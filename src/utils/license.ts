@@ -73,6 +73,9 @@ export const LOCKABLE_SERVICES: ServiceItem[] = [
   { id: 'wool_yarn_mill', code: 'WOL', nameAr: 'تحويل الصوف والوبر لخيوط ولبّاد (آلات كهربائية و0 كهرباء)', nameEn: 'Wool & Fiber Spinning Mini-Mill (Yarn, Felt & Lanolin)', emoji: '🧶' },
   { id: 'protected_vegetables', code: 'VEG', nameAr: 'البيوت المحمية والخضر الحقلية (ITCMI)', nameEn: 'Greenhouse & Field Vegetables (ITCMI)', emoji: '🍅' },
   { id: 'circular_farm_hub', code: 'CIR', nameAr: 'اقتصاديات المزرعة الدائرية والتقويم السنوي (12 شهراً)', nameEn: 'Circular Farm Economics & 12-Month Calendar', emoji: '♻️' },
+  { id: 'marine_fishing', code: 'MRF', nameAr: 'الصيد البحري والمصايد الساحلية (السلسلة الباردة والثلج)', nameEn: 'Marine Capture Fisheries (Vessels, Ice & Cold Chain)', emoji: '⚓' },
+  { id: 'inland_fishing', code: 'INF', nameAr: 'الصيد القاري والسدود والبحيرات العذبة', nameEn: 'Inland / Continental Fisheries (Dams, Rivers & Lakes)', emoji: '🧭' },
+  { id: 'aquaponics', code: 'AQP', nameAr: 'الأكوابونيك (تربية المائيات المدمجة مع الفلاحة)', nameEn: 'Aquaponics (Integrated Aquaculture & Hydroponics)', emoji: '🐟' },
   { id: 'all', code: 'ALL', nameAr: 'الباقة الشاملة VIP (كافة الأيقونات)', nameEn: 'All Species (VIP Full)', emoji: '👑' },
 ];
 

@@ -15,7 +15,10 @@ export type InstituteSupportedSpeciesId =
   | 'mushroom'
   | 'vermicompost'
   | 'bsf_insects'
-  | 'protected_vegetables';
+  | 'protected_vegetables'
+  | 'marine_fishing'
+  | 'inland_fishing'
+  | 'aquaponics';
 
 const INSTITUTE_SUPPORTED_SET = new Set<string>([
   'tilapia',
@@ -33,6 +36,9 @@ const INSTITUTE_SUPPORTED_SET = new Set<string>([
   'vermicompost',
   'bsf_insects',
   'protected_vegetables',
+  'marine_fishing',
+  'inland_fishing',
+  'aquaponics',
 ]);
 
 export function isInstituteSupportedSpecies(
@@ -299,6 +305,135 @@ export function computeInstituteTechnicalMetrics(params: {
       ],
       summaryNotes: [
         pick(lang, `🐟 معيار CNRDPA/FAO البحري: حجم ${tankM3} م³ (20 كجم/م³) | DO > 5.5 mg/L | NH₃ < 0.02 mg/L | ملوحة 25–37 ppt`, `🐟 CNRDPA/FAO Marine Standard: ${tankM3} m³ (20 kg/m³) | DO > 5.5 mg/L | NH₃ < 0.02 mg/L`),
+      ],
+    };
+  }
+
+  if (speciesId === 'marine_fishing' || speciesId === 'inland_fishing') {
+    const isMarine = speciesId === 'marine_fishing';
+    const tripDays = Math.min(14, Math.max(0.5, params.ageDays ?? (isMarine ? 2 : 1)));
+    const tempRatio = temp >= 32 ? 1.35 : temp >= 26 ? 1.18 : temp <= 14 ? 0.85 : 1.0;
+    const iceRatio = Number(((isMarine ? 1.15 : 1.02) * tempRatio * (1 + Math.max(0, tripDays - 1) * 0.22)).toFixed(2));
+    const iceKg = Math.round(totalKg * iceRatio);
+    const boxes = Math.max(1, Math.ceil(totalKg / 30));
+    const heatRisk = temp >= 28;
+
+    return {
+      speciesId,
+      instituteSourceTitle: pick(
+        lang,
+        isMarine
+          ? 'المركز الوطني CNRDPA ومنظمة FAO — دليل المصايد البحرية المستدامة وسلسلة التبريد'
+          : 'المركز الوطني CNRDPA ومنظمة FAO — دليل الصيد القاري بالسدود وتقنين الشباك',
+        isMarine
+          ? 'CNRDPA & FAO Code of Conduct — Marine Capture Cold-Chain & Gear Standards'
+          : 'CNRDPA & FAO Inland Fisheries — Reservoir Stock Management & Cold-Chain'
+      ),
+      stageTitle: isMarine
+        ? pick(lang, 'موازنة الثلج المجروش (0–2°م)، الصناديق المعزولة، وشباك الصيد القانونية', 'On-Board Flake Ice Sizing (0–2°C), Insulated Boxes & Mesh Compliance')
+        : pick(lang, 'حفظ مصيد السدود والبحيرات بالثلج، الشباك الانتقائية، ومنع صيد الزريعة', 'Reservoir Catch Icing (0–2°C), Selective ≥60mm Nets & Spawning Rest'),
+      kpi1Label: pick(lang, `كمية الثلج المجروش (${iceRatio}:1)`, `Flake Ice Required (${iceRatio}:1)`),
+      kpi1Value: `${iceKg} kg`,
+      kpi1Sub: `${Math.round(totalKg)} kg ${pick(lang, 'مصيد مستهدف', 'catch')} · ${tripDays} d`,
+      kpi2Label: pick(lang, 'الصناديق المعزولة (30 كجم)', 'Insulated 30-kg Fish Boxes'),
+      kpi2Value: `${boxes} ${pick(lang, 'صندوق', 'boxes')}`,
+      kpi2Sub: pick(lang, 'حرارة اللب 0–2°م طوال الرحلة', 'Maintain 0–2°C core continuously'),
+      kpi3Label: pick(lang, 'الحد الأدنى لعين الشبكة', 'Legal Minimum Net Mesh'),
+      kpi3Value: isMarine ? '≥ 40 mm' : '≥ 60 mm',
+      kpi3Sub: isMarine ? pick(lang, '20 ملم للسردين — 40–50 ملم جيب قاع', '20mm pelagic / 40–50mm trawl codend') : pick(lang, 'تحرير الزريعة دون 20 سم فوراً', 'Release juveniles <20 cm alive'),
+      kpi4Label: pick(lang, 'سقف حرارة الأمان (الهيستامين)', 'Safe Hold Core Ceiling'),
+      kpi4Value: '≤ 2.0 °C',
+      kpi4Sub: isMarine ? pick(lang, 'خطر الهيستامين فوق 4°م بالأسماك السطحية', 'Histamine risk >4°C in oily fish') : pick(lang, 'غسل بماء نقي لا بماء طين الشاطئ', 'Rinse in clean water, never silt'),
+      alertTriggered: heatRisk,
+      alertTitle: pick(lang, `تنبيه إجهاد حراري للمصيد (${temp}°م) — خطر التلف السريع والهيستامين!`, `Warm Ambient Alert (${temp}°C) — Rapid Spoilage & Histamine Risk!`),
+      alertBody: pick(lang, 'الحرارة المرتفعة تضاعف ذوبان الثلج وتنشّط الهيستامين خلال ساعات. برد المصيد فوراً بخليط الثلج والماء (0°م) وضع غطاءً عاكساً للصناديق.', 'High air/sea temp speeds ice melt and histamine buildup. Pre-chill catch in 0°C slurry ice immediately and shield boxes from direct sun.'),
+      facilitySpecs: [
+        { label: pick(lang, 'مخزون الثلج والصناديق (CNRDPA/FAO)', 'Cold-chain loading target'), value: `${iceKg} kg ${pick(lang, 'ثلج', 'ice')} / ${boxes} ${pick(lang, 'صندوق 50–60 لتر', 'boxes')}` },
+        { label: pick(lang, 'تنظيم الراحة البيولوجية', 'Biological Rest & Zone Logbook'), value: isMarine ? pick(lang, 'وقف الجر والصيد في فترات التكاثر وتدوين منطقة الصيد', 'Honor seasonal closures & log catch/zone') : pick(lang, 'احترام فترة تكاثر الكارب/الشبوط بالسد (أفريل–جوان)', 'Respect Apr–Jun reservoir spawning closures') },
+      ],
+      protocolSpecs: [
+        { label: pick(lang, 'نسبة الثلج حسب الجو', 'Ice-to-fish ratio'), value: pick(lang, `1:1 شتاءً إلى 1.6:1 صيفاً والرحلات المتعددة (${iceRatio}:1 الآن)`, `1:1 winter up to 1.6:1 warm/multi-day (${iceRatio}:1 active)`) },
+        { label: pick(lang, 'الصحة والنظافة على المتن', 'Deck hygiene & sorting'), value: pick(lang, 'فصل الأنواع والأحجام + تطهير الصناديق بعد كل تفريغ بالكلور الغذائي', 'Sort by species/size & sanitize boxes post-landing') },
+      ],
+      warnings: [
+        { signal: pick(lang, 'رائحة نشادر/أمونيا أو انتفاخ أحشاء أو عين غائرة', 'Ammonia smell, belly burn or sunken cloudy eyes'), cause: pick(lang, 'تأخر التثليج بعد الصيد أو ارتفاع حرارة اللب فوق 4°م', 'Delayed deck icing or core temp >4°C'), action: pick(lang, 'استبعد الدفعة من التسويق الطازج وراجع التبريد الفوري قبل انقضاء 30 دقيقة من السحب', 'Withdraw spoiled lot from fresh sale & ice catch <30 min after hauling') },
+      ],
+      qualityRoadmap: [
+        { timing: pick(lang, 'من لحظة السحب بالميناء/السد', 'Deck hauling to landing'), control: pick(lang, 'تثليج طبقي 0–2°م + تفادي الدهس في أكوام عالية', 'Layered 0–2°C icing & shallow crates (<40 cm)'), details: pick(lang, 'يمنع تهشم لحم السردين والكارب ويضاعف مدة الصلاحية إلى 5–8 أيام', 'Prevents crushing delicate flesh & extends shelf-life to 5–8 days') },
+      ],
+      summaryNotes: [
+        pick(
+          lang,
+          `⚓ معيار CNRDPA/FAO للصيد: ${iceKg} كجم ثلج (${iceRatio}:1) | ${boxes} صندوق 30 كجم | عين شبكة ${isMarine ? '≥40 ملم' : '≥60 ملم'} | حفظ ≤ 2°م`,
+          `⚓ CNRDPA/FAO Capture Standard: ${iceKg} kg ice (${iceRatio}:1) | ${boxes} × 30-kg boxes | Mesh ${isMarine ? '≥40 mm' : '≥60 mm'} | Core ≤ 2°C`
+        ),
+      ],
+    };
+  }
+
+  if (speciesId === 'aquaponics') {
+    const tankM3 = Number(Math.max(1, totalKg / 22).toFixed(1)); // FAO 589: 20–25 kg/m³ fish tank density
+    const dailyFeedKgEst = Math.max(0.1, totalKg * 0.025);
+    const dailyFeedG = Math.round(dailyFeedKgEst * 1000);
+    const leafyBedSqm = Number((dailyFeedG / 45).toFixed(1)); // 40–50 g feed/m²/day leafy greens
+    const fruitingBedSqm = Number((dailyFeedG / 70).toFixed(1)); // 60–80 g feed/m²/day fruiting crops
+    const tanGPerDay = Number((dailyFeedG * 0.032).toFixed(1)); // ~3.2% of feed turns into TAN
+    const biofilterK1Liters = Math.max(50, Math.round((tanGPerDay / 0.35 / 500) * 1000 * 1.35)); // K1 media ~500 m²/m³ @ ~55% fill -> ~1.35x volume
+    const dailyMakeupWaterL = Math.round(tankM3 * 1000 * 0.018); // ~1.8% daily ET makeup (90% savings)
+    const estMonthlyVegKg = Math.round(leafyBedSqm * 4.5);
+    const bioStress = temp < 18 || temp > 31;
+
+    return {
+      speciesId,
+      instituteSourceTitle: pick(
+        lang,
+        'دليل الفاو FAO (الورقة التقنية 589) وجامعة جزر العذراء UVI للأكوابونيك المتكامل',
+        'FAO Fisheries Paper 589 & UVI Aquaponics Engineering Standard'
+      ),
+      stageTitle: pick(
+        lang,
+        'موازنة كتلة الأسماك، مساحة أحواض الزراعة، حجم الفلتر الحيوي وتثبيت pH 6.8–7.0',
+        'Fish Biomass, Feeding-Rate Grow-Bed Sizing, Biofilter & pH 6.8–7.0 Balance'
+      ),
+      kpi1Label: pick(lang, 'حجم حوض الأسماك (22 كجم/م³)', 'Fish Rearing Tank (22 kg/m³)'),
+      kpi1Value: `${tankM3} m³`,
+      kpi1Sub: `${Math.round(totalKg)} kg ${pick(lang, 'كتلة سمك حية', 'fish biomass')}`,
+      kpi2Label: pick(lang, 'مساحة أحواض الخضر (45–70 جم/م²)', 'Coupled Plant Grow Area'),
+      kpi2Value: `${leafyBedSqm} m²`,
+      kpi2Sub: `${pick(lang, 'ورقيات DWC', 'Leafy DWC')} · ${fruitingBedSqm} m² ${pick(lang, 'ثمرية', 'fruiting')}`,
+      kpi3Label: pick(lang, 'الفلتر الحيوي (حشوة K1 / حصى)', 'Biofilter Media (K1 MBBR)'),
+      kpi3Value: `${biofilterK1Liters} L`,
+      kpi3Sub: `${tanGPerDay} g TAN/day · ${pick(lang, 'نترجة كاملة', 'nitrification')}`,
+      kpi4Label: pick(lang, 'نطاق pH التوافقي والأكسجين', 'Compromise pH & DO'),
+      kpi4Value: '6.8–7.0 pH',
+      kpi4Sub: `DO > 5.5 mg/L · +${dailyMakeupWaterL} L/d ${pick(lang, 'ماء تعويضي', 'makeup')}`,
+      alertTriggered: bioStress,
+      alertTitle: temp < 18
+        ? pick(lang, `برودة الماء (${temp}°م): تباطؤ بكتيريا النترجة والبلطي!`, `Cold Water (${temp}°C): Nitrifiers & Tilapia Slowing!`)
+        : pick(lang, `حرارة مرتفعة (${temp}°م): هبوط الأكسجين الذائب واحتراق الجذور!`, `High Water Temp (${temp}°C): Low DO & Root Rot Risk!`),
+      alertBody: temp < 18
+        ? pick(lang, 'تحت 18°م تتباطأ بكتيريا Nitrosomonas فتتراكم الأمونيا والنيتريت؛ خفض العلف للنصف وغطِّ الحوض بدفيئة أو شغّل سخاناً شمسياً.', 'Below 18°C nitrifying bacteria slow sharply risking ammonia spikes; cut feed 50% and insulate greenhouse/tanks.')
+        : pick(lang, 'فوق 31°م يهبط الأكسجين الذائب فتختنق الأسماك والجذور؛ ظلّل الخزانات وشغّل مهويات فينتوري/ديسك 24 ساعة.', 'Above 31°C DO crashes threaten fish and plant roots; deploy 50% shade cloth and continuous air diffusers.'),
+      facilitySpecs: [
+        { label: pick(lang, 'الإنتاج الخضري المتوقع (FAO 589)', 'Monthly harvest potential'), value: `~${estMonthlyVegKg} kg/${pick(lang, 'شهر خضر', 'mo greens')} + ${Math.round(totalKg)} kg ${pick(lang, 'سمك', 'fish')}` },
+        { label: pick(lang, 'نسبة التدوير والفلتر الميكانيكي', 'Water turnover & solids removal'), value: pick(lang, `1–2× حجم الحوض/ساعة عبر فاصل دوامي (Swirl Separator) قبل الفلتر الحيوي`, `1–2× tank volume/hr via swirl/radial clarifier before biofilter`) },
+      ],
+      protocolSpecs: [
+        { label: pick(lang, 'التوازن الكيميائي والتسميد المكمل', 'Buffering & trace micronutrients'), value: pick(lang, 'معادلة الحموضة بـ Ca(OH)₂ / KHCO₃ + إضافة حديد مخلبي DTPA 2 ملغ/ل كل 2–3 أسابيع', 'Buffer pH with Ca(OH)₂ / KHCO₃ + dose chelated Fe-DTPA (2 mg/L) every 2–3 wks') },
+        { label: pick(lang, 'قاعدة السمية الحرجة (Zero-Biocide)', 'Strict zero-pesticide safeguard'), value: pick(lang, 'ممنوع استخدام أي مبيد كيميائي أو نحاس؛ استعمل المكافحة الحيوية أو صابون البوتاسيوم خارج الماء', 'NEVER dose copper or synthetic pesticides; use biocontrols or neem away from water') },
+      ],
+      warnings: [
+        { signal: pick(lang, 'اصفرار الأوراق الحديثة مع بقاء العروق خضراء (Chlorosis) أو ارتفاع NO₂ > 1 mg/L', 'Interveinal chlorosis on new leaves or Nitrite NO₂⁻ > 1.0 mg/L'), cause: pick(lang, 'نقص الحديد الميسّر فوق pH 7.2 أو تراكم رواسب عضوية لا هوائية', 'Iron lockup at pH >7.2 or clogged anaerobic solids in biofilter'), action: pick(lang, 'اضبط pH إلى 6.8، أضف حديد مخلبي DTPA/EDDHA، ونظف الفلتر الميكانيكي (Swirl) وزد التهوية', 'Lower pH gently to 6.8, add chelated Fe-DTPA, purge swirl solids & boost aeration') },
+      ],
+      qualityRoadmap: [
+        { timing: pick(lang, 'يومي / كل 3 أيام', 'Daily / Every 3 days'), control: pick(lang, 'قياس DO، الحرارة، pH، وNH₃/NO₂ عند البدء', 'Log DO, Water Temp, pH & NH₃/NO₂'), details: pick(lang, 'أوقف العلف فوراً إذا تجاوزت NH₃ أو NO₂ الحد 1.0 ملغ/ل', 'Halt feeding immediately if NH₃ or NO₂ exceeds 1.0 mg/L') },
+      ],
+      summaryNotes: [
+        pick(
+          lang,
+          `🐟🌿 هندسة FAO 589 للأكوابونيك: حوض ${tankM3} م³ | مساحات زراعة ${leafyBedSqm} م² ورقيات (أو ${fruitingBedSqm} م² ثمرية) | فلتر حيوي ${biofilterK1Liters} لتر K1 | pH 6.8–7.0 | توفير ماء 90% (+${dailyMakeupWaterL} ل/يوم فقط)`,
+          `🐟🌿 FAO 589 Aquaponics: ${tankM3} m³ fish tank | ${leafyBedSqm} m² leafy beds (${fruitingBedSqm} m² fruiting) | ${biofilterK1Liters} L K1 biofilter | pH 6.8–7.0 | 90% water saved (${dailyMakeupWaterL} L/d makeup)`
+        ),
       ],
     };
   }
