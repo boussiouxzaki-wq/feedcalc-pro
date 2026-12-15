@@ -119,6 +119,7 @@ export function mapSpeciesIdToActivity(speciesId?: string): FarmActivityId {
     case 'honeybee':
     case 'bee_products':
     case 'beekeeper_calendar':
+    case 'livestock_beekeeping_hub':
       return 'beekeeping';
     case 'tilapia':
     case 'carp':
@@ -132,6 +133,9 @@ export function mapSpeciesIdToActivity(speciesId?: string): FarmActivityId {
     case 'protected_vegetables':
     case 'mushroom':
     case 'snail':
+    case 'planting_calendar':
+    case 'plant_pathology':
+    case 'agri_extension':
       return 'greenhouse_veg';
     case 'fruit_trees':
     case 'olive_oil':
@@ -142,6 +146,8 @@ export function mapSpeciesIdToActivity(speciesId?: string): FarmActivityId {
     case 'hydroponics':
     case 'bsf_insects':
     case 'vermicompost':
+    case 'modern_irrigation':
+    case 'natural_fertilizers':
       return 'forage_crops';
     case 'cheese_making':
     case 'dairy_butter_ghee':
@@ -158,6 +164,8 @@ export function mapSpeciesIdToActivity(speciesId?: string): FarmActivityId {
     case 'fish_amino_acid':
     case 'wool_yarn_mill':
     case 'circular_farm_hub':
+    case 'farm_equipment':
+    case 'agri_news_quiz':
       return 'agro_processing';
     case 'hydraulic_ram_pump':
     case 'vortex_cold_room':

@@ -352,6 +352,17 @@ export function isMasterAdminActive(): boolean {
  * - Tilapia Fish (سمك البلطي)
  */
 export const FREE_CORE_SPECIES_IDS = ['tilapia', 'broiler', 'layer', 'sheep'];
+export const FREE_KNOWLEDGE_HUB_IDS = [
+  'beekeeper_calendar',
+  'planting_calendar',
+  'modern_irrigation',
+  'natural_fertilizers',
+  'livestock_beekeeping_hub',
+  'farm_equipment',
+  'agri_news_quiz',
+  'plant_pathology',
+  'agri_extension',
+];
 export const EXCLUSIVE_FLAGSHIP_SERVICE_IDS = ['vortex_hybrid_plant'];
 
 export function isExclusiveFlagshipService(speciesId: string): boolean {
@@ -362,8 +373,8 @@ export function isExclusiveFlagshipService(speciesId: string): boolean {
  * Check if a specific animal/species icon is unlocked and active
  */
 export function isSpeciesUnlocked(speciesId: string): boolean {
-  // 1. Core staple species and standalone Beekeeper Almanac utility are free for all users
-  if (FREE_CORE_SPECIES_IDS.includes(speciesId) || speciesId === 'beekeeper_calendar') return true;
+  // 1. Core staple species and standalone knowledge/extension utility hubs are free for all users
+  if (FREE_CORE_SPECIES_IDS.includes(speciesId) || FREE_KNOWLEDGE_HUB_IDS.includes(speciesId)) return true;
 
   // 2. Master Admin Developer VIP mode
   if (isMasterAdminActive()) return true;
@@ -404,7 +415,7 @@ export function isProToolsUnlocked(speciesId?: string): boolean {
  * Returns a list of all unlocked species IDs for the current user
  */
 export function getUnlockedSpeciesIds(): string[] {
-  const unlocked = [...FREE_CORE_SPECIES_IDS, 'beekeeper_calendar'];
+  const unlocked = [...FREE_CORE_SPECIES_IDS, ...FREE_KNOWLEDGE_HUB_IDS];
 
   if (isMasterAdminActive()) {
     return Array.from(new Set(LOCKABLE_SERVICES.map(s => s.id).concat(unlocked)));

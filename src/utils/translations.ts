@@ -18,6 +18,7 @@ export interface Translations {
   filterCrops: string;
   filterAgro: string;
   filterOffgrid: string;
+  filterKnowledge: string;
   fcrRatio: string;
   proteinRange: string;
   
@@ -156,6 +157,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     filterCrops: 'فطر وأزولا وأعلاف وأشجار ومائية',
     filterAgro: 'صناعة الجبن والمنتجات الفلاحية',
     filterOffgrid: 'هندسة 0 كهرباء والفورتكس',
+    filterKnowledge: 'موسوعات وإرشاد وأمراض ومسابقات',
     fcrRatio: 'معامل التحويل (FCR)',
     proteinRange: 'البروتين',
 
@@ -291,6 +293,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     filterCrops: 'Mushrooms, Forage, Orchards & Hydroponics',
     filterAgro: 'Cheese & Agro-Processing',
     filterOffgrid: 'Zero-Power & Vortex Tech',
+    filterKnowledge: 'Encyclopedias, Pathology & Quizzes',
     fcrRatio: 'Feed Conversion (FCR)',
     proteinRange: 'Protein',
 
@@ -426,6 +429,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     filterCrops: 'Champignons, Fourrages, Vergers & Hydro',
     filterAgro: 'Fromagerie & Agro-Transformation',
     filterOffgrid: 'Zéro-Électricité & Vortex',
+    filterKnowledge: 'Encyclopédies, Maladies & Quiz',
     fcrRatio: 'Indice de conversion (IC)',
     proteinRange: 'Protéines',
 
@@ -561,6 +565,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     filterCrops: 'Hongos, Forrajes, Frutales e Hidroponía',
     filterAgro: 'Quesería y Agroindustria',
     filterOffgrid: 'Cero-Electricidad y Vortex',
+    filterKnowledge: 'Enciclopedias, Sanidad y Concursos',
     fcrRatio: 'Índice de conversión (FCR)',
     proteinRange: 'Proteína',
 
@@ -695,6 +700,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     filterCrops: '食用菌·牧草·果树与水培',
     filterAgro: '奶酪加工与农产品深加工',
     filterOffgrid: '零电机械与涡流制冷',
+    filterKnowledge: '农技百科·病害诊断与竞答',
     fcrRatio: '料肉比 / 转化系数 (FCR)',
     proteinRange: '粗蛋白标准',
 
@@ -830,6 +836,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     filterCrops: 'Pilze, Futter, Obstbau & Hydroponik',
     filterAgro: 'Käserei & Agrarprodukte',
     filterOffgrid: '0-Strom & Vortex-Technik',
+    filterKnowledge: 'Lexika, Pflanzenschutz & Quiz',
     fcrRatio: 'Futterverwertung (FCR)',
     proteinRange: 'Rohprotein',
 

@@ -27,6 +27,8 @@ import { AdminModal } from './components/AdminModal';
 import { SolarPumpCalculator } from './components/SolarPumpCalculator';
 import { SolarReportPage } from './components/SolarReportPage';
 import { BeekeeperCalendarWorkspace } from './components/BeekeeperCalendarWorkspace';
+import { AgriKnowledgeHubWorkspace } from './components/AgriKnowledgeHubWorkspace';
+import { isKnowledgeHubId } from './data/agriKnowledgeHubData';
 import { ClimateAlertsWorkspace } from './components/ClimateAlertsWorkspace';
 import { getLicenseStatus, resetToVisitorMode, isSpeciesUnlocked, FREE_CORE_SPECIES_IDS, SPECIALTY_PAID_COUNT } from './utils/license';
 import { isFeedRationIcon, getDomainUiCopy } from './utils/iconDomain';
@@ -929,6 +931,24 @@ export default function App() {
                 setIsIconWorkspaceOpen(false);
                 window.scrollTo(0, 0);
               }}
+              onToast={showToast}
+            />
+          ) : isIconWorkspaceOpen && selectedSpecies && isKnowledgeHubId(selectedSpecies.id) ? (
+            <AgriKnowledgeHubWorkspace
+              topicId={selectedSpecies.id}
+              lang={lang}
+              onBack={() => {
+                setIsIconWorkspaceOpen(false);
+                window.scrollTo(0, 0);
+              }}
+              onSelectModule={(targetId) => {
+                if (isSpeciesUnlocked(targetId)) {
+                  handleSelectSpecies(targetId, 'inputs');
+                } else {
+                  openCheckoutForSpecies(targetId);
+                }
+              }}
+              onOpenClimateAlerts={() => handleSwitchBottomTab('climate')}
               onToast={showToast}
             />
           ) : isIconWorkspaceOpen && selectedSpecies ? (

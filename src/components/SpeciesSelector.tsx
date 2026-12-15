@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Bird, Egg, Wheat, Milestone, TrendingUp, Fish, PiggyBank, Hexagon, Sparkles, Sun, Milk, Lock, Sprout, Leaf, Flower2, Snail, Waves, Trees, Dna, Droplets, Bug, Worm, GraduationCap, Check, CookingPot, Citrus, GlassWater, FlaskConical, Apple, Factory, Gem, Palmtree, SprayCan, Bath, Nut, Flame, Thermometer, Gauge, Snowflake, Wind, SunMedium, Cog, Orbit, Recycle, CloudRain, ThermometerSun, Spool, Tent, RefreshCw, CalendarDays, Search, X, Ship, Compass } from 'lucide-react';
+import { Bird, Egg, Wheat, Milestone, TrendingUp, Fish, PiggyBank, Hexagon, Sparkles, Sun, Milk, Lock, Sprout, Leaf, Flower2, Snail, Waves, Trees, Dna, Droplets, Bug, Worm, GraduationCap, Check, CookingPot, Citrus, GlassWater, FlaskConical, Apple, Factory, Gem, Palmtree, SprayCan, Bath, Nut, Flame, Thermometer, Gauge, Snowflake, Wind, SunMedium, Cog, Orbit, Recycle, CloudRain, ThermometerSun, Spool, Tent, RefreshCw, CalendarDays, Search, X, Ship, Compass, Calendar, Droplet, HeartPulse, Wrench, Trophy, Stethoscope, BookOpen } from 'lucide-react';
 import { Species, Language } from '../types';
 import { SPECIES_LIST } from '../data/speciesData';
 import { TRANSLATIONS } from '../utils/translations';
@@ -29,7 +29,7 @@ export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
   onOpenCourse,
   courseProgress = {},
 }) => {
-  const [filter, setFilter] = useState<'all' | 'land' | 'aquatic' | 'specialty' | 'crops' | 'agro' | 'offgrid'>('all');
+  const [filter, setFilter] = useState<'all' | 'land' | 'aquatic' | 'specialty' | 'crops' | 'agro' | 'offgrid' | 'knowledge'>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const t = TRANSLATIONS[lang];
   const planPricing = getLocalizedPlanPricing(lang, undefined, currency);
@@ -225,6 +225,22 @@ export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
             <Sprout className="size-3.5 translate-x-0.5 -translate-y-0.5" />
           </span>
         );
+      case 'planting_calendar':
+        return <Calendar className={className} />;
+      case 'modern_irrigation':
+        return <Droplet className={className} />;
+      case 'natural_fertilizers':
+        return <FlaskConical className={className} />;
+      case 'livestock_beekeeping_hub':
+        return <HeartPulse className={className} />;
+      case 'farm_equipment':
+        return <Wrench className={className} />;
+      case 'agri_news_quiz':
+        return <Trophy className={className} />;
+      case 'plant_pathology':
+        return <Stethoscope className={className} />;
+      case 'agri_extension':
+        return <BookOpen className={className} />;
       default:
         return <Wheat className={className} />;
     }
@@ -283,6 +299,13 @@ export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
         subtitle: pickLabel('مضخة الكبس، ضاغط الترومب، تبريد الفورتكس، البراد التبخيري، التجفيف الشمسي وحصاد الضباب', 'Ram pump, water trompe, vortex cooling, desert cooler, solar dryer, olla & fog mesh', 'Bélier hydraulique, trompe, vortex, frigo désert, séchoir solaire et filet brouillard', 'Ariete hidráulico, trompa, vórtice, nevera desierto y secador solar', 'Widderpumpe, Wassertrompe, Vortex-Kühlung, Verdunstungskühler & Solartrockner', '水锤泵、水力空压、涡流冷库、蒸发冷箱与集雾系统'),
         icon: <Cog className="size-4 text-sky-700" />,
         ids: ['hydraulic_ram_pump', 'trompe_air_compressor', 'vortex_cold_room', 'vortex_hybrid_plant', 'evaporative_cooler', 'solar_chimney_dryer', 'olla_coil_irrigation', 'fog_dew_harvester'],
+      },
+      {
+        id: 'knowledge_extension',
+        title: pickLabel('الموسوعات الزراعية، تشخيص الأمراض، الإرشاد والمسابقات', 'Agri Encyclopedias, Plant Pathology, Extension & Quizzes', 'Encyclopédies, Maladies des Plantes, Conseil & Quiz', 'Enciclopedias, Sanidad Vegetal, Extensión y Concursos', 'Agrarlexika, Pflanzenschutz, Beratung & Quiz', '农技百科、病虫害诊断、农技推广与竞赛'),
+        subtitle: pickLabel('مواعيد الزراعة، الري الحديث، الأسمدة الطبيعية، دليل الإنتاج الحيواني، المعدات، الأخبار والمسابقات، أمراض النباتات والإرشاد الفلاحي', 'Planting calendar, modern irrigation, natural fertilizers, livestock hub, equipment, news & quiz, plant pathology & rapid extension', 'Calendrier de semis, irrigation, engrais bio, guide élevage, matériel, actus & quiz, maladies des plantes et conseil rapide', 'Siembra, riego moderno, bioinsumos, guía animal, maquinaria, noticias/quiz, sanidad vegetal y extensión', 'Aussaatkalender, Bewässerung, Naturdünger, Vieh-Guide, Geräte, News/Quiz, Pflanzenschutz & Beratung', '种植历、现代灌溉、天然肥料、畜牧蜂业指南、农机具、资讯竞赛、病害诊断与推广指导'),
+        icon: <BookOpen className="size-4 text-teal-700" />,
+        ids: ['planting_calendar', 'modern_irrigation', 'natural_fertilizers', 'livestock_beekeeping_hub', 'farm_equipment', 'agri_news_quiz', 'plant_pathology', 'agri_extension'],
       },
     ];
   }, [lang]);
@@ -458,6 +481,19 @@ export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
           ) : getIconDomain(species) === 'hatchery' ? (
             <>
               <span className="truncate">{lang === 'ar' ? 'تفقيس وحضانة' : 'Hatchery'}</span>
+              <span className="truncate">{getSpeciesUnit(species)}</span>
+            </>
+          ) : species.category === 'knowledge' ? (
+            <>
+              <span className="truncate">
+                {species.id === 'plant_pathology'
+                  ? (lang === 'ar' ? 'تشخيص وعلاج' : lang === 'fr' ? 'Diagnostic & Soins' : 'Diagnostics & IPM')
+                  : species.id === 'agri_news_quiz'
+                  ? (lang === 'ar' ? 'أخبار ومسابقات' : lang === 'fr' ? 'Actus & Quiz' : 'News & Quiz')
+                  : species.id === 'agri_extension'
+                  ? (lang === 'ar' ? 'توجيه وإرشاد' : lang === 'fr' ? 'Conseil Rapide' : 'Extension Hub')
+                  : (lang === 'ar' ? 'موسوعة تفاعلية' : lang === 'fr' ? 'Guide Interactif' : 'Interactive Hub')}
+              </span>
               <span className="truncate">{getSpeciesUnit(species)}</span>
             </>
           ) : (
@@ -644,6 +680,17 @@ export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
             }`}
           >
             {t.filterOffgrid}
+          </button>
+          <button
+            type="button"
+            onClick={() => setFilter('knowledge')}
+            className={`min-h-[38px] rounded-lg px-3 py-1.5 font-semibold transition-all cursor-pointer whitespace-nowrap ${
+              filter === 'knowledge'
+                ? 'bg-white text-teal-700 shadow-2xs'
+                : 'text-slate-600 hover:text-slate-900'
+            }`}
+          >
+            {t.filterKnowledge}
           </button>
         </div>
       </div>
