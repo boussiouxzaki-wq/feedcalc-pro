@@ -30,9 +30,48 @@ export interface CourseQuizQuestion {
   explanationEn: string;
 }
 
+export interface ScientificBenchmark {
+  id: string;
+  labelAr: string;
+  labelEn: string;
+  optimalRange: string;
+  criticalLimit: string;
+  unit: string;
+  noteAr: string;
+  noteEn: string;
+}
+
+export interface ProjectPhaseChecklist {
+  phaseId: string;
+  phaseAr: string;
+  phaseEn: string;
+  itemsAr: string[];
+  itemsEn: string[];
+}
+
+export interface RiskDiagnosticRow {
+  symptomAr: string;
+  symptomEn: string;
+  causeAr: string;
+  causeEn: string;
+  actionAr: string;
+  actionEn: string;
+}
+
+export interface ProjectEconomicsProfile {
+  cycleAr: string;
+  cycleEn: string;
+  mainCostDriverAr: string;
+  mainCostDriverEn: string;
+  yieldTargetAr: string;
+  yieldTargetEn: string;
+  marginTipAr: string;
+  marginTipEn: string;
+}
+
 export interface IconCourse {
   iconId: string;
-  category: 'land' | 'aquatic' | 'specialty' | 'crops' | 'solar' | 'agro' | 'offgrid';
+  category: 'land' | 'aquatic' | 'specialty' | 'crops' | 'solar' | 'agro' | 'offgrid' | 'knowledge';
   emoji: string;
   levelAr: string;
   levelEn: string;
@@ -48,6 +87,11 @@ export interface IconCourse {
   conceptNodes: CourseConceptNode[];
   modules: CourseModule[];
   quiz: CourseQuizQuestion[];
+  scientificBenchmarks?: ScientificBenchmark[];
+  projectChecklist?: ProjectPhaseChecklist[];
+  riskDiagnostics?: RiskDiagnosticRow[];
+  economicsSummary?: ProjectEconomicsProfile;
+  scientificReferences?: string[];
 }
 
 export const COURSES_PART_1: IconCourse[] = [
@@ -487,6 +531,15 @@ export const COURSES_PART_1: IconCourse[] = [
         correctIndex: 0,
         explanationAr: 'حاجة الحيوان للبروتين النسبي تقل مع التقدم في الوزن بينما تزداد الحاجة للطاقة.',
         explanationEn: 'Relative protein requirements decline with maturity while energy needs dominate.',
+      },
+      {
+        questionAr: 'ما الإجراء الأساسي عند ارتفاع حرارة العنبر فوق 26°م مع تطبيق نظام الدفعة الواحدة (All-In / All-Out)؟',
+        questionEn: 'What key step prevents heat appetite collapse above 26°C alongside All-In/All-Out sanitation?',
+        optionsAr: ['تشغيل الرشاشات المتقطعة والتهوية مع تطهير وتجفيف العنبر 48 ساعة بين الدفعات', 'تقليل ماء الشرب تماماً', 'إغلاق كافة نوافذ التهوية'],
+        optionsEn: ['Run intermittent cooling sprinklers/ventilation plus 48h wash/disinfect/dry pen downtime', 'Restrict drinking water', 'Seal all air vents shut'],
+        correctIndex: 0,
+        explanationAr: 'الرش المتقطع مع التهوية يخفض الإجهاد الحراري ويحافظ على الشهية، بينما تجفيف 48 ساعة بعد التطهير يكسر دورة الطفيليات.',
+        explanationEn: 'Evaporative misting sustains intake while 48h dry sanitation downtime breaks pathogen carryover cleanly.',
       },
     ],
   },

@@ -129,6 +129,10 @@ export function mapSpeciesIdToActivity(speciesId?: string): FarmActivityId {
     case 'marine_fishing':
     case 'inland_fishing':
     case 'aquaponics':
+    case 'mullet':
+    case 'eel':
+    case 'catfish_clarias':
+    case 'pikeperch_trout':
       return 'aquaculture';
     case 'protected_vegetables':
     case 'mushroom':

@@ -323,6 +323,10 @@ export default function App() {
       if (speciesId === 'marine_fishing') return '350';
       if (speciesId === 'inland_fishing') return '120';
       if (speciesId === 'aquaponics') return '0.4';
+      if (speciesId === 'eel') return '0.25';
+      if (speciesId === 'catfish_clarias') return '0.6';
+      if (speciesId === 'mullet') return '0.4';
+      if (speciesId === 'pikeperch_trout') return '0.35';
       if (targetSpecies?.category === 'aquatic') return '0.35';
       if (targetSpecies?.category === 'crops') return '1.0';
       return '2.0';
@@ -340,10 +344,10 @@ export default function App() {
         customFcr: '',
         useCustomFcr: false,
         weightUnit: isOffgrid || speciesId === 'vinegar_probiotic_em' || speciesId === 'protected_vegetables' ? 'kg' : prev.weightUnit,
-        age: isOffgrid ? offgridDefaultAge : speciesId === 'aquaponics' ? '90' : speciesId === 'marine_fishing' ? '2' : speciesId === 'inland_fishing' ? '1' : speciesId === 'protected_vegetables' ? '60' : speciesId === 'circular_farm_hub' ? '3' : speciesId === 'animal_manure_fertilizer' ? '21' : speciesId === 'wool_yarn_mill' ? '2' : isHatchery ? '10' : isPrevNonBiologic ? '30' : prev.age,
-        weight: isOffgrid ? offgridDefaultWeight : isAgro ? agroDefaultWeight : speciesId === 'protected_vegetables' ? '400' : speciesId === 'aquaponics' ? '0.4' : isCaptureFishery ? defaultSpeciesWeight : isHatchery ? '0.06' : isPrevNonBiologic ? defaultSpeciesWeight : prev.weight,
-        count: isOffgrid ? offgridDefaultCount : isAgro || speciesId === 'protected_vegetables' || isCaptureFishery ? '1' : speciesId === 'aquaponics' ? '250' : isHatchery ? '1000' : isPrevNonBiologic ? '100' : prev.count,
-        ambientTemp: isOffgrid ? offgridDefaultTemp : isAgro ? agroDefaultTemp : speciesId === 'aquaponics' ? '25' : speciesId === 'marine_fishing' ? '24' : speciesId === 'inland_fishing' ? '22' : isHatchery ? '37.7' : keepPrevTemp ? prev.ambientTemp : '24',
+        age: isOffgrid ? offgridDefaultAge : speciesId === 'aquaponics' ? '90' : speciesId === 'mullet' ? '180' : speciesId === 'eel' ? '240' : speciesId === 'catfish_clarias' ? '105' : speciesId === 'pikeperch_trout' ? '210' : speciesId === 'marine_fishing' ? '2' : speciesId === 'inland_fishing' ? '1' : speciesId === 'protected_vegetables' ? '60' : speciesId === 'circular_farm_hub' ? '3' : speciesId === 'animal_manure_fertilizer' ? '21' : speciesId === 'wool_yarn_mill' ? '2' : isHatchery ? '10' : isPrevNonBiologic ? '30' : prev.age,
+        weight: isOffgrid ? offgridDefaultWeight : isAgro ? agroDefaultWeight : speciesId === 'protected_vegetables' ? '400' : (speciesId === 'aquaponics' || speciesId === 'mullet' || speciesId === 'eel' || speciesId === 'catfish_clarias' || speciesId === 'pikeperch_trout') ? defaultSpeciesWeight : isCaptureFishery ? defaultSpeciesWeight : isHatchery ? '0.06' : isPrevNonBiologic ? defaultSpeciesWeight : prev.weight,
+        count: isOffgrid ? offgridDefaultCount : isAgro || speciesId === 'protected_vegetables' || isCaptureFishery ? '1' : speciesId === 'aquaponics' ? '250' : speciesId === 'mullet' ? '1000' : speciesId === 'eel' ? '500' : speciesId === 'catfish_clarias' ? '800' : speciesId === 'pikeperch_trout' ? '1200' : isHatchery ? '1000' : isPrevNonBiologic ? '100' : prev.count,
+        ambientTemp: isOffgrid ? offgridDefaultTemp : isAgro ? agroDefaultTemp : speciesId === 'aquaponics' ? '25' : speciesId === 'mullet' ? '24' : speciesId === 'eel' ? '23' : speciesId === 'catfish_clarias' ? '27' : speciesId === 'pikeperch_trout' ? '15' : speciesId === 'marine_fishing' ? '24' : speciesId === 'inland_fishing' ? '22' : isHatchery ? '37.7' : keepPrevTemp ? prev.ambientTemp : '24',
         productionYield: '',
         isCustomFeed: false,
         customFeedName: '',
@@ -924,7 +928,7 @@ export default function App() {
               eyeMode={eyeMode}
               onChangeEyeMode={setEyeMode}
             />
-          ) : isIconWorkspaceOpen && selectedSpecies && selectedSpecies.id === 'beekeeper_calendar' ? (
+          ) : isIconWorkspaceOpen && selectedSpecies && selectedSpecies.id === 'beekeeper_calendar' && iconSubTab !== 'course' ? (
             <BeekeeperCalendarWorkspace
               lang={lang}
               onBack={() => {
@@ -933,7 +937,7 @@ export default function App() {
               }}
               onToast={showToast}
             />
-          ) : isIconWorkspaceOpen && selectedSpecies && isKnowledgeHubId(selectedSpecies.id) ? (
+          ) : isIconWorkspaceOpen && selectedSpecies && isKnowledgeHubId(selectedSpecies.id) && iconSubTab !== 'course' ? (
             <AgriKnowledgeHubWorkspace
               topicId={selectedSpecies.id}
               lang={lang}
@@ -998,10 +1002,14 @@ export default function App() {
                       }`}
                     >
                       <Calculator className="size-3.5" />
-                      <span>{lang === 'ar' ? 'الحاسبة والنتائج' : 'Calculator'}</span>
+                      <span>
+                        {selectedSpecies.id === 'beekeeper_calendar' || isKnowledgeHubId(selectedSpecies.id)
+                          ? (lang === 'ar' ? 'فتح الأداة التفاعلية' : 'Open Tool')
+                          : (lang === 'ar' ? 'الحاسبة والنتائج' : 'Calculator')}
+                      </span>
                     </button>
 
-                    {canUseRation && (
+                    {canUseRation && selectedSpecies.id !== 'beekeeper_calendar' && !isKnowledgeHubId(selectedSpecies.id) && (
                       <button
                         type="button"
                         onClick={() => {
@@ -1019,21 +1027,23 @@ export default function App() {
                       </button>
                     )}
 
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setIconSubTab('batch');
-                        window.scrollTo(0, 0);
-                      }}
-                      className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 transition cursor-pointer ${
-                        iconSubTab === 'batch'
-                          ? 'bg-sky-600 text-white shadow-xs'
-                          : 'text-slate-700 hover:text-slate-900'
-                      }`}
-                    >
-                      <ClipboardList className="size-3.5" />
-                      <span>{domainUi.batchTabDesktop}</span>
-                    </button>
+                    {selectedSpecies.id !== 'beekeeper_calendar' && !isKnowledgeHubId(selectedSpecies.id) && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setIconSubTab('batch');
+                          window.scrollTo(0, 0);
+                        }}
+                        className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 transition cursor-pointer ${
+                          iconSubTab === 'batch'
+                            ? 'bg-sky-600 text-white shadow-xs'
+                            : 'text-slate-700 hover:text-slate-900'
+                        }`}
+                      >
+                        <ClipboardList className="size-3.5" />
+                        <span>{domainUi.batchTabDesktop}</span>
+                      </button>
+                    )}
 
                     {currentSpeciesCourse && (
                       <button
@@ -1069,7 +1079,7 @@ export default function App() {
                 </div>
 
                 {/* Mobile & Tablet Instant Sub-Tabs (Zero Scrolling Needed) */}
-                <div className={`grid ${mobileTabGridClass} gap-1 lg:hidden p-1 rounded-xl bg-slate-100 text-[11px] font-extrabold`}>
+                <div className={`grid ${selectedSpecies.id === 'beekeeper_calendar' || isKnowledgeHubId(selectedSpecies.id) ? 'grid-cols-2' : mobileTabGridClass} gap-1 lg:hidden p-1 rounded-xl bg-slate-100 text-[11px] font-extrabold`}>
                   <button
                     type="button"
                     onClick={() => {
@@ -1083,26 +1093,32 @@ export default function App() {
                     }`}
                   >
                     <Calculator className="size-3.5 shrink-0" />
-                    <span className="truncate">{lang === 'ar' ? 'الحاسبة' : 'Inputs'}</span>
+                    <span className="truncate">
+                      {selectedSpecies.id === 'beekeeper_calendar' || isKnowledgeHubId(selectedSpecies.id)
+                        ? (lang === 'ar' ? 'الأداة' : 'Tool')
+                        : (lang === 'ar' ? 'الحاسبة' : 'Inputs')}
+                    </span>
                   </button>
 
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setIconSubTab('results');
-                      window.scrollTo(0, 0);
-                    }}
-                    className={`min-h-[44px] flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 rounded-lg py-1.5 px-1 transition cursor-pointer ${
-                      iconSubTab === 'results'
-                        ? 'bg-emerald-700 text-white shadow-xs'
-                        : 'text-slate-600 hover:text-slate-900'
-                    }`}
-                  >
-                    <BarChart3 className="size-3.5 shrink-0" />
-                    <span className="truncate">{lang === 'ar' ? 'النتائج' : 'Results'}</span>
-                  </button>
+                  {selectedSpecies.id !== 'beekeeper_calendar' && !isKnowledgeHubId(selectedSpecies.id) && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIconSubTab('results');
+                        window.scrollTo(0, 0);
+                      }}
+                      className={`min-h-[44px] flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 rounded-lg py-1.5 px-1 transition cursor-pointer ${
+                        iconSubTab === 'results'
+                          ? 'bg-emerald-700 text-white shadow-xs'
+                          : 'text-slate-600 hover:text-slate-900'
+                      }`}
+                    >
+                      <BarChart3 className="size-3.5 shrink-0" />
+                      <span className="truncate">{lang === 'ar' ? 'النتائج' : 'Results'}</span>
+                    </button>
+                  )}
 
-                  {canUseRation && (
+                  {canUseRation && selectedSpecies.id !== 'beekeeper_calendar' && !isKnowledgeHubId(selectedSpecies.id) && (
                     <button
                       type="button"
                       onClick={() => {
@@ -1120,21 +1136,23 @@ export default function App() {
                     </button>
                   )}
 
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setIconSubTab('batch');
-                      window.scrollTo(0, 0);
-                    }}
-                    className={`min-h-[44px] flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 rounded-lg py-1.5 px-1 transition cursor-pointer ${
-                      iconSubTab === 'batch'
-                        ? 'bg-sky-600 text-white shadow-xs'
-                        : 'text-slate-700 hover:text-slate-900'
-                    }`}
-                  >
-                    <ClipboardList className="size-3.5 shrink-0" />
-                    <span className="truncate">{domainUi.batchTabMobile}</span>
-                  </button>
+                  {selectedSpecies.id !== 'beekeeper_calendar' && !isKnowledgeHubId(selectedSpecies.id) && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIconSubTab('batch');
+                        window.scrollTo(0, 0);
+                      }}
+                      className={`min-h-[44px] flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 rounded-lg py-1.5 px-1 transition cursor-pointer ${
+                        iconSubTab === 'batch'
+                          ? 'bg-sky-600 text-white shadow-xs'
+                          : 'text-slate-700 hover:text-slate-900'
+                      }`}
+                    >
+                      <ClipboardList className="size-3.5 shrink-0" />
+                      <span className="truncate">{domainUi.batchTabMobile}</span>
+                    </button>
+                  )}
 
                   {currentSpeciesCourse && (
                     <button

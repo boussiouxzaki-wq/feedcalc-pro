@@ -225,6 +225,29 @@ export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
             <Sprout className="size-3.5 translate-x-0.5 -translate-y-0.5" />
           </span>
         );
+      case 'mullet':
+        return (
+          <span className="relative inline-flex items-center justify-center size-5">
+            <Fish className="size-4" />
+            <Droplet className="size-2.5 -translate-x-1 translate-y-1 opacity-80" />
+          </span>
+        );
+      case 'eel':
+        return (
+          <span className="relative inline-flex items-center justify-center size-5">
+            <Waves className="size-4" />
+            <Compass className="size-2.5 translate-x-0.5 -translate-y-0.5 opacity-80" />
+          </span>
+        );
+      case 'catfish_clarias':
+        return <Fish className={className} />;
+      case 'pikeperch_trout':
+        return (
+          <span className="relative inline-flex items-center justify-center size-5">
+            <Fish className="size-3.5 -translate-x-0.5" />
+            <Snowflake className="size-3 translate-x-0.5 -translate-y-0.5 opacity-80" />
+          </span>
+        );
       case 'planting_calendar':
         return <Calendar className={className} />;
       case 'modern_irrigation':
@@ -268,9 +291,9 @@ export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
       {
         id: 'fisheries_aqua',
         title: pickLabel('الأكوابونيك وتربية المائيات والصيد البحري والقاري', 'Aquaponics, Aquaculture & Capture Fisheries', 'Aquaponie, Aquaculture & Pêche', 'Acuaponía, Acuicultura y Pesca', 'Aquaponik, Aquakultur & Fischerei', '鱼菜共生、水产养殖与捕捞'),
-        subtitle: pickLabel('المائيات المدمجة بالفلاحة (أكوابونيك)، البلطي، الكارب، القاروص، السبيرولينا ومصايد البحر والسدود', 'Integrated fish + plants (Aquaponics), tilapia, carp, seabass, IMTA, spirulina & capture cold-chain', 'Systèmes poisson-plantes (Aquaponie), tilapia, carpe, bar, spiruline et pêche', 'Acuaponía integrada, tilapia, carpa, lubina, espirulina y pesca', 'Fisch-Pflanzen-Kreislauf (Aquaponik), Tilapia, Karpfen, Spirulina & Fischerei', '鱼菜共生闭环、罗非鱼、鲤鱼、海鲈、螺旋藻与冷链捕捞'),
+        subtitle: pickLabel('المائيات المدمجة، بوري المياه العذبة، صيد وتربية الأنقليس (الجزائر وتونس)، السلور، التروتة والساندر، البلطي، الكارب والمصايد', 'Aquaponics, Freshwater Mullet, Maghreb Eel, Catfish, Trout/Sandre, Tilapia, Carp, Seabass & Capture', 'Aquaponie, Mulet eau douce, Anguille (DZ/TN), Silure, Truite/Sandre, Tilapia, Carpe et Pêche', 'Acuaponía, Lisa agua dulce, Anguila (DZ/TN), Bagre, Trucha/Sandre, Tilapia, Carpa y Pesca', 'Aquaponik, Süßwasser-Meeräsche, Aal (DZ/TN), Wels, Forelle/Zander, Tilapia, Karpfen & Fischerei', '鱼菜共生、淡水鲻鱼、阿尔及利亚/突尼斯鳗鱼、鲶鱼、虹鳟梭鲈、罗非鱼、鲤鱼与捕捞'),
         icon: <Fish className="size-4 text-sky-700" />,
-        ids: ['aquaponics', 'tilapia', 'carp', 'seabass', 'mariculture', 'spirulina', 'marine_fishing', 'inland_fishing'],
+        ids: ['aquaponics', 'mullet', 'eel', 'catfish_clarias', 'pikeperch_trout', 'tilapia', 'carp', 'seabass', 'mariculture', 'spirulina', 'marine_fishing', 'inland_fishing'],
       },
       {
         id: 'bees_snails_bio',

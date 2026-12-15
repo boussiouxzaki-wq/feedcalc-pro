@@ -76,6 +76,10 @@ export const LOCKABLE_SERVICES: ServiceItem[] = [
   { id: 'marine_fishing', code: 'MRF', nameAr: 'الصيد البحري والمصايد الساحلية (السلسلة الباردة والثلج)', nameEn: 'Marine Capture Fisheries (Vessels, Ice & Cold Chain)', emoji: '⚓' },
   { id: 'inland_fishing', code: 'INF', nameAr: 'الصيد القاري والسدود والبحيرات العذبة', nameEn: 'Inland / Continental Fisheries (Dams, Rivers & Lakes)', emoji: '🧭' },
   { id: 'aquaponics', code: 'AQP', nameAr: 'الأكوابونيك (تربية المائيات المدمجة مع الفلاحة)', nameEn: 'Aquaponics (Integrated Aquaculture & Hydroponics)', emoji: '🐟' },
+  { id: 'mullet', code: 'MLT', nameAr: 'سمك البوري والطوبار (المياه العذبة والبراكنة)', nameEn: 'Freshwater Mullet & Thinlip Farming', emoji: '🐟' },
+  { id: 'eel', code: 'EEL', nameAr: 'صيد وتربية الأنقليس (حنش الماء — الجزائر وتونس)', nameEn: 'Eel Fishing & Aquaculture (Anguilla anguilla)', emoji: '🐍' },
+  { id: 'catfish_clarias', code: 'CAT', nameAr: 'سمك السلور / القرموط الأفريقي والبانغاسيوس', nameEn: 'African Catfish & Pangasius Farming', emoji: '🐋' },
+  { id: 'pikeperch_trout', code: 'TRT', nameAr: 'سمك الساندر والتروتة القزحية (المياه العذبة والباردة)', nameEn: 'Pikeperch & Rainbow Trout Aquaculture', emoji: '🐡' },
   { id: 'all', code: 'ALL', nameAr: 'الباقة الشاملة VIP (كافة الأيقونات)', nameEn: 'All Species (VIP Full)', emoji: '👑' },
 ];
 

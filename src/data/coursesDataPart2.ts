@@ -429,6 +429,15 @@ export const COURSES_PART_2: IconCourse[] = [
         explanationAr: 'الملح يسحب سوائل جسم الحلزون بالتناضح ويقتله؛ بينما كربونات الكالسيوم ضرورية لبناء قوقعته.',
         explanationEn: 'Salt causes fatal osmotic dehydration while calcium carbonate is mandatory for shell strength.',
       },
+      {
+        questionAr: 'ما هي الكثافة القياسية المثلى لتسمين الحلزون ومتى يُفعّل رذاذ الغروب؟',
+        questionEn: 'What is the ideal fattening density for heliciculture and when should dusk misting run?',
+        optionsAr: ['80–120 حلزون/م² ورذاذ خفيف قبل الغروب لتنشيط الشهية الليلية مع إزالة البقايا صباحاً', '800 حلزون/م² بدون ماء', 'الرش بالماء المالح وقت الظهيرة'],
+        optionsEn: ['80–120 snails/m² with gentle dusk misting before feeding and morning leftover cleanup', '800 snails/m² dry', 'Noon saltwater spray'],
+        correctIndex: 0,
+        explanationAr: 'الكثافة الزائدة تقزم النمو وتنقل الأمراض، ورذاذ الغروب يوقظ الحلزون للأكل الليلي في أوج رطوبته.',
+        explanationEn: 'Exceeding 120 snails/m² stunts shell size; dusk misting triggers clean nocturnal feeding without midday mold.',
+      },
     ],
   },
   {
@@ -1471,6 +1480,15 @@ export const COURSES_PART_2: IconCourse[] = [
         explanationAr: 'جهد الألواح له معامل حراري سالب: كلما انخفضت الحرارة ارتفع الجهد Voc؛ لذا يجب ترك هامش أمان 12-15% عن أقصى تحمل للعاكس.',
         explanationEn: 'Solar cells generate higher voltage when cold; always leave a 12-15% Voc safety headroom.',
       },
+      {
+        questionAr: 'ما التجهيز الوقائي الإلزامي داخل البئر العميقة لحماية الغاطس عند انخفاض منسوب الماء؟',
+        questionEn: 'Which mandatory protection stops a submersible borehole pump instantly when well drawdown exposes the intake?',
+        optionsAr: ['حساس جفاف البئر (Dry-Run Probe) مع مانع الصواعق وصمام عدم رجوع', 'إزالة صمام عدم الرجوع تماماً', 'تشغيل المضخة دون ماء لتبريدها'],
+        optionsEn: ['Dry-run water-level sensor alongside SPD surge arresters and a non-return check valve', 'Remove check valves', 'Run dry to cool bearings'],
+        correctIndex: 0,
+        explanationAr: 'الدوران الجاف يحرق ملفات وعوازل الغاطس خلال دقائق؛ وحساس الجفاف يوقف الإنفرتير فوراً.',
+        explanationEn: 'Dry running overheats submerged motor seals within minutes; a level probe cuts power automatically.',
+      },
     ],
   },
   {
@@ -1594,6 +1612,15 @@ export const COURSES_PART_2: IconCourse[] = [
         correctIndex: 0,
         explanationAr: 'عند pH 5.20–5.35 يتحرر القدر الدقيق من الكالسيوم المرتبط بالكازين فتتحول ألياف البروتين إلى خيوط مطاطية متصلة.',
         explanationEn: 'At pH 5.20–5.35 partial demineralization allows casein strands to align and stretch cleanly under heat.',
+      },
+      {
+        questionAr: 'ما أفضل تثمين مباشر للشرش الحلو المتبقي (~88% من حجم الحليب) بعد تصنيع الجبن بالمنفحة؟',
+        questionEn: 'What is the highest-value circular way to utilize fresh sweet whey (~88% of raw milk volume)?',
+        optionsAr: ['تسخينه إلى 88°م لإنتاج جبن الريكوتا الغني ببروتين الألبومين ثم استخدام الباقي علفاً', 'سكبه في مجرى الصرف غير المعالج', 'إعادته لحوض البسترة لصنع جبن شيدر'],
+        optionsEn: ['Heat whey to ~88°C to precipitate creamy Ricotta albumin cheese, then feed leftover liquid safely', 'Dump raw into drains', 'Repasteurize to make Cheddar'],
+        correctIndex: 0,
+        explanationAr: 'بروتينات الشرش لا تتخثر بالمنفحة بل تتجمع بالحرارة عند 88°م لتنتج الريكوتا، مما يرفع عائد مصنع الألبان دون نفايات.',
+        explanationEn: 'Whey albumins coagulate at 88°C with mild acid into fresh Ricotta, turning waste into dual revenue.',
       },
     ],
   },
@@ -1736,83 +1763,132 @@ export const COURSES_PART_2: IconCourse[] = [
     iconId: 'dairy_butter_ghee',
     category: 'agro',
     emoji: '🧈',
-    levelAr: 'مبتدئ ← محترف',
-    levelEn: 'Beginner → Pro',
-    durationMinutes: 45,
+    levelAr: 'مبتدئ ← وحدة ألبان احترافية',
+    levelEn: 'Beginner → Dairy Micro-Plant Pro',
+    durationMinutes: 90,
     learnAnythingSlug: 'food-science',
-    learnAnythingTitleEn: 'Butter Churning & Ghee Clarification',
-    titleAr: 'دورة صناعة الزبدة الطبيعية والسمن الحر واللبن الرائب',
-    titleEn: 'Farmhouse Butter, Clarified Ghee (Smen) & Probiotic Cultured Dairy',
-    summaryAr: 'تحكم كامل في دهون الحليب: فصل القشدة، درجات الحرارة الذهبية للخضّ (11–13°م)، غسل الزبدة بالماء المثلج، تصفية السمن البلدي عند 108°م، واللبن الرائب.',
-    summaryEn: 'Learn physical cream aging (6–8°C), crisp churning at 11–13°C, ice-water washing, anhydrous ghee rendering (105–110°C) & probiotic buttermilk.',
-    prerequisitesAr: ['سلوك بلورات دهن الحليب تحت التبريد', 'تأثير بقايا اللاكتوز والماء على تلف الزبدة'],
-    prerequisitesEn: ['Milkfat crystallization under refrigeration', 'Why buttermilk moisture accelerates rancidity'],
+    learnAnythingTitleEn: 'Dairy Pasteurization, Butter Churning, Ghee & Cultured Ferments',
+    titleAr: 'دورة الألبان المتكاملة: ضبط جودة الحليب، البسترة، الزبدة، السمن الحر واللبن الرائب',
+    titleEn: 'Complete Dairy Processing: Raw QA, Pasteurization, Butter, Ghee & Probiotic Laban',
+    summaryAr: 'مشروع مصغر متكامل لتثمين الحليب: اختبارات الكشف عن الغش والحموضة pH، البسترة الدقيقة LTLT/HTST، تعتيق القشدة والخضّ (11–13°م)، تصفية السمن الحر (105–110°م)، تصنيع اللبن الرائب وحفظ سلسلة التبريد.',
+    summaryEn: 'End-to-end dairy enterprise engineering: raw milk density/alcohol QA, LTLT/HTST pasteurization, 12h cream crystallization (6–8°C), 11–13°C butter churning, anhydrous ghee (105–110°C), cultured laban & CIP sanitation.',
+    prerequisitesAr: ['التمييز بين الحليب الطازج والحليب المرتفع الحموضة قبل القبول', 'فهم حساسية دهن الحليب للأكسدة والروائح'],
+    prerequisitesEn: ['Accept/reject screening via lactometer & 68% alcohol test', 'Milkfat sensitivity to heat, light & lipolysis'],
     conceptNodes: [
-      { id: 'bg-1', labelAr: 'تعتيق وتبريد القشدة (6–8°م)', labelEn: '12h Cream Aging (6–8°C)', tagAr: 'تبلور', tagEn: 'Aging', learnAnythingTopic: 'food-science' },
-      { id: 'bg-2', labelAr: 'خضّ الزبدة بالماء المثلج (11–13°م)', labelEn: '11–13°C Churn & Ice Wash', tagAr: 'خضّ', tagEn: 'Churning', learnAnythingTopic: 'physics' },
-      { id: 'bg-3', labelAr: 'تصفية السمن الحر (105–110°م)', labelEn: 'Anhydrous Ghee (108°C)', tagAr: 'سمن حر', tagEn: 'Ghee', learnAnythingTopic: 'chemistry' },
-      { id: 'bg-4', labelAr: 'استغلال الرايب والمخيض الحيوي', labelEn: 'Probiotic Laban & Buttermilk', tagAr: 'ألبان', tagEn: 'Cultured', learnAnythingTopic: 'microbiology' },
+      { id: 'bg-1', labelAr: 'فحص الحليب والبسترة (63–72°م)', labelEn: 'Milk QA & Pasteurization (63–72°C)', tagAr: 'سلامة', tagEn: 'QA', learnAnythingTopic: 'microbiology' },
+      { id: 'bg-2', labelAr: 'تعتيق القشدة والخضّ (11–13°م)', labelEn: '12h Cream Aging & 11–13°C Churn', tagAr: 'زبدة', tagEn: 'Butter', learnAnythingTopic: 'physics' },
+      { id: 'bg-3', labelAr: 'تصفية السمن الحر (105–110°م)', labelEn: 'Anhydrous Ghee (105–110°C)', tagAr: 'سمن حر', tagEn: 'Ghee', learnAnythingTopic: 'chemistry' },
+      { id: 'bg-4', labelAr: 'اللبن الرائب، التعقيم CIP والجدوى', labelEn: 'Laban Cultures, CIP & Economics', tagAr: 'إدارة', tagEn: 'ROI', learnAnythingTopic: 'economics' },
     ],
     modules: [
       {
         id: 'butter-m1',
-        titleAr: 'سر تبلور القشدة (12 ساعة عند 6–8°م) وحرارة الخضّ 11–13°م',
-        titleEn: 'Cream Crystallization & Golden Churning Temperature (11–13°C)',
-        durationMin: 15,
-        objectiveAr: 'فصل 98%+ من دهن الحليب في زبدة متماسكة دون ضياع في اللبن.',
-        objectiveEn: 'Achieve crisp butter grain separation with maximum butterfat recovery.',
+        titleAr: 'اختبارات استلام الحليب، الفرز القشدي والبسترة الآمنة',
+        titleEn: 'Raw Milk Acceptance Testing, Cream Separation & Safe Pasteurization',
+        durationMin: 22,
+        objectiveAr: 'ضمان خلو الحليب من الغش أو البكتيريا الممرضة وفصل القشدة بنسبة 38–42% دهن.',
+        objectiveEn: 'Screen incoming raw milk rapidly and standardize cream fat separation cleanly.',
         keyPointsAr: [
-          'لا تخضّ القشدة الطازجة وهي دافئة مباشرة بعد الحلب — برّدها 12 ساعة على 6–8°م لتتبلور كريات الدهن وتنتفخ.',
-          'ارفع حرارتها قليلاً عند الخضّ إلى 11–13°م صيفاً (أو 13–15°م شتاءً) ثم خضّ حتى تتجمع حبيبات بحجم حبة الذرة.',
-          'اغسل حبيبات الزبدة بماء مثلج معقم (5°م) 2–3 مرات حتى يصبح الماء صافياً؛ فإبقاء اللبن داخلها يسبب فسادها السريع.'
+          'افحص كل شحنة بالمقياس الكثافي (Lactometer: 1.028–1.032 جم/سم³ عند 20°م) وبمخلط الكحول 68% (1:1)؛ التجبن الفوري يعني حموضة عالية >0.18% أو بقايا سرسوب غير صالحة للتسخين.',
+          'بسترة الحليب قبل الفرز أو التخمير عند 63°م لمدة 30 دقيقة (LTLT) أو 72°م لـ 15 ثانية (HTST) تقتل البروسيلا والسل والليستيريا دون كسر نكهة الحليب الطازج.',
+          'افرز القشدة دافئة عند 40–45°م بالفرّاز الطردي حتى تركيز دهن 38–42% لتعطي أعلى كفاءة خضّ بأقل فاقد دهني في الفرز (Skim Milk <0.1%).'
         ],
         keyPointsEn: [
-          'Always chill separated cream 12 hours at 6–8°C so butterfat globules crystallize properly.',
-          'Churn at 11–13°C until popcorn-sized butter grains separate cleanly from liquid buttermilk.',
-          'Knead and rinse butter in 5°C ice water 2–3 times until rinse runs clear to double refrigerator shelf life.'
+          'Screen deliveries with a lactometer (1.028–1.032 g/cm³ at 20°C) and 68% ethanol test; clotting indicates high acidity (>0.18% lactic acid) unsuitable for heating.',
+          'Pasteurize at 63°C for 30 min (LTLT) or 72°C for 15 sec (HTST) to eliminate Brucella, Salmonella & Listeria cleanly.',
+          'Separate warm milk at 40–45°C into 38–42% butterfat cream so skim loss stays below 0.1% fat.'
         ],
-        exerciseAr: 'شغّل حاسبة الزبدة والسمن في التطبيق لحساب صافي الزبدة والسمن المتوقع من 100 لتر حليب.',
-        exerciseEn: 'Enter 100 L raw milk inside Dairy Butter/Ghee calculator to see butter vs ghee output.'
+        exerciseAr: 'قس كثافة ودرجة حرارة عينة حليب قبل التشغيل، وسجل نسبة القشدة المفروزة من 100 لتر.',
+        exerciseEn: 'Test lactometer gravity on raw milk and measure skim vs cream fraction yield per 100 L.'
       },
       {
         id: 'butter-m2',
-        titleAr: 'صناعة السمن البلدي الحر (Ghee) واللبن الرائب والزبادي',
-        titleEn: 'Anhydrous Ghee Rendering & Fermented Laban / Yogurt',
-        durationMin: 15,
-        objectiveAr: 'حفظ دهن الحليب لشهور طويلة بدون تبريد عبر التصفية الحرارية الدقيقة.',
-        objectiveEn: 'Evaporate 16% butter moisture cleanly at 105–110°C without scorching proteins.',
+        titleAr: 'تعتيق القشدة (12 ساعة عند 6–8°م) والخضّ وغسل الزبدة بالماء المثلج',
+        titleEn: '12-Hour Cream Crystallization (6–8°C), Churning (11–13°C) & Ice Washing',
+        durationMin: 22,
+        objectiveAr: 'فصل 98%+ من دهن الحليب في زبدة متماسكة منخفضة الرطوبة (<16%) وطويلة الحفظ.',
+        objectiveEn: 'Achieve crisp butter grain formation with maximum fat recovery and low moisture.',
         keyPointsAr: [
-          'لصنع السمن البلدي (السمن الحر): ذوّب الزبدة على نار هادئة جداً عند 105–110°م حتى يتوقف صوت طقطقة تبخر الماء.',
-          'عند ظهور الرغوة الثانية الذهبية الناعمة ورائحة البندق المحمص، أطفئ النار فوراً وصفّ السمن عبر شاش طبي معقم.',
-          'السمن النقي (99.6% دهن) خالٍ من الرطوبة والبروتين ولذلك يحفظ طازجاً في أوانٍ معتمة لأشهر خارج الثلاجة.'
+          'برّد القشدة المبسترة 12–16 ساعة عند 6–8°م لتتبلور الثلاثيات الدهنية بصلابة متوازنة وتمنع خروج زبدة دهنية رخوة.',
+          'اضبط حرارة الخضّ على 11–13°م صيفاً (أو 13–15°م شتاءً) وأوقف الخضّاعة فور تشكل حبيبات بحجم حبة الذرة وبقاء المخيض أبيض مزرق.',
+          'اغسل حبيبات الزبدة بماء معقم مبرد لـ 4–5°م من مرتين إلى ثلاث مع العجن لطرد بقايا اللاكتوز والماء الحر (<16% رطوبة نهائية) ومضاعفة صلاحية التبريد.'
         ],
         keyPointsEn: [
-          'Simmer butter slowly around 105–110°C until bubbling crackles stop as all free moisture boils away.',
-          'Once nutty aroma develops and light golden-brown milk solids sink, strain through clean cheesecloth.',
-          'Anhydrous ghee (99.6% milkfat) stays fresh at room temperature in sealed glass jars for months.'
+          'Age pasteurized cream 12–16h at 6–8°C so milkfat crystals solidify cleanly before agitation.',
+          'Churn strictly at 11–13°C (summer) or 13–15°C (winter), stopping at popcorn-sized butter grains.',
+          'Wash and knead grains 2–3 times in sterile 4–5°C ice water to remove lactose/casein and hold moisture ≤16%.'
         ],
-        exerciseAr: 'جرّب مقارنة الزبدة مقابل السمن الحر مقابل اللبن الرائب في نفس الشاشة.',
-        exerciseEn: 'Switch between Butter, Ghee, and Probiotic Laban presets inside the calculator.'
+        exerciseAr: 'شغّل حاسبة الزبدة والسمن في التطبيق لحساب صافي الزبدة والسمن المتوقع من 100 لتر حليب.',
+        exerciseEn: 'Enter 100 L raw milk inside Dairy Butter/Ghee calculator to compare butter vs ghee output.'
+      },
+      {
+        id: 'butter-m3',
+        titleAr: 'تصنيع السمن البلدي الحر (105–110°م)، اللبن الرائب وتنظيف CIP',
+        titleEn: 'Anhydrous Ghee Rendering (105–110°C), Cultured Laban & Dairy CIP Sanitation',
+        durationMin: 24,
+        objectiveAr: 'تبخير رطوبة الزبدة دون احتراق، إنتاج لبن رائب متجانس، ومنع البيوفيلم بستانلس 304.',
+        objectiveEn: 'Produce shelf-stable 99.6% fat ghee, smooth cultured buttermilk, and biofilm-free equipment.',
+        keyPointsAr: [
+          'لصنع السمن الحر: ذوّب الزبدة ببطء عند 105–110°م حتى يختفي أزيز تبخر الماء (16%)، ثم عند ظهور رغوة ذهبية ناعمة وترسب المورتة بلون عسلي أطفئ النار فوراً وصفِّ بشاش معقم.',
+          'حفظ السمن النقي (رطوبة <0.3%) في مرطبانات زجاجية معتمة مملوءة حتى الحافة يبقيه مستقراً 9–12 شهراً دون ثلاجة.',
+          'التنظيف القياسي CIP بعد كل دفعة: شطف دافئ 40°م ← غسل قلوي 1% صودا عند 65°م لإزالة الدهون ← شطف حامضي أسبوعي (حامض نيتريك/ليمون 0.5%) لإزالة حجر الحليب (Milkstone).'
+        ],
+        keyPointsEn: [
+          'Simmer butter slowly at 105–110°C until moisture crackle ends and secondary golden foam + nutty milk-solid sediment appear, then strain immediately.',
+          'Anhydrous ghee (<0.3% moisture, 99.6% fat) keeps 9–12 months ambient in dark airtight jars.',
+          'Execute 3-step CIP daily: 40°C warm rinse → 65°C 1% caustic detergent → weekly 0.5% acid rinse to strip mineral milkstone.'
+        ],
+        exerciseAr: 'قارن عائد اللتر الخام بين بيع زبدة مملحة، سمن بلدي، أو إضافة خط اللبن الرائب المعقم في الحاسبة.',
+        exerciseEn: 'Test Butter vs Ghee vs Cultured Laban yield models inside the Dairy calculator.'
+      },
+      {
+        id: 'butter-m4',
+        titleAr: 'سلسلة التبريد (2–4°م)، تثمين الشرش والمخيض واقتصاديات الوحدة',
+        titleEn: 'Cold-Chain Storage (2–4°C), Buttermilk/Whey Valorization & Unit Economics',
+        durationMin: 22,
+        objectiveAr: 'تعظيم هامش الربح بتسويق المخيض والجبن القريش وحساب تكلفة اللتر المنتج.',
+        objectiveEn: 'Monetize skim milk and buttermilk into cottage cheese/probiotic drinks while guarding cold-chain margins.',
+        keyPointsAr: [
+          'الحليب الفرز والمخيض يمثلان ~90% من حجم الحليب الداخلي؛ تحويلهما إلى لبن رائب ببادئ بكتيري (42°م ثم 4°م) أو جبن قريش خالٍ من الدسم يغطي مصاريف الطاقة والتغليف.',
+          'سلسلة التبريد إلزامية للألبان الرطبة: انقل الزبدة والرائب فوراً لغرفة 2–4°م؛ كل ساعة تأخير فوق 12°م ترفع الحمل البكتيري وتقصر العمر التجاري للربع.',
+          'يحتاج إنتاج 1 كجم زبدة طبيعية 20–22 لتر حليب بقري (3.8–4.2% دهن) أو ~26 لتر لإنتاج 1 كجم سمن حر نقي، لذا البيع المباشر للمنتجين المدمجين (زبدة + قريش + رائب) يضاعف صافي العائد.'
+        ],
+        keyPointsEn: [
+          'Skim milk and buttermilk represent ~90% of incoming volume; fermenting into probiotic laban or low-fat cottage cheese covers plant utility & labor.',
+          'Hold wet dairy strictly at 2–4°C immediately after packaging; exposure above 12°C cuts retail shelf life sharply.',
+          'Expect ~20–22 L cow milk (3.8–4.2% fat) per kg butter and ~25–27 L per kg clarified ghee; dual-product valorization stabilizes unit ROI.'
+        ],
+        exerciseAr: 'احسب هامش الربح لدفعة 200 لتر حليب عند تسعير الزبدة + اللبن الرائب مقارنة ببيع الحليب الخام.',
+        exerciseEn: 'Compare gross revenue of 200 L raw milk sold fresh vs converted into butter + cultured buttermilk.'
       },
     ],
     quiz: [
       {
-        questionAr: 'ما السبب في غسل حبيبات الزبدة بماء مثلج نقي عدة مرات بعد الخضّ؟',
-        questionEn: 'Why are fresh butter grains rinsed thoroughly with ice-cold water after churning?',
-        optionsAr: ['للتخلص من بقايا اللبن الرائب والبروتين المسببة للحموضة السريعة والتزنخ', 'لتقليل وزن الزبدة', 'لإضافة السكر'],
-        optionsEn: ['To flush out trapped buttermilk solids/lactose that spoil and turn butter rancid', 'To reduce weight intentionally', 'To sweeten butter'],
+        questionAr: 'ما الغرض من غسل حبيبات الزبدة بماء مثلج (4–5°م) بعد الخضّ؟',
+        questionEn: 'Why are fresh butter grains washed and kneaded in sterile 4–5°C ice water after churning?',
+        optionsAr: ['لطرد بقايا اللبن الرائب واللاكتوز المسببة للحموضة السريعة والتزنخ', 'لتقليل وزن الزبدة عمداً', 'لإضافة السكر والحموضة'],
+        optionsEn: ['To flush out residual buttermilk/lactose that triggers rapid souring and rancidity', 'To deliberately lower weight', 'To sweeten butter'],
         correctIndex: 0,
-        explanationAr: 'بقايا اللبن (المخيض) المحصورة داخل الزبدة تتخمر بسرعة وتفسد الطعم خلال أيام إذا لم تُغسل وتعجن.',
-        explanationEn: 'Residual buttermilk spoils quickly; ice washing removes lactose and keeps butter grains firm.',
+        explanationAr: 'بقايا المخيض المحبوسة داخل الزبدة تتخمر بسرعة وتفسد الطعم خلال أيام إذا لم تُغسل وتُعجن لإبقاء الرطوبة ≤16%.',
+        explanationEn: 'Residual buttermilk spoils quickly; ice washing removes lactose, stabilizes fat crystals, and locks moisture ≤16%.',
       },
       {
         questionAr: 'ما العلامة الدقيقة لجاهزية السمن البلدي الحر (Ghee) وإطفاء النار عنه؟',
-        questionEn: 'How do you identify the exact finished endpoint when simmering butter into clarified ghee?',
-        optionsAr: ['توقف صوت غليان الماء، ظهور رغوة ناعمة ذهبية ورائحة محمصة وترسب المورتة بلون بني فاتح', 'فور ذوبان الزبدة في الدقيقة الأولى', 'تحول السمن إلى دخان أسود'],
-        optionsEn: ['Steam crackling stops, secondary fine golden foam appears with nutty aroma and light tan sediment', 'Right when cold butter melts', 'Black smoke pours out'],
+        questionEn: 'What signals the exact finish point when simmering butter into anhydrous ghee?',
+        optionsAr: ['توقف أزيز تبخر الماء، ظهور رغوة ذهبية ناعمة ورائحة محمصة وترسب المورتة بلون عسلي فاتح', 'فور ذوبان الزبدة في الدقيقة الأولى', 'تصاعد دخان أسود كثيف'],
+        optionsEn: ['Moisture crackling ceases, fine secondary golden foam forms with nutty aroma and tan milk solids', 'Right when cold butter melts', 'Dense black smoke'],
         correctIndex: 0,
-        explanationAr: 'استمرار الحرارة بعد توقف تبخر الماء وترسب المورتة يحرق السمن ويحوله للون داكن وطعم مر.',
-        explanationEn: 'Once moisture stops boiling out at 105–110°C and casein lightly tans, turn heat off immediately.',
+        explanationAr: 'استمرار الحرارة فوق 112°م بعد تبخر الماء يحرق بروتينات الكازين ويحول السمن لطعم مر ولون داكن.',
+        explanationEn: 'Heating past moisture boil-off (105–110°C) scorches milk solids and gives ghee a bitter burnt flavor.',
+      },
+      {
+        questionAr: 'لماذا يُشطف خط الألبان بالمحلول الحامضي أسبوعياً ضمن برنامج التنظيف CIP بعد الغسيل القلوي؟',
+        questionEn: 'Why is a periodic 0.5% acid rinse included in dairy CIP sanitation after caustic alkali washing?',
+        optionsAr: ['لإذابة ترسبات أملاح الكالسيوم والفوسفات (حجر الحليب Milkstone) التي تأوي البكتيريا', 'لتسخين الزبدة داخل المواسير', 'لزيادة نسبة الكحول في الحليب'],
+        optionsEn: ['To dissolve mineral calcium-phosphate milkstone deposits that harbor heat-resistant bacteria', 'To heat butter in pipes', 'To raise alcohol content'],
+        correctIndex: 0,
+        explanationAr: 'المنظف القلوي يزيل الدهون والبروتين بينما الأحماض تذيب حجر الحليب المعدني فتمنع تكون البيوفيلم.',
+        explanationEn: 'Caustic cleans fat/protein while dilute acid strips inorganic mineral scale (milkstone) cleanly.',
       },
     ],
   },
@@ -1821,82 +1897,132 @@ export const COURSES_PART_2: IconCourse[] = [
     iconId: 'essential_oils',
     category: 'agro',
     emoji: '🌿',
-    levelAr: 'مبتدئ ← مقطر محترف',
-    levelEn: 'Beginner → Distiller Pro',
-    durationMinutes: 50,
+    levelAr: 'مبتدئ ← مقطر صناعي محترف',
+    levelEn: 'Beginner → Essential Oil Distiller Pro',
+    durationMinutes: 95,
     learnAnythingSlug: 'chemistry',
-    learnAnythingTitleEn: 'Steam Distillation & Hydrosols',
-    titleAr: 'دورة تقطير الزيوت العطرية وماء الزهر والنباتات الطبية',
-    titleEn: 'Steam & Hydro-Distillation of Essential Oils and Floral Hydrosols',
-    summaryAr: 'تحويل إكليل الجبل والخزامى والنعناع وزهر البرتقال إلى زيوت عطرية عالية القيمة وماء مقطر (الهيدروسول) مع حساب تصافي الشحنة وضبط المكثف.',
-    summaryEn: 'Harvest timing, shade wilting to cut energy by 30%, non-contact steam vs flower hydro-distillation, condenser control (20–25°C) & amber glass storage.',
-    prerequisitesAr: ['الفرق بين التقطير المائي والتقطير بالبخار', 'دور جهاز الفلورنسي لفصل الزيت عن الهيدروسول'],
-    prerequisitesEn: ['Steam vs hydro-distillation setups', 'Florentine flask oil/hydrosol gravity separation'],
+    learnAnythingTitleEn: 'Steam Distillation Engineering, Hydrosols & GC Quality Control',
+    titleAr: 'دورة تقطير الزيوت العطرية والهيدروسول (التصميم البخاري وضبط الجودة)',
+    titleEn: 'Complete Essential Oil & Hydrosol Distillation: Biomass, Steam & GC-MS Quality',
+    summaryAr: 'منهجيّة احترافية لتقطير إكليل الجبل والخزامى والزعتر والنعناع وزهر البرتقال: توقيت الحصاد والـ Chemotype، التذبيل لتوفير 30% طاقة، معادلات ضغط البخار والمكثف (20–25°م)، فصل الفلورنسي، ومطابقة النقاء التجاري.',
+    summaryEn: 'Commercial distillation engineering: harvest maturity & chemotypes, 24h shade-wilting (-30% fuel), non-contact steam vs flower hydro-distillation, 20–25°C condenser control, Florentine decanting & ISO storage.',
+    prerequisitesAr: ['التمييز بين التقطير المائي للأزهار والتقطير البخاري للأعشاب والأخشاب', 'توفر مصدر مياه تبريد مستمر ومنخفض العسرة'],
+    prerequisitesEn: ['Hydro-distillation (delicate flowers) vs dry steam (leafy herbs)', 'Continuous low-hardness condenser cooling loop'],
     conceptNodes: [
-      { id: 'eo-1', labelAr: 'القطف الصباحي والتذبيل 24 ساعة', labelEn: 'Dew-Free Pick & Shade Wilt', tagAr: 'حصاد', tagEn: 'Harvest', learnAnythingTopic: 'botany' },
-      { id: 'eo-2', labelAr: 'التقطير البخاري ومبرد 20–25°م', labelEn: 'Steam Extraction & 20–25°C Condenser', tagAr: 'تقطير', tagEn: 'Still', learnAnythingTopic: 'physics' },
-      { id: 'eo-3', labelAr: 'الفاصل الفلورنسي والهيدروسول', labelEn: 'Florentine Separator & Hydrosol', tagAr: 'نقاء', tagEn: 'Purity', learnAnythingTopic: 'chemistry' },
+      { id: 'eo-1', labelAr: 'النضج النباتي والتذبيل 24 ساعة', labelEn: 'Bloom Peak & 24h Shade Wilt', tagAr: 'حصاد', tagEn: 'Biomass', learnAnythingTopic: 'botany' },
+      { id: 'eo-2', labelAr: 'كفاءة البخار ومبرد 20–25°م', labelEn: 'Steam Load & 20–25°C Condenser', tagAr: 'تقطير', tagEn: 'Still', learnAnythingTopic: 'physics' },
+      { id: 'eo-3', labelAr: 'الفصل الفلورنسي والهيدروسول المعقم', labelEn: 'Florentine Decanter & Hydrosol', tagAr: 'تنقية', tagEn: 'Purity', learnAnythingTopic: 'chemistry' },
+      { id: 'eo-4', labelAr: 'فحص الانكسار، التخزين وتثمين التفل', labelEn: 'Amber ISO Storage & Spent Mash ROI', tagAr: 'تسويق', tagEn: 'Economics', learnAnythingTopic: 'economics' },
     ],
     modules: [
       {
         id: 'eoil-m1',
-        titleAr: 'التحضير والتذبيل: كيف ترفع المردود وتوفر 30% من الغاز والكهرباء؟',
-        titleEn: 'Harvest Window & Shade-Wilting to Cut Distillation Fuel by 30%',
-        durationMin: 15,
-        objectiveAr: 'حصد النبات في قمة تركيز الزيت وتخفيف رطوبته دون تعريضه للشمس المباشرة.',
-        objectiveEn: 'Harvest after morning dew dries and shade-wilt leafy herbs for faster steam penetration.',
+        titleAr: 'القطف حسب الطراز الكيميائي (Chemotype) والتذبيل المظلل (-30% وقود)',
+        titleEn: 'Harvest Chemotype Timing & 24h Shade-Wilting (-30% Energy Cost)',
+        durationMin: 22,
+        objectiveAr: 'قطف النبات في أعلى تركيز للمركب الفعال وتقليص الرطوبة الحرة قبل ملء المقطّر.',
+        objectiveEn: 'Harvest at peak active terpene window and strip free water without volatilizing glandular oils.',
         keyPointsAr: [
-          'اقطف الأعشاب (إكليل الجبل، الخزامى، الزعتر، النعناع) في أول تزهيرها صباحاً بعد جفاف الندى وقبل شمس الظهر.',
-          'اترك الأعشاب العشبية تذبل في الظل المهوى 18–24 ساعة — ذلك لا يفقد الزيت بل ينقص الماء الحر فيستوعب المقطّر ضعف الكمية ويقلل الغاز 30%.',
-          'بالمقابل، الأزهار الحساسة (زهر البرتقال والورد الدمشقي) تُقطّر طازجة فوراً خلال ساعات من القطف.'
+          'اقطف إكليل الجبل والخزامى والزعتر عند 30–50% تزهير صباحاً بعد زوال الندى مباشرة (فالأمطار والندى يغرقان البخار، وشمس الظهيرة تبخر التربينات الخفيفة).',
+          'اترك الأعشاب العطرية (نعناع، إكليل جبل، عطرة) تذبل في الظل المهوى 18–24 ساعة؛ ينخفض الوزن المائي ~35% فتضاعف الشحنة داخل المقطر وتوفر ~30% من الغاز دون فقدان الزيت.',
+          'أما الأزهار الرقيقة (زهر البرتقال النارنج، الورد الدمشقي، الياسمين) فتدخل التقطير المائي فوراً خلال 3 ساعات من القطف الفجري.'
         ],
         keyPointsEn: [
-          'Harvest rosemary, lavender, and thyme at 30–50% flower bloom after morning dew clears.',
-          'Shade-wilt sturdy herbs for 18–24h to drop excess moisture, fit more biomass per batch, and cut fuel 30%.',
-          'Delicate flowers (neroli/orange blossom & rose petals) must be hydro-distilled fresh right after dawn picking.'
+          'Harvest rosemary, lavender & thyme at 30–50% bloom after morning dew evaporates; midday heat strips delicate monoterpenes.',
+          'Shade-wilt herbaceous stalks 18–24h on airy racks to shed ~35% excess water, doubling still capacity and cutting fuel ~30%.',
+          'Hydro-distill delicate petals (neroli orange blossom, Rosa damascena) within 3 hours of dawn picking.'
         ],
         exerciseAr: 'شغّل حاسبة الزيوت العطرية لحساب صافي الزيت العطري بالجرام/مل وكمية ماء الزهر المقطر لـ 100 كجم.',
-        exerciseEn: 'Test 100 kg Rosemary vs Orange Blossom in the Essential Oils calculator.'
+        exerciseEn: 'Compare 100 kg Rosemary vs Orange Blossom yields inside the Essential Oils calculator.'
       },
       {
         id: 'eoil-m2',
-        titleAr: 'تنظيم التبريد (20–25°م) والفصل الفلورنسي والتخزين',
-        titleEn: 'Condenser Temperature Control (20–25°C) & Glass Decanting',
-        durationMin: 20,
-        objectiveAr: 'منع تطاير المركبات الثمينة أو تجمد النعناع داخل أنبوب التبريد.',
-        objectiveEn: 'Calibrate coil cooling water and separate essential oil cleanly inside the Florentine vessel.',
+        titleAr: 'هندسة المقطّر الستانلس 316L، تعبئة العشب وضبط المكثف (20–25°م)',
+        titleEn: '316L Stainless Still Loading, Steam Rate & Condenser Tuning (20–25°C)',
+        durationMin: 24,
+        objectiveAr: 'منع قنوات هروب البخار (Channeling) والحفاظ على حرارة مخرج المكثف المثالية.',
+        objectiveEn: 'Pack biomass evenly to eliminate steam channeling and regulate condensate exit temperature.',
         keyPointsAr: [
-          'اضبط ماء المبرد عند مخرج المكثف على 20–25°م (إذا سخن أكثر تطير الإسترات العطرية، وإذا برد جداً عند النعناع يتبلور المينثول ويسد الماسورة!).',
-          'الزيت الأخف من الماء يطفو فوق سطح الفاصل الفلورنسي بينما ينزل الماء العطري (الهيدروسول) غنياً وقيّماً للتعبئة.',
-          'خزّن الزيت في قوارير زجاج داكن (كهرماني) مملوءة حتى العنق لمنع الأكسجين وحفظ النقاء لسنوات.'
+          'رصّ الأعشاب بتجانس حول حواف السلة دون تكديس زائد يخنق البخار ودون فراغات تسمح بهروب البخار في مسارات جانبية (Channeling) تترك وسط الشحنة غير مقطر.',
+          'اضبط معدل تدفق البخار المعتدل (حوالي 5–8% من وزن الكتلة في الساعة)؛ فالغليان العنيف يكسر الإسترات الثمينة (أسيتات الليناليل في الخزامى) بالتحلل المائي.',
+          'ثبّت حرارة ماء التقطير عند مخرج المكثف بين 20–25°م (أو 30°م للنعناع الفلفلي) لمنع تجمد المينثول وانسداد المواسير أو تطاير المركبات الطيارة.'
         ],
         keyPointsEn: [
-          'Maintain distillate exit temperature around 20–25°C (too hot loses volatile esters; ice-cold freezes menthol in peppermint!).',
-          'Use clean stainless steel or copper stills and separate oil cleanly in a glass Florentine separator.',
-          'Fill dark amber glass bottles to the neck to minimize headspace oxygen degradation.'
+          'Pack biomass uniformly especially along basket walls to avoid steam channeling that leaves center pockets unextracted.',
+          'Maintain gentle steam flow (~5–8% biomass weight/hour); aggressive boiling hydrolyzes delicate esters like linalyl acetate in lavender.',
+          'Keep distillate exit at 20–25°C (30°C for peppermint so high menthol never crystallizes and clogs condenser coils!).'
         ],
-        exerciseAr: 'راجع جدول مراحل التقطير والوقت المقترح في النتائج واستفد من عشب القش المعقم في الفطر أو الدواجن.',
-        exerciseEn: 'Follow the generated 3-stage distillation steps and upcycle steamed botanical waste.'
+        exerciseAr: 'راجع جدول مراحل التقطير وزمن الشحنة لكل نبات وتابع منحنى نزول الزيت في أول 30 دقيقة.',
+        exerciseEn: 'Track distillate oil-to-water cut over time to know when heavy sesquiterpenes stop justifying fuel.'
+      },
+      {
+        id: 'eoil-m3',
+        titleAr: 'الفصل الفلورنسي، إعادة تقطير الهيدروسول (Cohobation) ومعالجة الأعطال',
+        titleEn: 'Florentine Separation, Cohobation & Hydrosol Micro-Safety',
+        durationMin: 24,
+        objectiveAr: 'رفع استخلاص الزيوت شبه الذائبة وحفظ الهيدروسول التجميلي خالياً من التلوث البكتيري.',
+        objectiveEn: 'Recover dissolved oil fractions via cohobation and keep floral hydrosols stable without preservatives.',
+        keyPointsAr: [
+          'في أزهار الورد وزهر البرتقال يذوب جزء مهم من الزيت داخل الماء المقطّر؛ أعد تدوير ماء الهيدروسول الأول للغلاية (Cohobation) أو صمّم خط تعبئة للهيدروسول البكر.',
+          'تجنب تلوث الهيدروسول بالبكتيريا: صفّه بمرشح ميكروني (0.45 µm) وعقّم القوارير واحفظه في مكان مظلم بارد (<15°م) مع فحص pH (4.5–6.0).',
+          'مشكلة تعكر الزيت أو خضاره؟ استخدم ستانلس غذائي 316L بدلاً من النحاس غير المبطن أو الحديد، وتخلص من أول قطرات مائية متجمعة تحت الزيت.'
+        ],
+        keyPointsEn: [
+          'For neroli and rose, up to 30% of aromatic volatiles dissolve in water; either cohobate water back or bottle Grade-A virgin hydrosol.',
+          'Micro-filter (0.45 µm) pure hydrosol into UV-protected sanitized bottles stored <15°C (natural pH 4.5–6.0).',
+          'Cloudy or green-tinted oil signals residual water droplets or brass/iron corrosion — switch to 316L stainless and decant cleanly.'
+        ],
+        exerciseAr: 'قارن صافي العائد بإضافة مبيعات ماء الزهر/الورد (الهيدروسول) إلى حسابات الزيت الصافي.',
+        exerciseEn: 'Model combined Essential Oil + bottled Floral Hydrosol revenue in your batch workbook.'
+      },
+      {
+        id: 'eoil-m4',
+        titleAr: 'التخزين في الزجاج الكهرماني، تحاليل الجودة وتثمين التفل المقطّر',
+        titleEn: 'Amber Glass Aging, ISO Quality Checks & Spent Biomass Valorization',
+        durationMin: 25,
+        objectiveAr: 'تجهيز زيت عالي النقاء للتصدير وتحويل بقايا التقطير إلى علف معقم أو فرشة أو وقود.',
+        objectiveEn: 'Standardize batch GC/density documentation and monetize steamed herbal residue on-farm.',
+        keyPointsAr: [
+          'أزل آخر قطرات الرطوبة العالقة بالزيت عبر الترقيد البارد 48 ساعة ثم عبّئ في زجاج كهرماني أو ألمنيوم مبطن بالإيبوكسي مملوء حتى العنق لمنع الأكسدة.',
+          'احتفظ لكل دفعة برقم تشغيلة (Batch ID) وتاريخ القطف والكثافة النوعية؛ مشترو العطور والصيدلة يطلبون مطابقة الطراز الكيميائي (Chemotype) قبل التعاقد.',
+          'القش المتبقي بعد التقطير معقم حرارياً بنسبة 100%؛ يباع مباشرة كركيزة ممتازة لزراعة فطر المحار أو يُجفف لصناعة البخور أو كوقود للغلاية.'
+        ],
+        keyPointsEn: [
+          'Let oil settle cold 48h to drop micro-water droplets, then fill amber glass or epoxy-lined aluminum flasks to neck (zero air headspace).',
+          'Log harvest location, distillation curve, and specific gravity per lot so cosmetic & pharma buyers verify purity easily.',
+          'Steamed spent biomass is sterile and pathogen-free: ideal oyster mushroom substrate, dry bio-briquettes, or compost mulch.'
+        ],
+        exerciseAr: 'وثّق بيانات تشغيلة افتراضية كاملة: الوزن الأخضر، الوزن بعد التذبيل، مدة التقطير، اللترات الناتجة، والزجاجات المطلوبة.',
+        exerciseEn: 'Complete a full batch production log covering wilted kg, oil yield %, hydrosol liters, and amber bottles needed.'
       },
     ],
     quiz: [
       {
-        questionAr: 'لماذا يُنصح بتذبيل الأعشاب العطرية كالنعناع وإكليل الجبل في الظل لمدة 18–24 ساعة قبل التقطير؟',
-        questionEn: 'Why should hardy herbs like rosemary and mint be shade-wilted 18–24h before steam distillation?',
-        optionsAr: ['لتقليل الماء الزائد فتدخل كمية أكبر للمقطر ويقل استهلاك الوقود ~30% وتسرع عملية التبخر', 'لحرق الزيت داخل الورق', 'لتلوين الماء باللون الأحمر'],
-        optionsEn: ['Removes free water so more herbs fit in the still, saving ~30% energy and speeding separation', 'Burns oil off leaves', 'Dyes hydrosol red'],
+        questionAr: 'لماذا يُفضّل تذبيل الأعشاب العطرية كإكليل الجبل والنعناع في الظل 18–24 ساعة قبل التقطير البخاري؟',
+        questionEn: 'Why should hardy herbs like rosemary and mint be shade-wilted 18–24h prior to steam distillation?',
+        optionsAr: ['لتبخر الماء الحر فيستوعب المقطر ضعف الكمية ويقل استهلاك الوقود ~30% دون ضياع الزيت', 'لحرق الورق قبل العصر', 'لإذابة الزيت في الشمس'],
+        optionsEn: ['Sheds ~35% free water so still holds larger biomass batches and cuts fuel ~30% safely', 'Burns leaves', 'Melts oil in direct sun'],
         correctIndex: 0,
-        explanationAr: 'التجفيف الجزئي في الظل يبخر الماء الزائد مع الحفاظ على الغدد الزيتية مغلقة فيرتفع مردود الشحنة.',
-        explanationEn: 'Shade wilting strips bulky water weight while locking volatile oils cleanly inside leaf glands.',
+        explanationAr: 'التذبيل في الظل يتخلص من الرطوبة المائية غير المفيدة مع إبقاء الغدد الزيتية مغلقة، مما يضاعف إنتاج الشحنة.',
+        explanationEn: 'Shade-wilting removes dead water weight while volatile oils stay locked inside trichomes until steamed.',
       },
       {
-        questionAr: 'ما المادة المناسبة لتعبئة وحفظ الزيوت العطرية النقية لفترات طويلة؟',
-        questionEn: 'Which container material prevents oxidation and degradation of pure essential oils?',
-        optionsAr: ['قوارير زجاجية داكنة اللون (كهرماني/أزرق) محكمة الإغلاق بعيداً عن الضوء والحرارة', 'قارورات بلاستيكية شفافة رقيقة تحت الشمس', 'دلاء حديدية مفتوحة'],
-        optionsEn: ['Airtight dark amber or cobalt glass bottles stored cool', 'Thin clear plastic bottles in sun', 'Open iron buckets'],
+        questionAr: 'ماذا يحدث إذا انخفضت حرارة ماء التبريد في المكثف تحت 10°م أثناء تقطير النعناع الفلفلي؟',
+        questionEn: 'What hazard occurs if condenser water runs too cold (<10°C) during peppermint steam distillation?',
+        optionsAr: ['يتبلور المينثول ويتجمد داخل المواسير مسبباً انسداداً وارتفاعاً خطيراً في الضغط', 'يتضاعف إنتاج الهيدروسول الأحمر', 'يتحول الزيت إلى حليب'],
+        optionsEn: ['High-menthol oil crystallizes solid inside condenser coils, blocking steam and spiking boiler pressure', 'Red hydrosol doubles', 'Oil turns into milk'],
         correctIndex: 0,
-        explanationAr: 'الزيوت العطرية تتفاعل مع البلاستيك وتذيبه وتتأكسد بسرعة مع الضوء؛ الزجاج الداكن أو الألمنيوم المبطن هو المعيار الوحيد.',
-        explanationEn: 'Essential oils dissolve many plastics and oxidize in UV light — dark glass or lined aluminum is mandatory.',
+        explanationAr: 'النعناع غني بالمينثول الذي يتجمد حول 15–20°م، لذلك يُضبط مخرج المكثف دافئاً نسبياً (25–30°م) مقارنة بغيره.',
+        explanationEn: 'Menthol solidifies easily when over-cooled; keeping peppermint condenser exit around 25–30°C prevents blockage.',
+      },
+      {
+        questionAr: 'ما أفضل استخدام زراعي فوري للأعشاب المعصورة المتبقية بعد التقطير البخاري؟',
+        questionEn: 'What makes spent herbs discharged from a steam still especially valuable for on-farm circularity?',
+        optionsAr: ['خرجت معقمة بالبخار فتصلح فوراً لتربية فطر المحار أو ككمبوست خالٍ من الأعشاب الضارة', 'تحرق في المحركات البنزين', 'ترسب كملح طعام'],
+        optionsEn: ['They are steam-sterilized and weed-free, making ideal oyster mushroom substrate or clean compost mulch', 'Used as gasoline', 'Sold as table salt'],
+        correctIndex: 0,
+        explanationAr: 'البخار يعقم الكتلة الحيوية تماماً من بذور الأعشاب والفطريات المنافسة، ما يخفض كلفة تعقيم ركيزة الفطر.',
+        explanationEn: 'Thermal steam strips competing molds and weed seeds cleanly, ready for mushroom bags or boiler briquettes.',
       },
     ],
   },
@@ -1905,165 +2031,266 @@ export const COURSES_PART_2: IconCourse[] = [
     iconId: 'agro_preserves',
     category: 'agro',
     emoji: '🍅',
-    levelAr: 'مبتدئ ← منتج تصديري',
-    levelEn: 'Beginner → Export Grade',
-    durationMinutes: 45,
+    levelAr: 'مبتدئ ← مصنع غذائي تصديري',
+    levelEn: 'Beginner → Export Agro-Preserves Pro',
+    durationMinutes: 90,
     learnAnythingSlug: 'food-science',
-    learnAnythingTitleEn: 'Solar Dehydration, Jams & Lacto-Pickling',
-    titleAr: 'دورة التجفيف الشمسي والمربيات ومعجون الطماطم والمخللات الفلاحية',
-    titleEn: 'Agro-Preservation: Solar Dehydration, 65° Brix Jams & Brined Olives',
-    summaryAr: 'تحويل فائض المواسم الزراعية إلى منتجات طويلة الصلاحية عالية العائد: التين والطماطم المجففة (<14% رطوبة)، المربيات ودبس التمر (65° بريكس)، وتخليل الزيتون.',
-    summaryEn: 'Turn seasonal harvest surpluses into high-margin shelf-stable foods: hygienic solar tunnels (<14% moisture), 65° Brix jams & safe pH <4.0 lacto-brined olives.',
-    prerequisitesAr: ['مبدأ النشاط المائي (Water Activity) وحموضة pH الأمان الغذائي', 'الوقاية من الأفلاتوكسين والعفن في التجفيف'],
-    prerequisitesEn: ['Water activity & pH food safety barriers', 'Mold & mycotoxin prevention during drying'],
+    learnAnythingTitleEn: 'Solar Dehydration, 65° Brix Concentrates & Safe Lacto-Fermentation',
+    titleAr: 'دورة حفظ وتثمين المحاصيل: التجفيف الشمسي، المربيات 65° بريكس والتخليل الآمن',
+    titleEn: 'Complete Agro-Preservation: Solar Dehydration, 65° Brix Concentrates & HACCP Brining',
+    summaryAr: 'تحويل فوائض التين والطماطم والمشمش والزيتون إلى منتجات تصديرية آمنة: فيزياء النشاط المائي (Aw <0.60)، نفق التجفيف (<14% رطوبة)، تركيز المربى لـ 65° بريكس، التخليل بالملح البحري (pH <4.0)، وسلامة HACCP ضد البوتولينيوم والأفلاتوكسين.',
+    summaryEn: 'Convert seasonal surpluses into export-grade shelf-stable lines: water activity (<0.60 aw), solar tunnel drying (<14% moisture), 65° Brix refractometer jams, pH <4.0 lacto-olives & HACCP safety.',
+    prerequisitesAr: ['استخدام ميزان إلكتروني ومقياس رفراكتوميتر (0–80° Brix) وشرائط pH', 'الالتزام بقواعد النظافة الغذائية HACCP'],
+    prerequisitesEn: ['Handheld Brix refractometer (0–80°) and pH meter/strips', 'Basic kitchen HACCP cross-contamination hygiene'],
     conceptNodes: [
-      { id: 'ap-1', labelAr: 'نفق التجفيف الشمسي والشاش (<14%)', labelEn: 'Solar Tunnel Drying (<14% Moisture)', tagAr: 'تجفيف', tagEn: 'Dehydration', learnAnythingTopic: 'food-science' },
-      { id: 'ap-2', labelAr: 'التركيز لـ 65° بريكس والتعقيم المعكوس', labelEn: '65° Brix Jam & Hot-Fill Seal', tagAr: 'مربى ودبس', tagEn: 'Preserves', learnAnythingTopic: 'chemistry' },
-      { id: 'ap-3', labelAr: 'المحلول الملحي 8–10% والتخمير اللبني', labelEn: '8–10% Sea-Salt Lacto-Brine', tagAr: 'تخليل', tagEn: 'Pickling', learnAnythingTopic: 'microbiology' },
+      { id: 'ap-1', labelAr: 'النشاط المائي والتجفيف الشمسي (<14%)', labelEn: 'Water Activity & Solar Tunnel (<14%)', tagAr: 'تجفيف', tagEn: 'Dehydration', learnAnythingTopic: 'food-science' },
+      { id: 'ap-2', labelAr: 'تركيز 65° بريكس والوقاية من البكتين', labelEn: '65° Brix Refractometer & Pectin Gel', tagAr: 'مربى ودبس', tagEn: 'Concentrates', learnAnythingTopic: 'chemistry' },
+      { id: 'ap-3', labelAr: 'التخليل اللبني 8–10% وpH <4.0', labelEn: '8–10% Brine & pH <4.0 Safety', tagAr: 'تخليل', tagEn: 'Fermentation', learnAnythingTopic: 'microbiology' },
+      { id: 'ap-4', labelAr: 'اختبارات الصلاحية، التعبئة والربحية', labelEn: 'Vacuum Seal, Shelf-Life & ROI', tagAr: 'تصدير', tagEn: 'HACCP', learnAnythingTopic: 'economics' },
     ],
     modules: [
       {
         id: 'pres-m1',
-        titleAr: 'التجفيف الشمسي المحمي للتين والطماطم والتمور (كسر حاجز 14% رطوبة)',
-        titleEn: 'Hygienic Solar Tunnel Dehydration Below 14% Safe Moisture',
-        durationMin: 15,
-        objectiveAr: 'إنتاج فواكه وخضر مجففة نظيفة بلون جذاب خالية من الديدان والعفن.',
-        objectiveEn: 'Eliminate dust, insects, and mold spores while drying figs, tomatoes, and dates evenly.',
+        titleAr: 'فيزياء التجفيف الشمسي غير المباشر وكسر النشاط المائي (Aw <0.60)',
+        titleEn: 'Indirect Solar Tunnel Drying Physics & Water Activity Safety (Aw <0.60)',
+        durationMin: 22,
+        objectiveAr: 'تخفيض الرطوبة تحت 13–14% دون اسوداد أنزيمي أو تلوث حشري أو أفلاتوكسين.',
+        objectiveEn: 'Dry figs, tomatoes, and apricots cleanly below 13–14% moisture without dust or UV loss.',
         keyPointsAr: [
-          'الغمر السريع في محلول حامض الليمون 1% (أو ملح خشن للطماطم) يحافظ على اللون الزاهي ويمنع الاسوداد والأكسدة.',
-          'التجفيف داخل نفق شمسي مهوى ومحاط بشبكة حشرات ناعمة على حرارة 45–58°م بدلاً من ترك الثمار مكشوفة في العراء للغبار والذباب.',
-          'لا تعبئ الثمار وهي دافئة؛ انتظر تبريدها حتى تصبح جلدية مرنة برطوبة <13–14% لا تندى عند إغلاق الكيس.'
+          'النشاط المائي الآمن (<0.60 Aw، ما يعادل <13–14% رطوبة) يوقف كل البكتيريا والخمائر وفطريات الأفلاتوكسين؛ الفواكه الرطبة >18% تتعفن خلال أسابيع.',
+          'السلق السريع بالبخار 2 دقيقة أو الغمر في حامض الليمون 1% (أو أسكوربيك 0.5%) يوقف أنزيمات الأكسدة ويحافظ على اللون الذهبي للمشمش والأحمر للطماطم.',
+          'جفف داخل نفق شمسي غير مباشر بتدفق هواء مستمر عند 48–58°م مع صواني ستانلس 304 وشاش حشرات؛ ولا تعبئ المنتج أبداً قبل أن يبرد تماماً لدرجة الغرفة.'
         ],
         keyPointsEn: [
-          'Quickly pre-dip fruits in 1% citric acid (or sprinkle coarse sea salt on sliced tomatoes) to lock vibrant color.',
-          'Dry inside mesh-screened ventilated solar tunnels at 45–58°C rather than open dusty exposure.',
-          'Condition cooled dried batches down below 13–14% moisture before airtight packaging so zero condensation develops.'
+          'Target Aw <0.60 (≤13–14% residual moisture) to halt bacterial and aflatoxin mold growth completely.',
+          'Pre-treat slices in 1% citric acid (or light steam blanching) to inactivate browning polyphenol oxidase.',
+          'Dry at 48–58°C in screened indirect solar tunnels for vivid color; always cool completely before sealing bags.'
         ],
-        exerciseAr: 'شغّل حاسبة المنتجات الفلاحية لمعرفة الصافي المتوقع من 100 كجم تين أو طماطم طازجة.',
-        exerciseEn: 'Enter 100 kg fresh fruit inside Agro Preserves calculator to estimate dry output weight.'
+        exerciseAr: 'شغّل حاسبة المنتجات الفلاحية لمعرفة الصافي الجاف المتوقع من 100 كجم تين أو طماطم طازجة.',
+        exerciseEn: 'Enter 100 kg fresh figs or tomatoes in Agro Preserves to estimate net dry export weight.'
       },
       {
         id: 'pres-m2',
-        titleAr: 'المربيات عند 65° بريكس وتخليل الزيتون الآمن (pH <4.0)',
-        titleEn: '65° Brix Artisan Jams & 8–10% Sea-Salt Olive Brining',
-        durationMin: 15,
-        objectiveAr: 'حفظ المربيات والزيتون لمدة عامين بدون مواد حافظة صناعية.',
-        objectiveEn: 'Achieve commercial shelf stability naturally using Brix osmotic pressure and lactic fermentation.',
+        titleAr: 'هندسة المربيات ودبس التمر والربّ على مقياس 65° بريكس',
+        titleEn: '65° Brix Jam Formulation, Natural Pectin Binding & Paste Concentration',
+        durationMin: 22,
+        objectiveAr: 'تحقيق قوام هلامي متوازن ودرجة حفظ طبيعية بعمر 24 شهراً دون مواد حافظة صناعية.',
+        objectiveEn: 'Standardize every batch by refractometer and pH for reliable shelf-stable gelling.',
         keyPointsAr: [
-          'للمربيات الطبيعية: استمر في التركيز حتى درجة 65° بريكس (أو 105°م في القدر) مع عصير الليمون لربط البكتين وحموضة pH 3.2.',
-          'التعبئة الساخنة الفورية (≥85°م) في مرطبانات معقمة ثم قلب المرطبان 5 دقائق يعقم الغطاء ويخلق فراغاً هوائياً محكماً.',
-          'في تخليل الزيتون: استخدم ماءً خالياً من الكلور مع 8–10% ملح بحري خشن (80–100 جم/لتر) وطبقة زيت زيتون رقيقة لمنع نمو الخمائر السطحية.'
+          'المربى التجاري المتوازن يتطلب مثلث التثبيت: 63–65° بريكس سكريات ذائبة + حموضة pH 3.0–3.4 (بعصير الليمون) + بكتين طبيعي 0.8–1.2% ليتمسك الجيل.',
+          'عند تركيز معجون الطماطم أو دبس التمر/الرمان، لا تغلِ بشدة طويلة بعد الوصول لـ 28–30° بريكس للطماطم أو 70° بريكس للدبس حتى لا يتكرمل الطعم ويسود.',
+          'التعبئة الساخنة فوق 85°م في مرطبانات زجاجية معقمة مع إحكام الغطاء المعدني (Twist-Off) وقلبه 5 دقائق تطرد الأكسجين وتغنيك عن الباستور الحراري المرهق.'
         ],
         keyPointsEn: [
-          'Cook jams down cleanly to 65° Brix (~105°C boil point) balanced with lemon juice (pH 3.0–3.4) for natural pectin gel.',
-          'Hot-fill sterilized glass jars above 85°C and invert briefly to pull a clean vacuum seal.',
-          'Lacto-ferment olives in dechlorinated 8–10% sea-salt brine (80–100 g/L) topped with olive oil until pH drops below 4.0.'
+          'Pectin gelling strictly requires the triangle: 63–65° Brix soluble solids, pH 3.0–3.4, and natural pectin.',
+          'Stop tomato paste concentration cleanly at 28–30° Brix (and date syrup at 70° Brix) to prevent dark caramel scorching.',
+          'Hot-fill jars at ≥85°C, cap tightly with plastisol twist-off lids, and invert 5 minutes to pull a sanitary vacuum button seal.'
         ],
-        exerciseAr: 'بدّل الخيار إلى تخليل الزيتون لمعرفة كمية الملح الخشن المطلوبة تلقائياً بالدفعة.',
-        exerciseEn: 'Select Olive Pickling inside Smart Feed Calculator to compute exact sea-salt requirements.'
+        exerciseAr: 'قارن تكلفة وإنتاجية تحويل 100 كجم طماطم إلى مجففة مقابل مركز معجون 28° بريكس.',
+        exerciseEn: 'Compare net output value of 100 kg fresh tomatoes dried vs concentrated to 28° Brix paste.'
+      },
+      {
+        id: 'pres-m3',
+        titleAr: 'التخليل بالملح البحري (8–10%) وضمان الأمان ضد البوتولينيوم (pH <4.0)',
+        titleEn: 'Sea-Salt Lacto-Fermentation (8–10% Brine) & Clostridium botulinum Safety',
+        durationMin: 24,
+        objectiveAr: 'تسيير تخمر لاكتيكي نظيف للزيتون والخضر مع منع تمام سموم البوتولينيوم والعفن السطحي.',
+        objectiveEn: 'Achieve crisp probiotic acidity below pH 4.0 cleanly without mushy softening.',
+        keyPointsAr: [
+          'الماء المكلور أو المعالج باليود يقتل بكتيريا Lactobacillus؛ استعمل ماء بئر نظيفاً أو ماءً مغلياً ومبرداً مع ملح بحري نقي بدون يود بتركيز 8–10% (80–100 جم/لتر).',
+          'قاعدة الأمان الميكروبي: يجب أن ينخفض pH المحلول خلال أسبوعين تحت 4.0 (ويُستحسن 3.6–3.8)؛ في الأصناف قليلة السكر كالجزر والزيتون أضف 1–2% سكر أو بادئ لبني لتسريع التحمض.',
+          'أبقِ الثمار مغمورة 100% تحت سطح المحلول بثقل زجاجي/غذائي لمنع الخمائر الهوائية (Kahm Yeast) واغلق بسدادة مائية (Airlock) أو طبقة زيت زيتون بكر.'
+        ],
+        keyPointsEn: [
+          'Avoid chlorinated tap water and iodized table salt; use 8–10% non-iodized sea salt in dechlorinated water.',
+          'Microbial safety gate: pH must drop below 4.0 cleanly (target 3.6–3.8) to rule out Clostridium botulinum risk permanently.',
+          'Keep olives and vegetables 100% submerged under weights with an airlock or EVOO surface barrier.'
+        ],
+        exerciseAr: 'استخدم الحاسبة لحساب جرامات الملح البحري وحامض الليمون اللازمة لبراميل 50 و100 كجم زيتون.',
+        exerciseEn: 'Run Olive Pickling mode in Smart Calculator for 50 kg and 100 kg brine formulations.'
+      },
+      {
+        id: 'pres-m4',
+        titleAr: 'فحص العبوات، التغليف التصديري، التسعير وحساب هامش التثمين',
+        titleEn: 'Packaging Barriers, Shelf-Life Validation & Agro Value-Add Economics',
+        durationMin: 22,
+        objectiveAr: 'رفع قيمة الطن الزراعي 3–5 مرات مقارنة ببيعه طازجاً وقت ذروة الموسم.',
+        objectiveEn: 'Design retail-ready moisture/oxygen packaging and price processed SKUs for strong ROI.',
+        keyPointsAr: [
+          'للمجففات: عبّئ في أكياس متعددة الطبقات عالية الحاجز (PET/AL/PE) مع سحب الهواء أو شطف النيتروجين لحمايتها من عودة امتصاص الرطوبة (Re-hydration) وسوس التين.',
+          'اتبع نظام التتبع اللوني ورقم التشغيلة: كل علبة مربى أو زيتون تُصان بتفقد غطاء الفراغ (عدم وجود طقطقة) واختبار عينة معيارية كل 3 أشهر.',
+          'تحويل الطماطم أو التين الفائض وقت الوفرة (سعر مزرعة منخفض) إلى معجون 28° بريكس أو مجفف فاخر يحول خسارة الموسم إلى هامش ربح صافي 35–55% بعد خصم الزجاج والطاقة.'
+        ],
+        keyPointsEn: [
+          'Pack dried fruits in moisture/oxygen barrier pouches (vacuum or N₂ flush) to block pantry moths and caking.',
+          'Verify vacuum button depression on every cooled jar and store 1% retention samples per lot.',
+          'Processing glut-season surplus yields 35–55% net margin uplift once glass jars, labels, and fuel are budgeted.'
+        ],
+        exerciseAr: 'أعدّ خطة تكلفة مبسطة لدفعة 500 مرطبان (تكلفة فاكهة + زجاج + غطاء + طاقة + ملصق) وحدد سعر التعادل.',
+        exerciseEn: 'Build a unit-cost breakdown for 500 jars (raw crop + jar/lid + fuel + label) to lock retail pricing.'
       },
     ],
     quiz: [
       {
-        questionAr: 'ما نسبة الرطوبة النهائية القصوى المسموح بها عند تخزين التين أو الطماطم المجففة لمنع العفن والسموم الفطرية؟',
-        questionEn: 'What maximum residual moisture keeps dried figs and tomatoes safe against storage mold?',
-        optionsAr: ['أقل من 13–14%', '50% رطوبة', '75% رطوبة'],
-        optionsEn: ['Below 13–14% residual moisture', '50% moisture', '75% moisture'],
+        questionAr: 'ما نسبة الرطوبة النهائية الآمنة للخضر والفواكه المجففة لمنع نمو العفن وسموم الأفلاتوكسين؟',
+        questionEn: 'What maximum moisture content guarantees mold and aflatoxin safety in dried figs and tomatoes?',
+        optionsAr: ['أقل من 13–14% (نشاط مائي Aw <0.60)', '45% رطوبة', '75% رطوبة'],
+        optionsEn: ['Below 13–14% moisture (Aw <0.60)', '45% moisture', '75% moisture'],
         correctIndex: 0,
-        explanationAr: 'فوق 15–16% رطوبة يجد فطر العفن والأفلاتوكسين بيئة مثالية للنمو داخل العبوات المغلقة.',
-        explanationEn: 'Above 15–16% moisture, storage molds flourish rapidly inside sealed bags or jars.',
+        explanationAr: 'عند رطوبة >15–16% يرتفع النشاط المائي فتنتشر فطريات التخزين والسموم الفطرية داخل الأكياس المغلقة.',
+        explanationEn: 'Above 15% moisture, water activity crosses the fungal threshold inside sealed pouches.',
       },
       {
-        questionAr: 'لماذا يجب استخدام ماء خالٍ من الكلور (أو مغلي ومبرد) عند تخليل الزيتون والخضر بالمحلول الملحي 8–10%؟',
-        questionEn: 'Why should brine for olive and vegetable lacto-fermentation use dechlorinated water?',
-        optionsAr: ['الكلور يقتل بكتيريا حمض اللاكتيك النافعة المسؤولة عن التخليل الآمن والحموضة الطبيعية', 'الكلور يجعل الملح ينفجر', 'لأنه يزيد السكر'],
-        optionsEn: ['Chlorine kills beneficial Lactobacillus bacteria needed for crisp safe acidification', 'Chlorine explodes salt', 'Adds extra sugar'],
+        questionAr: 'ما درجة الحموضة الحرجة الواجب النزول تحتها في تخليل الزيتون والخضر بالمحلول الملحي لمنع تسمم البوتولينيوم؟',
+        questionEn: 'Below which pH ceiling must lacto-fermented olives and pickled vegetables stabilize for microbiological safety?',
+        optionsAr: ['pH أقل من 4.0 (والمثالي 3.6–3.8)', 'pH 7.0 متعادل تماماً', 'pH 9.5 قلوي'],
+        optionsEn: ['Below pH 4.0 (ideally 3.6–3.8)', 'Neutral pH 7.0', 'Alkaline pH 9.5'],
         correctIndex: 0,
-        explanationAr: 'بكتيريا اللاكتوباسيلوس الطبيعية هي التي تخفض pH إلى <4.0 لحفظ المخلل، ووجود الكلور يقتلها ويعرض المحلول للتعفن.',
-        explanationEn: 'Beneficial lactic acid bacteria lower pH safely below 4.0; tap chlorine inhibits them.',
+        explanationAr: 'بكتيريا Clostridium botulinum لا تنمو ولا تنتج سموماً نهائياً في أوساط حمضية تحت pH 4.2، والمثالي ≤3.8.',
+        explanationEn: 'Acidification below pH 4.0 (especially 3.6–3.8) forms an ironclad barrier against Clostridium botulinum.',
+      },
+      {
+        questionAr: 'في صناعة المربيات الطبيعية، ما هي درجة السكرية القياسية على الرفراكتوميتر لضمان الحفظ دون مواد حافظة؟',
+        questionEn: 'Which refractometer sugar concentration (°Brix) naturally preserves artisan jams without chemical preservatives?',
+        optionsAr: ['63–65° بريكس مع pH 3.0–3.4 وتعبئة ساخنة ≥85°م', '15° بريكس فقط', '95° بريكس محترق'],
+        optionsEn: ['63–65° Brix paired with pH 3.0–3.4 and ≥85°C hot-fill', 'Only 15° Brix', 'Burnt 95° Brix'],
+        correctIndex: 0,
+        explanationAr: 'تركيز 65° بريكس يرفع الضغط الأسموزي ويربط الماء الحر تماماً مع البكتين والحموضة فلا ينمو ميكروب داخل المرطبان.',
+        explanationEn: '63–65° Brix binds free water osmotically while pH 3.2 activates pectin gelling cleanly.',
       },
     ],
   },
+
   {
     iconId: 'feed_pelleting',
     category: 'agro',
     emoji: '🏭',
-    levelAr: 'مبتدئ ← مشرف مصنع أعلاف',
-    levelEn: 'Beginner → Feed Mill Operator',
-    durationMinutes: 50,
+    levelAr: 'مبتدئ ← مدير خط تصنيع أعلاف',
+    levelEn: 'Beginner → Commercial Feed Mill Pro',
+    durationMinutes: 95,
     learnAnythingSlug: 'agricultural-engineering',
-    learnAnythingTitleEn: 'Steam Pelleting, Anaerobic Silage & UMMB',
-    titleAr: 'دورة كبس الأعلاف الحبيبية والسيلاج وقوالب المولاس',
-    titleEn: 'Feed Pelleting, Silage Fermentation & Urea-Molasses Blocks',
-    summaryAr: 'تعلم تحويل الحبوب والأعلاف الخضراء إلى منتجات محببة طويلة الصلاحية: التبخير على 78–82°م لتقليل الفاقد وزيادة التسمين، حفظ السيلاج بدون تعفن، وصنع قوالب اللحس المعدنية.',
-    summaryEn: 'Convert grains and forage surpluses into high-intake pellets (78–82°C conditioning), sweet lactic silage (pH 3.8–4.2) & mineral feed blocks.',
-    prerequisitesAr: ['دور البخار والحرارة في تجلطن النشا', 'فهم التخمير اللاهوائي وبكتيريا حمض اللاكتيك'],
-    prerequisitesEn: ['Starch gelatinization via dry steam', 'Anaerobic lactic fermentation principles'],
+    learnAnythingTitleEn: 'Hammer Milling, Steam Pelleting, Anaerobic Silage & UMMB Formulation',
+    titleAr: 'دورة هندسة الأعلاف المركزة: الجرش، الكبس البخاري، السيلاج وقوالب UMMB',
+    titleEn: 'Complete Feed Mill Engineering: Particle Sizing, 80°C Pelleting, Silage & UMMB',
+    summaryAr: 'منهجيّة إنشاء وإدارة وحدة أعلاف اقتصادية: تدرج حجم الجرش بالمليمترات حسب الحيوان، دقة الخلط والـ Micro-Ingredients، التبخير عند 78–82°م ومعدل المتانة PDI، التبريد العكسي، السيلاج اللاهوائي pH 4.0، وقوالب المولاس.',
+    summaryEn: 'Build and operate a profitable on-farm feed unit: species-specific hammer-mill sizing, premix uniformity, 78–82°C steam conditioning, PDI durability, counter-flow cooling, pH 4.0 silage & UMMB blocks.',
+    prerequisitesAr: ['القدرة على قراءة بطاقة التركيب العلفية (% البروتين والطاقة والرماد)', 'منع تلوث مخزن الخامات بالقوارض والرطوبة'],
+    prerequisitesEn: ['Understanding Crude Protein, ME, and Ash percentages', 'Dry rodent-proof raw ingredient warehousing'],
     conceptNodes: [
-      { id: 'fp-1', labelAr: 'الجرش 2–4 مم والتبخير 80°م', labelEn: 'Grinding & 80°C Steam Conditioning', tagAr: 'كبس', tagEn: 'Pelleting', learnAnythingTopic: 'engineering' },
-      { id: 'fp-2', labelAr: 'التبريد الإجباري وغربلة الفتات', labelEn: 'Counter-Flow Cooling (<5% Fines)', tagAr: 'تخزين', tagEn: 'Cooling', learnAnythingTopic: 'physics' },
-      { id: 'fp-3', labelAr: 'السيلاج المحكم وقوالب المولاس', labelEn: 'Silage pH 4.0 & UMMB Blocks', tagAr: 'حفظ', tagEn: 'Silage', learnAnythingTopic: 'microbiology' },
+      { id: 'fp-1', labelAr: 'الجرش (D50) ودقة الخلط المتجانس', labelEn: 'Milling Particle Size & Mixer CV', tagAr: 'تحضير', tagEn: 'Milling', learnAnythingTopic: 'engineering' },
+      { id: 'fp-2', labelAr: 'التبخير 78–82°م ونسبة L/D للقالب', labelEn: '78–82°C Steam & Die L/D Ratio', tagAr: 'كبس', tagEn: 'Pelleting', learnAnythingTopic: 'physics' },
+      { id: 'fp-3', labelAr: 'التبريد العكسي والسيلاج pH 4.0', labelEn: 'Cooling (<5% Fines) & Silage pH 4.0', tagAr: 'حفظ', tagEn: 'Storage', learnAnythingTopic: 'microbiology' },
+      { id: 'fp-4', labelAr: 'قوالب المولاس UMMB وجدوى التكلفة', labelEn: 'UMMB Blocks & Feed Cost/Ton', tagAr: 'اقتصاد', tagEn: 'ROI', learnAnythingTopic: 'economics' },
     ],
     modules: [
       {
         id: 'pellet-m1',
-        titleAr: 'ضوابط الكبس البخاري (78–82°م) وتبريد المحببات لمنع العفن',
-        titleEn: 'Steam Conditioning Window (78–82°C) & Mandatory Pellet Cooling',
-        durationMin: 18,
-        objectiveAr: 'رفع صلابة الحبيبات وتقليل الفتات والسموم الفطرية دون إتلاف الفيتامينات.',
-        objectiveEn: 'Achieve <5% fines, kill Salmonella cleanly, and cool hot pellets before bagging.',
+        titleAr: 'هندسة الجرش بالملم حسب النوع الحيواني واختبار كفاءة الخلّاط',
+        titleEn: 'Species Particle Sizing (500–1200 µm) & Mixer Homogeneity Engineering',
+        durationMin: 22,
+        objectiveAr: 'رفع كفاءة الهضم بنسبة 8% ومنع فشل الحبيبات الناتج عن خشن أو نعومة مفرطة.',
+        objectiveEn: 'Grind grains to species-optimal micron size and blend trace premixes uniformly.',
         keyPointsAr: [
-          'درجة حرارة التبخير الذهبية في المكابس هي 78–82°م برطوبة إجمالية 16–17%؛ أقل من ذلك تتفتت الحبة، وأعلى من 88°م يتأثر الحمض الأميني ليسين.',
-          'إضافة 1–2% دبس أو زيت نباتي ساخن يحسن لمعان الحبة ويحمي مكابس الحلقات (Ring Die) من التآكل السريع.',
-          'أخطر خطأ هو تعبئة الأعلاف الساخنة مباشرة؛ مررها في مبرد هواء معكوس حتى تنخفض إلى +5°م فوق جو المخزن لمنع تعرق الأكياس والتعفن.'
+          'اضبط غربال المجروشة (Hammer Mill): الدواجن اللاحمة والأسماك تحتاج جرشاً ناعماً (500–750 ميكرون / غربال 2–3 مم) لتماسك الحبة؛ أما المجترات والأرانب فتحتاج خشناً (1000–1500 ميكرون) لتحفيز الكرش.',
+          'رتب التسلسل داخل الخلاط الرأسي أو الأفقي: أضف الكميات الكبيرة أولاً (ذرة وصويا)، ثم اخلط البريمكس والإنزيمات في 10 كجم نخالة كناقل (Premix Carrier) قبل إضافتها لضمان توزيع <10% تباين (CV).',
+          'فحص الرطوبة الأولية للخامات (<12%) ووجود مضاد سموم فطرية ضروري قبل الكبس لحماية الكبد والكلى.'
         ],
         keyPointsEn: [
-          'Condition mash strictly to 78–82°C at 16–17% moisture so natural starch binds strongly without scorching vitamins.',
-          'Always pass freshly extruded hot pellets through a counter-flow cooler until within 5°C of ambient air before sealing sacks.',
-          'Pelleting reduces selective sorting by chickens and sheep, improving farm FCR by 6–10%.'
+          'Match hammer-mill screen size: broilers & aquafeed need fine 2–3 mm grinds (500–750 µm) for water/pellet stability, while ruminants thrive on 4–6 mm coarse fiber.',
+          'Premix trace vitamins/minerals into 10 kg carrier bran before loading the mixer so mixing CV stays <10%.',
+          'Verify incoming grain moisture ≤12% before milling to prevent downstream pellet mold.'
         ],
-        exerciseAr: 'جرّب حاسبة كبس الأعلاف على 1,000 كجم خام وأدخل حرارة 80°م لرؤية الصافي وتوصيات المتانة.',
-        exerciseEn: 'Test 1,000 kg batch at 80°C inside the Feed Pelleting tab to verify yield and conditioning feedback.'
+        exerciseAr: 'راجع حجم حبيبة العلف المطلوب لثلاثة مشاريع بمزرعتك (بادئ تسمين 2 مم، نامي أرانب 4 مم، أسماك عائمة 3 مم).',
+        exerciseEn: 'Match target grind micron size and die hole diameter across poultry, rabbit, and fish diets.'
       },
       {
         id: 'pellet-m2',
-        titleAr: 'أسرار سيلاج الذرة والبرسيم pH 4.0 وقوالب المولاس للمواشي',
-        titleEn: 'High-Quality Corn/Alfalfa Silage & Urea-Molasses Feed Blocks',
-        durationMin: 17,
-        objectiveAr: 'صناعة سيلاج نظيف خالٍ من حمض البيوتريك الضار وإنتاج قوالب لحس اقتصادية.',
-        objectiveEn: 'Compact forage into airtight silage pits and cast slow-release UMMB supplement blocks.',
+        titleAr: 'فيزياء التبخير (78–82°م)، اختيار القالب (Die L/D) ومؤشر المتانة PDI',
+        titleEn: '78–82°C Steam Conditioning, Die Compression (L/D) & Pellet Durability Index',
+        durationMin: 24,
+        objectiveAr: 'إنتاج حبة صلبة لامعة متانة PDI >92% مع قتل السالمونيلا دون حرق اللايسين.',
+        objectiveEn: 'Achieve >92% Pellet Durability Index while gelatinizing starch and killing Salmonella.',
         keyPointsAr: [
-          'اقطع الذرة عند 65% رطوبة (طور خط الحليب)، وادكك طبقات رقيقة 15 سم متتالية لإخراج كل الأكسجين قبل الإغلاق المزدوج بالبلاستيك.',
-          'يمكن استخدام دبس التمر (3%) أو لقاح لاكتيك لتسريع هبوط الحموضة لـ pH 3.8–4.2 خلال أيام ومنع الفطريات.',
-          'قوالب UMMB (40% دبس + 25% نخالة + 10% يوريا + 10% كلس/إسمنت + معادن) تدعم هضم القش الجاف لدى الأبقار والأغنام بتكلفة زهيدة.'
+          'التبخير الجاف في المكيف (Conditioner) عند 78–82°م ورطوبة إجمالية 16–17% لمدة 30–45 ثانية يجلطن النشا الطبيعي ليلتحم العلف دون غراء صناعي.',
+          'لا تتجاوز 85°م في علائق الدواجن وإلا تضرر اللايسين (تفاعل ميلارد) والإنزيمات؛ بينما علف الأسماك يحتاج 90–105°م (أو أكسترودر) لطول ثباته في الماء.',
+          'أضف 1–1.5% زيت أو دبس ساخن داخل المكيف لتقليل تآكل الـ Ring Die، واختبر المتانة (PDI) بهز العلف والغربلة لضمان ناتج فتات <5%.'
         ],
         keyPointsEn: [
-          'Chop whole-plant maize at 65% moisture, pack 15 cm layers tightly, and seal double UV plastic sheets airtight.',
-          'Feed 3% diluted molasses or LAB inoculants to drop pH below 4.2 rapidly.',
-          'UMMB mineral blocks supply slow-release nitrogen & energy for dry pasture herds at fraction of concentrate costs.'
+          'Apply dry saturated steam for 30–45s to hit 78–82°C at 16–17% moisture so natural starch binds tightly.',
+          'Do not exceed 85°C for poultry/vitamins (avoids Maillard lysine damage), whereas sinking/floating aquafeed demands 90–105°C.',
+          'Use 1–1.5% oil or molasses to lubricate die holes and confirm >92% PDI durability (<5% fines).'
         ],
-        exerciseAr: 'استخرج في الحاسبة كميات الدبس واليوريا اللازمة لدفعة قوالب UMMB أو السيلاج.',
-        exerciseEn: 'Select Silage or UMMB Blocks in the calculator to get exact binder & molasses dosing.'
+        exerciseAr: 'جرّب حاسبة كبس الأعلاف على 1,000 كجم خام وأدخل حرارة 80°م لرؤية الصافي وتوصيات المتانة.',
+        exerciseEn: 'Simulate a 1,000 kg batch at 80°C in the Feed Pelleting calculator to inspect die wear & conditioning alerts.'
+      },
+      {
+        id: 'pellet-m3',
+        titleAr: 'التبريد العكسي الإجباري وهندسة السيلاج اللاهوائي النظيف (pH 3.8–4.2)',
+        titleEn: 'Mandatory Counter-Flow Cooling & Anaerobic Forage Silage (pH 3.8–4.2)',
+        durationMin: 25,
+        objectiveAr: 'منع تكثف بخار الماء داخل الأكياس وصناعة سيلاج ذرة أو برسيم عالي الاستساغة.',
+        objectiveEn: 'Cool extruded pellets below +5°C over ambient and clamp oxygen-free silage rapidly.',
+        keyPointsAr: [
+          'أخطر غلطة في مصانع الأعلاف هي تعبئة المحببات ساخنة (>40°م)؛ يجب أن تمر 10–15 دقيقة في مبرد تيار معكوس (Counter-Flow Cooler) لتصل لـ +5°م فوق جو المخزن ورطوبة ≤12.5%.',
+          'لصنع السيلاج: احصد الذرة عند 65% رطوبة (خط الحليب بنصف الحبة)، وافرم لطول 1.5–2 سم ثم ادكك جيداً على طبقات 15 سم لإخراج الهواء.',
+          'رش دبس تمر/قصب مخفف (2–3% من الوزن) مع بكتيريا لاكتيك، ثم غطِّ بطبقتين بلاستيك UV وأوزان رملية لمنع دخول الهواء وحصول تعفن البيوتريك.'
+        ],
+        keyPointsEn: [
+          'Always pass 80°C pellets through a counter-flow cooler for 10–15 min down to ambient +5°C and ≤12.5% moisture before bagging.',
+          'Chop maize silage at 65% moisture (half-milk line) to 1.5–2 cm and pack in thin 15 cm compacted layers.',
+          'Inoculate with 2–3% diluted molasses + Lactobacillus and seal double-layered airtight to hit pH 3.8–4.2 fast.'
+        ],
+        exerciseAr: 'شغّل حاسبة السيلاج على 10 أطنان ذرة خضراء لمعرفة حجم الكمر المطلوب وكمية المولاس.',
+        exerciseEn: 'Calculate bunker volume and molasses inoculation rate for a 10-ton maize silage batch.'
+      },
+      {
+        id: 'pellet-m4',
+        titleAr: 'صناعة قوالب المولاس (UMMB) واقتصاديات التوفير العلفي بالمزرعة',
+        titleEn: 'Urea-Molasses Mineral Blocks (UMMB) & On-Farm Feed Economics',
+        durationMin: 24,
+        objectiveAr: 'إنتاج مكمل بروتيني-معدني بطيء الإطلاق للمجترات وتخفيض تكلفة العلف الكلية 15–22%.',
+        objectiveEn: 'Cast low-cost slow-release nitrogen blocks for dry forage and quantify feed mill payback.',
+        keyPointsAr: [
+          'الخلطة القياسية لقوالب UMMB (للمجترات فقط، ممنوعة عن الخيول والأرانب والدواجن!): 40% مولاس/دبس تمر + 25% نخالة قمح + 10% يوريا زراعية مذابة + 10% كلس/إسمنت أبيض + 5% ملح + 10% فوسفات ومعادن.',
+          'تقدم قوالب UMMB للأبقار والأغنام فقط كملحق مع التبن والقش الجاف فتزيد هضم الألياف 20%؛ تحفظ بعيداً عن المطر حتى لا تذوب اليوريا وتسبب تسمماً!',
+          'كبس العلف يقلل الهدر والانتقاء العلفي 6–10% ويحسن معامل التحويل، مما يسترد تكلفة مكبس 500 كجم/ساعة خلال 4–8 أشهر تشغيل للمزارع المتوسطة.'
+        ],
+        keyPointsEn: [
+          'Standard UMMB formula (ruminants ONLY — strictly toxic to horses/rabbits/poultry!): 40% molasses + 25% wheat bran + 10% dissolved urea + 10% lime/cement binder + 5% salt + 10% minerals.',
+          'Offer UMMB dry under roof alongside straw to boost fiber digestibility 20%; shield from rain so dissolved urea is never drunk.',
+          'On-farm pelleting reduces feed wastage & selective sorting by 6–10%, paying back small mills within 4–8 months.'
+        ],
+        exerciseAr: 'استخرج في الحاسبة كميات اليوريا والمولاس والرابط لدفعة 100 كجم قوالب UMMB وتحقق من حدود الأمان.',
+        exerciseEn: 'Select UMMB Blocks in Feed Pelleting to compute exact urea, molasses & binder quantities.'
       },
     ],
     quiz: [
       {
-        questionAr: 'لماذا يُمنع تماماً تعبئة الأعلاف المحببة داخل الأكياس مباشرة بعد خروجها من المكبس وهي ساخنة؟',
-        questionEn: 'Why must freshly pelleted animal feed NEVER be bagged immediately while hot off the die?',
-        optionsAr: ['لأن البخار الساخن يتكثف داخل الكيس ويسبب الرطوبة والتكتل ونمو العفن والسموم الفطرية', 'لأن الكيس يتغير لونه للأسود', 'لتسهيل الوزن'],
-        optionsEn: ['Residual steam condenses inside closed sacks, triggering caking, mold growth and mycotoxins', 'Bags turn black', 'Only for easier weighing'],
+        questionAr: 'لماذا يُمنع تعبئة الأعلاف المحببة مباشرة في الأكياس وهي ساخنة بعد خروجها من المكبس؟',
+        questionEn: 'Why must freshly extruded feed pellets NEVER be sealed into sacks while hot?',
+        optionsAr: ['يتكثف البخار داخل الكيس وتنمو الفطريات السامة (الأفلاتوكسين) وتتكتل الحبيبات', 'يتغير لون الشوال للأزرق', 'لتقليل وزن الطن للنصف'],
+        optionsEn: ['Residual steam condenses inside bags, triggering caking, mold growth and mycotoxins', 'Bags turn blue', 'Cuts ton weight in half'],
         correctIndex: 0,
-        explanationAr: 'التبريد السريع بعد الكبس يطرد الرطوبة والحرارة الفائضة ويثبّت قوام الحبيبة لحفظها شهوراً.',
-        explanationEn: 'Counter-flow cooling strips excess moisture and latent heat so pellets stay hard and mold-free.',
+        explanationAr: 'التبريد العكسي ينزل بالحرارة لـ +5°م فوق الجو ويخفض الرطوبة لـ ≤12.5% فيضمن خزناً آمناً لشهور.',
+        explanationEn: 'Counter-flow cooling drops pellet temperature and moisture safely to ≤12.5% before bagging.',
       },
       {
-        questionAr: 'ما درجة الحموضة (pH) والرائحة الدالة على نجاح تخمير السيلاج الجيد للأبقار والأغنام؟',
-        questionEn: 'Which pH range and aroma confirm clean lactic-fermented farm silage?',
-        optionsAr: ['pH 3.8–4.2 ورائحة خل/فاكهة لطيفة بدون رائحة نشادر أو عفونة', 'pH 7.5 ورائحة كريهة لزجة', 'pH 9.0 جاف كالتبن المحترق'],
-        optionsEn: ['pH 3.8–4.2 with clean pleasant sweet-tart vinegar aroma and zero ammonia', 'pH 7.5 slimy rotten odor', 'pH 9.0 black charred'],
+        questionAr: 'ما درجة الحموضة (pH) والرائحة الدالة على نجاح تخمير سيلاج الذرة للأبقار والأغنام؟',
+        questionEn: 'Which pH and smell confirm successful anaerobic maize silage fermentation?',
+        optionsAr: ['pH 3.8–4.2 مع رائحة خل/فاكهة نظيفة بدون عفن أو نشادر', 'pH 7.8 ورائحة زبدة فاسدة لزجة', 'pH 9.2 جاف تماماً كالرماد'],
+        optionsEn: ['pH 3.8–4.2 with clean tangy fruit/vinegar aroma and zero rancid ammonia', 'pH 7.8 slimy rotten odor', 'pH 9.2 dry ash'],
         correctIndex: 0,
-        explanationAr: 'بكتيريا اللاكتيك تمنع تعفن البروتين وتثبت القيمة الغذائية للذرة والبرسيم لأكثر من عام.',
-        explanationEn: 'Acidic pH 3.8–4.2 locks out clostridia and preserves green forage nutrients cleanly.',
+        explanationAr: 'النزول السريع لـ pH 4.0 بفضل بكتيريا اللاكتيك يوقف بكتيريا الكلوستريديا المسببة لتعفن البروتين.',
+        explanationEn: 'Acidic pH 3.8–4.2 locks out clostridial spoilage and protects digestible forage protein.',
+      },
+      {
+        questionAr: 'ما التحذير الحرج عند استخدام قوالب المولاس واليوريا (UMMB) في المزرعة؟',
+        questionEn: 'What critical safety precaution applies when feeding Urea-Molasses Mineral Blocks (UMMB)?',
+        optionsAr: ['مخصصة للمجترات الكبيرة/الصغيرة فقط بعد تعود الكرش وتُحفظ بعيداً عن المطر؛ وتُمنع عن الخيول والدواجن', 'تُخلط بالماء لتشربها الخيول والكتاكيت', 'تُذاب وتُرش كسماد ورقي على الطماطم'],
+        optionsEn: ['Strictly for adapted ruminants only under rain-proof shelter; never give to horses, rabbits or poultry', 'Dissolve for horses & chicks to drink', 'Foliar spray on tomatoes'],
+        correctIndex: 0,
+        explanationAr: 'الخيول والدواجن لا تملك بكتيريا كرش تحول اليوريا لبروتين فتتسمم فوراً، كما أن ذوبان القالب بالمطر يرفع جرعة اليوريا السائلة للحد القاتل.',
+        explanationEn: 'Non-ruminants cannot detoxify urea and puddle water over dissolved blocks causes acute ammonia toxicity even in cattle.',
       },
     ],
   },
@@ -2072,82 +2299,132 @@ export const COURSES_PART_2: IconCourse[] = [
     iconId: 'bee_products',
     category: 'agro',
     emoji: '💎',
-    levelAr: 'مبتدئ ← نحال منتجات علاجية',
-    levelEn: 'Beginner → Apitherapy Specialist',
-    durationMinutes: 55,
+    levelAr: 'مبتدئ ← خبير منتجات النحل العلاجية',
+    levelEn: 'Beginner → Apitherapy & Hive Products Pro',
+    durationMinutes: 95,
     learnAnythingSlug: 'apiculture',
-    learnAnythingTitleEn: 'Propolis, Royal Jelly & Pollen Harvesting',
-    titleAr: 'دورة منتجات الخلية العلاجية: العكبر، غذاء الملكات، اللقاح والشمع',
-    titleEn: 'Value-Added Hive Products: Propolis Tincture, Royal Jelly & Pollen',
-    summaryAr: 'ضاعف أرباح المنحل 5 مرات فوق بيع العسل فقط: تجميد وكشط العكبر، تحضير صبغة 25%، جني غذاء الملكات خلال 72 ساعة، وتجفيف اللقاح وحفظ الشمع.',
-    summaryEn: 'Multiply apiary income beyond honey: cold propolis tincture extraction, 72h royal jelly harvest (<4°C cold chain), low-heat pollen drying & beeswax.',
-    prerequisitesAr: ['خبرة أساسية في فتح خلايا النحل القوية', 'الالتزام بتعقيم الزجاج الداكن وسلسلة التبريد'],
-    prerequisitesEn: ['Strong hive colony handling basics', 'Strict cold-chain & dark glass hygiene'],
+    learnAnythingTitleEn: 'Propolis Extractions, Royal Jelly Cold-Chain, Pollen & Beeswax Refining',
+    titleAr: 'دورة تثمين منتجات الخلية: العكبر، غذاء الملكات، اللقاح والشمع (مضاعفة ربح المنحل)',
+    titleEn: 'Complete Hive Value-Addition: Propolis Tinctures, Royal Jelly, Pollen & Beeswax',
+    summaryAr: 'حوّل المنحل من بيع العسل فقط إلى مصنع منتجات علاجية وتجميلية بربحية 5x: حصاد العكبر بالتجميد وصبغة 25%، تقنية إنتاج غذاء الملكات (دورة 72 ساعة وسلسلة <4°م / فحص 10-HDA)، مصائد اللقاح وتجفيف ≤40°م، وتصفية الشمع البكر.',
+    summaryEn: 'Multiply apiary revenue 5x beyond bulk honey: food-grade propolis grid harvesting & 25% tinctures, 72h royal jelly grafting & 0–4°C cold chain, ≤40°C pollen dehydration & capping beeswax refining.',
+    prerequisitesAr: ['تنظيم خلايا قوية مكونة من 8–10 إطارات نحل سليمة من الفاروا', 'الالتزام بتعقيم الزجاج الكهرماني وسلسلة التبريد المستمرة'],
+    prerequisitesEn: ['Strong healthy 8–10 frame colonies under Varroa control', 'Strict dark glass hygiene and cold-chain discipline'],
     conceptNodes: [
-      { id: 'bp-1', labelAr: 'تجميد العكبر وصبغة 70°', labelEn: 'Freeze-Scraped Propolis & 25% Tincture', tagAr: 'عكبر', tagEn: 'Propolis', learnAnythingTopic: 'chemistry' },
-      { id: 'bp-2', labelAr: 'حصاد غذاء الملكات 72 ساعة <4°م', labelEn: '72h Royal Jelly & Cold Chain', tagAr: 'ملكات', tagEn: 'Royal Jelly', learnAnythingTopic: 'biology' },
-      { id: 'bp-3', labelAr: 'تجفيف اللقاح ≤40°م وتصفية الشمع', labelEn: '≤40°C Pollen & Beeswax Refining', tagAr: 'لقاح وشمع', tagEn: 'Pollen', learnAnythingTopic: 'food-science' },
+      { id: 'bp-1', labelAr: 'العكبر: الشبكة والتجميد وصبغة 25%', labelEn: 'Propolis Traps, Freeze & 25% Tincture', tagAr: 'عكبر', tagEn: 'Propolis', learnAnythingTopic: 'chemistry' },
+      { id: 'bp-2', labelAr: 'تربية الملكات وحصاد الـ 72 ساعة (<4°م)', labelEn: '72h Royal Jelly & 0–4°C Cold Chain', tagAr: 'ملكات', tagEn: 'Royal Jelly', learnAnythingTopic: 'biology' },
+      { id: 'bp-3', labelAr: 'مصائد اللقاح وتجفيف ≤40°م (<8%)', labelEn: 'Pollen Trapping & ≤40°C (<8%) Dry', tagAr: 'لقاح', tagEn: 'Pollen', learnAnythingTopic: 'food-science' },
+      { id: 'bp-4', labelAr: 'تصفية الشمع البكر وتسعير Apitherapy', labelEn: '65°C Capping Wax & Apitherapy ROI', tagAr: 'شمع وجدوى', tagEn: 'Economics', learnAnythingTopic: 'economics' },
     ],
     modules: [
       {
         id: 'beeprod-m1',
-        titleAr: 'العكبر (البروبوليس): الجمع بالشبكة والتجميد وصناعة الصبغة 25%',
-        titleEn: 'Propolis Screen Trapping, Freezing & 25% Bio-Tincture Extraction',
-        durationMin: 18,
-        objectiveAr: 'استخلاص أنقى عكبر خالٍ من قطع الخشب والدهانات وتحويله لصبغة عالية الجودة.',
-        objectiveEn: 'Harvest clean propolis off food-grade traps and filter clear mahogany tinctures.',
+        titleAr: 'العكبر (البروبوليس): الحصاد النظيف بالشبكة وتحضير المستخلص 25%',
+        titleEn: 'Clean Screen Harvesting of Propolis & 25% Bio-Active Tincture Extraction',
+        durationMin: 24,
+        objectiveAr: 'إنتاج عكبر صافي بدون شوائب خشبية أو رصاص وتحضير صبغات كحولية ومائية قياسية.',
+        objectiveEn: 'Harvest debris-free propolis off food-grade grids and filter sparkling amber tinctures.',
         keyPointsAr: [
-          'ضع شبكة بلاستيكية مثقبة فوق الإطارات؛ يملأ النحل فتحاتها بالعكبر النقي، ثم ضعها في الفريزر لتكسر وتفصل العكبر بسهولة دون خشب.',
-          'لصبغة البروبوليس: اخلط 250 جم عكبر مطحون بارداً في 1 لتر كحول طبي نقي 70° بزجاجة داكنة 30 يوماً مع الرج يومياً.',
-          'برّد الزجاجة قبل الترشيح لترسيب الشمع غير المرغوب والحصول على خلاصة كهرمانية لامعة.'
+          'امنع تماماً كشط العكبر من إطارات مدهونة بطلاء كيميائي أو معالجات كيماوية سابقة؛ استخدم حصراً شبكات بلاستيكية غذائية مرنة فوق الإطارات في الخريف والربيع.',
+          'جمّد الشبكات في الفريزر (-18°م) لمدة 4 ساعات ثم اثنها فيسقط العكبر هشا نقياً كالزجاج بعيداً عن الخشب والشمع.',
+          'للصبغة القياسية 25%: اطحن العكبر المثلج ناعماً وانقع 250 جم في 1 لتر كحول غذائي 70° (وليس 96° لأن 70° يذيب المركبات القطبية والراتنجية معاً) مدة 30 يوماً مع الرج اليومي ثم التبريد والترشيح.'
         ],
         keyPointsEn: [
-          'Place food-grade propolis grids above brood frames, freeze solid, and flex cleanly so pure propolis shatters free.',
-          'Macerate 250 g ground propolis in 1 L 70% neutral food ethanol inside dark glass for 30 days.',
-          'Chill prior to paper filtration to knock out insoluble beeswax for crystal-clear amber drops.'
+          'Never scrape painted wood propolis contaminated with hive treatments; place flexible food-grade propolis traps on top bars.',
+          'Freeze filled traps at -18°C for 4h and flex cleanly so brittle resin shatters off wax-free.',
+          'Macerate 250 g chilled ground propolis in 1 L 70% food ethanol (extracts both flavonoids and resins better than 96%) for 30 days, then chill & paper-filter.'
         ],
-        exerciseAr: 'أدخل وزن دفعة العكبر في الحاسبة لمعرفة حجم الكحول المطلوب بدقة والمركز الصافي.',
-        exerciseEn: 'Test raw propolis batch weight in the calculator to compute exact 70% ethanol solvent.'
+        exerciseAr: 'أدخل وزن دفعة العكبر في الحاسبة لمعرفة حجم الكحول 70° المطلوب وعدد عبوات القطارة 30 مل.',
+        exerciseEn: 'Enter propolis grams in the calculator to determine 70% ethanol solvent and 30 mL dropper bottle output.'
       },
       {
         id: 'beeprod-m2',
-        titleAr: 'غذاء الملكات (72 ساعة) وتجفيف حبوب اللقاح ≤40°م',
-        titleEn: '72-Hour Royal Jelly Harvest & ≤40°C Nutrient-Safe Pollen Drying',
-        durationMin: 18,
-        objectiveAr: 'حفظ الأحماض الدهنية الفعالة (10-HDA) والإنزيمات الحية دون تلف حراري.',
-        objectiveEn: 'Maintain unbroken 0–4°C storage for royal jelly and dry pollen gently without scorching.',
+        titleAr: 'إنتاج غذاء الملكات التجاري: التطعيم ودورة 72 ساعة وسلسلة التبريد 0–4°م',
+        titleEn: 'Commercial Royal Jelly Production: 72-Hour Cycle & Unbroken 0–4°C Cold Chain',
+        durationMin: 24,
+        objectiveAr: 'إنتاج 40–60 جم/خلية أسبوعياً غني بحمض 10-HDA دون أكسدة إنزيمية.',
+        objectiveEn: 'Optimize grafting yield and preserve heat-labile royalactin & 10-HDA fatty acids.',
         keyPointsAr: [
-          'أفضل كمية وجودة لغذاء الملكات تكون بعد 72 ساعة تماماً من نقل اليرقة؛ اشفطه أو اجمعه بملعقة خشبية/بلاستيكية وتجنب المعادن.',
-          'انقله مباشرة بالمنحل إلى حافظة ثلج 2°م داخل قوارير داكنة، أو اخلطه 2–3% في عسل صافي للتخزين.',
-          'جفف حبوب اللقاح الطازجة بهواء دافئ لا يتجاوز 40°م حتى أقل من 8% رطوبة وأرح الخلايا من المصيدة كل 3 أيام.'
+          'انقل يرقات بعمر 18–24 ساعة إلى كؤوس بلاستيكية على براويز تربية في طائفة مزدحمة يتيّمت أو فُصلت بحاجز ملكات (نظام Cloake Board) مع توفر غزير لحبوب اللقاح.',
+          'الذروة القصوى لحجم وجودة الغذاء الملكي هي الساعة 72 تماماً بعد التطعيم؛ اسحبه بملعقة غير معدنية أو مضخة شفط زجاجية (تجنب النحاس والحديد لأنها تؤكسده).',
+          'ضعه فوراً داخل المنحل في براد محمول (0–4°م) بقوارير داكنة، وللبيع خارج الثلاجة امزجه فوراً في عسل خام صافي بنسبة 2–3%.'
         ],
         keyPointsEn: [
-          'Harvest royal jelly strictly at 72h post-grafting using non-reactive wood/glass tools and chill immediately at 0–4°C.',
-          'Dry fresh bee pollen ≤40°C until moisture falls below 8%, rotating traps 3 days on / 7 days off per colony.',
-          'Render clean white capping beeswax in a 65°C stainless water bath (never direct flame) for balms and candles.'
+          'Graft 18–24h larvae into nurse-rich queenless finishers well supplied with fresh pollen.',
+          'Harvest strictly at 72h using wooden/silicone spatulas or glass vacuum tips (metals degrade enzymes).',
+          'Chill immediately on-site to 0–4°C in amber vials (shelf life 6 months chilled / 2 years frozen at -18°C), or blend 2–3% into raw honey.'
         ],
-        exerciseAr: 'احسب في الحاسبة عائد غذاء الملكات وإمكانية دمجه مع العسل الملكي بنسبة 2.5%.',
-        exerciseEn: 'Use the Royal Jelly option to plan cold-chain vials and 2.5% royal honey blends.'
+        exerciseAr: 'احسب في الحاسبة عائد غذاء الملكات لـ 10 خلايا وكمية العسل اللازمة لمزيج العسل الملكي 2.5%.',
+        exerciseEn: 'Model 10-hive royal jelly output and calculate honey blend ratios inside the Royal Jelly tab.'
+      },
+      {
+        id: 'beeprod-m3',
+        titleAr: 'إدارة مصائد حبوب اللقاح وتجفيفها تحت 40°م (كسر حاجز 8% رطوبة)',
+        titleEn: 'Pollen Trap Rotation & Nutrient-Safe Drying Below 40°C (<8% Moisture)',
+        durationMin: 24,
+        objectiveAr: 'جمع لقاح نقي خالٍ من تلوث الطين والرطوبة دون إضعاف حضنة النحل.',
+        objectiveEn: 'Harvest high-antioxidant bee pollen hygienically without starving nurse brood.',
+        keyPointsAr: [
+          'لا تترك مصيدة حبوب اللقاح مفعّلة طوال الأسبوع فتضعف الحضنة؛ فعّلها 3 أيام وأرح الخلية 4–7 أيام أو استخدم مصائد تترك 30–40% مرور حر.',
+          'أفرغ درج المصيدة كل مساء خلال الربيع الرطب لأن اللقاح الطازج (25% رطوبة) يتعفن بخمائر وميكوتوكسينات خلال 24 ساعة فقط.',
+          'جففه فوراً في مجفف هواء دافئ مظلم عند 38–40°م لمدة 12–18 ساعة حتى رطوبة <8%، ثم فرّغه بالتذرية الهوائية من قشور النحل واخزنه بـ -18°م أو عبوات مفرغة.'
+        ],
+        keyPointsEn: [
+          'Rotate traps 3 days ON / 4–7 days OFF (or use 60%-capture traps) so brood nutrition never crashes.',
+          'Empty pollen drawers every evening; fresh 25% moisture pollen ferments or molds within 24 hours.',
+          'Dry inside a dark fan dehydrator strictly at 38–40°C until ≤8% moisture, winnow light debris, and freeze/vacuum-seal.'
+        ],
+        exerciseAr: 'راجع جدول تشغيل مصائد اللقاح وجرب وزن 50 كجم لقاح طازج في الحاسبة لحساب الصافي الجاف.',
+        exerciseEn: 'Test 50 kg fresh pollen input to compute dry weight loss and vacuum pouch sizing.'
+      },
+      {
+        id: 'beeprod-m4',
+        titleAr: 'تنقية الشمع البكر (أغطية العيون)، شمع الأساس والتسويق العلاجي',
+        titleEn: 'Capping Beeswax Refining (65°C), Foundation Sheets & Apitherapy Economics',
+        durationMin: 23,
+        objectiveAr: 'عزل أنقى شمع طبي للتجميل وتجنب تلوثه بمبيدات الفاروا ومضاعفة دخل الخلية.',
+        objectiveEn: 'Refine white virgin capping wax for cosmetics and structure high-margin apitherapy bundles.',
+        keyPointsAr: [
+          'استخلص شمع الأغطية البيضاء (Capping Wax) لمستحضرات التجميل والبلسم لأنه خالٍ تقريباً من تراكمات الدهون ومبيدات الفاروا بعكس أقراص الحضنة القديمة الداكنة.',
+          'أذب الشمع دائماً في حمام مائي بوعاء ستانلس عند 63–68°م مع ماء مطر أو مقطر؛ الغلي المباشر أو استخدام الحديد يسود الشمع ويفقده رائحة العسل.',
+          'اقتصادياً: خلية قوية تنتج سنوياً 25 كجم عسل فقط، أو بدمج 2 كجم لقاح + 150 جم عكبر + 80 جم غذاء ملكات + 0.5 كجم شمع يتضاعف إجمالي ربح الخلية 3.5 إلى 5 مرات.'
+        ],
+        keyPointsEn: [
+          'Reserve pure white capping wax for skin balms and candles; old brood comb accumulates lipophilic miticides.',
+          'Render wax slowly at 63–68°C in soft rainwater/distilled stainless water baths (never iron or open flame).',
+          'Adding 2 kg pollen, 150 g propolis, 80 g royal jelly & 0.5 kg wax lifts annual per-hive revenue 3.5x–5x over bulk honey.'
+        ],
+        exerciseAr: 'صمم باقة منتجات خلية متكاملة (عسل + لقاح + قطارة عكبر + بلسم شمع) واحسب هامش الربح للمنحل.',
+        exerciseEn: 'Compare revenue per hive from bulk honey vs an Apitherapy bundle (honey + pollen + propolis + balm).'
       },
     ],
     quiz: [
       {
-        questionAr: 'ما الحرارة القصوى المسموح بها عند تجفيف حبوب اللقاح الطازجة، وما رطوبة التخزين الآمنة؟',
-        questionEn: 'What is the safe maximum drying temperature and target moisture for commercial bee pollen?',
-        optionsAr: ['≤40°م ورطوبة نهائية أقل من 8%', '95°م ورطوبة 40%', 'التجفيف تحت الشمس الحارقة ليومين'],
-        optionsEn: ['≤40°C warm air down below 8% moisture', '95°C to 40% moisture', 'Direct scorching midday sunlight'],
+        questionAr: 'ما الحرارة القصوى لتجفيف حبوب اللقاح الطازجة وما نسبة الرطوبة النهائية الآمنة؟',
+        questionEn: 'What are the maximum safe drying temperature and target residual moisture for fresh bee pollen?',
+        optionsAr: ['38–40°م في الظل الهوائي حتى رطوبة أقل من 8%', '85°م على حرارة 40% رطوبة', 'نشره تحت شمس الظهيرة ليومين'],
+        optionsEn: ['38–40°C dark warm airflow down below 8% moisture', '85°C to 40% moisture', 'Direct scorching sun'],
         correctIndex: 0,
-        explanationAr: 'الحرارة فوق 42°م والضوء المباشر يتلفان الإنزيمات والفيتامينات، بينما الرطوبة فوق 8% تسبب العفن.',
-        explanationEn: 'Temperatures >42°C destroy enzymes and delicate vitamins while moisture >8% risks spoilage.',
+        explanationAr: 'الحرارة فوق 42°م والضوء يتلفان الفيتامينات والإنزيمات والألوان، بينما الرطوبة فوق 8% تعرّض اللقاح للعفن.',
+        explanationEn: 'Temperatures >42°C and UV destroy antioxidants and vitamins while >8% moisture risks storage mold.',
       },
       {
-        questionAr: 'لماذا تُفصل شبكات جمع العكبر (البروبوليس) بعد وضعها في المجمد (الفريزر)؟',
-        questionEn: 'Why should propolis collection screens be frozen before harvesting?',
-        optionsAr: ['لأن العكبر اللزج يصبح صلباً وهشاً فيتكسر ويسقط نظيفاً بمجرد ثني الشبكة', 'لتغيير طعمه إلى حلو', 'لإذابة الشمع'],
-        optionsEn: ['Sticky propolis turns brittle and snaps off cleanly when chilled', 'To make it sweet', 'To melt wax'],
+        questionAr: 'متى يتم حصاد غذاء الملكات لتحقيق التوازن الذهبي بين أعلى وزن ونقاء الأحماض الفعالة، وبأي أداة؟',
+        questionEn: 'At what exact hour post-grafting is royal jelly harvested, and what contact material is safe?',
+        optionsAr: ['بعد 72 ساعة بأداة خشبية أو زجاجية/بلاستيك غذائي مع التبريد الفوري عند 0–4°م', 'بعد 14 يوماً بملعقة حديدية', 'بعد ساعتين في حرارة الغرفة'],
+        optionsEn: ['Strictly at 72h using non-reactive wood, glass or silicone tools with immediate 0–4°C chilling', 'At 14 days with iron spoons', 'After 2h at ambient'],
         correctIndex: 0,
-        explanationAr: 'العكبر مادة راتنجية لزجة في حرارة الجو، والتجميد يجعله يتقصف بنظافة تامة دون كشط الخشب أو تلوثه.',
-        explanationEn: 'Chilling turns sticky resin glassy-brittle so pure propolis drops cleanly off flexible traps.',
+        explanationAr: 'تبلغ كمية الغذاء ذروتها عند 72 ساعة قبل تكوين الشرنقة، والمعادن كالحديد والنحاس تؤكسد حموضته العالية.',
+        explanationEn: 'Volume peaks at 72h; iron/copper reacts with acidic royal jelly while immediate 0–4°C chilling saves 10-HDA.',
+      },
+      {
+        questionAr: 'لماذا يُفضّل كحول 70° على كحول 96° عند استخلاص صبغة العكبر القياسية؟',
+        questionEn: 'Why is 70% neutral ethanol preferred over 96% pure alcohol for standard propolis maceration?',
+        optionsAr: ['لأن وجود 30% ماء مع الإيثانول يستخلص الفلافونويدات القابلة للماء والراتنجات الزيتية معاً', 'لأن الكحول 70° يجمد العكبر', 'لتغيير لون الصبغة للأخضر'],
+        optionsEn: ['30% water + 70% ethanol extracts both water-soluble flavonoids/phenolics and lipid resins cleanly', '70% freezes propolis', 'Dyes liquid green'],
+        correctIndex: 0,
+        explanationAr: 'العكبر يحتوي على مركبات راتنجية غير قطبية وأخرى فينولية قطبية، ونسبة 70° تحقق أعلى طيف استخلاص حيوي.',
+        explanationEn: '70% ethanol offers the optimal polarity balance to extract both resins and phenolic acids.',
       },
     ],
   },
@@ -2269,83 +2546,132 @@ export const COURSES_PART_2: IconCourse[] = [
     iconId: 'botanical_perfumery',
     category: 'agro',
     emoji: '🌸',
-    levelAr: 'مبتدئ ← صانع عطور نباتية',
-    levelEn: 'Beginner → Botanical Perfumer',
-    durationMinutes: 60,
+    levelAr: 'مبتدئ ← صانع عطور حرفي محترف',
+    levelEn: 'Beginner → Botanical Perfumer Pro',
+    durationMinutes: 95,
     learnAnythingSlug: 'perfumery',
-    learnAnythingTitleEn: 'Natural Perfumery, Maceration & IFRA Standards',
-    titleAr: 'دورة صناعة العطور النباتية والمستخلصات الفاخرة (من المزرعة للزجاجة)',
-    titleEn: 'Botanical Perfumery: Olfactory Pyramids, Maceration & Natural Attars',
-    summaryAr: 'حوّل الزيوت العطرية وماء الورد والزهر المقطر بمزرعتك إلى علامة عطور راقية: موازين الهرم العطري، تركيزات EDP والزيتي الخالي من الكحول، التعتيق البارد، والسلامة حسب IFRA.',
-    summaryEn: 'Transform farm-distilled essential oils and floral hydrosols into artisan perfumes: Top/Heart/Base note pyramids, 20% EDP & 35% oil attars, 21-day cold maceration & IFRA safety.',
-    prerequisitesAr: ['استخدام ميزان حساس بدقة 0.01 جم في التركيب', 'التعرف على دور الهيدروسول والزيوت المقطرة في العطور'],
-    prerequisitesEn: ['Weighing formulas accurately (0.01 g scale)', 'Understanding natural oils vs hydrosol distillates'],
+    learnAnythingTitleEn: 'Natural Perfumery Accord Design, Maceration, Winterization & IFRA',
+    titleAr: 'دورة صناعة العطور النباتية الاحترافية: الهرم العطري، التعتيق والامتثال لمعايير IFRA',
+    titleEn: 'Complete Botanical Perfumery: Accords, Maceration, Chill-Filtering & IFRA Safety',
+    summaryAr: 'حوّل الزيوت العطرية وماء الورد والزهر المقطّر بالمزرعة إلى علامة عطور فاخرة آمنة: الوزن المعملي الدقيق (W/W)، هندسة الهرم العطري (20/50/30)، الفارق بين EDP والزيتي الخالي من الكحول، التعتيق 21 يوماً والترشيح البارد (0–4°م)، وحدود IFRA الجلدية.',
+    summaryEn: 'Build an IFRA-compliant botanical fragrance house: gravimetric W/W formulation (0.01 g), 20/50/30 olfactory accord architecture, 96° ethanol EDP vs 35% jojoba attars, 21–30d cold maceration & chill winterization.',
+    prerequisitesAr: ['ميزان معملي رقمي بدقة 0.01 جم وماصات زجاجية معقمة', 'معرفة أساسية بنواتج المقطرة من الزيوت العطرية والهيدروسول'],
+    prerequisitesEn: ['0.01 g digital scale and clean glass pipettes', 'Understanding essential oils vs floral hydrosols'],
     conceptNodes: [
-      { id: 'pf-1', labelAr: 'الهرم العطري (20% / 50% / 30%)', labelEn: 'Top 20% / Heart 50% / Base 30%', tagAr: 'توليف', tagEn: 'Accord', learnAnythingTopic: 'chemistry' },
-      { id: 'pf-2', labelAr: 'EDP (20%) vs مسك زيتي (35%)', labelEn: 'Ethanol 96° vs Jojoba Attars', tagAr: 'تركيز', tagEn: 'Strength', learnAnythingTopic: 'formulation' },
-      { id: 'pf-3', labelAr: 'التعتيق 21 يوماً + الترشيح 0–4°م', labelEn: '21d Maceration & Chill Filtering', tagAr: 'تعتيق', tagEn: 'Maturation', learnAnythingTopic: 'physics' },
-      { id: 'pf-4', labelAr: 'حدود السلامة الجلدية IFRA', labelEn: 'IFRA Dermal Safety Caps', tagAr: 'أمان', tagEn: 'IFRA', learnAnythingTopic: 'safety' },
+      { id: 'pf-1', labelAr: 'الهرم العطري والتركيب الوزني W/W', labelEn: '20/50/30 Pyramid & W/W Gravity', tagAr: 'توليف', tagEn: 'Accord', learnAnythingTopic: 'chemistry' },
+      { id: 'pf-2', labelAr: 'EDP (20%) vs المسك الزيتي والهيدروسول', labelEn: '96° EDP vs 35% Jojoba & Mist', tagAr: 'تركيز', tagEn: 'Strength', learnAnythingTopic: 'formulation' },
+      { id: 'pf-3', labelAr: 'التعتيق 21 يوماً والترشيح (0–4°م)', labelEn: '21d Maceration & 0–4°C Filter', tagAr: 'تعتيق', tagEn: 'Maturation', learnAnythingTopic: 'physics' },
+      { id: 'pf-4', labelAr: 'حدود الأمان الجلدية IFRA والتكلفة', labelEn: 'IFRA Limits & Luxury Unit ROI', tagAr: 'أمان وجدوى', tagEn: 'IFRA', learnAnythingTopic: 'safety' },
     ],
     modules: [
       {
         id: 'perf-m1',
-        titleAr: 'بناء الهرم العطري (مقدمة 20%، قلب 50%، قاعدة 30%) والتركيزات العالمية',
-        titleEn: 'Structuring the Olfactory Pyramid (20/50/30) & Dilution Strengths',
-        durationMin: 20,
-        objectiveAr: 'تركيب عطر متوازن الفوحان والثبات بالوزن الدقيق (W/W) دون طغيان نوتة على أخرى.',
-        objectiveEn: 'Build balanced fragrance accords by weight with proper Top, Heart, and fixative Base proportions.',
+        titleAr: 'هندسة الهرم العطري (20% مقدمة، 50% قلب، 30% قاعدة) والوزن الدقيق W/W',
+        titleEn: 'Olfactory Pyramid Architecture (20/50/30) & Precision Gravimetric Weighing',
+        durationMin: 24,
+        objectiveAr: 'بناء عطر متدرج التبخر يدوم 6–10 ساعات على الجلد بالوزن الكتلي المنضبط.',
+        objectiveEn: 'Design balanced fragrance volatility curves by exact gram mass rather than imprecise drop counts.',
         keyPointsAr: [
-          'ابدأ دائماً بوزن نوتات القاعدة المثبتة 30% (خشب الصندل، الأرز، اللبان، البنزوين، نجيل الهند) ثم القلب 50% (ورد، ياسمين، زهر برتقال، خزامى) ثم المقدمة الطيارة 20% (برغموت، ليمون، نعناع).',
-          'تركيز Eau de Parfum هو 15–22% خلاصة عطرية في كحول 96° نقي؛ أما العطور الزيتية الخالية من الكحول فتستخدم 30–35% في زيت جوجوبا بكر مع 2% فيتامين E.',
-          'الكولونيا ومعطر المنسوجات يستفيد من ماء الزهر أو الورد المقطّر (30% هيدروسول + 8% زيت + 62% كحول) لتعظيم أرباح المقطّرة!'
+          'يُحظر في العطور الاحترافية القياس بالقطرات لاختلاف كثافة ولزوجة الزيوت؛ زن كل مكون بالجرام (0.01 جم) واكتب التركيبة بالنسب المئوية وزناً إلى وزن (W/W).',
+          'ابني الهرم عكسياً في وعاء المرجع: 30% قاعدة مثبتة عالية الوزن الجزيئي (لبان، صندل، أرز أطلسي، باتشولي، نجيل الهند) أولاً، ثم 50% قلب (ورد دمشقي، زهر برتقال، خزامى، ياسمين)، ثم 20% مقدمة فواحة (برغموت، ليمون، نعناع).',
+          'أضف مثبتات نباتية طبيعية كـ راتنج البنزوين (1–2%) أو أمبروكسان نباتي/مرّ مكي لحبس النوتات الزهرية وإطالة الثبات لساعات إضافية.'
         ],
         keyPointsEn: [
-          'Weigh fixative Base notes first (30%: cedarwood, sandalwood, frankincense, benzoin), then Heart florals (50%: rose, neroli, lavender), then volatile Top citrus (20%).',
-          'Standard Eau de Parfum uses 15–22% concentrate in 96° ethanol; alcohol-free attars use 30–35% in golden jojoba + 2% Vitamin E.',
-          'Farm hydrosols (rose/neroli water) integrate wonderfully into 8% botanical colognes & linen mists.'
+          'Professional perfumery always formulates by mass (0.01 g W/W), never imprecise drops across varying oil densities.',
+          'Build upward: 30% heavy fixative Base (Atlas cedar, sandalwood, frankincense, vetiver, patchouli), 50% floral/herbal Heart, 20% volatile Top citrus.',
+          'Anchor delicate flowers with 1–2% natural resinous benzoin or labdanum tincture to boost skin longevity.'
         ],
-        exerciseAr: 'شغّل حاسبة صناعة العطور لدفعة 1,000 مل (20 عبوة × 50 مل) للحصول على الأوزان الدقيقة للقاعدة والقلب والمقدمة.',
-        exerciseEn: 'Enter 1,000 mL inside Botanical Perfumery to inspect exact Top/Heart/Base oil weights and bottle counts.'
+        exerciseAr: 'شغّل حاسبة صناعة العطور لدفعة 1,000 مل (20 عبوة × 50 مل) لمراجعة أوزان القاعدة والقلب والمقدمة.',
+        exerciseEn: 'Test a 1,000 mL batch inside Botanical Perfumery to inspect exact Base/Heart/Top weights.'
       },
       {
         id: 'perf-m2',
-        titleAr: 'التعتيق المظلم (Maceration)، التبريد 0–4°م، وضوابط السلامة IFRA',
-        titleEn: 'Dark Maceration, Winterization Chill-Filtering (0–4°C) & IFRA Limits',
-        durationMin: 20,
-        objectiveAr: 'الحصول على عطر رائق فخم خالٍ من الشوائب واللدغة الكحولية وآمن 100% على الجلد.',
-        objectiveEn: 'Ensure crystal clarity, smooth aldehyde rounding, and zero dermal photosensitivity.',
+        titleAr: 'تركيزات EDP الكحولي، العطور الزيتية الخالية من الكحول، ومعطرات الهيدروسول',
+        titleEn: '96° Ethanol EDP vs Alcohol-Free Jojoba Attars & Hydrosol Linen Mists',
+        durationMin: 22,
+        objectiveAr: 'تنويع خط الإنتاج لتناسب كل فئات المستهلكين وتثمين ماء الزهر والورد.',
+        objectiveEn: 'Formulate high-projection sprays, skin-gentle roll-on attars, and refreshing botanical hydrosol mists.',
         keyPointsAr: [
-          'بعد المزج، أرح التركيبة في قارورة زجاجية داكنة مغلقة 21–30 يوماً بمكان بارد مظلم (12–16°م) لتتحد الجزيئات وتختفي حدة الكحول.',
-          'قبل التعبئة، ضع الزجاجة 48 ساعة في الثلاجة (0–4°م) ثم رشحها بورق ترشيح معملي؛ هذا يرسب الشموع النباتية ويجعل العطر بلورياً لا يتعكر بالبرد.',
-          'قاعدة سلامة IFRA: زيوت الحمضيات المعصورة على البارد (البرغموت/الليمون) تسبب تحسس الشمس إن تجاوزت ~0.4% من المنتج النهائي؛ استخدم المقطر بالبخار أو المجرد من الفوروكومارين.'
+          'ماء العطر الفاخر (EDP): 18–22% خلاصة عطرية في كحول نباتي نقي 96° (عالي النقاء بلا رائحة ميثيل) مع 3–5% ماء مقطر فقط لتعديل الفوحان.',
+          'العطر الزيتي / المسك الخالي من الكحول (Attar): 30–35% خلاصة نباتية في زيت جوجوبا بكر عديم الرائحة + 1.5% فيتامين E لمنع التزنخ؛ يعطي ثباتاً أطول وفوحاناً حميمياً.',
+          'تثمين الهيدروسول: صمم معطر جسم ومنسوجات بدمج 30% هيدروسول ورد/زهر مقطر + 6% خلاصة عطرية + 64% كحول خفيف أو مذيب نباتي.'
         ],
         keyPointsEn: [
-          'Rest blended EDP in sealed dark glass for 21–30 days at 12–16°C so sharp alcohol tones soften completely.',
-          'Chill batch for 48h at 0–4°C (winterization) then paper-filter cold to remove natural plant waxes so perfume stays sparkling clear.',
-          'Follow IFRA dermal standards strictly: cold-pressed citrus peel oils (especially bergamot) have tight phototoxicity limits unless bergapten-free.'
+          'Eau de Parfum (EDP) standardizes at 18–22% fragrance oil inside deodorized 96° neutral grain ethanol plus 3–5% distilled water.',
+          'Alcohol-free oil attars use 30–35% oil blend in non-oxidizing golden jojoba + 1.5% Vitamin E for gentle long wear.',
+          'Upcycle floral hydrosols at 30% inside sparkling summer colognes and natural linen sprays.'
         ],
-        exerciseAr: 'أدخل حرارة التعتيق 14°م في الحاسبة وطبق خطوات المراحل الثلاث في دفعتك التجريبية.',
-        exerciseEn: 'Enter 14°C maceration temperature in the calculator to verify chill/aging guidance.'
+        exerciseAr: 'بدّل وضع الحساب في الأداة بين EDP كحولي وعطر زيتي 35% لمعرفة فارق استهلاك الزيوت والمذيبات.',
+        exerciseEn: 'Compare 20% EDP Ethanol vs 35% Jojoba Attar material requirements inside the calculator.'
+      },
+      {
+        id: 'perf-m3',
+        titleAr: 'كيمياء التعتيق المظلم (21–30 يوماً) والتبريد الترشيحي (Winterization 0–4°م)',
+        titleEn: 'Dark Maceration Maturation (21–30d) & Cold Winterization (0–4°C)',
+        durationMin: 24,
+        objectiveAr: 'إذابة النوتات بعمق وتنقية الشموع النباتية للحصول على عطر بلوري دائم الصفاء.',
+        objectiveEn: 'Round off sharp aldehyde/ethanol edges and precipitate waxes for sparkling shelf clarity.',
+        keyPointsAr: [
+          'أخلط الزيوت العطرية المركزة أولاً واتركها 48 ساعة في قارورة داكنة تتجانس، ثم أضف الكحول 96° بالتدريج واترك المزيج في الظلام على 12–16°م لمدة 21–30 يوماً.',
+          'بعد التعتيق، برّد المحلول 48 ساعة عند 0–4°م (تشتية / Winterization) ثم رشّحه بورق ترشيح معملي بارد لفصل الشمع والراتنجات الثقيلة التي تسبب العكارة.',
+          'لا تحفظ العطور في البلاستيك أبداً؛ الزيوت تذيب الملدنات فتغيّر الرائحة خلال أسابيع.'
+        ],
+        keyPointsEn: [
+          'Pre-blend pure concentrate 48h in dark glass, dilute into 96° ethanol, and mature airtight at 12–16°C for 21–30 days.',
+          'Chill matured juice 48h at 0–4°C and paper-filter cold to drop insoluble natural plant waxes cleanly.',
+          'Never store concentrated perfume juice in plastics; terpenes leach phthalates rapidly.'
+        ],
+        exerciseAr: 'أدخل حرارة التعتيق 14°م في الحاسبة وسجل جدول التصفية البارد قبل التعبئة.',
+        exerciseEn: 'Log a 21-day maturation + 48h chill-filtration schedule inside your perfume batch card.'
+      },
+      {
+        id: 'perf-m4',
+        titleAr: 'ضوابط السلامة الجلدية (IFRA) للمحسسات والشمس واقتصاديات العبوة',
+        titleEn: 'IFRA Phototoxicity/Allergen Safety Caps & Artisan Fragrance Unit ROI',
+        durationMin: 25,
+        objectiveAr: 'ضمان أمان المنتج 100% من التحسس الضوئي والجلدي وتحقيق هامش ربحي مرتفع.',
+        objectiveEn: 'Respect strict IFRA maximum usage limits on citrus/clove/cinnamon and optimize glass packaging costs.',
+        keyPointsAr: [
+          'التزم بحدود الجمعية الدولية للعطور (IFRA Cat. 4): زيت البرغموت المعصور على البارد محدود بـ 0.4% فقط في المنتج النهائي لأنه يسبب تصبغات شمسية (الفوروكومارين) — استعمل البرغموت FCF أو المقطر بالبخار.',
+          'زيوت القرفة اللحاء والقرنفل (الأوجينول) والياسمين لها سقوف صارمة (0.05–0.7%) لتجنب حساسية التلامس الجلدي.',
+          'زجاجات العطر الفاخرة (50 مل + بخاخ كبس Crimp) ترفع القيمة السوقية 10–15 ضعفاً فوق تكلفة الزيت والكحول، مع إبقاء تكلفة الإنتاج عادة بين 15–22% فقط من سعر التجزئة.'
+        ],
+        keyPointsEn: [
+          'Enforce IFRA Category 4 safety limits strictly: cold-pressed bergamot caps at ~0.4% final product unless bergapten-free (FCF) or steam-distilled.',
+          'Cap eugenol/cinnamaldehyde/oakmoss tightly (0.05–0.7%) and declare natural allergens (limonene, linalool, geraniol) on labels.',
+          'Raw concentrate + alcohol usually accounts for only 15–22% of retail price, offering exceptional value-add for farm distilleries.'
+        ],
+        exerciseAr: 'تحقق من نسبة كل زيت أساسي في تركيبتك النهائية للتأكد من خلوها من التجاوز الشمسي (IFRA).',
+        exerciseEn: 'Audit final % concentration of every essential oil in a 50 mL bottle against IFRA Category 4 caps.'
       },
     ],
     quiz: [
       {
-        questionAr: 'ما الغرض الأساسي من وضع العطر الكحولي في الثلاجة (0–4°م) لمدة 48 ساعة ثم ترشيحه قبل التعبئة؟',
-        questionEn: 'Why is an alcohol-based perfume chilled at 0–4°C for 48h and filtered prior to bottling?',
-        optionsAr: ['لترسيب الشموع والدهون الثقيلة للزيوت الطبيعية ومنع تعكر العطر لاحقاً في الزجاجات', 'لزيادة درجة حرارة الكحول', 'لتغيير لونه إلى الأخضر'],
-        optionsEn: ['To precipitate natural botanical waxes cleanly so the finished bottle remains crystal-clear', 'To heat alcohol', 'To dye juice green'],
+        questionAr: 'ما الهدف الرئيسي من تبريد العطر الكحولي عند 0–4°م لمدة 48 ساعة ثم ترشيحه قبل التعبئة؟',
+        questionEn: 'Why is an alcohol-based botanical perfume chilled at 0–4°C for 48h before filtration?',
+        optionsAr: ['لترسيب الشموع والدهون الثقيلة للزيوت النباتية ومنع تعكر العطر لاحقاً في الزجاجات', 'لغليان الكحول وإزالته', 'لتغيير لون العطر للأخضر'],
+        optionsEn: ['To precipitate natural plant waxes cleanly so retail bottles never cloud up', 'To boil away ethanol', 'To tint perfume green'],
         correctIndex: 0,
-        explanationAr: 'عملية التشتية (Winterization) تفصل الجزيئات الشمعية غير الذائبة في البرد وتحفظ صفاء العطر وبريقه التجاري.',
-        explanationEn: 'Cold winterization locks out insoluble natural waxes, preventing cloudy haze in retail bottles.',
+        explanationAr: 'عملية التشتية (Winterization) تجمد الشموع الطبيعية غير الذائبة في البرد فيمسكها ورق الترشيح ويبقى العطر بلورياً رائقاً.',
+        explanationEn: 'Cold winterization crystallizes insoluble botanical waxes so paper filtration leaves liquid crystal-clear.',
       },
       {
-        questionAr: 'في الهرم العطري المتوازن، ما هي النسب الكلاسيكية التقريبية لخلاصة العطر (المقدمة : القلب : القاعدة)؟',
-        questionEn: 'In a classic balanced perfume accord, what are the standard proportions for Top : Heart : Base notes?',
-        optionsAr: ['مقدمة 20% : قلب 50% : قاعدة مثبتة 30%', 'مقدمة 95% : قلب 5% : قاعدة 0%', 'مقدمة 0% : قلب 10% : قاعدة 90% ماء'],
-        optionsEn: ['20% Top notes : 50% Heart notes : 30% fixative Base notes', '95% Top : 5% Heart : 0% Base', '0% Top : 10% Heart : 90% water'],
+        questionAr: 'ما الخطر الصحي عند تجاوز نسبة زيت البرغموت المعصور على البارد (~0.4%) في عطور الجسم؟',
+        questionEn: 'What dermal risk arises when exceeding IFRA limits (~0.4%) for cold-pressed bergamot peel oil?',
+        optionsAr: ['تحسس ضوئي وحروق/تصبغات شمسية شديدة بسبب مركبات الفوروكومارين (البرغابتين)', 'انخفاض حرارة الزجاجة', 'تبخر العطر خلال ثانيتين'],
+        optionsEn: ['Severe phototoxicity and UV skin pigmentation caused by furocoumarins (bergapten)', 'Freezing glass bottle', 'Instant odor disappearance'],
         correctIndex: 0,
-        explanationAr: 'هذا التوزيع يمنح انطباعاً أولياً منعشاً (20%) يتبعه جسم العطر الغني (50%) مع بقاء طويل الأمد للقاعدة المثبتة (30%).',
-        explanationEn: '20/50/30 gives sparkling opening lift, a rich floral/herbal core, and multi-hour base longevity.',
+        explanationAr: 'معيار IFRA يشترط استخدام برغموت منزوع الفوروكومارين (FCF) أو الالتزام بالحد الأقصى الآمن لحماية الجلد.',
+        explanationEn: 'IFRA requires FCF (bergapten-free) or steam-distilled citrus oils to eliminate sunburn/hyperpigmentation reactions.',
+      },
+      {
+        questionAr: 'في الهرم العطري الاحترافي، ما هي النسب الكلاسيكية التقريبية لخلاصة العطر (المقدمة : القلب : القاعدة)؟',
+        questionEn: 'In a classical balanced botanical perfume concentrate, what are the proportions of Top : Heart : Base notes?',
+        optionsAr: ['مقدمة 20% : قلب 50% : قاعدة مثبتة 30%', 'مقدمة 90% : قلب 10% : قاعدة 0%', 'مقدمة 5% : قلب 5% : قاعدة 90% ماء'],
+        optionsEn: ['20% Top : 50% Heart : 30% fixative Base', '90% Top : 10% Heart : 0% Base', '5% Top : 5% Heart : 90% water'],
+        correctIndex: 0,
+        explanationAr: 'هذا التوزيع يمنح إشراقة أولية منعشة ثم قلباً زهرياً/عشبياً غنياً مع ثبات ساعات طويلة على القاعدة.',
+        explanationEn: '20/50/30 delivers an inviting opening lift, a rounded floral heart, and sustained base longevity.',
       },
     ],
   },
@@ -2354,83 +2680,132 @@ export const COURSES_PART_2: IconCourse[] = [
     iconId: 'natural_soap_cosmetics',
     category: 'agro',
     emoji: '🧼',
-    levelAr: 'مبتدئ ← صانع صابون طبيعي',
-    levelEn: 'Beginner → Artisan Soapmaker',
-    durationMinutes: 55,
+    levelAr: 'مبتدئ ← مصنع صابون حرفي معتمد',
+    levelEn: 'Beginner → Certified Artisan Soapmaker',
+    durationMinutes: 95,
     learnAnythingSlug: 'soapmaking',
-    learnAnythingTitleEn: 'Cold Process Saponification & Natural Cosmetics',
-    titleAr: 'دورة صناعة الصابون الطبيعي ومستحضرات التجميل الفلاحية (NaOH / KOH)',
-    titleEn: 'Cold Process Natural Soap, Milk Bars & Botanical Balms',
-    summaryAr: 'أتقن حساب الصودا الكاوية NaOH والبوتاس KOH بدقة، تطبيق خصم السوبرفات 5% لحماية البشرة، تجميد حليب الماعز والناقة قبل الخلط، وفترة التعتيق القياسية.',
-    summaryEn: 'Master exact NaOH/KOH lye calculation, 5% superfat skin-nourishing formulation, frozen goat/camel milk technique, beeswax salves & 4–6 week curing.',
-    prerequisitesAr: ['ارتداء القفازات المقاومة للقلويات ونظارة الحماية في مكان جيد التهوية', 'استخدام ميزان إلكتروني بدقة 1 غرام فقط (الوزن وليس الحجم)'],
-    prerequisitesEn: ['Alkali-resistant gloves, goggles & ventilated workspace', 'Digital gram scale (always weigh lye, water & oils by mass)'],
+    learnAnythingTitleEn: 'Cold/Hot Process Saponification, SAP Chemistry, Milk Soaps & Safety',
+    titleAr: 'دورة صناعة الصابون الطبيعي والتجميل الفلاحي (كيمياء التصبن NaOH/KOH)',
+    titleEn: 'Complete Natural Soap & Skincare: SAP Math, Goat Milk Bars, Beldi Paste & Curing',
+    summaryAr: 'منهج علمي كامل لإنتاج صابون وتجميل آمنين: حساب معامل التصبن SAP لكل زيت، السوبرفات 5–7% وتوازن الصلابة/الرغوة، تقنية حليب الماعز والناقة المثلج، الصابون الأسود (KOH) وبلسم شمع النحل، التعتيق 4–6 أسابيع وفحص pH والربحية.',
+    summaryEn: 'Master lipid saponification chemistry: exact SAP math for NaOH/KOH, 5–7% superfat skin care, ice-slurry goat/camel milk technique, Moroccan Beldi paste, beeswax balms & 4–6 week curing QA.',
+    prerequisitesAr: ['ارتداء نظارة الأمان وقفازات النيتريل في غرفة مهواة تماماً', 'ميزان إلكتروني بدقة 1 جرام وثيرموميتر رقمي'],
+    prerequisitesEn: ['Chemical goggles, nitrile gloves & strong exhaust ventilation', '1-gram precision digital scale and infrared thermometer'],
     conceptNodes: [
-      { id: 'sp-1', labelAr: 'قيم التصبن SAP (NaOH vs KOH)', labelEn: 'SAP Values & 5% Superfat', tagAr: 'كيمياء', tagEn: 'SAP', learnAnythingTopic: 'chemistry' },
-      { id: 'sp-2', labelAr: 'صابون حليب الماعز والعسل المجمد', labelEn: 'Frozen Milk Ice-Slurry Soap', tagAr: 'حرفية', tagEn: 'Milk Soap', learnAnythingTopic: 'formulation' },
-      { id: 'sp-3', labelAr: 'المرحلة الدافئة (38–42°م) والـ Trace', labelEn: '38–42°C Blending & Trace', tagAr: 'حرارة', tagEn: 'Trace', learnAnythingTopic: 'physics' },
-      { id: 'sp-4', labelAr: 'تعتيق 4–6 أسابيع وفحص pH 8.5–9.5', labelEn: '4–6 Wk Cure & Safe pH Check', tagAr: 'جودة', tagEn: 'Curing', learnAnythingTopic: 'safety' },
+      { id: 'sp-1', labelAr: 'قيم التصبن SAP والسوبرفات 5–7%', labelEn: 'SAP Values, NaOH/KOH & 5% Superfat', tagAr: 'كيمياء', tagEn: 'SAP', learnAnythingTopic: 'chemistry' },
+      { id: 'sp-2', labelAr: 'صابون حليب الماعز المثلج والعسل', labelEn: 'Frozen Milk Ice-Slurry Soap', tagAr: 'حرفية', tagEn: 'Milk Soap', learnAnythingTopic: 'formulation' },
+      { id: 'sp-3', labelAr: 'حرارة الخلط (38–42°م)، التصبن الجيلي وKOH', labelEn: '38–42°C Blending, Gel & KOH Beldi', tagAr: 'تشغيل', tagEn: 'Process', learnAnythingTopic: 'physics' },
+      { id: 'sp-4', labelAr: 'التعتيق 4–6 أسابيع، pH 8.5–9.5 والربحية', labelEn: '4–6 Wk Cure, pH Check & Margin', tagAr: 'جودة', tagEn: 'QA & ROI', learnAnythingTopic: 'safety' },
     ],
     modules: [
       {
         id: 'soap-m1',
-        titleAr: 'قوانين التصبن البارد: حساب NaOH والماء المثلج والسوبرفات 5%',
-        titleEn: 'Cold Process Saponification: Lye Precision, Water Ratio & 5% Superfat',
-        durationMin: 18,
-        objectiveAr: 'إنتاج صابون طبيعي متوازن يغذي البشرة دون أي فائض قلوي كاوٍ أو تلف للحليب.',
-        objectiveEn: 'Calculate zero-lye-excess soap formulations with balanced hardness and 5% protective free oils.',
+        titleAr: 'كيمياء التصبن: حساب SAP بدقة، موازنة الزيوت والسوبرفات 5–7%',
+        titleEn: 'Saponification Chemistry: Exact SAP Calculation, Oil Profiles & 5–7% Superfat',
+        durationMin: 24,
+        objectiveAr: 'تركيب وصفة خالية تماماً من الصودا الحرة الكاوية مع رغوة كريمية وصلابة طويلة الأمد.',
+        objectiveEn: 'Balance cleansing coconut, moisturizing olive/shea, and 5–7% unsaponified superfat safety margin.',
         keyPointsAr: [
-          'أضف هيدروكسيد الصوديوم NaOH ببطء إلى الماء المقطر البارد (وليس العكس أبداً لتجنب الفوران الكيميائي)، وحضّر المحلول في وعاء ستانلس 304 أو زجاج حراري.',
-          'السوبرفات 5% يعني إنقاص 5% من الصودا الكاوية لتبقى زيوت بكر غير متصبنة تمنح نعومة ورطوبة فائقة للجلد.',
-          'عند صناعة صابون حليب الماعز أو الناقة: جمّد الحليب تماماً على شكل مكعبات، وذوّب NaOH فوقه ببطء شديد في حمام ثلج حتى لا يحترق سكر اللاكتوز ويتحول لبني داكن!'
+          'لكل زيت رقم تصبن خاص (SAP): جوز الهند يحتاج 0.178 جم NaOH/جم، بينما زيت الزيتون يحتاج 0.135 جم؛ لذا لا تبدل زيتاً بآخر دون إعادة حساب القلوي.',
+          'السوبرفات (Superfat 5–7%) هو خصم نسبة من الصودا الكاوية لإبقاء جزء من الزيوت البكر حراً يغذي البشرة ويحمي من أي خطأ وزني طفيف.',
+          'قاعدة الأمان الصارمة: صب حبيبات NaOH ببطء في الماء المقطر البارد (وليس الماء على الصودا!) بأوعية ستانلس 304 أو HDPE فقط، وتجنب الألمنيوم تماماً لأنه ينتج غاز الهيدروجين السام.'
         ],
         keyPointsEn: [
-          'Always pour NaOH slowly into chilled distilled water (never water onto dry lye) inside 304 stainless steel or HDPE.',
-          'A 5% superfat discount intentionally leaves 5% unsaponified oil for rich conditioning and safe skin pH.',
-          'For goat or camel milk soap, freeze milk solid into cubes first and sprinkle lye gradually over an ice bath so lactose never scorches brown.'
+          'Every fat has a unique SAP value (coconut 0.178 vs olive 0.135 g NaOH/g oil); never swap oils without recalculating lye.',
+          'A 5–7% superfat discounts lye intentionally so un-reacted oils nourish skin and guard against scale variance.',
+          'Always pour dry NaOH into cold distilled water (never water onto lye) inside 304 stainless or HDPE; aluminum reacts explosively.'
         ],
-        exerciseAr: 'أدخل 10 كجم زيوت في حاسبة الصابون الطبيعي وقارن كمية NaOH وعدد القطع بين صابون الزيتون وصابون حليب الماعز.',
-        exerciseEn: 'Enter 10 kg base oils in Natural Soap & Skincare to compare NaOH vs KOH weights and bar yield.'
+        exerciseAr: 'أدخل 10 كجم زيوت في حاسبة الصابون الطبيعي وقارن وزن NaOH عند سوبرفات 5% بين زيت الزيتون والنخيل/جوز الهند.',
+        exerciseEn: 'Test 10 kg oils inside Natural Soap Calculator to compute exact NaOH weight and bar count.'
       },
       {
         id: 'soap-m2',
-        titleAr: 'حرارة الخلط المثالية (38–42°م)، الصابون الأسود (KOH) والتعتيق',
-        titleEn: '38–42°C Emulsification, Moroccan KOH Black Paste & 4–6 Week Curing',
-        durationMin: 18,
-        objectiveAr: 'ضبط الوصول السريع إلى القوام الكريمي (Trace) وتجهيز الصابون للبيع بجودة تصديرية.',
-        objectiveEn: 'Hit clean medium trace without false trace and cure bars to hard, gentle, long-lasting finish.',
+        titleAr: 'تقنية صابون حليب الماعز/الناقة المثلج ومستحضرات شمع النحل',
+        titleEn: 'Frozen Goat/Camel Milk Ice-Slurry Technique & Botanical Beeswax Balms',
+        durationMin: 24,
+        objectiveAr: 'حماية بروتينات وفيتامينات الحليب والعسل من الاحتراق والاسوداد أثناء التفاعل الطارد للحرارة.',
+        objectiveEn: 'Dissolve caustic lye safely into frozen milk without scorching lactose or generating ammonia odor.',
         keyPointsAr: [
-          'اسعَ لتطابق حرارة الزيوت مع محلول الصودا بين 38–42°م: فوق 50°م يسرّع التصلب المفاجئ ويبخر العطور، وتحت 30°م يسبب تكتل الزبدات (False Trace).',
-          'في الصابون البلدي المغربي والصابون السائل يُستخدم هيدروكسيد البوتاسيوم KOH مع عجينة الزيتون وزيت الغار أو الأركان.',
-          'غطِّ القالب 24 ساعة حتى التصبن الجيلي ثم قطّع الألواح واتركها تتبخر في رفوف جيدة التهوية 4–6 أسابيع وتأكد أن pH بين 8.5 و9.5.'
+          'تجميد الحليب إجباري: صب حليب الماعز أو الناقة في قوالب ثلج حتى يتجمد تماماً، وضع الوعاء داخل حمام ثلج ثم رش الصودا على دفعات صغيرة مع التحريك حتى تذوب دون تجاوز 20°م.',
+          'أضف العسل (1–2% كحد أقصى مخفف بماء دافئ) والطين المغربي أو النيلة عند أثر خفيف (Light Trace) وضع القالب بالثلاجة إذا دخل حليب أو عسل لمنع التفاعل البركاني الحراري.',
+          'لصناعة بلسم الشفاه والكريمات الفلاحية الخالية من الماء: ادمج 20% شمع نحل بكر + 60% زيت زيتون/لوز + 20% زبدة شيا عند 70°م مع 1% فيتامين E (لا تحتاج مادة حافظة طالما خلت من الماء!).'
         ],
         keyPointsEn: [
-          'Target 38–42°C for both oil and lye before blending; >50°C causes seizing while <30°C risks stearic false trace.',
-          'Use Potassium Hydroxide (KOH) instead of NaOH for traditional soft black soap (Beldi) and liquid botanical washes.',
-          'Unmold & slice after 24–48h, then rack-cure for 4–6 weeks (6+ weeks for 100% olive Castile) until bars harden and pH reads 8.5–9.5.'
+          'Freeze goat/camel milk solid in cubes, set bowl in an ice bath, and sprinkle lye gradually so temp stays ≤20°C.',
+          'Add raw honey (≤1.5%) or clays at light trace and refrigerate dairy loaves to prevent thermal volcano cracking.',
+          'Anhydrous beeswax salves (20% capping wax + 60% infused oil + 20% shea butter + 1% Vit E) require zero preservatives.'
         ],
-        exerciseAr: 'بدّل الخيار إلى "صابون بلدي KOH وبلسم شمع النحل" لمراجعة كمية هيدروكسيد البوتاسيوم ومراحل الطبخ.',
-        exerciseEn: 'Select Potassium Black Soap & Beeswax Balm to compare KOH ratios and phase schedule.'
+        exerciseAr: 'راجع وزن مكعبات الحليب المجمدة المطلوبة لإذابة NaOH بديلًا للماء المقطر لـ 5 كجم زيوت.',
+        exerciseEn: 'Verify milk-cube mass replacement ratios for a 5 kg cold-process goat-milk soap loaf.'
+      },
+      {
+        id: 'soap-m3',
+        titleAr: 'ضبط حرارة الخلط (38–42°م)، الصابون البلدي الأسود (KOH) وتجنب الـ Seizing',
+        titleEn: '38–42°C Blending Discipline, Moroccan Beldi (KOH) & Preventing False Trace',
+        durationMin: 24,
+        objectiveAr: 'السيطرة على قوام العجينة قبل الصب وإنتاج الصابون المعجون البوتاسي عالي النقاء.',
+        objectiveEn: 'Achieve clean medium trace smoothly and cook traditional KOH potassium black soap.',
+        keyPointsAr: [
+          'ساوي حرارة الزيوت ومحلول الصودا عند 38–42°م: تحت 30°م تتجمد زبدة الشيا والكاكاو وتعطي "أثراً كاذباً" (False Trace) فتتفتت القطع، وفوق 50°م تتصلب العجينة فجأة مع الزيوت التوابلية (Seizing).',
+          'امزج بالخلاط الغاطس نبضات متقطعة (10 ثوانٍ تشغيل ثم تقليب يدوي) وتوقف فور تشكل أثر خفيف على السطح، وأضف الزيوت العطرية بنسبة 2–3% فقط.',
+          'لصنع الصابون البلدي المغربي والصابون السائل: استبدل الصودا بهيدروكسيد البوتاسيوم KOH بنسبة ×1.402 واطبخ بالطريقة الساخنة (80°م) مع زيت الزيتون والغار أو الأركان.'
+        ],
+        keyPointsEn: [
+          'Match oils & lye at 38–42°C; <30°C triggers stearic false trace, while >50°C causes instant seizing with clove/floral oils.',
+          'Pulse-blend to medium trace and restrict essential oil fragrances to 2–3% total oil weight.',
+          'Use Potassium Hydroxide (KOH) instead of NaOH (multiplied by 1.402 molar factor) for smooth Beldi black paste & liquid soaps.'
+        ],
+        exerciseAr: 'حوّل الوضع إلى "صابون بلدي KOH" في الحاسبة لقراءة فرق القلوي ومؤشر خطوات الطبخ.',
+        exerciseEn: 'Toggle Potassium Hydroxide (Beldi KOH) mode to compute KOH vs NaOH weights.'
+      },
+      {
+        id: 'soap-m4',
+        titleAr: 'تعتيق 4–6 أسابيع، فحص pH (8.5–9.5)، الأمان والتسعير',
+        titleEn: '4–6 Week Rack Curing, pH Verification (8.5–9.5) & Artisan Margins',
+        durationMin: 23,
+        objectiveAr: 'تخفيض رطوبة القالب لزيادة عمر الاستهلاك وإثبات اعتدال القلوية قبل البيع.',
+        objectiveEn: 'Cure bars to dense mild lather, validate finished pH safety, and price retail gift lines.',
+        keyPointsAr: [
+          'قطّع القالب بعد 24–48 ساعة وضع القطع متباعدة على رفوف خشبية غير معدنية مهواة بعيداً عن الشمس لمدة 4–6 أسابيع (و12 أسبوعاً لصابون الزيتون الصافي Castile).',
+          'يتبخر ~15–20% من الماء خلال التعتيق فتصبح الصابونة صلبة لا تذوب بسرعة في الحمام وتزداد نعومة الرغوة.',
+          'افحص كل دفعة قبل التغليف: بلل الصابونة بماء مقطر واغمس شريط pH؛ الصابون البارد الجاهز يقرأ pH 8.5–9.5 تماماً (أما فوق 10.5 فلا زال حارقاً ويجب عدم بيعه).'
+        ],
+        keyPointsEn: [
+          'Slice bars at 24–48h and air-cure on slatted non-metal racks for 4–6 weeks (12 weeks for 100% olive Castile).',
+          'Evaporating excess water locks dense hard bars that last 2x longer in wet bathrooms.',
+          'Test finished wet bar pH: cured cold-process soap must read pH 8.5–9.5 (never release >10.5 bars to customers).'
+        ],
+        exerciseAr: 'احسب تكلفة قالب 100 جم شاملاً زيت الزيتون البكر + NaOH + زيت عطري + تغليف كرافت وحدد سعر الجملة والقطاعي.',
+        exerciseEn: 'Calculate per-100g-bar cost (virgin oil + lye + EO + kraft sleeve) to lock wholesale & retail margins.'
       },
     ],
     quiz: [
       {
-        questionAr: 'ما القاعدة الذهبية لخلط الصودا الكاوية (NaOH) مع الماء المقطر بأمان تام؟',
-        questionEn: 'What is the mandatory safety order when mixing sodium hydroxide (NaOH) and distilled water?',
-        optionsAr: ['صب حبيبات الصودا ببطء داخل الماء البارد مع التحريك الهادئ في مكان مهوّى', 'صب الماء الساخن فوق الصودا الجافة في زجاجة مغلقة', 'استخدام علبة ألمنيوم لخلط الصودا'],
-        optionsEn: ['Slowly pour NaOH pearls into cold water while stirring in a ventilated area', 'Pour hot water onto dry NaOH in a sealed jar', 'Mix lye inside an aluminum pot'],
+        questionAr: 'ما القاعدة الصارمة والوحيدة لخلط حبيبات الصودا الكاوية (NaOH) مع الماء المقطر بأمان؟',
+        questionEn: 'What is the non-negotiable safety order when combining caustic soda (NaOH) and distilled water?',
+        optionsAr: ['صب حبيبات الصودا ببطء فوق الماء البارد مع التحريك في مكان مهوّى', 'صب الماء الساخن فوق الصودا داخل زجاجة مغلقة', 'استخدام دلو ألمنيوم للخلط'],
+        optionsEn: ['Slowly pour dry NaOH pearls into cold water while stirring in ventilation', 'Pour hot water onto NaOH in closed glass', 'Mix in aluminum pots'],
         correctIndex: 0,
-        explanationAr: 'إضافة الصودا للماء تتجنب التفاعل الانفجاري الفوري، ويُمنع منعاً باتاً استخدام الألمنيوم لأنه يتآكل ويطلق غاز الهيدروجين السام.',
-        explanationEn: 'Adding lye into water avoids violent boil-over; aluminum reacts dangerously with caustic alkali releasing hydrogen gas.',
+        explanationAr: 'إضافة الصودا للماء البارد تمنع الغليان الفوري والانفجار الكيميائي، كما يُمنع الألمنيوم لتفاعله بإطلاق غاز الهيدروجين.',
+        explanationEn: 'Pouring lye into cold water disperses heat safely; aluminum corrodes violently releasing flammable hydrogen gas.',
       },
       {
-        questionAr: 'لماذا يجب تجميد حليب الماعز أو الناقة مكعبات قبل إذابة الصودا الكاوية فيه؟',
-        questionEn: 'Why must goat or camel milk be frozen into ice cubes before adding lye?',
-        optionsAr: ['لتفادي ارتفاع الحرارة المفاجئ الذي يحرق سكر الحليب (اللاكتوز) ويفسد رائحته ولونه', 'لزيادة كمية الرغوة بالصابون بمقدار 10 أضعاف', 'لتحويل الحليب إلى ملح'],
-        optionsEn: ['To prevent exothermic lye heat from scorching milk sugars (lactose) brown with ammonia odor', 'To increase foam 10x', 'To convert milk to salt'],
+        questionAr: 'لماذا يتم تجميد حليب الماعز أو الناقة كمكعبات ثلج قبل إذابة الصودا الكاوية فيه؟',
+        questionEn: 'Why must goat or camel milk be frozen solid before adding NaOH lye?',
+        optionsAr: ['لامتصاص حرارة التفاعل وحماية سكر اللاكتوز وبروتينات الحليب من الاحتراق والرائحة الكريهة', 'لمضاعفة الرغوة 10 مرات', 'لتحويل الحليب إلى ملح'],
+        optionsEn: ['To absorb exothermic dissolution heat so milk sugars and proteins never scorch brown or smell of ammonia', 'To make 10x foam', 'To turn milk into salt'],
         correctIndex: 0,
-        explanationAr: 'ذوبان الصودا طارد للحرارة؛ وتجميد الحليب يمتص هذه الحرارة ويحافظ على لون كريمي فاتح وفوائد البروتينات والفيتامينات.',
-        explanationEn: 'Frozen milk absorbs exothermic heat from dissolving lye, keeping milk soap pale creamy without burnt odors.',
+        explanationAr: 'التفاعل بين NaOH والماء يرفع الحرارة فوراً لـ 90°م، وتجميد الحليب يبقي الخليط بارداً بلون كريمي لطيف.',
+        explanationEn: 'Lye dissolution spikes past 90°C; frozen milk absorbs latent heat, keeping bars ivory-white and gentle.',
+      },
+      {
+        questionAr: 'ما درجة الـ pH الدالة على اكتمال تعتيق الصابون الطبيعي وأمانه للجلد بعد 4–6 أسابيع؟',
+        questionEn: 'Which pH reading verifies that a cured cold-process soap bar is safe and ready for skin use?',
+        optionsAr: ['pH 8.5 إلى 9.5', 'pH 13.5 قلوية حارقة', 'pH 2.0 حامض كالليمون'],
+        optionsEn: ['pH 8.5 to 9.5', 'Caustic pH 13.5', 'Acidic pH 2.0'],
+        correctIndex: 0,
+        explanationAr: 'التصبن الكامل والتعتيق يستهلكان الصودا الحرة فتستقر قلوية الصابون الطبيعي اللطيف بين 8.5 و9.5.',
+        explanationEn: 'Full saponification plus 4–6 week curing brings mild natural soap safely into pH 8.5–9.5.',
       },
     ],
   },
@@ -2439,82 +2814,132 @@ export const COURSES_PART_2: IconCourse[] = [
     iconId: 'cold_oil_seeds',
     category: 'agro',
     emoji: '🌰',
-    levelAr: 'مبتدئ ← معصرة بذور تجميلية',
-    levelEn: 'Beginner → Cold Oil Mill Pro',
-    durationMinutes: 50,
+    levelAr: 'مبتدئ ← معصرة زيوت بكر وتثمين الكسبة',
+    levelEn: 'Beginner → Virgin Cold-Press Oil Mill Pro',
+    durationMinutes: 90,
     learnAnythingSlug: 'oil-extraction',
-    learnAnythingTitleEn: 'Cold-Pressed Botanical Oils & Protein Presscake',
-    titleAr: 'دورة عصر البذور والزيوت التجميلية على البارد وتثمين الكسبة (≤42°م)',
-    titleEn: 'Virgin Cold-Pressed Seed Oils (Nigella, Argan, Sesame) & Presscake Feed',
-    summaryAr: 'احصل على زيوت بكر تجميلية وطبية عالية القيمة دون إفساد الأحماض الدهنية، واستفد من الكسبة البروتينية (28–38%) كبديل اقتصادي لكسبة الصويا.',
-    summaryEn: 'Press virgin nigella, sesame, argan, almond & prickly pear seed oils strictly below 42°C and recover 28–38% crude protein meal for livestock & aquaculture.',
-    prerequisitesAr: ['نخل البذور وتخفيض رطوبتها إلى 6–8% قبل تشغيل المكبس الحلزوني', 'التفريق بين الترقيد الجاذبي والترشيح الورقي دون غسيل كيميائي'],
-    prerequisitesEn: ['Seed cleaning and 6–8% optimal pre-press moisture', 'Gravity settling vs paper plate filtration without solvent refining'],
+    learnAnythingTitleEn: 'Cold Screw-Press Engineering, Oxidation Control & Presscake Valorization',
+    titleAr: 'دورة هندسة عصر البذور والزيوت التجميلية على البارد (≤42°م) وتثمين الكسبة',
+    titleEn: 'Complete Cold-Pressed Seed Oils: Screw-Press Mechanics, ≤42°C Bioactives & Presscake',
+    summaryAr: 'تشغيل معصرة بذور تجميلية وطبية باحترافية: تنظيف البذور وضبط رطوبة 6–8%، هندسة فوهة المكبس ودرجة الحرارة (≤42°م) لصون الثيموكينون والتوكوفيرول، حساب التصافي (حبة البركة، سمسم، أركان، تين شوكي)، الترقيد والترشيح الداكن، ودمج الكسبة البروتينية (28–38%) في الأعلاف.',
+    summaryEn: 'Build and run a precision virgin seed oil unit: seed cleaning & 6–8% moisture prep, screw-head ≤42°C temperature calibration, yield economics (nigella, argan, sesame, prickly pear), 72h gravity settling & 28–38% CP presscake feed valorization.',
+    prerequisitesAr: ['نخل البذور وتخفيض رطوبتها إلى 6–8% قبل العصر', 'عدم استخدام المذيبات الكيميائية أو التكرير الحراري في الزيوت البكر'],
+    prerequisitesEn: ['Seed winnowing/cleaning and 6–8% moisture standardization', 'Pure mechanical cold extraction without chemical solvents'],
     conceptNodes: [
-      { id: 'sd-1', labelAr: 'فوهة العصر ورطوبة 6–8%', labelEn: 'Nozzle Gap & 6–8% Moisture', tagAr: 'تشغيل', tagEn: 'Calibration', learnAnythingTopic: 'physics' },
-      { id: 'sd-2', labelAr: 'العصر البارد ≤42°م (ثيموكينون/توكوفيرول)', labelEn: '≤42°C Bioactive Preservation', tagAr: 'جودة بكر', tagEn: 'Cold Press', learnAnythingTopic: 'biochemistry' },
-      { id: 'sd-3', labelAr: 'تثمين الكسبة البروتينية 28–38%', labelEn: '28–38% Protein Cake Valorization', tagAr: 'علف', tagEn: 'Feed Cake', learnAnythingTopic: 'nutrition' },
+      { id: 'sd-1', labelAr: 'تنظيف البذور وضبط رطوبة 6–8%', labelEn: 'Cleaning & 6–8% Seed Moisture', tagAr: 'تجهيز', tagEn: 'Prep', learnAnythingTopic: 'physics' },
+      { id: 'sd-2', labelAr: 'ضبط الفوهة وحرارة ≤42°م (عائد الزيت)', labelEn: 'Nozzle & ≤42°C Oil Exit Temp', tagAr: 'عصر بارد', tagEn: 'Cold Press', learnAnythingTopic: 'biochemistry' },
+      { id: 'sd-3', labelAr: 'الترقيد 72 ساعة، الفلترة ومنع التزنخ', labelEn: '72h Settling & Peroxide Control', tagAr: 'نقاء بكر', tagEn: 'Clarity', learnAnythingTopic: 'chemistry' },
+      { id: 'sd-4', labelAr: 'الكسبة (28–38% بروتين) واقتصاد المعصرة', labelEn: '28–38% Feed Cake & Mill ROI', tagAr: 'علف وعائد', tagEn: 'Economics', learnAnythingTopic: 'economics' },
     ],
     modules: [
       {
         id: 'seed-m1',
-        titleAr: 'معايرة المكبس الحلزوني: الرطوبة، حرارة الفوهة (≤42°م)، وعائد الزيت حسب البذرة',
-        titleEn: 'Screw-Press Calibration: Seed Moisture, ≤42°C Head Temp & Extraction Yield',
-        durationMin: 18,
-        objectiveAr: 'رفع استخلاص الزيت دون تسخين أو حرق البذور الغالية وضبط سرعة عمود الدوران RPM.',
-        objectiveEn: 'Optimize oil recovery across nigella, sesame, argan, flax, and prickly pear without thermal degradation.',
+        titleAr: 'تحضير البذور، الغربلة ومنحنى رطوبة العصر الذهبية (6–8%)',
+        titleEn: 'Seed Cleaning, De-stoning & Optimal 6–8% Moisture Conditioning',
+        durationMin: 20,
+        objectiveAr: 'حماية عمود المكبس من التآكل ومنع انزلاق البذور أو احتراقها.',
+        objectiveEn: 'Protect screw flights from stone damage and stabilize friction for peak oil release.',
         keyPointsAr: [
-          'رطوبة البذرة تحكم الكفاءة: 6–8% مثالية للسمسم واللوز وحبة البركة؛ رطوبة أقل من 5% تزيد الاحتكاك والحرارة، وأكثر من 10% تجعل البذور تنزلق ولا تفرز زيتاً!',
-          'حافظ على حرارة مخرج الزيت ≤42°م (مهم خاصة لثيموكينون حبة البركة وفيتامين E في زيت التين الشوكي والأركان).',
-          'بذور التين الشوكي تحتوي فقط 5–6% زيت لذا تحتاج مكبساً بطيئاً قوياً وعائدها العالي من التين الشوكي يجعل اللتر يباع بأسعار تجميلية استثنائية.'
+          'النخل والفرز المغناطيسي خطوة لا يُتنازل عنها؛ حبة حصى أو مسمار واحد يكسر فوهة أو عمود المعصرة الحلزونية (Screw Shaft).',
+          'اضبط رطوبة البذور على 6–8% تماماً: أقل من 5% (شديدة الجفاف) يرفع الاحتكاك وحرارة الزيت فوق 60°م ويسحق العمود؛ وأكثر من 10% يحول البذور لعجينة تنزلق دون خروج الزيت.',
+          'بذور التين الشوكي الصغيرة جداً (~5–6% زيت فقط) تحتاج فوهة ضيقة وسرعة دوران منخفضة (20–30 RPM) لتحقيق ضغط عصر عالٍ دون حرارة زائدة.'
         ],
         keyPointsEn: [
-          'Target 6–8% moisture: <5% spikes friction and head heat, while >10% creates wet mush that jams screw expulsion.',
-          'Verify cold-press exit temperature ≤42°C with a probe to preserve thymoquinone in nigella and tocopherols in argan/prickly pear.',
-          'Prickly pear seeds carry only ~5–6% extractable oil (~18–20 kg seeds per L), demanding slow screw RPM and high die pressure.'
+          'Clean and pass seeds over a magnet + sieve; one stray stone or nail can shear a costly screw shaft.',
+          'Hold moisture strictly at 6–8%: <5% spikes barrel friction & heat >60°C, while >10% slips into wet paste with poor yield.',
+          'Tiny low-oil seeds like prickly pear (~5–6% oil) require a tight die nozzle and slow screw RPM (20–30 RPM).'
         ],
-        exerciseAr: 'أدخل 500 كجم بذور في الحاسبة وقارن لتر الزيت وكمية الكسبة العلفية بين حبة البركة والسمسم والأركان والتين الشوكي.',
-        exerciseEn: 'Enter 500 kg seeds inside Cold-Pressed Seed Oils to inspect oil liters and residual high-protein feed cake.'
+        exerciseAr: 'قس نسبة الرطوبة وتأكد من نقاء دفعة سمسم أو حبة بركة قبل تحميل قادوس المعصرة.',
+        exerciseEn: 'Verify cleanliness and moisture range on your target seed batch prior to hopper loading.'
       },
       {
         id: 'seed-m2',
-        titleAr: 'الترقيد 72 ساعة، الترشيح الداكن، ودمج الكسبة (28–38% بروتين) بالعلائق',
-        titleEn: '72-Hour Gravity Settling, Dark Glass Storage & Animal Feed Cake Integration',
-        durationMin: 16,
-        objectiveAr: 'تصفية الزيت تلقائياً دون تسخين وضمان دخل مزدوج ببيع الكسبة أو استخدامها بمزرعتك.',
-        objectiveEn: 'Clarify oil naturally without heat and turn presscake into profitable poultry/livestock protein.',
+        titleAr: 'ضبط المكبس الحلزوني (≤42°م)، مقارنة التصافي وحماية الفيتامينات',
+        titleEn: 'Screw-Press Thermal Calibration (≤42°C), Yield Benchmarks & Bioactives',
+        durationMin: 24,
+        objectiveAr: 'عصر زيوت بكر غنية بالثيموكينون والتوكوفيرول والأوميغا دون تلف حراري.',
+        objectiveEn: 'Maintain cold-press exit temperature ≤42°C and verify realistic extraction yields.',
         keyPointsAr: [
-          'لا تسخن الزيت بعد العصر! اتركه في خزانات ستانلس مخروطية 48–72 ساعة بمكان مظلم عند 16–20°م ليرسب "العكر" بالجاذبية قبل ترشيحه.',
-          'خزّن زيوت الأوميغا والزيوت التجميلية (الكتان والأركان والتين الشوكي) في زجاج عنبري معتم محكم الغلق بعيداً عن الضوء والأكسجين.',
-          'كسبة السمسم (38% بروتين) واللوز والأركان وحبة البركة (28% بروتين) تخفض تكلفة الصويا بنسبة 15–20% في علائق الأبقار والأغنام والأسماك!'
+          'سخّن رأس الفوهة 5 دقائق بالهيتر في البداية ليتفتح الخرج فقط، ثم أطفئ التسخين وقس حرارة الزيت الخارج بالمسبار لتبقى ≤42°م طوال التشغيل.',
+          'معدل الاستخلاص البارد الواقعي: السمسم (40–46%)، اللوز الحلو (38–42%)، الأركان البكر (32–36%)، الكتان (28–33%)، حبة البركة (24–28%)، بذور التين الشوكي (5–6%).',
+          'المحاولة الجشعة لإغلاق الفوهة أكثر من اللازم ترفع الكسبة المطحونة وتضاعف الحرارة فتدمر رائحة الزيت الطبيعية وتخفض قيمة البكر التجاري.'
         ],
         keyPointsEn: [
-          'Settle pressed oil undisturbed for 48–72h in shaded conical stainless vats (16–20°C) before paper filtration.',
-          'Bottle delicate omega/vitamin-E oils in UV-amber glass flushed tight against air oxidation.',
-          'Sesame presscake (up to 38% CP) and nigella/argan cakes (28–32% CP) cleanly replace costly soybean meal in sheep, dairy & fish rations!'
+          'Pre-warm nozzle briefly at startup only, then turn heater OFF and monitor oil exit temperature ≤42°C continuously.',
+          'Realistic cold-press yields: Sesame 40–46%, Sweet Almond 38–42%, Argan 32–36%, Flax 28–33%, Nigella 24–28%, Prickly Pear 5–6%.',
+          'Over-tightening choke gaps chases +1% extra oil at the cost of burnt flavor and destroyed bioactives.'
         ],
-        exerciseAr: 'تحقق من كمية الكسبة الناتجة في النتائج واستخدمها مباشرة داخل أداة "خلطة الأعلاف" لخفض تكلفة القطيع.',
-        exerciseEn: 'Check recovered presscake kilograms in Results and feed them straight into Ration Mix calculations.'
+        exerciseAr: 'أدخل 500 كجم بذور في الحاسبة وقارن اللترات الصافية وكمية الكسبة بين السمسم وحبة البركة والتين الشوكي.',
+        exerciseEn: 'Compare 500 kg extraction outputs across Sesame, Nigella, Argan, and Prickly Pear inside the calculator.'
+      },
+      {
+        id: 'seed-m3',
+        titleAr: 'الترقيد 72 ساعة، الترشيح الورقي ومنع التزنخ الأكسدي',
+        titleEn: '72-Hour Gravity Settling, Plate Filtration & Preventing Lipid Rancidity',
+        durationMin: 22,
+        objectiveAr: 'الحصول على زيت رائق بلون أصيل وصلاحية 18–24 شهراً دون تسخين أو تكرير.',
+        objectiveEn: 'Clarify oil naturally without bleaching earths and block UV/oxygen peroxide buildup.',
+        keyPointsAr: [
+          'انقل الزيت المعصور إلى براميل ستانلس 304 مخروطية القاع بمكان مظلم (16–20°م) ليرقد 48–72 ساعة؛ تترسب 85% من العكارة (Foots) بالجاذبية.',
+          'رشّح الطبقة الرائقة العلوية عبر مكبس ترشيح ورقي (Plate & Frame Filter) عند الضغط اللطيف؛ أما الراسب العكر فيمكن خلطه مجدداً مع البذور بنسبة 3% أو إضافته للعلف.',
+          'عبئ فوراً في زجاج كهرماني أو قوارير معتمة محكمة الغلق، وخاصة زيوت الأوميغا (الكتان/التين الشوكي) التي تتزنخ بسرعة بالضوء والحرارة.'
+        ],
+        keyPointsEn: [
+          'Rest freshly pressed oil 48–72h in dark conical 304 stainless vats (16–20°C) so 85% of sediment settles naturally.',
+          'Polish-filter the clear upper phase through gentle food-grade paper plates; blend bottom oil foots back into livestock feed.',
+          'Bottle polyunsaturated omega oils (flax, prickly pear, nigella) immediately in UV-amber glass filled to neck.'
+        ],
+        exerciseAr: 'لاحظ نسبة الفاقد في العكر والصفاء بعد ترقيد عينة 5 لترات لمدة 72 ساعة دون تدفئة.',
+        exerciseEn: 'Measure clear recovery vs bottom sediment sludge on a 5 L trial jar after 72h gravity settling.'
+      },
+      {
+        id: 'seed-m4',
+        titleAr: 'تثمين الكسبة (28–38% بروتين)، زيت التين الشوكي التجميلي واقتصاديات المعصرة',
+        titleEn: 'Presscake Feed Valorization (28–38% CP), Luxury Prickly Pear & Mill Payback',
+        durationMin: 24,
+        objectiveAr: 'تحقيق دخل مزدوج من الزيت والكسبة أو دمجها بمزرعتك لخفض فاتورة الصويا.',
+        objectiveEn: 'Turn residual oil cakes into profitable feed protein and price cosmetic micro-batches effectively.',
+        keyPointsAr: [
+          'كسبة العصر البارد تحتفظ بـ 8–11% زيت متبقٍ و28–38% بروتين خام نظيف (خاصة كسبة السمسم واللوز وحبة البركة) — تغطي جزءاً مهماً من ثمن البذور كعلف تسمين وحلاب ممتاز.',
+          'للحفاظ على الكسبة: كسر القشور الساخنة وبردها على أرضية جافة قبل التعبئة لأنها تتكتل وتتعفن إن خُزنت دافئة.',
+          'على المستوى التسويقي، دمج 18–20 كجم بذور تين شوكي معزولة ينتج لتراً واحداً يباع بالتقطير التجميلي بعبوات 30 مل بعائد أضعاف الزيت الغذائي التقليدي.'
+        ],
+        keyPointsEn: [
+          'Cold-press cakes retain 8–11% energy oil plus 28–38% clean protein (sesame, nigella, almond), cutting farm soybean meal costs.',
+          'Always cool warm extruded presscake pellets before sacking to prevent condensation molding.',
+          'Luxury cosmetic oils (18–20 kg prickly pear seeds per L) retail profitably in 15–30 mL amber droppers.'
+        ],
+        exerciseAr: 'أدخل وزن الكسبة الناتجة في أداة خلطة الأعلاف لخفض تكلفة الصويا لمزرعتك أو تسعيرها كمنتج ثانٍ.',
+        exerciseEn: 'Import your mill cake kilograms into Ration Mix to calculate soybean-meal savings.'
       },
     ],
     quiz: [
       {
-        questionAr: 'ما المشكلة التي تحدث عند محاولة عصر بذور برطوبة مرتفعة تتجاوز 11% في المكبس البارد؟',
-        questionEn: 'What happens if seeds loaded into a cold screw press contain excessive moisture (>11%)?',
-        optionsAr: ['تنزلق البذور وتتحول لعجينة طرية وتنخفض نسبة استخلاص الزيت بشكل حاد', 'يتضاعف إنتاج الزيت ثلاث مرات', 'يتحول الزيت إلى زبدة صلبة'],
-        optionsEn: ['Seeds slip inside the barrel forming wet paste, drastically dropping oil yield', 'Oil yield triples', 'Oil turns into solid butter'],
+        questionAr: 'ماذا يحدث عند عصر بذور برطوبة مرتفعة (>11%) داخل المعصرة الحلزونية الباردة؟',
+        questionEn: 'What occurs when seeds loaded into a cold screw press have excessive moisture (>11%)?',
+        optionsAr: ['تنزلق البذور كعجينة لزجة في الماسورة ويهبط استخلاص الزيت بشكل حاد', 'يتضاعف إنتاج الزيت الصافي', 'تتحول الكسبة لحديد'],
+        optionsEn: ['Seeds slip into a mushy paste inside the barrel, sharply cutting oil extraction yield', 'Oil yield doubles', 'Cake turns to iron'],
         correctIndex: 0,
-        explanationAr: 'الرطوبة الزائدة تمنع الاحتكاك اللازم للضغط الميكانيكي، لذا يجب ضبط رطوبة البذور حول 6–8% قبل العصر.',
-        explanationEn: 'Excess water lubricates the barrel, eliminating pressure needed to rupture oil cells; aim for 6–8% moisture.',
+        explanationAr: 'الرطوبة فوق 10–11% تمنع الاحتكاك المطلوب لعصر الخلايا الزيتية، لذا الرطوبة الذهبية هي 6–8%.',
+        explanationEn: 'Excess water kills barrel friction needed to rupture oil cells; hold seeds strictly at 6–8% moisture.',
       },
       {
-        questionAr: 'كم نسبة البروتين الخام التقريبية في كسبة السمسم أو الأركان المتبقية بعد العصر البارد؟',
-        questionEn: 'Approximately how much crude protein does residual cold-pressed sesame or argan cake contain?',
-        optionsAr: ['ما بين 28% و 38% بروتين خام عالي القيمة للأعلاف', '2% فقط مثل التبن', '95% بروتين نقي'],
-        optionsEn: ['Around 28% to 38% high-value livestock feed protein', 'Only 2% like straw', '95% pure protein'],
+        questionAr: 'ما درجة الحرارة القصوى للزيت الخارج حتى يصنّف "معصوراً على البارد بكر" وتُصان مركباته الحيوية؟',
+        questionEn: 'Which maximum oil-exit temperature preserves bioactive compounds for true Virgin Cold-Pressed classification?',
+        optionsAr: ['≤ 42° مئوية عند رأس الفوهة', '95–110° مئوية', '180° مئوية مع المذيب'],
+        optionsEn: ['≤ 42°C at oil exit', '95–110°C', '180°C with hexane'],
         correctIndex: 0,
-        explanationAr: 'نزع الزيت يركز البروتين والألياف في الكسبة المتبقية، فتصبح مادة علفية غنية جداً تغطي ثمن البذور أو توفر كلفة الشراء.',
-        explanationEn: 'Expelling oil concentrates amino acids in the remaining cake, turning presscake into a premium soybean-meal substitute.',
+        explanationAr: 'تجاوز 45–50°م يبدأ بتكسير فيتامين E والثيموكينون والأحماض الدهنية غير المشبعة.',
+        explanationEn: 'Temperatures ≤42°C protect sensitive tocopherols, thymoquinone, and omega fatty acids cleanly.',
+      },
+      {
+        questionAr: 'ما القيمة الغذائية التقريبية لكسبة السمسم وحبة البركة والأركان بعد العصر البارد؟',
+        questionEn: 'What protein level do cold-pressed sesame, nigella, and argan oil cakes typically offer for livestock feed?',
+        optionsAr: ['28% إلى 38% بروتين خام غني بالأحماض الأمينية', '2% فقط كالتبن', '95% بروتين نقي'],
+        optionsEn: ['28% to 38% crude protein alongside residual oil energy', '2% like straw', '95% pure protein'],
+        correctIndex: 0,
+        explanationAr: 'استخلاص الزيت يركز البروتين داخل الكسبة المتبقية فتصبح بديلاً اقتصادياً ممتازاً لجزء من الصويا في العلائق.',
+        explanationEn: 'Expelling oil concentrates amino acids in presscake, forming a high-value livestock and aquaculture supplement.',
       },
     ],
   },
@@ -2523,83 +2948,132 @@ export const COURSES_PART_2: IconCourse[] = [
     iconId: 'biogas_biofertilizer',
     category: 'agro',
     emoji: '🔥',
-    levelAr: 'مبتدئ ← مهندس طاقة حيوية',
-    levelEn: 'Beginner → Farm Biogas Operator',
-    durationMinutes: 55,
+    levelAr: 'مبتدئ ← مهندس طاقة حيوية وأسمدة',
+    levelEn: 'Beginner → Biogas & Bio-NPK Engineer',
+    durationMinutes: 95,
     learnAnythingSlug: 'anaerobic-digestion',
-    learnAnythingTitleEn: 'Anaerobic Biogas Digesters & NPK Bio-Fertilizer',
-    titleAr: 'دورة تصميم وتشغيل وحدات البيوغاز والسماد العضوي السائل NPK بالمزرعة',
-    titleEn: 'Farm Biogas Digester: Methane Yield, Slurry Ratios & NPK Liquid Digestat',
-    summaryAr: 'حوّل روث الأبقار والأغنام وزرق الدواجن ومخلفات المعاصر إلى غاز ميثان مجاني للطبخ وتدفئة الحضانات، واستخلص مئات اللترات من السماد العضوي السائل يومياً.',
-    summaryEn: 'Convert dairy cattle, sheep & poultry manure into clean methane fuel for cooking/brooder heating plus pathogen-free liquid NPK bio-fertilizer for drip irrigation.',
-    prerequisitesAr: ['منع دخول المطهرات والكلور والمضادات الحيوية الحادة داخل الهاضم', 'فهم مبدأ الوسط اللاهوائي المحكم عند حرارة الميزوفيليك (35–38°م)'],
-    prerequisitesEn: ['Zero chlorine/bleach/disinfectants inside digester feed', 'Sealed anaerobic tank operation at 35–38°C mesophilic range'],
+    learnAnythingTitleEn: 'Anaerobic Biogas Sizing, C:N Balance, H2S Scrubbing & Liquid NPK Digestate',
+    titleAr: 'دورة هندسة وحدات البيوغاز بالمزرعة وتصنيع السماد العضوي السائل NPK',
+    titleEn: 'Complete Farm Biogas Engineering: HRT Sizing, C:N Balance, H2S Scrubbing & Bio-NPK',
+    summaryAr: 'بناء وتشغيل هاضم بيوغاز مستقر طول السنة: المراحل الميكروبية الأربع، ضبط نسبة الكربون:النيتروجين (25–30:1) وتخفيف المواد الصلبة (TS 8–10%)، منع سمّية الأمونيا والمطهرات، حساب حجم الهاضم (HRT 30–40 يوم)، مصفاة H₂S والضغط، وتسميد التنقيط بالدايجستيت.',
+    summaryEn: 'Engineer and run a reliable farm digester: 4 anaerobic phases, C:N 25–30:1 feedstock blending, 8–10% total solids dilution, HRT sizing at 35–38°C, iron-oxide H2S scrubbing & drip-ready liquid NPK bio-fertilizer.',
+    prerequisitesAr: ['حساب الكمية اليومية المتوفرة من الروث أو زرق الدواجن بالكيلوجرام', 'عدم خلط مياه الكلور أو المطهرات الكيميائية داخل مجرى الهاضم'],
+    prerequisitesEn: ['Daily farm manure availability in kg/day', 'Zero bleach, copper footbath, or antibiotic wash entering digester inlet'],
     conceptNodes: [
-      { id: 'bg-1', labelAr: 'تخفيف الروث بالماء (1:1 أبقار | 1:2 دواجن)', labelEn: 'Slurry Dilution (1:1 Cow | 1:2 Poultry)', tagAr: 'خلط', tagEn: 'Slurry', learnAnythingTopic: 'engineering' },
-      { id: 'bg-2', labelAr: 'البكتيريا المنتجة للميثان (pH 6.8–7.4 / 37°م)', labelEn: 'Methanogenesis (pH 7 / 37°C)', tagAr: 'تخمير', tagEn: 'Biology', learnAnythingTopic: 'microbiology' },
-      { id: 'bg-3', labelAr: 'تنقية H2S وحساب مكافئ أسطوانات الغاز', labelEn: 'H2S Scrubbing & LPG Savings', tagAr: 'طاقة', tagEn: 'Methane', learnAnythingTopic: 'energy' },
-      { id: 'bg-4', labelAr: 'الدايجستيت السائل NPK للري بالتنقيط', labelEn: 'Liquid Bio-Fertilizer Filtration', tagAr: 'تسميد', tagEn: 'NPK', learnAnythingTopic: 'agronomy' },
+      { id: 'bg-1', labelAr: 'المواد الصلبة TS (8–10%) وتوازن C:N', labelEn: '8–10% Solids & C:N (25–30:1)', tagAr: 'تغذية', tagEn: 'Feedstock', learnAnythingTopic: 'chemistry' },
+      { id: 'bg-2', labelAr: 'تصميم الخزان وزمن المكوث HRT (37°م)', labelEn: 'HRT Digester Sizing & 37°C Biology', tagAr: 'تصميم', tagEn: 'Sizing', learnAnythingTopic: 'engineering' },
+      { id: 'bg-3', labelAr: 'تنقية H2S وأمان الغاز والمواقد', labelEn: 'H2S Scrubbing & LPG Equivalents', tagAr: 'طاقة', tagEn: 'Methane', learnAnythingTopic: 'safety' },
+      { id: 'bg-4', labelAr: 'الدايجستيت السائل NPK والري بالتنقيط', labelEn: 'Liquid Bio-NPK & Fertilizer ROI', tagAr: 'تسميد', tagEn: 'Fertilizer', learnAnythingTopic: 'agronomy' },
     ],
     modules: [
       {
         id: 'bio-m1',
-        titleAr: 'الخلط القياسي (TS 8–10%) وتوازن الكربون إلى النيتروجين C:N داخل الهاضم',
-        titleEn: 'Slurry Mixing Ratios (8–10% Solids) & Balancing Carbon:Nitrogen (25–30:1)',
-        durationMin: 18,
-        objectiveAr: 'تشغيل الهاضم باستقرار تام دون توقف البكتيريا أو تكوّن قشرة صلبة.',
-        objectiveEn: 'Feed balanced daily slurry so methanogenic bacteria thrive without ammonia toxicity or crusting.',
+        titleAr: 'البيولوجيا الدقيقة (4 مراحل)، توازن الكربون:النيتروجين (25–30:1) والتخفيف',
+        titleEn: 'Four Anaerobic Stages, C:N Ratio Balance (25–30:1) & Slurry Solids (8–10% TS)',
+        durationMin: 24,
+        objectiveAr: 'تجنب توقف الهاضم بالتحمض أو سمية الأمونيا وبناء مجتمع بكتيري متوازن.',
+        objectiveEn: 'Feed balanced C:N slurry at 8–10% total solids so acidogens and methanogens stay in equilibrium.',
         keyPointsAr: [
-          'روث الأبقار والأغنام يخلط بنسبة 1 روث : 1 ماء دافئ خالٍ من الكلور لتقليب سلس وبنسبة مواد صلبة مثالية ~9%.',
-          'زرق الدواجن غني جداً بالنيتروجين والغاز (ضعف عائد البقر تقريباً) لكنه قد يسمم البكتيريا بالأمونيا إن لم يُخفف بـ 2 ماء : 1 زرق وتُضف معه مادة كربونية (تبن مفروم أو نفايات نباتية).',
-          'تجنب تماماً إدخال مياه غسيل الحظائر المحتوية على صودا كاوية أو كلور أو مطهرات فينول لأنها تقتل بكتيريا الميثان خلال ساعات!'
+          'تعمل بكتيريا الهضم في 4 مراحل مترابطة وتكون حساسة جداً للـ pH (6.8–7.4): التغذية الزائدة فجأة تُراكم الأحماض العضوية فتخنق بكتيريا الميثان.',
+          'اضبط نسبة المواد الصلبة (TS) حول 8–10%: روث الأبقار الطازج يُخلط 1 روث : 1 ماء دافئ خالٍ من الكلور؛ أما زرق الدواجن (غني بالنيتروجين، C:N منخفض ~10:1) فيُخلط 1 زرق : 2–3 ماء مع قش مفروم أو نشارة ناعمة لموازنة الكربون عند 25–30:1.',
+          'ممنوع دخول الكلور أو مطهرات الحظائر الفينولية أو مخلفات المضادات الحيوية المكثفة للخزان لأنها تبيد البكتيريا خلال ساعات.'
         ],
         keyPointsEn: [
-          'Mix fresh cow/sheep dung 1:1 with dechlorinated lukewarm water for smooth flow (~8–10% total solids).',
-          'Poultry litter packs double methane potential but must be diluted 1:2 with water and balanced with chopped straw/carbon (C:N 25:1) to avoid ammonia toxicity.',
-          'Never route bleach, copper footbaths, or strong disinfectants into the biogas inlet tank.'
+          'Methanogens require neutral pH 6.8–7.4; sudden shock overfeeding builds volatile fatty acids that crash gas yield.',
+          'Target 8–10% total solids: mix cow/sheep dung 1:1 with dechlorinated water, while poultry litter needs 1:2–3 water plus chopped straw to raise C:N to 25–30:1.',
+          'Keep bleach, formalin, and copper sulfate footbaths completely isolated from the biogas slurry pit.'
         ],
-        exerciseAr: 'أدخل 500 كجم روث يومي في حاسبة البيوغاز وشاهد الأمتار المكعبة من الغاز واللترات المكافئة لأسطوانات البوتان وكمية السماد السائل.',
-        exerciseEn: 'Enter 500 kg/day manure inside Biogas Digester to inspect m³/day methane, LPG cylinder equivalents & daily liquid fertilizer.'
+        exerciseAr: 'شغّل حاسبة البيوغاز لوزن الروث المتاح يومياً بمزرعتك وقارن م³/اليوم بين روث البقر وزرق الدواجن.',
+        exerciseEn: 'Compare m³/day methane output between cattle manure and poultry litter in the Biogas calculator.'
       },
       {
         id: 'bio-m2',
-        titleAr: 'نزع رائحة H₂S، العزل الحراري 37°م، واستعمال السماد الحيوي السائل بالري',
-        titleEn: 'Iron-Oxide H₂S Scrubber, 35–38°C Insulation & Safe Liquid Bio-Fertilizer Use',
-        durationMin: 18,
-        objectiveAr: 'حماية المواقد والهيتر من التآكل والاستفادة القصوى من السماد السائل المعقم طبيعياً.',
-        objectiveEn: 'Remove corrosive H2S gas safely and maximize crop yields with clean filtered digestate.',
+        titleAr: 'تصميم حجم الهاضم (زمن المكوث HRT) والعزل الحراري عند 35–38°م',
+        titleEn: 'Digester Volume Sizing (HRT 35–40 Days) & Winter Mesophilic Thermal Control',
+        durationMin: 24,
+        objectiveAr: 'حساب الحجم الهندسي الدقيق للخزان ومنع انهيار الإنتاج في برد الشتاء.',
+        objectiveEn: 'Match daily slurry flow to hydraulic retention time and stabilize 35–38°C year-round.',
         keyPointsAr: [
-          'مرّر الغاز في أنبوب يحتوي على صوف سلكي صلب/أكسيد حديد (مصفاة سلك المواعين أو الحديد الصدئ) لنزع كبريتيد الهيدروجين H₂S ومنع تآكل المواقد واختفاء الرائحة الكريهة.',
-          'انخفاض حرارة الهاضم تحت 18°م في الشتاء يخفض الغاز للنصف؛ اعزل الهاضم بالتربة أو غطاء دفيئة أو استخدم جزءاً صغيراً للتسخين.',
-          'السائل الخارج من الهاضم غني بالأمونيوم والفوسفور والبوتاسيوم وخالٍ من بذور الأعشاب واليرقات؛ صفّه بشبكة وادفعه بالري بالتنقيط مخففاً 1:4.'
+          'المعادلة الهندسية الميدانية: حجم خزان التخمير الفعّال (م³) = [كمية الروث اليومية + الماء بالمتر المكعب] × زمن المكوث HRT (35 يوماً بالصيف، 40–45 يوماً بالمناطق الباردة) + 25% حيز تجميع الغاز.',
+          'مثال عملي: 200 كجم روث بقر + 200 لتر ماء = 0.4 م³/يوم × 40 يوماً = 16 م³ حجم سائل + 4 م³ قبة غاز = هاضم إجمالي 20 م³.',
+          'إذا هبطت حرارة السائل تحت 18°م في الشتاء ينهار الغاز للنصف؛ ادفن الخزان في التربة مع غلاف عازل أو غطّه بدفيئة بلاستيكية مزدوجة ودفئ ماء الخلط شمسياً.'
         ],
         keyPointsEn: [
-          'Pass raw biogas through an inline steel-wool/iron-oxide canister to scrub corrosive H2S before stoves or brooder heaters.',
-          'Insulate digesters underground or inside a solar tunnel in winter; bacterial gas output drops steeply below 18°C.',
-          'Filter effluent through fine mesh and inject 1:4 diluted digestate into drip irrigation — zero weed seeds and immediate plant-available NPK.'
+          'Sizing formula: Liquid Volume (m³) = Daily Slurry (manure + water in m³/day) × HRT (35–40 days), plus +25% gas dome headroom.',
+          'Example: 200 kg cow manure + 200 L water (0.4 m³/day) × 40 days requires ~16 m³ slurry tank + 4 m³ gas storage.',
+          'Below 18°C methanogenesis halves; bury tanks below frost depth, cover with solar greenhouse film, and mix warm water.'
         ],
-        exerciseAr: 'اختبر حرارة 15°م مقابل 37°م في الحاسبة لترى تأثير الشتاء على الغاز واستعد بالعزل المناسب.',
-        exerciseEn: 'Test 15°C vs 37°C inside the digester temperature field to observe winter yield warnings.'
+        exerciseAr: 'احسب حجم الهاضم المناسب بالمتر المكعب لإنتاج مزرعتك اليومي من الروث والماء على زمن مكوث 40 يوماً.',
+        exerciseEn: 'Compute required digester m³ size for your daily manure + water volume using a 40-day retention time.'
+      },
+      {
+        id: 'bio-m3',
+        titleAr: 'تنقية H₂S بأكسيد الحديد، مصيدة الرطوبة وضوابط الأمان للغاز',
+        titleEn: 'Iron-Oxide H₂S Scrubbing, Moisture Traps & Biogas Burner Safety',
+        durationMin: 24,
+        objectiveAr: 'الحصول على ميثان نظيف بلا رائحة بيض فاسد يشتعل بثبات دون تآكل المواقد أو المحركات.',
+        objectiveEn: 'Strip corrosive hydrogen sulfide and condensed water before cookstoves, brooders, or gensets.',
+        keyPointsAr: [
+          'مرّر الغاز الخام في أنبوب عمودي مملوء بصوف حديدي صدئ أو كريات أكسيد الحديد (Iron Oxide Scrubber) للتفاعل مع غاز H₂S ومنع صدأ الشعلات ومولدات الكهرباء.',
+          'ركّب مصيدة بخار ماء (Water Trap) في أخفض نقطة من خط الأنابيب لأن الغاز يخرج مشبعاً ببخار 100%؛ تراكم الماء بالأنبوب يطفئ الشعلات أو يعطي لهباً متقطعاً.',
+          'صمام أمان ضغط (Manometer المائي): اجعله ينفّس الزيادة فوق 15–20 سم ماء، وحذّر من دخول أي لهب داخل حوض الخلط ولا تفحص التسرب بالنار أبداً (بالماء والصابون فقط!).'
+        ],
+        keyPointsEn: [
+          'Route biogas through a replaceable iron-oxide / steel-wool cartridge to neutralize corrosive H2S.',
+          'Install a U-bend moisture drain trap at the lowest pipe point so condensation never blocks gas flow to burners.',
+          'Add a simple water manometer pressure relief valve and leak-test solely with soap suds (never open flame).'
+        ],
+        exerciseAr: 'راجع في النتائج عدد أسطوانات غاز البوتان المكافئة يومياً وحدد موقع مصيدة الماء ومصفاة H2S في المخطط.',
+        exerciseEn: 'Convert daily m³ biogas into LPG bottle equivalents and map condensate trap + H2S filter placement.'
+      },
+      {
+        id: 'bio-m4',
+        titleAr: 'الدايجستيت العضوي NPK: الفرز والري بالتنقيط وعائد استرداد التكلفة',
+        titleEn: 'Nutrient-Rich Bio-Fertilizer (NPK Digestate), Drip Filtration & Payback ROI',
+        durationMin: 23,
+        objectiveAr: 'استبدال 40–60% من الأسمدة الكيميائية بسماد معقم خالٍ من بذور الأعشاب وقياس فترة استرداد رأس المال.',
+        objectiveEn: 'Filter nutrient-dense effluent for drip systems and verify project payback from LPG + fertilizer savings.',
+        keyPointsAr: [
+          'الهضم اللاهوائي يحفظ 100% من النيتروجين والفوسفور والبوتاسيوم ويحوله إلى أمونيوم NH₄⁺ سريع الامتصاص مع قتل 95%+ من بذور الأعشاب الضارة وبكتيريا الإيكولاي.',
+          'افصل الصلب عن السائل بغربال 120 ميش قبل ضخ الدايجستيت السائل في شبكة الري بالتنقيط مخففاً 1:4 في الماء حتى لا تنسد النقاطات.',
+          'معظم مزارع الأبقار أو الدواجن التي تشغل هاضماً لتغطية تدفئة الحضانات أو الطبخ وتسميد الخضر تسترد تكلفة البناء خلال 18–26 شهراً.'
+        ],
+        keyPointsEn: [
+          'Anaerobic digestion preserves NPK cleanly in plant-available ammonium form while killing >95% of weed seeds and pathogens.',
+          'Sieve effluent through 120-mesh screening and dilute 1:4 in irrigation tanks to run smoothly through drip emitters.',
+          'Combined savings on LPG/brooder fuel plus chemical NPK fertilizers typically recover digester CAPEX within 18–26 months.'
+        ],
+        exerciseAr: 'اختبر 15°م مقابل 37°م في الحاسبة وقارن وفر أسطوانات الغاز + لترات السماد NPK السنوية.',
+        exerciseEn: 'Test 15°C vs 37°C operating temps and calculate combined yearly LPG + NPK fertilizer savings.'
       },
     ],
     quiz: [
       {
-        questionAr: 'لماذا يجب خلط زرق الدواجن بنسبة ماء أكبر (1 زرق : 2 ماء) مع إضافة بعض القش عند إنتاج البيوغاز؟',
-        questionEn: 'Why does poultry manure require extra dilution (1:2) plus carbon-rich straw inside a biogas digester?',
-        optionsAr: ['لأنه مركز جداً بالنيتروجين وقد يتراكم غاز الأمونيا السام ويوقف بكتيريا الميثان إذا لم يُخفف', 'لأن الدواجن لا تنتج أي غاز أصلاً', 'لتبريد الخزان بالثلج'],
-        optionsEn: ['High nitrogen concentration risks toxic ammonia buildup killing methanogens unless diluted and C:N balanced', 'Poultry manure yields zero gas', 'To freeze the tank'],
+        questionAr: 'لماذا يجب تخفيف زرق الدواجن بالماء بنسبة أعلى (1 زرق : 2–3 ماء) وإضافة قش مقارنة بروث الأبقار؟',
+        questionEn: 'Why does poultry manure require extra dilution (1:2–3) plus straw/carbon inside a biogas digester?',
+        optionsAr: ['لأنه غني جداً بالنيتروجين وتخفيضه مع الكربون يمنع تسمم البكتيريا بالأمونيا الحرة', 'لأن زرق الدواجن لا ينتج غازاً أصلاً', 'لتجميد السائل تحت الصفر'],
+        optionsEn: ['High nitrogen causes toxic free ammonia that kills methanogens unless diluted and balanced to C:N 25–30:1', 'Poultry yields no methane', 'To freeze the tank'],
         correctIndex: 0,
-        explanationAr: 'زرق الدواجن يرفع التركيز النيتروجيني (C:N منخفض)، والتخفيف بالماء مع الكربون يضبط التوازن ويحقق أعلى إنتاجية غاز بالمزرعة.',
-        explanationEn: 'Poultry droppings have a low C:N ratio; 1:2 water dilution plus straw keeps pH neutral and boosts methane output safely.',
+        explanationAr: 'زرق الدواجن يمتاز بعائد غاز مضاعف ولكنه منخفض الكربون نسبياً؛ ضبط C:N عند 25–30:1 يطلق إنتاجيته بأمان تام.',
+        explanationEn: 'Balancing nitrogen-rich poultry litter with water and straw prevents ammonia toxicity and maximizes methane.',
       },
       {
-        questionAr: 'ما المادة البسيطة المستخدمة في فلتر الغاز لإزالة رائحة البيض الفاسد وحماية المواقد من الصدأ (H₂S)؟',
-        questionEn: 'Which simple media inside an inline gas filter removes corrosive H₂S and rotten-egg odor?',
-        optionsAr: ['نشارة الحديد / الصوف المعدني (أكسيد الحديد) + فلتر رطوبة', 'صبغ الخزان باللون الأحمر', 'خلط الغاز بالرمل المبلل بالزيت'],
-        optionsEn: ['Iron-oxide filings / steel wool scrubber + condensate trap', 'Painting tank red', 'Oily sand filter'],
+        questionAr: 'ما وظيفة المصفاة المملوءة بالصوف المعدني أو أكسيد الحديد على خط خروج البيوغاز؟',
+        questionEn: 'What does an inline iron-oxide / steel-wool scrubber cartridge remove from raw farm biogas?',
+        optionsAr: ['غاز كبريتيد الهيدروجين H₂S المسبب لرائحة البيض الفاسد وصدأ الشعلات والمولدات', 'غاز الميثان نفسه', 'نشارة القش الصلبة'],
+        optionsEn: ['Corrosive hydrogen sulfide (H2S) gas that smells of rotten eggs and destroys burners/generators', 'Methane fuel itself', 'Solid dry straw'],
         correctIndex: 0,
-        explanationAr: 'يتفاعل كبريتيد الهيدروجين H₂S مع أكسيد الحديد ليتحول إلى كبريتيد حديد صلب، فيخرج الميثان نظيفاً آمناً للشعلات والمولدات.',
-        explanationEn: 'Iron oxide chemically binds corrosive H2S into solid iron sulfide, protecting burners and biogas generators.',
+        explanationAr: 'يتحد أكسيد الحديد كيميائياً مع H₂S ويحبسه كمعدن صلب، فيخرج الميثان نظيفاً آمناً للشعلات والمولدات.',
+        explanationEn: 'Iron oxide binds H2S cleanly into solid iron sulfide, protecting copper fittings, stoves, and biogas engines.',
+      },
+      {
+        questionAr: 'ما حجم خزان السائل التقريبي اللازم لمزرعة تنتج 250 كجم روث بقر/يوم وتخلطه مع 250 لتر ماء عند زمن مكوث 40 يوماً؟',
+        questionEn: 'How much active liquid digester volume (excluding gas headroom) is required for 250 kg cow dung + 250 L water/day at a 40-day HRT?',
+        optionsAr: ['حوالي 20 متراً مكعباً (0.5 م³/يوم × 40 يوماً) بالإضافة لقبة الغاز', '2 متر مكعب فقط', '200 متر مكعب'],
+        optionsEn: ['Around 20 m³ active slurry volume (0.5 m³/day × 40 days) plus ~25% gas dome', 'Only 2 m³', '200 m³'],
+        correctIndex: 0,
+        explanationAr: 'القاعدة الهندسية البسيطة هي ضرب التدفق اليومي بالمتر المكعب في عدد أيام المكوث HRT لضمان تحلل كامل وإنتاج مستقر.',
+        explanationEn: 'Daily slurry input (0.5 m³/day) multiplied by 40-day HRT requires 20 m³ liquid chamber plus headspace.',
       },
     ],
   },
@@ -2724,37 +3198,38 @@ export const COURSES_PART_2: IconCourse[] = [
     emoji: '⚙️',
     levelAr: 'مبتدئ ← صانع مضخات 0 كهرباء',
     levelEn: 'Beginner → Hydraulic Ram Builder',
-    durationMinutes: 55,
+    durationMinutes: 60,
     learnAnythingSlug: 'fluid-mechanics',
     learnAnythingTitleEn: 'Hydraulic Ram Pump & Water Hammer Engineering',
     titleAr: 'دورة تصميم وبناء مضخة الكبس الهيدروليكية 0 كهرباء (الرام المائي بقطع السباكة)',
     titleEn: 'DIY Hydraulic Ram Pump: Water Hammer Physics & Pressure Chamber Assembly',
-    summaryAr: 'تعلم بناء مضخة الرام المائية من أنبوب حديد وصمامي نحاس لتضخ الماء من العين أو الساقية إلى ارتفاعات تصل 100 متر بدون نقطة كهرباء أو وقود طوال 24 ساعة.',
-    summaryEn: 'Build a maintenance-simple Hydraulic Ram Pump using galvanized steel pipe & brass check valves to lift creek water 24/7 with zero electricity or diesel.',
+    summaryAr: 'منصة مشروع كاملة لمضخة الرام المائي (0 كهرباء): مسح السقوط الهيدروليكي وأنبوب الدفع الحديدي (4–6× H₁)، تجميع صمام الكبس النحاسي وغرفة الضغط + ثقب السنيفر 1 مم، الخزانات العازلة وحماية التجمّد/الطمى، والجدوى طوال العام.',
+    summaryEn: 'End-to-end Hydraulic Ram Pump blueprint: intake creek surveying & rigid steel drive-pipe sizing (4–6× H₁), brass waste/delivery valve assembly + 1mm snifter hole, uphill pipeline friction sizing, silt protection & 24/7 water ROI.',
     prerequisitesAr: ['توفر مصدر مائي جارٍ (عين أو ساقية) بسقوط رأسي لا يقل عن 1–1.5 متر', 'عدم استخدام أنبوب PVC مرن في خط الدفع الواصل للمضخة'],
     prerequisitesEn: ['Flowing creek or canal with ≥1–1.5m vertical elevation drop', 'Rigid galvanized steel drive pipe (never flexible PVC) on intake side'],
     conceptNodes: [
-      { id: 'rm-1', labelAr: 'المطرقة المائية وأنبوب الدفع الحديدي (4–6× H1)', labelEn: 'Rigid Drive Pipe & Water Hammer', tagAr: 'هيدروليك', tagEn: 'Drive Line', learnAnythingTopic: 'physics' },
-      { id: 'rm-2', labelAr: 'صمام الكبس المتأرجح (Swing/Waste Valve)', labelEn: 'Brass Impulse Waste Valve', tagAr: 'صمام', tagEn: 'Impulse', learnAnythingTopic: 'mechanics' },
-      { id: 'rm-3', labelAr: 'غرفة ضغط الهواء + ثقب السنيفر 1 مم', labelEn: 'Air Vessel & 1mm Snifter Hole', tagAr: 'ضغط', tagEn: 'Air Dome', learnAnythingTopic: 'engineering' },
+      { id: 'rm-1', labelAr: 'المطرقة المائية وأنبوب الدفع الحديدي (4–6× H1)', labelEn: 'Rigid Drive Pipe & Water Hammer', tagAr: 'تأسيس', tagEn: 'Drive Line', learnAnythingTopic: 'physics' },
+      { id: 'rm-2', labelAr: 'صمام الكبس المتأرجح وغرفة الهواء + السنيفر 1 مم', labelEn: 'Impulse Valve, Air Dome & 1mm Snifter', tagAr: 'تجميع', tagEn: 'Assembly', learnAnythingTopic: 'mechanics' },
+      { id: 'rm-3', labelAr: 'خط التوصيل العلوي وحوض الترقيد ضد الرواسب', labelEn: 'Delivery Line Friction & Silt Box', tagAr: 'صيانة', tagEn: 'Silt & Pipe', learnAnythingTopic: 'engineering' },
+      { id: 'rm-4', labelAr: 'ضبط الضربات (45–75/د) وتشغيل مزارع الري 24/7', labelEn: 'Tuning Beats/Min & Gravity Drip ROI', tagAr: 'تشغيل', tagEn: 'Tuning & ROI', learnAnythingTopic: 'irrigation' },
     ],
     modules: [
       {
         id: 'ram-m1',
-        titleAr: 'قوانين الطول والقطر: لماذا يفشل الرام إذا صُنع بأنبوب بلاستيكي في الدفع؟',
-        titleEn: 'Drive Pipe Sizing (4–6× Drop): Why Steel Beats Plastic on Water Hammer Shock',
-        durationMin: 18,
+        titleAr: 'قوانين السقوط وأنبوب الدفع الحديدي (4.5–6× H₁): لماذا يفشل الرام بأنبوب بلاستيكي؟',
+        titleEn: 'Drive Pipe Sizing (4.5–6× Drop): Why Steel Beats Plastic on Water Hammer Shock',
+        durationMin: 15,
         objectiveAr: 'ضبط زخم العمود المائي لضمان ارتداد ضغط قوي يفتح صمام الخزان العلوي.',
         objectiveEn: 'Design intake inertia and angle so every valve slam converts cleanly into vertical delivery head.',
         keyPointsAr: [
-          'أهم قاعدة على الإطلاق: أنبوب الدفع (Drive Pipe) بين البركة والمضخة يجب أن يكون حديداً صلباً (Galvanized Steel) بطول 4.5 إلى 6 أضعاف ارتفاع السقوط H₁؛ البلاستيك المرن يمتص الضربة فيموت الضخ!',
-          'تثبيت المضخة بالخرسانة (الباطون) أو بوتد حديدي في الأرض ضروري حتى لا تضيع طاقة الصدمة في اهتزاز الهيكل.',
-          'مضخة الرام لا تستهلك أي كهرباء وتستطيع عادة رفع ~10–20% من الماء الداخل إلى ارتفاع 8–15 ضعف ارتفاع السقوط مجاناً!'
+          'أهم قاعدة على الإطلاق: أنبوب الدفع (Drive Pipe) بين البركة والمضخة يجب أن يكون حديداً صلباً (Galvanized Steel Schedule 40) بطول 4.5 إلى 6 أضعاف ارتفاع السقوط H₁ (زاوية ميل 10–15° تقريباً)؛ البلاستيك المرن يمتص الضربة فيموت الضخ!',
+          'تثبيت المضخة بالخرسانة (الباطون) أو بوتد حديدي في الأرض ضروري حتى لا تضيع طاقة الصدمة في اهتزاز الهيكل أو كسر السنون النحاسية.',
+          'بما أن الرام يضخ بدون كهرباء 24 ساعة، تكفي كفاءة تحويل 50–65% (رفع ~10–20% من ماء الساقية إلى ارتفاع 8–15 ضعف ارتفاع السقوط مجاناً طوال العام).'
         ],
         keyPointsEn: [
-          'Golden rule: the drive pipe must be heavy rigid galvanized steel sized 4.5–6× vertical drop H1; plastic tubing flexes and absorbs water-hammer energy.',
-          'Bolt the ram body onto a concrete block or timber anchor so 100% of surge momentum enters the pressure dome.',
-          'Expect 10–20% continuous water recovery up to 8–15× your drop elevation 24 hours a day with zero power bills.'
+          'Golden rule: the drive pipe must be heavy rigid galvanized steel sized 4.5–6× vertical drop H1 (around 10–15° slope); plastic tubing flexes and absorbs water-hammer energy.',
+          'Anchor the ram body tightly to a concrete pad or timber crib so 100% of surge momentum slams into the pressure dome instead of vibrating fittings loose.',
+          'Running 24/7 at 50–65% mechanical efficiency raises ~10–20% of source creek water up to 8–15× your drop head at zero power cost.'
         ],
         exerciseAr: 'أدخل في حاسبة مضخة الكبس صبيب 2.5 لتر/ثانية وسقوط 3 م ورفع 25 م لمعرفة عدد اللترات الصاعدة يومياً.',
         exerciseEn: 'Enter 2.5 L/s source flow, 3m drop H1, and 25m lift H2 to compute exact daily liters pumped and drive pipe length.'
@@ -2763,21 +3238,61 @@ export const COURSES_PART_2: IconCourse[] = [
         id: 'ram-m2',
         titleAr: 'تجميع صمام الكبس النحاسي وغرفة الضغط الهوائية وثقب السنيفر (Snifter)',
         titleEn: 'Building Brass Impulse Valve, Air Chamber & 1mm Snifter Air Replenisher',
-        durationMin: 18,
+        durationMin: 16,
         objectiveAr: 'ضمان استمرار الضخ شهوراً دون أن يمتلئ خزان الهواء بالماء ويتوقف الارتداد.',
         objectiveEn: 'Assemble off-the-shelf plumbing fittings with auto air replenishment so the ram runs unattended.',
         keyPointsAr: [
           'ضع صمام عدم رجوع نحاسي (Clapet) متأرجح أو بياي خفيف رأسياً بحيث يندفع الماء سريعاً ثم يغلقه بقوة فينعكس الضغط نحو الصمام الثاني المتصل بخزان الضغط.',
-          'غرفة الضغط الهوائية (أنبوب عمودي واسع مسدود القمة بحجم ≥10–25 لتر) تمتص الصدمات وتدفع الماء بسلاسة في أنبوب التوصيل الطويل حتى القمة.',
-          'بدون ثقب إبرة 1 مم (Snifter Hole) أسفل صمام التوصيل، يذوب الهواء داخل الماء بعد أيام وتتوقف المضخة؛ هذا الثقب يسحب فقاعة هواء صغيرة مع كل ضربة لإبقاء الخزان مشحوناً دائماً!'
+          'غرفة الضغط الهوائية (أنبوب عمودي واسع مسدود القمة بحجم ≥10–25 لتر، حوالي 40× حجم الماء المندفع في الضربة الواحدة) تمتص الصدمات وتدفع الماء بسلاسة في أنبوب التوصيل الطويل حتى القمة.',
+          'بدون ثقب إبرة 1 مم (Snifter Hole) أسفل صمام التوصيل، يذوب الهواء داخل الماء تحت الضغط بعد أيام وتتوقف المضخة؛ هذا الثقب يسحب فقاعة هواء صغيرة مع كل ارتداد لإبقاء الخزان مشحوناً دائماً!'
         ],
         keyPointsEn: [
           'Mount an upside-down brass swing check valve as the waste valve so accelerating flow slams it shut and spikes pressure past the delivery check valve.',
-          'Top the vertical assembly with an airtight pressure dome (2/3 air pocket) that smooths violent pulses into steady pipe flow.',
-          'Drill a tiny 1mm snifter pinhole just below the delivery check valve so vacuum rebound sucks in tiny air bubbles every cycle, keeping the pressure chamber alive forever.'
+          'Top the vertical assembly with an airtight pressure dome (2/3 air pocket, volume ~40× single-stroke delivery) that smooths violent pulses into steady pipe flow.',
+          'Drill a tiny 1 mm snifter pinhole just below the delivery check valve so negative rebound pressure pulls tiny air bubbles every cycle, keeping the pressure chamber alive forever.'
         ],
         exerciseAr: 'اختبر نسبة رفع عالية جداً (مثل 50م من سقوط 2م) لمراقبة تحذير النسبة الهندسية H2/H1.',
         exerciseEn: 'Test a steep lift ratio like 50m from 2m drop to observe mechanical head-ratio advisories.'
+      },
+      {
+        id: 'ram-m3',
+        titleAr: 'حماية الرواسب، خزان التغذية (Standpipe)، وتصميم خط التوصيل العلوي الطويل',
+        titleEn: 'Drive-Box Silt Traps, Intermediate Standpipes & Low-Friction Delivery Piping',
+        durationMin: 14,
+        objectiveAr: 'حماية الصمامات من الرمل والحصى وتقليل فاقد الاحتكاك في أنبوب الصعود الطويل للمزرعة.',
+        objectiveEn: 'Prevent valve jamming from river grit and minimize uphill friction losses across 100–500 m pipelines.',
+        keyPointsAr: [
+          'إذا كان مصدر الماء نهراً بعيداً بطول >25 م عن المضخة، لا تمد أنبوب الدفع الحديدي 50 متراً! ضع خزاناً صغيراً مفتوحاً (Standpipe / Drive Box) عند الطول المثالي 4–6× H₁ تغذيه الساقية بماسورة واسعة عادية.',
+          'ركّب مصفاة مزدوجة من الشبك المعدني + حوض ترسيب رمل قبل دخول أنبوب الدفع؛ فحصوة واحدة عالقة تحت الصمام النحاسي توقف الضخ فوراً.',
+          'في أنبوب التوصيل العلوي (Delivery Pipe): يمكنك استخدام HDPE رخيص ومرن، لكن اختر قطراً مناسباً (25–32 مم للمزارع) لتجنب فاقد الاحتكاك عبر المسافات الطويلة (>200 م) وركّب حنفية تفريغ ضد التجمّد في الجبال.'
+        ],
+        keyPointsEn: [
+          'If your creek sits >25 m away, never build a 50 m rigid drive pipe! Run a cheap wide feeder pipe into a small open masonry Drive Box positioned cleanly at 4.5–6× H1 above the ram.',
+          'Fit a sediment settling trap and fine intake mesh screen—one tiny pebble wedged under the brass check seat stalls water-hammer cycling.',
+          'Uphill delivery lines can safely use flexible HDPE pipe (25–32 mm) sized carefully so pipe friction stays <5% of static lift H2, with drain valves in frost zones.'
+        ],
+        exerciseAr: 'احسب طول أنبوب الدفع المثالي وأفضل قطر لخط التوصيل الصاعد لمسافة 180 م وارتفاع 22 م.',
+        exerciseEn: 'Calculate ideal steel drive-pipe length and HDPE delivery diameter for a 180 m run climbing 22 m.'
+      },
+      {
+        id: 'ram-m4',
+        titleAr: 'معايرة عدد الضربات (45–75/دقيقة)، تخزين الجاذبية، والعائد الاقتصادي طوال العام',
+        titleEn: 'Tuning Stroke Cadence (45–75 BPM), Hilltop Storage & Gravity Drip Economics',
+        durationMin: 15,
+        objectiveAr: 'ضبط وزن الصمام لزيادة كمية الماء الصاعد وربط الخزان العلوي بشبكة ري جاذبية صفر تكلفة.',
+        objectiveEn: 'Fine-tune waste valve spring/weight for peak daily liters and pair rooftop/hilltop cisterns with drip lines.',
+        keyPointsAr: [
+          'عدِّل وزن صمام الكبس أو شد النابض حتى تسمع إيقاعاً ثابتاً يتراوح بين 45 و75 ضربة/دقيقة (الضربات البطيئة جداً ترفع لارتفاع أعلى بصبيب أقل، والسريعة تضاعف الصبيب للارتفاعات المتوسطة).',
+          'بما أن الرام يضخ بصبيب هادئ متواصل 24 ساعة، خزّن ماء الليل والنهار في صهريج أرضي أو بركة مبطنة بأعلى نقطة في المزرعة (ضغط 0.8–1.5 بار بالجاذبية) لتشغيل شبكة التنقيط مجاناً!',
+          'قارن اقتصادياً: رام نحاسي 2 بوصة يضخ ~6,000–12,000 لتر/يوم على ارتفاع 25 م يكلف مرة واحدة في العمر ويوفر سنوياً ما قيمته 600–1,400$ من الديزل أو الألواح الشمسية وبطارياتها.'
+        ],
+        keyPointsEn: [
+          'Adjust waste valve bolt weights or spring tension to tune cadence between 45–75 beats/minute (slower strokes maximize head pressure, faster strokes maximize volume at modest lifts).',
+          'Collect gentle 24/7 continuous discharge in a hilltop lined pond or masonry tank (10–15 m above crops = 1–1.5 Bar natural gravity drip pressure).',
+          'Unit economics: a sturdy 2-inch ram pump delivering 6,000–12,000 L/day up 25 m replaces $600–$1,400/yr in diesel or battery replacements with 20+ year brass longevity.'
+        ],
+        exerciseAr: 'شاهد في النتائج كيف يغطي الرام احتياج بساتين المزرعة بالتنقيط مع توفير 100% من فاتورة الطاقة.',
+        exerciseEn: 'Compare 24/7 ram pump daily tank accumulation against orchard drip water demand at zero fuel cost.'
       },
     ],
     quiz: [
@@ -2799,9 +3314,17 @@ export const COURSES_PART_2: IconCourse[] = [
         explanationAr: 'تمدد البلاستيك يشتت موجة الضغط (الارتداد الهيدروليكي) فتعجز المضخة عن فتح صمام التوصيل العالي.',
         explanationEn: 'Flexible pipe walls bulge on impact and kill the shock wave before it can force water upward past the check valve.',
       },
+      {
+        questionAr: 'إذا كانت الساقية تبعد 60 متراً عن نقطة المضخة المناسبة، ما التصميم الهندسي الصحيح لأنبوب الدفع؟',
+        questionEn: 'If your stream intake sits 60 meters away from the ideal lower ram site, how should you connect the drive pipe?',
+        optionsAr: ['استخدام ماسورة عادية لنقل الماء إلى خزان مفتوح (Drive Box) يوضع عند المسافة المثالية 4.5–6× H₁ ومنه أنبوب دفع حديدي قصير للمضخة', 'مد 60 متراً من أنبوب الدفع الحديدي الرفيع بالكامل', 'وضع المضخة في الأعلى وسحب الماء من الأسفل بالشفط'],
+        optionsEn: ['Feed a wide open pipe into a small masonry Drive Box located at 4.5–6× H1 above the ram, then run the rigid steel drive pipe from there', 'Run 60 m of narrow steel drive pipe directly', 'Mount the ram uphill and suck water up'],
+        correctIndex: 0,
+        explanationAr: 'طول أنبوب الدفع المفرط يبطئ التسارع المائي ويضعف الصدمة؛ والخزان الوسيط المفتوح يحافظ على الطول الهيدروليكي القياسي.',
+        explanationEn: 'Overly long drive pipes choke flow acceleration; an open standpipe Drive Box resets the rigid drive length strictly to 4.5–6× H1.',
+      },
     ],
   },
-
   {
     iconId: 'vortex_cold_room',
     category: 'offgrid',
@@ -2813,52 +3336,93 @@ export const COURSES_PART_2: IconCourse[] = [
     learnAnythingTitleEn: 'Ranque-Hilsch Vortex Tube Cooling & Insulation',
     titleAr: 'دورة صناعة ثلاجة وغرفة تبريد بأنابيب الفورتكس (Ranque-Hilsch Vortex Tube)',
     titleEn: 'Vortex Tube Refrigeration: Air Drying, 10cm PIR Insulation & Heat Recovery',
-    summaryAr: 'افهم فيزياء أنبوب الدوامة الذي يقسم الهواء المضغوط إلى تيار متجمد (-20°م) وآخر ساخن (+70°م) بدون فريون، وكيفية بناء غرفة تبريد معزولة + تقييم كفاءة الطاقة بأمانة.',
-    summaryEn: 'Understand Ranque-Hilsch physics splitting compressed air into sub-zero blast & +70°C hot stream with zero refrigerant, plus air drying, 10cm PIR box design & honest COP comparison.',
-    prerequisitesAr: ['فهم حاجة أنبوب الفورتكس إلى هواء مضغوط جاف (5–8 بار) وتجفيف الرطوبة لمنع تجمد الفوهة', 'استخدام عزل حراري سميك 10 سم PIR / بولي يوريثان لتقليل الفاقد الحراري لأدنى حد'],
+    summaryAr: 'تصميم متكامل لغرف التبريد بالفورتكس دون فريون: فيزياء مولد الدوامة وضبط نسبة البرد 65%، تجفيف الهواء (-20°م ندى) لمنع الجليد، بناء غرفة PIR 10 سم مانعة للتسرب، وتقييم كفاءة COP مع استغلال الطرف الحار +70°م.',
+    summaryEn: 'Full Ranque-Hilsch cold storage project: vortex swirl internals & 65% cold mass tuning, 5µm moisture-trap drying, airtight 10cm PIR box design, +70°C hot-side drying recovery & honest COP economics.',
+    prerequisitesAr: ['فهم حاجة أنبوب الفورتكس إلى هواء مضغوط جاف (5–8 بار) وتجفيف الرطوبة لمنع تجمد الفوهة', 'عزل حراري سميك 10 سم PIR لتقليل الفاقد الحراري لأدنى حد'],
     prerequisitesEn: ['Clean dry compressed air supply (5–8 Bar) with coalescing moisture trap', 'High-R-value 10cm polyurethane/PIR insulation to retain cooling inside cabinet'],
     conceptNodes: [
-      { id: 'vx-1', labelAr: 'فصل الدوامة البارد 65% والساخن 35%', labelEn: 'Ranque-Hilsch Flow Split (65% Cold)', tagAr: 'فيزياء', tagEn: 'Vortex', learnAnythingTopic: 'physics' },
-      { id: 'vx-2', labelAr: 'مجفف الهواء 5µm (منع انسداد الجليد)', labelEn: '5µm Air Dryer (Freeze Prevention)', tagAr: 'هواء جاف', tagEn: 'Filtration', learnAnythingTopic: 'engineering' },
-      { id: 'vx-3', labelAr: 'عزل PIR 10 سم واسترداد الطرف الساخن للتجفيف', labelEn: '10cm PIR Box + Hot-End Dryer Recovery', tagAr: 'كفاءة', tagEn: 'Dual Heat', learnAnythingTopic: 'energy' },
+      { id: 'vx-1', labelAr: 'فصل الدوامة البارد 65% ومولد السويرل', labelEn: 'Swirl Generator & 65% Cold Split', tagAr: 'فيزياء', tagEn: 'Vortex', learnAnythingTopic: 'physics' },
+      { id: 'vx-2', labelAr: 'تجفيف الهواء 5µm (منع انسداد الجليد)', labelEn: '5µm Air Dryer (Freeze Prevention)', tagAr: 'هواء جاف', tagEn: 'Filtration', learnAnythingTopic: 'engineering' },
+      { id: 'vx-3', labelAr: 'غرفة عزل PIR 10 سم والأختام المغناطيسية', labelEn: '10cm PIR Panel & Magnetic Seals', tagAr: 'بناء الغرفة', tagEn: 'Cold Box', learnAnythingTopic: 'thermodynamics' },
+      { id: 'vx-4', labelAr: 'أمانة COP واسترداد الطرف الساخن للتجفيف', labelEn: 'Honest COP & +70°C Dryer Loop', tagAr: 'كفاءة وجدوى', tagEn: 'Dual Heat', learnAnythingTopic: 'energy' },
     ],
     modules: [
       {
         id: 'vortex-m1',
-        titleAr: 'تصميم أنبوب الدوامة: مولد الدوامة، نسبة الفصل 65% ومشكلة الرطوبة المتجمدة',
-        titleEn: 'Vortex Internals: Swirl Generator, 65% Cold Valve & Eliminating Nozzle Freeze-Ups',
-        durationMin: 20,
-        objectiveAr: 'منع تجمد الرطوبة داخل قلب الفورتكس والحصول على أقصى هبوط حراري مستقر.',
-        objectiveEn: 'Ensure sub-zero vortex operation stays ice-free and achieves peak ΔT drop.',
+        titleAr: 'فيزياء أنبوب الدوامة ومولد السويرل وضبط صمام المخروط على 65% تدفق بارد',
+        titleEn: 'Vortex Internals: Swirl Generator, Counter-Vortex Mixing & Peak BTU 65% Cold Fraction',
+        durationMin: 15,
+        objectiveAr: 'توليد أقصى قدرة تبريد فعلية (واط/BTU) بدلاً من التبريد الوهمي منخفض التدفق.',
+        objectiveEn: 'Tune hot-side cone valve to 65–70% cold mass fraction for peak refrigeration wattage.',
         keyPointsAr: [
-          'يدخل الهواء المضغوط (5–7 بار) عبر فوهة مماسية (Swirl Generator) ليدور بسرعة تفوق 500,000 دورة/دقيقة؛ الطبقة الخارجية تسخن وتخرج من صمام المخروط، واللب الداخلي يتمدد فيبرد فوراً حتى -20°م أو أقل!',
-          'لأعلى قدرة تبريد (واط) داخل غرفة المزرعة: اضبط صمام المخروط الساخن ليخرج ~65–70% من الهواء نحو الجهة الباردة (وليس 20% التي تعطي حرارة أبرد جداً لكن كمية هواء قليلة جداً!).',
-          'الخطر رقم 1 في الورش الفلاحية: الهواء القادم من الكمبريسور مشبع ببخار الماء فيتجمد مباشرة عند الفوهة ويسد الأنبوب! الحل الإلزامي هو فلتر مجفف 5 ميكرون فاصل للماء والزيت.'
+          'يدخل الهواء المضغوط (5–7 بار) عبر 4–6 ثقوب مماسية دقيقة (Swirl Generator) ليدور بسرعة تفوق 500,000 دورة/دقيقة؛ الهواء المحيطي يسخن (+70°م) بينما اللب الداخلي يتمدد ويبرد حتى -20°م.',
+          'الخطأ الشائع للمبتدئ: إغلاق صمام الساخن ليعطي -35°م في فوهة البرد — هذا يخفض كمية الهواء الباردة لـ 20% فتكون طاقة التبريد بالواط ضعيفة جداً! لغرف التبريد افتح البرد لـ 65–70% من التدفق الكلي لأعلى BTU.',
+          'اختر طول الأنبوب الداخلي بحوالي 25–30× القطر الداخلي للأنبوب مع كاتم صوت (Muffler) عند المخارج لتخفيض الضجيج لما دون 72 dBA.'
         ],
         keyPointsEn: [
-          'Compressed air (5–7 Bar) spins tangentially past a vortex generator: outer swirling gas warms to +70°C while core inner flow expands down to -20°C or lower.',
-          'For highest total refrigeration watts inside a cold room, adjust the hot cone valve to ~65% cold mass fraction rather than 20% ultra-cold low-flow mode.',
-          'Mandatory rule: install a 5-micron coalescing water/oil separator immediately before the vortex inlet—damp compressor air will freeze solid inside the nozzle!'
+          'Compressed air (5–7 Bar) enters tangentially past a 4–6 slot swirl generator above 500,000 RPM—outer gas heats to +70°C while core air expands below -20°C.',
+          'Common mistake: pinching the cone valve down for extreme -35°C cold air leaves only 20% mass flow! Target 65–70% cold fraction for maximum total refrigeration watts.',
+          'Match vortex barrel length at 25–30× bore diameter and attach acoustic mufflers to both outlets to keep shop noise <72 dBA.'
         ],
         exerciseAr: 'أدخل حجم غرفة 4 م³ وأنبوبين عند ضغط 6 بار في حاسبة الفورتكس لقراءة كمية الهواء (لتر/دقيقة) وحرارة النفث البارد.',
         exerciseEn: 'Enter 4 m³ chamber, 2 active tubes, and 6 Bar pressure in the Vortex Cold Room calculator to review airflow & BTU/h output.'
       },
       {
         id: 'vortex-m2',
-        titleAr: 'بناء الغرفة المعزولة (10 سم PIR) + أمانة مقارنة الطاقة واسترداد الطرف الساخن',
-        titleEn: '10cm PIR Cold Box + Honest Energy Trade-off & Hot-Side Crop Drying Loop',
-        durationMin: 20,
-        objectiveAr: 'اتخاذ القرار الهندسي الصائب متى تستخدم الفورتكس وكيف تضاعف عائده.',
-        objectiveEn: 'Make smart economic choices comparing Vortex compressed-air cooling vs classic chillers.',
+        titleAr: 'حماية الفوهة من التجمّد: مصفاة الماء 5µm وخط الأنابيب النظيف الخالي من الزيت',
+        titleEn: 'Preventing Freeze Blockages: 5µm Coalescing Water/Oil Trap & Pneumatic Piping',
+        durationMin: 14,
+        objectiveAr: 'ضمان استقرار حرارة الفورتكس ساعات طويلة بدون توقف فجائي بسبب تشكل الثلج.',
+        objectiveEn: 'Strip compressor oil mist and water condensate completely before the supersonic swirl nozzle.',
         keyPointsAr: [
-          'تثبّت جسم الفورتكس خارج جدار الغرفة وتُوجّه فوهة البرد للداخل مع مانع تسرب مطاطي، وتُخرج أنبوب الهواء الساخن بعيداً تماماً عن الجدران.',
-          'العزل الكثيف (ألواح بولي يوريثان PIR سماكة 10 سم بدون فواصل + باب مطاطي محكم) يقلل زمن احتياج تشغيل ضاغط الهواء للنصف.',
-          'التقييم العلمي الأمين: كفاءة الفورتكس (COP ~0.15) أقل من ثلاجة الفريون العادية للعمل 24س كهربائياً؛ لكنه خارق في: 1) التبريد الموضعي اللحظي 2) استخدام خزانات هواء مشحونة بالرياح/الماء 3) توجيه الهواء الساخن +70°م مباشرة لتجفيف الأعشاب والذرة بينما البارد يبرد الغرفة!'
+          'الخطر رقم 1 في الورش الفلاحية: الهواء القادم من الكمبريسور أو الترومب الرطب يحتوي بخار ماء يتجمد فوراً على حافة الفوهة (-15°م) ويسد الأنبوب!',
+          'الحل الإلزامي: ركّب وحدة FRL عالية التدفق تتكون من فاصل طرد مركزي للماء + فلتر 5 ميكرون (Coalescing Filter) + مصرف أوتوماتيكي قبل أنبوب الفورتكس مباشرة (دون مزيتة طبعاً!).',
+          'استخدم خراطيم هواء بقطر لا يقل عن 12–16 مم (½ بوصة) لتفادي هبوط الضغط، لأن هبوط الضغط من 7 إلى 4 بار يخفض قدرة التبريد للنصف.'
         ],
         keyPointsEn: [
-          'Mount the stainless vortex tube body through the outer panel sealing the cold outlet inside and insulating the +70°C hot exhaust outside.',
-          'Build chamber walls with airtight 10cm PIR polyurethane panels & magnetic door gaskets to slash compressor run duty cycle.',
-          'Engineering honesty: Vortex COP (~0.15) uses more kWh than vapor compression if run 24/7 on a grid compressor—use it for instant shock chilling, wind/water compressed air banks, or dual cold-room + hot-air drying!'
+          '#1 field failure: damp compressor air freezes solid inside tiny swirl slots at -15°C!',
+          'Mandatory hardware: fit an oversized 5-micron coalescing water/oil separator with auto-drain right at the vortex inlet (NEVER install an inline oil lubricator!).',
+          'Pipe ≥12–16 mm (1/2-inch) supply lines close to the chamber so line pressure drop never steals precious cooling ΔT.'
+        ],
+        exerciseAr: 'تأكد في نتائج الفورتكس من متطلب التدفق (L/min) واختر ضاغطاً أو ترومب يغطي الضغط بوفرة.',
+        exerciseEn: 'Inspect L/min compressed-air flow in Vortex results to verify pipe diameter and dryer capacity.'
+      },
+      {
+        id: 'vortex-m3',
+        titleAr: 'هندسة غرفة التبريد المعزولة (PIR 10 سم)، تهوية الضغط الزائد وتوزيع البرودة',
+        titleEn: '10cm PIR Cold Box Construction, Overpressure Exhaust Venting & Uniform Air Circulation',
+        durationMin: 15,
+        objectiveAr: 'منع تسرب البرودة عبر الأبواب وتفادي اختناق تدفق الفورتكس بضغط راجع داخل الغرفة.',
+        objectiveEn: 'Seal high-R polyurethane walls cleanly while providing a controlled warm air return bleed port.',
+        keyPointsAr: [
+          'ابنِ جدران وسقف وأرضية الغرفة بألواح الساندوتش المعزولة بولي يوريثان PIR سماكة 10 سم (قيمة R-30 تقريباً) مع غلق كل الفواصل بسيليكون البولي يوريثان وباب بأختام مطاطية مغناطيسية.',
+          'ملاحظة فيزيائية دقيقة: أنبوب الفورتكس يضخ هواءً متجدداً إلى داخل الغرفة! لو كانت الغرفة محكمة 100% بلا ثقب عادم، سيرتفع الضغط الداخلي وتنخفض كفاءة الفورتكس؛ الحل: أنبوب عادم خلفي بقطر صغير أعلى نقطة سحب دافئة مزود بصمام رفرف خفيف يطرد الهواء الدافئ فقط.',
+          'وزّع النفث البارد عبر قناة أفقية مثقبة في سقف الغرفة لتسقط البرودة بانتظام فوق الصناديق دون تجميد المحصول الملاصق للفوهة.'
+        ],
+        keyPointsEn: [
+          'Build walls, roof, and floor with tongue-and-groove 10 cm PIR polyurethane panels (~R-30), sealing joints tightly with closed-cell foam and magnetic door gaskets.',
+          'Critical detail: unlike sealed Freon coils, a Vortex tube pushes fresh air into the box! Add a small weighted flapper bleed port at the warm floor/door return so positive pressure never chokes nozzle velocity.',
+          'Diffuse the cold jet along a perforated overhead PVC plenum so produce chills evenly without localized frostbite.'
+        ],
+        exerciseAr: 'قارن ساعات التشغيل اليومي لغرفة 4 م³ بعزل 10 سم PIR مقابل عزل رقيق 3 سم في حساب الأحمال.',
+        exerciseEn: 'Compare daily runtime requirements for a 4 m³ chamber built with 10 cm PIR vs thin 3 cm foam.'
+      },
+      {
+        id: 'vortex-m4',
+        titleAr: 'أمانة تقييم الطاقة (COP) ومتى يكون الفورتكس مجدياً vs التبريد التقليدي + استرداد +70°م',
+        titleEn: 'Honest COP Physics (~0.15), Ideal Use Cases & +70°C Hot-Side Heat Recovery',
+        durationMin: 16,
+        objectiveAr: 'اتخاذ القرار الهندسي والمالي الصائب قبل شراء المعدات وتوظيف الطرف الحار للربح.',
+        objectiveEn: 'Deploy Vortex tubes where free hydro/wind air or dual cooling+drying offsets grid electrical cost.',
+        keyPointsAr: [
+          'التقييم العلمي الأمين: تشغيل أنبوب فورتكس عبر ضاغط كهربائي يستهلك طاقة أكبر بـ 6–10 مرات لكل وحدة تبريد من ضاغط الفريون العادي (COP ~0.12–0.18 مقابل ~2.5 للفريون) — لذا لا ينصح به للتشغيل المستمر 24/7 على كهرباء الشبكة!',
+          'متى يتفوق الفورتكس مالياً وفنياً؟ 1) عند توفر ضغط هواء مجاني 24/7 من الترومب المائي أو طواحين الهواء 2) للتبريد الصدمي السريع لبضائع قصيرة المدى أو في ورش بلا فنيي فريون (صيانة = صفر قطع متحركة) 3) للاستفادة المزدوجة.',
+          'الاستغلال المزدوج: وجّه الهواء الحار الجاف (+65–75°م، 35% من الإمداد) مباشرة إلى نفق تجفيف للأعشاب والتمور والطماطم فتغطي قيمة المجففات كلفة التشغيل بالكامل!'
+        ],
+        keyPointsEn: [
+          'Engineering honesty: driving a Vortex tube with a grid electric piston compressor has COP ~0.12–0.18 vs ~2.5 for standard vapor chillers—never run electric compressors 24/7 for bulk cold storage.',
+          'Where Vortex wins decisively: 1) paired with zero-watt Water Trompe or wind-driven air banks, 2) zero-maintenance spot shock chilling in harsh dust, and 3) co-generation.',
+          'Dual monetization: duct the bone-dry +65–75°C hot exhaust directly through herb, date, or tomato drying trays so dried crop sales pay off the air supply!'
         ],
         exerciseAr: 'غيّر الضغط من 4 إلى 8 بار في الحاسبة لملاحظة قفزة ΔT وتزايد استهلاك الهواء (لتر/دقيقة).',
         exerciseEn: 'Test 4 Bar vs 8 Bar in Vortex Cold Room to inspect temperature drop ΔT against compressed-air L/min demand.'
@@ -2883,69 +3447,118 @@ export const COURSES_PART_2: IconCourse[] = [
         explanationAr: 'الاستفادة المزدوجة من الطرف الساخن (تجفيف مجاني) مع العزل الجيد والتشغيل للتبريد السريع تحسن العائد الاقتصادي بشكل ملموس.',
         explanationEn: 'Combining airtight 10cm PIR insulation with simultaneous heat recovery (+70°C dryer exhaust) extracts value from both vortex outlets.',
       },
+      {
+        questionAr: 'عند ضبط صمام أنبوب الفورتكس لغرفة تبريد، لماذا نختار نسبة تدفق بارد ~65–70% بدلاً من 20% رغم أن 20% يعطي درجة برودة أدنى في المخرج؟',
+        questionEn: 'When cooling an insulated chamber with a Vortex tube, why adjust the cone valve to ~65–70% cold fraction instead of 20% even though 20% yields a lower thermometer reading?',
+        optionsAr: ['لأن كمية الهواء الكبيرة عند 65% تمنح أقصى قدرة تبريد إجمالية بالواط (BTU/h) مقارنة بهواء شحيح جداً عند 20%', 'لأن 20% يحرق المحاصيل', 'لإخراج الماء السائل من الفوهة'],
+        optionsEn: ['Higher cold air mass flow at 65% extracts maximum total refrigeration watts (BTU/h) compared to tiny airflow at 20%', 'Because 20% burns produce', 'To pump liquid water'],
+        correctIndex: 0,
+        explanationAr: 'قدرة التبريد تساوي التدفق الكتلي × السعة الحرارية × فرق الحرارة؛ وتتحقق ذروة هذا الجداء عند نسبة بارد 65–70%.',
+        explanationEn: 'Total cooling power equals mass flow × specific heat × ΔT; maximum total watts consistently peaks around 65–70% cold mass fraction.',
+      },
     ],
   },
-
   {
     iconId: 'evaporative_cooler',
     category: 'offgrid',
     emoji: '🏺',
     levelAr: 'مبتدئ ← مصمم برادات تبخيرية',
     levelEn: 'Beginner → Zero-Power Evaporative Cooler Maker',
-    durationMinutes: 45,
+    durationMinutes: 50,
     learnAnythingSlug: 'thermodynamics',
     learnAnythingTitleEn: 'Passive Evaporative Cooling (Zeer Pot & Charcoal Walls)',
     titleAr: 'دورة صناعة البراد الصحراوي الفلاحي بدون كهرباء (جرار الفخار وغرف الفحم)',
     titleEn: 'Zero-Electricity Evaporative Cold Storage: Clay Zeer Pots & Charcoal Sheds',
-    summaryAr: 'احفظ الحليب والأجبان والخضر 3–5 مرات أطول بدون ثلاجة ولا كهرباء عبر فيزياء التبخر الكامن، واضبط التهوية والظل والرمل/الفحم حسب مناخ منطقتك.',
-    summaryEn: 'Keep milk, eggs & produce crisp 3–5× longer with zero electricity using double clay Zeer pots or wet charcoal walls, tuned cleanly for your humidity zone.',
+    summaryAr: 'بناء برادات مزارع بـ 0 كهرباء لحفظ الحليب والأجبان والخضر 3–5 مرات أطول: فيزياء التبخر وحدود الرطوبة النسبية RH%، تصنيع جرار Zeer غير المطلية، هندسة غرف الفحم ذات التقطير الجاذبي، والنظافة وإطالة عمر المحاصيل.',
+    summaryEn: 'Zero-electricity cold chain engineering: psychrometric wet-bulb ΔT limits vs RH%, nested unglazed clay Zeer pot fabrication, walk-in wet-charcoal wall sheds & anti-mold produce storage rules.',
     prerequisitesAr: ['التأكد من أن الفخار المستخدم غير مطلي بطلاء زجاجي حتى يعبر الماء بمسامه', 'تحديد مكان ظل كامل يتعرض لنسيم هواء مستمر'],
     prerequisitesEn: ['Use unglazed porous terracotta or coarse lump charcoal mesh', 'Locate chamber under full ventilated roof shade'],
     conceptNodes: [
-      { id: 'ev-1', labelAr: 'حرارة التبخر الكامنة والرمل المبلل', labelEn: 'Latent Heat of Evaporation (Zeer)', tagAr: 'فيزياء', tagEn: 'Evaporation', learnAnythingTopic: 'physics' },
-      { id: 'ev-2', labelAr: 'أثر الرطوبة النسبية RH% على الهبوط الحراري', labelEn: 'Ambient RH% vs Cooling Drop ΔT', tagAr: 'مناخ', tagEn: 'Wet-Bulb', learnAnythingTopic: 'weather' },
-      { id: 'ev-3', labelAr: 'غرفة الجدران الفحمية (Charcoal Shed)', labelEn: 'Gravity-Drip Charcoal Cold Room', tagAr: 'حفظ', tagEn: 'Cold Shed', learnAnythingTopic: 'agriculture' },
+      { id: 'ev-1', labelAr: 'فيزياء التبخر والرطوبة النسبية RH%', labelEn: 'Wet-Bulb Physics & RH% Boundaries', tagAr: 'مناخ', tagEn: 'Wet-Bulb', learnAnythingTopic: 'weather' },
+      { id: 'ev-2', labelAr: 'جرار Zeer المسامية والرمل النهري المغسول', labelEn: 'Clay Zeer Pots & River Sand Pack', tagAr: 'فخار', tagEn: 'Zeer Pot', learnAnythingTopic: 'physics' },
+      { id: 'ev-3', labelAr: 'غرفة الجدران الفحمية بالتنقيط الجاذبي', labelEn: 'Gravity-Drip Charcoal Walk-In Shed', tagAr: 'غرف الخضر', tagEn: 'Charcoal Shed', learnAnythingTopic: 'engineering' },
+      { id: 'ev-4', labelAr: 'تصنيف المحاصيل ومنع العفن والترتيب الصحي', labelEn: 'Crop Compatibility & Hygiene Guard', tagAr: 'حفظ الغذاء', tagEn: 'Post-Harvest', learnAnythingTopic: 'agriculture' },
     ],
     modules: [
       {
         id: 'evap-m1',
-        titleAr: 'صناعة براد Zeer الفخاري وحساب الهبوط الحراري حسب جفاف الجو (RH%)',
-        titleEn: 'Building Double Clay Zeer Coolers & Wet-Bulb Temperature Drop Calibration',
-        durationMin: 16,
-        objectiveAr: 'تطبيق التصميم الصحيح لجرار الرمل المبلل وحساب درجة الحرارة المحققة بالداخل.',
-        objectiveEn: 'Build leak-free porous coolers and predict exact internal cooling margins cleanly.',
+        titleAr: 'فيزياء الرطوبة الكامنة (Wet-Bulb): أين ينجح التبريد التبخيري ومتى تضعف كفاءته؟',
+        titleEn: 'Evaporative Psychrometrics: Exact Wet-Bulb ΔT Drop & Climate Zones',
+        durationMin: 12,
+        objectiveAr: 'تجنب الفشل في الأجواء الساحلية الرطبة والتنبؤ الدقيق بدرجة الحرارة الداخلية قبل البناء.',
+        objectiveEn: 'Predict achievable internal temperature from ambient dry-bulb temperature and relative humidity (RH%).',
         keyPointsAr: [
-          'ضع إناءً فخارياً صغيراً داخل إناء أكبر منه بـ 10 سم في القطر، واملأ الفراغ بينهما برمل نهري نظيف مُشبع بالماء البارد، وغطِّ الفوهة بقطعة خيش/قماش مبلل.',
-          'بخر الماء من السطح الخارجي يسحب الحرارة من الوعاء الداخلي فيخفضها 10–17°م في الأجواء الجافة (رطوبة <35%).',
-          'في المناطق الساحلية الرطبة (>75% رطوبة) يضعف التبخر؛ لذا يظل البراد فعالاً خصوصاً في الصحراء والهضاب الداخلية والجبال الجافة!'
+          'كل غرام ماء يتبخر يمتص 2,260 جول من الحرارة المحيطة؛ عندما يتبخر الماء من الجدار نحو تيار هواء جاف، تسقط درجة حرارة الغرفة مقتربة من "حرارة البصلة الرطبة" (Wet-Bulb).',
+          'في الصحراء والهضاب الداخلية الجافة (رطوبة 15–35% RH وحرارة 38°م): ينخفض البراد 12–17°م ليعمل بفعالية مذهلة (21–24°م مع رطوبة عالية تمنع ذبول الورقيات).',
+          'في السواحل الرطبة جداً (>75% RH): الهواء مشبع بالبخار فلا يتبخر الماء بسرعة (<3–4°م هبوط فقط) — هنا يُنصح بالعزل الأرضي العميق أو الطاقة الشمسية بدلاً من الاعتماد الكلي على التبخر.'
         ],
         keyPointsEn: [
-          'Nest a smaller unglazed clay pot inside a 10cm-wider outer pot, pack coarse sand in the gap, wet the sand twice daily & top with damp burlap.',
-          'Evaporation through outer clay pores strips latent heat steadily, dropping inside temps 10–17°C in dry <35% RH climates.',
-          'Understand physics: evaporative coolers excel in arid/semi-arid farms; coastal >75% RH air suppresses evaporation drop.'
+          'Every gram of water evaporating absorbs 2,260 Joules of latent heat, chilling chamber air steadily toward ambient Wet-Bulb temperature.',
+          'In arid/semi-arid interiors (15–35% RH at 38°C), passive coolers deliver a sharp 12–17°C drop alongside crisp high storage humidity.',
+          'Along humid coasts (>75% RH), air moisture saturation shrinks ΔT to ~3–4°C—understand local climate limits before investing.'
         ],
         exerciseAr: 'أدخل في الحاسبة رطوبة جو 25% مقابل 75% لترى الفرق الدرامي في درجة الحرارة الداخلية للبراد.',
         exerciseEn: 'Compare 25% RH vs 75% RH inside Evaporative Cooler to see wet-bulb cooling limits immediately.'
       },
       {
         id: 'evap-m2',
-        titleAr: 'بناء غرفة خضر واسعة بجدران الفحم النباتي المبلل بالتنقيط الجاذبي',
-        titleEn: 'Walk-In Produce Shed Using Wet Charcoal Wire-Mesh Walls',
-        durationMin: 16,
-        objectiveAr: 'الانتقال من جرار الفخار الصغيرة إلى مخزن حقيقي يسع عشرات الصناديق دون كهرباء.',
-        objectiveEn: 'Scale zero-power cooling up to multi-crate walk-in farm cold storage.',
+        titleAr: 'صناعة براد Zeer الفخاري المزدوج: اختيار الطين، الرمل المغسول، والوضع الظلي',
+        titleEn: 'Double Clay Zeer Fabrication: Unglazed Porosity, Clean Sand & Shade Placement',
+        durationMin: 13,
+        objectiveAr: 'تجنب انسداد مسام الفخار بالأملاح أو تشققه والحصول على أقصى هبوط حراري منزلي أو مخبري.',
+        objectiveEn: 'Construct leak-free nested terracotta coolers with washed river sand and zero ceramic glaze.',
         keyPointsAr: [
-          'اصنع هيكلاً مزدوج الشبك المعدني بسمك 10–15 سم حول جدران الغرفة، واملأه بقطع الفحم النباتي الخشن (Charcoal) الذي يحتفظ بالماء ولا يتعفن.',
-          'ثبّت برميل ماء فوق السقف ينقط ببطء عبر خراطيم مثقبة أعلى جدران الفحم، واجمع الفائض في قناة سفلية لإعادة استعماله.',
-          'الظل التام فوق السقف + مرور الرياح الطبيعية عبر جدران الفحم يحول الغرفة إلى مخزن رطب بارد يحافظ على الطماطم والخضر طازجة 2–3 أسابيع!'
+          'اختر وعاءين من الفخار الأحمر غير المطلي نهائياً بالورنيش أو الطلاء الزجاجي، بفارق قطر ≥10 سم؛ ضع الوعاء الصغير فوق طبقة 5 سم رمل في قاع الكبير ثم املأ الفراغ برمل نهري مغسول جيداً من الطين.',
+          'أشبع الرمل بالماء البارد تدريجياً دون غمر حافة الوعاء الداخلي، وغطّ الفوهة بقطعة خيش أو قطن مبللة تتلامس أطرافها مع الرمل الرطب.',
+          'ضع البراد دائماً فوق منصب شبكي (بعيداً 20 سم عن الأرض الساخنة) في ظل تام مع تيار نسيم مستمر، وافرك جدار الفخار الخارجي بفرشاة كل شهر لإزالة أملاح الماء العسر.'
         ],
         keyPointsEn: [
-          'Build double 12cm galvanized mesh wall frames packed with coarse lump charcoal—rot-resistant and massive evaporative surface area.',
-          'Feed perforated drip pipes along top wall ridges from a gravity header tank and collect drip runoff for clean reuse.',
-          'Full overhead roof shade + natural cross-breeze drops shed temperature safely and cuts post-harvest produce shrink dramatically.'
+          'Nest a smaller unglazed terracotta pot inside a 10cm-wider outer pot over a 5 cm base layer of washed coarse river sand (never fine salty clay sand).',
+          'Keep the sand damp—not flooded—twice daily and drape clean damp cotton burlap across the mouth touching the wet sand perimeter.',
+          'Elevate pots 20 cm on slatted racks under deep ventilated shade and monthly brush off white mineral crusts deposited by hard water.'
+        ],
+        exerciseAr: 'احسب في الحاسبة كمية الماء اللازمة يومياً للحفاظ على براد سعة 100 كجم خضر أو أجبان.',
+        exerciseEn: 'Estimate daily wetting water for a clay Zeer bank storing 100 kg milk/cheese or greens.'
+      },
+      {
+        id: 'evap-m3',
+        titleAr: 'بناء غرفة الخضر الواسعة بجدران الفحم النباتي المبلل (Charcoal Cooler Shed)',
+        titleEn: 'Walk-In Produce Shed Using Wet Charcoal Wire-Mesh Walls & Gravity Drip',
+        durationMin: 13,
+        objectiveAr: 'بناء مخزن يتسع لـ 2–10 أطنان صناديق مزرعة بـ 0 واط كهرباء وبمواد رخيصة متوفرة محلياً.',
+        objectiveEn: 'Engineer durable termite-proof wire-framed charcoal walls with closed-loop drip collection.',
+        keyPointsAr: [
+          'اصنع هيكلاً مزدوج الشبك المعدني المجلفن بسمك 12–15 سم حول جدران الغرفة (أو في اتجاه الرياح السائدة + الجانبين) واملأه بقطع فحم الخشب الخشن مقاس 3–6 سم (الفحم مقاوم للتعفن ويمتص الماء بسخاء).',
+          'أنشئ سقفاً مزدوجاً: سقف داخلي معزول + مظلة علوية بارتفاع 40 سم فوقه تسمح بمرور الهواء الحار وتمنع شمس الظهيرة من لمس سقف الغرفة، مع مدخنة تهوية صغيرة.',
+          'ثبّت خزان ماء جاذبي فوق المظلة ينقط ببطء عبر خراطيم مثقبة أعلى جدران الفحم، واجمع الفائض في قناة خرسانية سفلية لإعادة استعماله بعد الترشيح.'
+        ],
+        keyPointsEn: [
+          'Frame double 12–15 cm galvanized weld-mesh walls packed with clean 3–6 cm lump hardwood charcoal—rot-resistant and massive evaporative surface area.',
+          'Build a double-roof fly-shade (40 cm ventilated air gap between sun roof and insulated ceiling) to block 100% solar radiation.',
+          'Gravity-drip water along perforated top wall headers from an overhead tank and recapture excess runoff cleanly in bottom gutters.'
         ],
         exerciseAr: 'احسب ماء الترطيب اليومي المطلوب لغرفة فحم بسعة 2 م³ أو 6 م³ عند حرارة الصيف 38°م.',
         exerciseEn: 'Size daily wetting water for a 2 m³ or 6 m³ charcoal cooler shed under 38°C summer air.'
+      },
+      {
+        id: 'evap-m4',
+        titleAr: 'جدول توافق المحاصيل داخل الغرف الرطبة وإطالة العمر التسويقي 3–5 مرات',
+        titleEn: 'Crop Storage Compatibility, Ethylene Separation & Anti-Mold Shelf Hygiene',
+        durationMin: 12,
+        objectiveAr: 'تفادي تعفن البصل والثوم بسبب الرطوبة العالية أو اسوداد الموز وتلف الخضر بغاز الإيثيلين.',
+        objectiveEn: 'Store leafy greens, tomatoes, dairy & berries safely inside high-RH coolers while keeping dry alliums outside.',
+        keyPointsAr: [
+          'ممتاز داخل البراد التبخيري (رطوبة 80–90% باردة): الطماطم الناضجة، الخيار، الفلفل، الباذنجان، الورقيات، الجزر، التين، العنب، الحليب واللبن والبيض (تدوم 3–5× أطول دون ذبول!).',
+          'ممنوع وضعه داخل غرفة الفحم الرطبة: البصل الجاف، الثوم، البطاطا المخزنة طويلاً، والتمور الجافة لأن الرطوبة العالية (85%) تنشط إنباتها وتعفنها! هذه تُحفظ في مخزن جاف مظلل.',
+          'رتّب الصناديق على طبليات بلاستيكية مرفوعة عن الأرضية بمسافات هوائية، ولا تخلط الطماطم/التفاح المنتج للإيثيلين قرب الخيار والخس في نفس الرف.'
+        ],
+        keyPointsEn: [
+          'Ideal for evaporative high-RH storage: tomatoes, cucumbers, peppers, leafy greens, carrots, okra, fresh figs, milk cans & eggs—staying crisp 3–5× longer.',
+          'Keep OUT of wet evaporative sheds: cured dry onions, garlic, bulk potatoes, and dry dates—high 85% RH triggers sprouting and storage mold!',
+          'Stack vented crates on raised pallets off the floor and keep ethylene emitters (ripe tomatoes/apples) separated from sensitive greens and cucumbers.'
+        ],
+        exerciseAr: 'خطّط تقسيم الرفوف داخل غرفة الفحم لمحاصيل مزرعتك الموسمية لتخفيض نسبة التلف لما دون 5%.',
+        exerciseEn: 'Plan ventilated crate zoning for farm produce inside your charcoal shed to cut post-harvest losses below 5%.'
       },
     ],
     quiz: [
@@ -2967,66 +3580,115 @@ export const COURSES_PART_2: IconCourse[] = [
         explanationAr: 'المسام الدقيقة في الفخار غير المطلي هي التي تسمح للماء بالتعرق والتبخر على السطح الخارجي لتبريد المحتوى.',
         explanationEn: 'Open porous clay lets moisture wick outward to evaporate; sealing it turns the pot into a normal warm jar.',
       },
+      {
+        questionAr: 'أي من المحاصيل التالية يُمنع تخزينه داخل غرف الفحم التبخيرية ذات الرطوبة النسبية المرتفعة (85% RH)؟',
+        questionEn: 'Which crops should NOT be stored inside high-humidity (~85% RH) evaporative charcoal rooms?',
+        optionsAr: ['البصل الجاف والثوم والتمور الجافة لأن الرطوبة العالية تحفز نمو الفطريات والإنبات', 'الطماطم والخيار والسبانخ والجزر', 'الألبان والجبن الطازج في أوانٍ مغلقة'],
+        optionsEn: ['Cured dry onions, garlic, and dry dates because 85% moisture triggers mold & premature sprouting', 'Tomatoes, cucumbers, greens, and carrots', 'Sealed dairy jars and fresh eggs'],
+        correctIndex: 0,
+        explanationAr: 'البصل والثوم والحبوب والتمور تحتاج هواءً جافاً (<65% RH)، بينما تتألق الخضر الطازجة والورقيات في البراد التبخيري.',
+        explanationEn: 'Cured alliums and dry dates require <65% RH airflow, whereas high-moisture vegetables thrive in cool 85% RH evaporative sheds.',
+      },
     ],
   },
-
   {
     iconId: 'solar_chimney_dryer',
     category: 'offgrid',
     emoji: '☀️',
     levelAr: 'مبتدئ ← مهندس تجفيف شمسي',
     levelEn: 'Beginner → Passive Solar Dryer Builder',
-    durationMinutes: 45,
+    durationMinutes: 55,
     learnAnythingSlug: 'solar-drying',
     learnAnythingTitleEn: 'Thermosyphon & Solar Chimney Dryer Engineering',
     titleAr: 'دورة تصميم المجفف الشمسي الطبيعي بتيار المدخنة (0 مراوح و0 كهرباء)',
     titleEn: 'Passive Solar Chimney Dryers: Black Collector Sizing & Convective Draft',
-    summaryAr: 'صمّم مجففاً شمسياً احترافياً يعمل بالحمل الحراري الصاعد (0 واط كهرباء) لحفظ النعناع، الورد، التين، الطماطم والحبوب بدون غبار أو ذباب أو تلف ضوئي.',
-    summaryEn: 'Build 0-fan passive solar dryers driven purely by black collector heating and vertical chimney draft for vibrant green herbs, tomatoes, figs & dry seeds.',
-    prerequisitesAr: ['تمييز الفرق بين المجفف المباشر (للطماطم/التين) وغير المباشر (للأعشاب والنعناع)', 'توفير لوح امتصاص أسود مطفي وزجاج أو بولي كربونات شفاف'],
-    prerequisitesEn: ['Direct vs indirect UV-shielded herb drying chambers', 'Matte-black absorber sheet + clear polycarbonate/glass glazing'],
+    summaryAr: 'بناء مجفف شمسي احترافي بـ 0 مراوح و0 كهرباء: معادلة مساحة المجمّع الأسود (0.24 م²/كجم ماء) والمدخنة السوداء، التجفيف غير المباشر ≤42°م للأعشاب مقابل المباشر للثمار، بناء الصواني الغذائية وبوابة منع ندى الليل، والتعبئة الآمنة (<12% حبوب / <13% فاكهة).',
+    summaryEn: 'Full passive solar dryer blueprint: matte-black collector area (0.24 m²/kg moisture) & buoyancy stack sizing, indirect ≤42°C herb cabinet vs tomato/fig tunnels, stainless tray airflow spacing, night-dew damper control & aflatoxin-safe storage.',
+    prerequisitesAr: ['تمييز الفرق بين المجفف المباشر (للطماطم/التين) وغير المباشر (للأعشاب والنعناع)', 'لوح امتصاص أسود مطفي وبولي كربونات مزدوج مقاوم لـ UV'],
+    prerequisitesEn: ['Direct vs indirect UV-shielded herb drying chambers', 'Matte-black absorber sheet + UV polycarbonate/glass glazing'],
     conceptNodes: [
-      { id: 'sc-1', labelAr: 'المجمع الشمسي الأسود وزاوية خط العرض', labelEn: 'Matte-Black Absorber Collector', tagAr: 'تسخين', tagEn: 'Collector', learnAnythingTopic: 'solar' },
+      { id: 'sc-1', labelAr: 'المجمع الشمسي الأسود وزاوية خط العرض', labelEn: 'Black Collector Area & Tilt Angle', tagAr: 'تسخين', tagEn: 'Collector', learnAnythingTopic: 'solar' },
       { id: 'sc-2', labelAr: 'تيار المدخنة الحرارية (0 مراوح)', labelEn: 'Buoyancy Thermal Chimney Stack', tagAr: 'تهوية', tagEn: 'Chimney', learnAnythingTopic: 'physics' },
-      { id: 'sc-3', labelAr: 'شبك ستانلس وحماية المساء من الندى', labelEn: 'Mesh Trays & Night Dew Damper', tagAr: 'تخزين', tagEn: 'Hygiene', learnAnythingTopic: 'food-science' },
+      { id: 'sc-3', labelAr: 'المباشر (طماطم/تين) vs غير المباشر (أعشاب)', labelEn: 'Direct Fruit vs Shaded ≤42°C Herbs', tagAr: 'جودة اللون', tagEn: 'Quality', learnAnythingTopic: 'botany' },
+      { id: 'sc-4', labelAr: 'شبك ستانلس، بوابة الندى، وتخزين <12%', labelEn: 'Night Dew Damper & <12% Storage', tagAr: 'تخزين', tagEn: 'Hygiene', learnAnythingTopic: 'food-science' },
     ],
     modules: [
       {
         id: 'dry-m1',
         titleAr: 'معادلة المجمّع الشمسي وطول المدخنة: كيف يصعد الهواء بدون مروحة كهربائية؟',
-        titleEn: 'Collector Area & Vertical Stack Physics: Driving Airflow with Zero Fans',
-        durationMin: 16,
-        objectiveAr: 'توليد سحب هوائي دافئ مستمر عبر صواني المنتج لمنع العفن وتسرع التجفيف.',
-        objectiveEn: 'Size intake vents, black absorber plate & black exhaust chimney for strong natural flow.',
+        titleEn: 'Collector Area (0.24 m²/kg Water) & Vertical Stack Physics Without Electric Fans',
+        durationMin: 14,
+        objectiveAr: 'توليد سحب هوائي دافئ مستمر عبر صواني المنتج لمنع العفن وتسريع التجفيف دون كهرباء.',
+        objectiveEn: 'Size intake vents, black absorber plate & black exhaust chimney for strong natural convective draft.',
         keyPointsAr: [
-          'الهواء الساخن أخف وزناً من البارد: عند تسخينه في الصندوق الأسود المائل يرتفع طبيعياً ويمر عبر الصواني، وتزيد المدخنة السوداء العلوية (1.5–2.5م) فرق الضغط لتضاعف سرعة السحب!',
-          'قاعدة التصميم القياسية: كل 1 كجم ماء مطلوب تبخيره يحتاج ~0.24 م² من مساحة المجمّع الشمسي الأسود باليوم المشمس.',
-          'للمنتجات العطرية (نعناع، زعتر، ورد، إكليل): اجعل غرفة الصواني مظللة ومعزولة عن أشعة الشمس المباشرة حتى يدخلها الهواء الدافئ النظيف (≤42°م) فتبقى خضراء عطرة!'
+          'الهواء الساخن أخف من البارد: عند تسخينه في الصندوق الأسود المائل (زاوية ميل ≈ خط العرض الجغرافي + 10°، مثل 35–42° شمالاً بالمنطقة المغاربية) يرتفع طبيعياً، وتزيد المدخنة السوداء العلوية (1.5–2.5 م) فرق الكثافة لتضاعف سرعة السحب!',
+          'قاعدة التصميم القياسية: كل 1 كجم ماء مطلوب تبخيره باليوم المشمس يحتاج ~0.24 م² من مساحة المجمّع الشمسي الأسود المعزول من الأسفل بـ 5 سم صوف صخري أو فوم.',
+          'اجعل مساحة مدخل الهواء السفلي المزود بشبك حشرات، ومساحة المقطع العرضي للمدخنة مساوية لـ ~5–8% من إجمالي مساحة المجمّع لمنع اختناق السحب (Choking).'
         ],
         keyPointsEn: [
-          'Warm air rises naturally through insulated collector slope; adding a matte-black 1.5–2.5 m tall exhaust chimney amplifies pressure draft with zero fans.',
-          'Rule of thumb: budget ~0.24 m² of black absorber surface per kg of moisture you plan to evaporate in sunny weather.',
-          'For green culinary herbs and flowers, keep drying trays inside an opaque shaded cabinet fed by warm collector air (≤42°C) to preserve color & volatile oils.'
+          'Warm air rises naturally up an insulated matte-black collector sloped ~latitude + 10° (e.g., 35–42° tilt); adding a matte-black 1.5–2.5 m chimney boosts buoyancy draft dramatically.',
+          'Sizing rule: budget ~0.24 m² of bottom-insulated (5 cm rockwool) black absorber plate per kg of water moisture evaporated per sunny day.',
+          'Keep both lower screened air intake and upper chimney cross-section at 5–8% of collector area so convective draft flows freely without stalling.'
         ],
         exerciseAr: 'أدخل دفعة 100 كجم برطوبة 75% في حاسبة المجفف الشمسي لحساب مساحة اللوح الأسود وارتفاع المدخنة وكمية الماء المتبخر.',
         exerciseEn: 'Enter 100 kg batch @ 75% initial moisture inside Passive Solar Dryer to read m² collector area & chimney height.'
       },
       {
         id: 'dry-m2',
-        titleAr: 'بناء الصواني وتفادي تكثف الندى ليلاً وحماية الحبوب من الأفلاتوكسين (<12%)',
-        titleEn: 'Stainless Tray Loading, Night Damper Sealing & Safe <12% Seed Storage',
-        durationMin: 15,
-        objectiveAr: 'الانتقال بالمنتج من الجفاف الأولي إلى التعبئة المحكمة بدون عودة الرطوبة.',
-        objectiveEn: 'Prevent night moisture backflow and dry cereal/oilseed harvests safely below 12%.',
+        titleAr: 'المباشر للطماطم والتين vs غير المباشر (≤42°م) لحماية الزيوت والكلوروفيل بالأعشاب',
+        titleEn: 'Indirect Shaded Cabinets (≤42°C Herbs) vs Direct Solar Tunnels (Tomatoes & Figs)',
+        durationMin: 14,
+        objectiveAr: 'الحصول على نعناع وزعتر أخضر عطري بدرجة تصدير وطماطم وتين مجفف بلون جذاب.',
+        objectiveEn: 'Pick exact UV shielding and max thermal limits per crop type so sensitive flavors never bleach or scorch.',
         keyPointsAr: [
-          'لا تفرش المنتج بسمك زائد (>2 سم) ولا تسد أكثر من 70% من مساحة الصينية حتى يمر الهواء الساخن بحرية بين القطع.',
-          'أهم خطوة ينساها المبتدئ: قبل غروب الشمس أركب بوابة خشبية أو معدنية لإغلاق فتحة الدخول السفلية لكي لا يمتص المنتج المبرد ندى الليل ويعود رطباً في الصباح!',
-          'افحص هشاشة الأوراق أو مقياس الرطوبة (<12% للحبوب والبذور) ثم خزّن فوراً في أكياس محكمة.'
+          'للمنتجات العطرية والطبية (نعناع، زعتر، ورد، إكليل، زعفران، حبوب لقاح): اجعل غرفة الصواني معتمة مظللة يدخلها فقط الهواء الدافئ النظيف القادم من المجمّع (≤40–42°م)؛ الشمس المباشرة فوق البنفسجية تبيض اللون وتبخر الزيوت الثمينة!',
+          'للخضر والفواكه السميكة (طماطم، تين، مشمش، فلفل أحمر): يُمكن استخدام التجفيف شبه المباشر أو غرف البولي كربونات ذات الحماية UV عند 50–58°م لتسريع التبخر بأمان.',
+          'التحضير القبلي (Blanching/Citric): غمس الطماطم أو التين والمشمش 30 ثانية في محلول حامض الليمون 1% (أو ملح خشن على شرائح الطماطم) يحافظ على اللون الزاهي ويمنع الأكسدة.'
         ],
         keyPointsEn: [
-          'Spread thin layers (<1.5–2 cm) leaving air channels open around tray rims so draft never stalls.',
-          'Shut lower intake flap just before sunset—cooling trays otherwise absorb humid night air overnight!',
-          'Test dry brittleness or <12% seed moisture strictly prior to hermetic bagging.'
+          'Delicate culinary/medicinal herbs (mint, thyme, rosemary, rose, pollen): keep trays inside a shaded opaque cabinet fed solely by warm ≤40–42°C collector air—direct UV bleaches chlorophyll and volatilizes essential oils.',
+          'Fleshy produce (sliced tomatoes, halved figs, apricots, chili): thrives in semi-direct UV-filtering polycarbonate tunnels reaching 50–58°C safely.',
+          'Pre-treat thick fruit/tomato slices with a 1% citric acid dip or coarse sea-salt dusting to preserve vibrant crimson/gold color naturally.'
+        ],
+        exerciseAr: 'قارن ساعات التجفيف ودرجة الحرارة القصوى لـ 100 كجم نعناع مقابل 100 كجم طماطم في الحاسبة.',
+        exerciseEn: 'Compare collector airflow settings between delicate herbs (≤42°C) and tomatoes/figs (55°C).'
+      },
+      {
+        id: 'dry-m3',
+        titleAr: 'هندسة الصواني، سمك الفرش (≤1.5 سم)، وتوزيع التهوية المتساوي داخل الخزانة',
+        titleEn: 'Food-Grade Mesh Tray Spacing, Thin Loading (≤1.5 cm) & Baffle Airflow Balancing',
+        durationMin: 13,
+        objectiveAr: 'منع وجود بقع رطبة في الصواني العليا أو احتراق الصواني القريبة من المخرج الحراري.',
+        objectiveEn: 'Load trays for uniform laminar airflow without choking buoyancy draft or starving upper shelves.',
+        keyPointsAr: [
+          'اصنع الصواني من شبك ستانلس غذائي 304 (أو شبك فيبرغلاس خالي من الألمنيوم المطلي/المعادن الصدئة) بمسافة رأسية ≥10–12 سم بين كل صينية والتي فوقها.',
+          'أكبر خطأ يسبب العفن: تكديس الأوراق أو شرائح الفاكهة بسمك >2 سم؛ افرد طبقة رقيقة ≤1.5 سم (حمل قياسي 3–5 كجم/م² للخضر و1.5–2 كجم/م² للأعشاب) وبادل مكان الصواني العليا بالسفلى منتصف النهار.',
+          'استخدم حاجز توجيه مائل (Deflector Baffle) في قاع غرفة الصواني لتوزيع الهواء الدافئ من الأمام والخلف بالتساوي على كل الأرفف.'
+        ],
+        keyPointsEn: [
+          'Fabricate trays from food-safe 304 stainless wire mesh with ≥10–12 cm vertical gap between shelves so warm air washes both faces.',
+          'Loading rule: never pile slices >1.5 cm thick! Stick to 3–5 kg/m² for sliced fruit or 1.5–2 kg/m² for leafy herbs, rotating top/bottom trays midday.',
+          'Mount an angled aluminum air-deflector baffle at the cabinet floor inlet so warm draft splits uniformly across every tray shelf.'
+        ],
+        exerciseAr: 'احسب عدد الصواني المطلوب (1×1 م لكل صينية) لتجفيف 60 كجم محصول طازج في دورة واحدة.',
+        exerciseEn: 'Calculate number of 1×1 m mesh trays required for a single 60 kg batch without over-stacking.'
+      },
+      {
+        id: 'dry-m4',
+        titleAr: 'بوابة إغلاق ندى المساء وفحص الرطوبة القاطع (<12% حبوب / <14% ثمار) ضد الأفلاتوكسين',
+        titleEn: 'Night-Dew Damper Protocol & Safe Moisture Thresholds (<12% Seeds) vs Aflatoxin',
+        durationMin: 14,
+        objectiveAr: 'حماية المنتج الجاف من إعادة امتصاص رطوبة الليل ومنع السموم الفطرية في المخزن.',
+        objectiveEn: 'Shut nighttime humidity out via intake/exhaust dampers and verify conditioning <12–14% before sealing bags.',
+        keyPointsAr: [
+          'أهم خطوة ينساها المبتدئ: قبل غروب الشمس بنصف ساعة، أغلق بوابتي الهواء (السفلية والعليا) لكي لا يمتص المحصول المبرد رطوبة ندى الليل ويعود رطباً في الصباح!',
+          'في صومعة تجفيف البذور والحبوب (Thermosyphon Grain): جفف الذرة والفول السوداني والسمسم وحبة البركة لما دون 11–12% رطوبة لمنع فطريات Aspergillus والسموم الفطرية المسرطنة (Aflatoxin).',
+          'اترك المنتج الجاف يبرد في أوعية محكمة مفتوحة ببطء ساعة (Conditioning) حتى لا يتكثف البخار داخل أكياس التغليف، ثم عبئه محكماً بعيداً عن الضوء.'
+        ],
+        keyPointsEn: [
+          'Mandatory sunset habit: shut both lower intake and chimney exhaust damper flaps 30 minutes before sundown so cooling produce never re-absorbs humid night dew!',
+          'For grain and oilseeds (maize, sesame, nigella, peanuts), dry strictly below 11–12% moisture to eliminate toxic Aspergillus / Aflatoxin storage molds.',
+          'Cool batches completely out of direct sun prior to moisture-barrier vacuum or mylar bagging so zero internal condensation forms.'
         ],
         exerciseAr: 'بدّل الخيار إلى صومعة تجفيف البذور (Thermosyphon Grain) لتحضير بذور المعصرة دون عفن.',
         exerciseEn: 'Switch to Thermosyphon Grain & Seed mode to prepare dry <12% seeds before cold oil pressing.'
@@ -3051,69 +3713,118 @@ export const COURSES_PART_2: IconCourse[] = [
         explanationAr: 'الهواء الدافئ غير المباشر يحافظ على اللون الأخضر اللامع والأحماض العطرية التي تضاعف سعر البيع التصديري.',
         explanationEn: 'Indirect warm airflow protects vibrant color, aroma, and medicinal compounds from UV scorching.',
       },
+      {
+        questionAr: 'ما الإجراء الإجباري قبل غروب الشمس في المجفف الشمسي الطبيعي لمنع عودة الرطوبة للمحصول؟',
+        questionEn: 'What mandatory daily action must operators perform 30 minutes before sunset in a passive solar dryer?',
+        optionsAr: ['إغلاق بوابات دخول الهواء والمدخنة لمنع تسلل ندى الليل الرطب إلى الصواني الباردة', 'رش الصواني بالماء البارد ليلاً', 'فتح جميع الأبواب على مصراعيها طوال الليل'],
+        optionsEn: ['Close lower intake and chimney exhaust dampers tightly so cooling crops do not re-absorb humid night dew', 'Mist trays with cold water overnight', 'Leave every door wide open overnight'],
+        correctIndex: 0,
+        explanationAr: 'إغلاق البوابات ليلاً يحبس الدفء المتبقي ويعزل المنتج شبه الجاف عن رطوبة الندى المرتفعة ليلاً.',
+        explanationEn: 'Sealing dampers overnight retains residual warmth and stops cool dry produce from re-absorbing night moisture.',
+      },
     ],
   },
-
   {
     iconId: 'olla_coil_irrigation',
     category: 'offgrid',
     emoji: '🌀',
     levelAr: 'مبتدئ ← خبير ري ومضخات نهرية',
     levelEn: 'Beginner → Olla & Spiral Wheel Builder',
-    durationMinutes: 50,
+    durationMinutes: 60,
     learnAnythingSlug: 'irrigation',
     learnAnythingTitleEn: 'Buried Clay Olla Irrigation, Spiral Coil & Rope Pumps',
     titleAr: 'دورة الري بالقدور الفخارية المدفونة والناعورة الحلزونية ومضخة الحبل (0 كهرباء)',
     titleEn: 'Buried Olla Irrigation (-65% Water), River Spiral Wheel & PVC Rope Pump',
-    summaryAr: 'بناء أنظمة سقي ورفع ماء بديلة بـ 0 كهرباء: جرار Olla الفخارية الموفرة لـ 65% من الماء، عجلة الناعورة الحلزونية بالواد، ومضخة الحبل والغسالات للأبار السطحية.',
-    summaryEn: 'Save 65% orchard irrigation water using porous buried clay Ollas, build stream-powered spiral hose pumps & repairable PVC rope-washer well pumps at zero electricity.',
-    prerequisitesAr: ['للقدور: استخدام جرار طينية غير مطلية تسرّب الماء ببطء', 'للناعورة: ساقية/نهر جارٍ بتيار ≥0.7 م/ث'],
+    summaryAr: 'ثلاث تقنيات ري وضخ ميكانيكية بـ 0 كهرباء: فيزياء التوازن الأسموزي بقدور Olla المدفونة (-65% هدر ماء) ومسافات الغرس، تصنيع عجلة الناعورة الحلزونية Wirtz بتيار النهر، وبناء مضخة الحبل والغسالات للآبار ≤15م مع الصيانة السريعة.',
+    summaryEn: 'Complete zero-electricity irrigation & water-lifting toolkit: porous buried clay Olla tension seepage (-65% water), Wirtz river spiral coil wheel engineering, DIY PVC rope-washer well pump construction & seasonal orchard scaling.',
+    prerequisitesAr: ['للقدور: استخدام جرار طينية غير مطلية تسرّب الماء ببطء وبمسافة مناسبة للجذور', 'للناعورة: ساقية/نهر جارٍ بتيار ≥0.7 م/ث'],
     prerequisitesEn: ['Porous unglazed terracotta clay jars for Ollas', 'Flowing stream ≥0.7 m/s for spiral river wheel pumps'],
     conceptNodes: [
-      { id: 'ol-1', labelAr: 'جرار Olla المدفونة (-65% هدر الماء)', labelEn: 'Subsurface Clay Olla Root Seepage', tagAr: 'ري موفر', tagEn: 'Olla', learnAnythingTopic: 'agronomy' },
-      { id: 'ol-2', labelAr: 'الناعورة الحلزونية بتيار النهر (Spiral Coil)', labelEn: 'Stream Spiral Hose Wheel Pump', tagAr: 'ضخ نهري', tagEn: 'Spiral Wheel', learnAnythingTopic: 'mechanics' },
-      { id: 'ol-3', labelAr: 'مضخة الحبل والغسالات المطاطية PVC', labelEn: 'DIY PVC Rope-Washer Well Pump', tagAr: 'آبار', tagEn: 'Rope Pump', learnAnythingTopic: 'engineering' },
+      { id: 'ol-1', labelAr: 'قدور Olla المدفونة والتوازن الجذري (-65%)', labelEn: 'Subsurface Clay Olla Root Seepage', tagAr: 'ري موفر', tagEn: 'Olla', learnAnythingTopic: 'agronomy' },
+      { id: 'ol-2', labelAr: 'تركيب الجرار وحمايتها من التملح والشتل', labelEn: 'Olla Spacing, Covers & Salt Flush', tagAr: 'تطبيق حقلي', tagEn: 'Layout', learnAnythingTopic: 'soil-science' },
+      { id: 'ol-3', labelAr: 'الناعورة الحلزونية Wirtz بتيار النهر', labelEn: 'Wirtz Stream Spiral Hose Pump', tagAr: 'ضخ نهري', tagEn: 'Spiral Wheel', learnAnythingTopic: 'mechanics' },
+      { id: 'ol-4', labelAr: 'مضخة الحبل والغسالات PVC للآبار ≤15م', labelEn: 'DIY PVC Rope-Washer Well Pump', tagAr: 'ضخ آبار', tagEn: 'Rope Pump', learnAnythingTopic: 'engineering' },
     ],
     modules: [
       {
         id: 'olla-m1',
-        titleAr: 'الري المدفون بالقدور الفخارية Olla: كيف توفر 65% من الماء وتقضي على الحشائش؟',
-        titleEn: 'Porous Buried Clay Olla Science: 65% Water Savings & Zero Weed Growth',
-        durationMin: 17,
+        titleAr: 'الري المدفون بالقدور الفخارية Olla: التوازن الهيدروليكي للتربة وتوفير 65% ماء',
+        titleEn: 'Porous Buried Clay Olla Physics: Suction Equilibrium & 65% Water Conservation',
+        durationMin: 15,
         objectiveAr: 'تطبيق تقنية الري الأقدم والأكثر كفاءة للبساتين والشجيرات بدون مضخات أو أنابيب منقطات تنسد.',
         objectiveEn: 'Cut desert/arid orchard watering frequency to once weekly with zero mechanical clogging.',
         keyPointsAr: [
-          'ادفن جرة فخارية مسامية (سعة 8–15 لتر للأشجار المثمرة) على عمق يبرز عنقها فوق التربة، واملأها بالماء وغطِّها بغطاء فخاري أو حجر.',
-          'تلتف الجذور الدقيقة للشجرة حول الجدار الرطب للجرة؛ وعندما تروي الشجرة حاجتها يتوقف خروج الماء تلقائياً (توازن أسموزي ذاتي 100%)!',
-          'تبقى التربة السطحية جافة فلا يتبخر الماء بالشمس ولا تنبت الأعشاب الضارة بين الأشجار، والنتيجة توفير 60–70% من مياه السقي!'
+          'ادفن جرة فخارية غير مطلية مسامية (8–15 لتر للأشجار، 3–5 لتر للخضر) حتى عنقها، على بُعد 25–40 سم من ساق الشتلة أو بين كل شجرتين؛ واملأها بماء نظيف مغطى دائماً بغطاء فخاري/حجر لمنع البعوض والتبخر.',
+          'تلتف الجذور الدقيقة حول الجدار الرطب: حين تجف التربة تسحب الرطوبة من مسام الفخار بفضل التوتر المائي للتربة، وحين تصل التربة للسعة الحقلية يتوقف الرشح تلقائياً (صمام ذاتي بـ 0 إلكترونيات!).',
+          'السطح العلوي للتربة يبقى جافاً تماماً فتتموت الحشائش الضارة ويتضاعف المحصول بتوفير 60–70% من مياه السقي!'
         ],
         keyPointsEn: [
-          'Bury unglazed porous terracotta jars (8–15 L for fruit trees) up to the neck beside roots and keep a fitted lid on top.',
-          'Micro-pores seep moisture strictly under root soil suction—when soil reaches field capacity, seepage stops naturally on its own!',
-          'Dry topsoil completely cuts evaporation waste and starves surface weeds, slashing total orchard water needs by 60–70%.'
+          'Bury unglazed porous terracotta jars (8–15 L for trees, 3–5 L for row vegetables) up to the neck with a fitted stone/clay lid blocking mosquitoes and surface evaporation.',
+          'Root-zone soil moisture tension pulls water outward gently when dry and automatically shuts off seepage once soil reaches field capacity.',
+          'Dry topsoil starves competitive surface weeds and slashes total desert orchard water demand by 60–70%.'
         ],
         exerciseAr: 'أدخل 100 شجرة مثمرة في الحاسبة وقارن استهلاك الماء الأسبوعي بالقدور الفخارية مع الري السطحي.',
         exerciseEn: 'Enter 100 orchard trees inside Olla & Spiral Wheel Irrigation to compare weekly water savings.'
       },
       {
         id: 'olla-m2',
-        titleAr: 'صناعة الناعورة الحلزونية (تيار الواد) ومضخة الحبل PVC للآبار ≤15م',
-        titleEn: 'Fabricating Stream Spiral Coil Wheel & Repairable PVC Rope-Washer Pumps',
-        durationMin: 17,
-        objectiveAr: 'رفع ماء الأنهار والآبار السطحية بوسائل رخيصة يُصلحها أي فلاح بنفسه في 10 دقائق.',
-        objectiveEn: 'Lift river water and shallow well water mechanically using hoses, rope & scrap tire rubber.',
+        titleAr: 'الربط التسلسلي للجرار بالخزان المركزي وصيانة المسام من أملاح الماء العسر',
+        titleEn: 'Gravity Auto-Fill Daisy-Chaining & Descaling Terracotta Pores',
+        durationMin: 13,
+        objectiveAr: 'التحول من ملء مئات القدور يدوياً بالسطل إلى شبكة أوتوماتيكية بعوامة واحدة + حماية المسام.',
+        objectiveEn: 'Automate filling across hundreds of orchard Ollas via a low-pressure buried float manifold.',
         keyPointsAr: [
-          'الناعورة الحلزونية (Wirtz Pump): ثبّت عدة لفات حلزونية من خرطوم البولي إيثيلين (32–50 مم) حول محيط عجلة تطفو نصفها أو يديرها تيار الواد؛ في كل دورة يدخل نصفها ماء ونصفها هواء فتتكون أعمدة ضغط تدفع الماء 5–12 متراً للضفة!',
-          'مضخة الحبل (Rope Pump) للآبار حتى عمق 15م: حبل نايلون متواصل تمر عليه أقراص مطاطية دائرية (مقطوعة من إطارات سيارات مستعملة) تصعد داخل أنبوب PVC نحو السطح باليد أو البدال أو المروحة الهوائية.',
-          'تتميز هاتان المضختان بعدم احتياجهما لأي كهرباء أو أختام ميكانيكية معقدة — قطع الغيار متوفرة دائماً في المزرعة!'
+          'لبساتين الأشجار الكبيرة (>50 جرة): اثقب قاع الجرات وربطها بخراطيم PVC/PE رفيعة موصولة لبرميل أرضي ذي عوامة ميكانيكية منخفضة الضغط (~0.5–1 م ارتفاع فوق سطح الأرض)، فتبقى جميع الجرار ممتلئة أوتوماتيكياً!',
+          'اختبر نفاذية الجرة قبل الدفن: يجب أن تسرب 10–15% من حجمها خلال 24 ساعة في الهواء؛ الفخار المخبوز بدرجة حرارة مفرطة لا يرشح الماء جيداً.',
+          'استعمل ماءً مصفّى قليل الملوحة نسبياً (EC <2.5 dS/m) وفي حال انسداد المسام بعد سنوات، انقع الجرة 24س في ماء مع 5% خل طبيعي لإذابة الكلس واستعادة المسامية.'
         ],
         keyPointsEn: [
-          'Wirtz Spiral Pump: coil polyethylene hose tightly around a stream-driven paddle wheel; each dip scoops alternating water & air slugs that build head pressure to push water 5–12m uphill!',
-          'Rope-and-Washer Pump (wells ≤15m): continuous nylon loop fitted with rubber discs cut from scrap tires pulling smooth columns of water up a rigid PVC riser pipe via hand crank or wind.',
-          'Zero seals, zero electronic burnout—farmers repair worn rubber discs or hose clamps on-site in minutes.'
+          'For large >50-tree orchards, connect buried Olla bases in parallel via thin 12 mm PE tubing fed from a single low-head float barrel (~0.5 m head) for hands-free automatic refilling!',
+          'Pre-test raw pots before burying: good low-fire unglazed clay sweats ~10–15% of capacity over 24 hours in shaded open air.',
+          'Feed sediment-filtered water and flush any calcium-crusted pots after 3–5 seasons in a 5% natural vinegar bath to reopen clay pores.'
         ],
-        exerciseAr: 'اختر "مضخة الناعورة الحلزونية" أو "مضخة الحبل PVC" واحسب عدد اللترات اليومية عند عمق/ارتفاع 8 أمتار.',
-        exerciseEn: 'Test Spiral Wheel or PVC Rope Pump @ 8m lift depth inside the calculator.'
+        exerciseAr: 'خطّط شبكة ربط تسلسلي لـ 60 جرة بحوض مركزي واحسب سعة البرميل اللازم لإمداد أسبوعي.',
+        exerciseEn: 'Size a low-pressure header barrel serving 60 daisy-chained orchard Ollas over a 7-day autonomous cycle.'
+      },
+      {
+        id: 'olla-m3',
+        titleAr: 'هندسة عجلة الناعورة الحلزونية (Wirtz Spiral Pump): اللفات 50/50 والوصلة الدوارة',
+        titleEn: 'Wirtz Stream Spiral Coil Wheel Engineering: 50/50 Air-Water Slugs & Rotary Seal',
+        durationMin: 16,
+        objectiveAr: 'رفع ماء الأنهار والسواقي الجارية لارتفاع 5–12م بتيار النهر فقط بدون أي وقود.',
+        objectiveEn: 'Coil HDPE hose on a stream paddle wheel with leak-free rotary hub union to push uphill.',
+        keyPointsAr: [
+          'لف خرطوم البولي إيثيلين (قطر 32–50 مم) بلفات متلاصقة دائرية (4–7 لفات) حول محيط عجلة تطفو نصفها مغموراً في تيار نهر ≥0.7–1.2 م/ث مزودة بزعانف دفع خشبية/معدنية.',
+          'سر الضغط (50% ماء + 50% هواء): لأن العجلة تدور وتخرج فوهة الخرطوم من الماء ثم تغطس، يدخل نصف لفة ماء ونصف لفة هواء بالتناوب؛ تتضاعف هذه الأعمدة المتعاقبة لتضغط الماء عبر المحور المركزي لارتفاع 5–12 م!',
+          'أهم قطعة بالصيانة: وصلة المحور الدوارة (Rotary Union Seal) الموصلة بأنبوب الضفة الثابت؛ استعمل وصلة نحاسية ذات حلقتي O-Ring مشحمة جيداً أو عمود غلفنة بختم مطاطي لتجنب ضياع الضغط.'
+        ],
+        keyPointsEn: [
+          'Coil 4–7 tight spiral turns of 32–50 mm polyethylene hose around a stream-driven paddle wheel submerged roughly 50% into a ≥0.7–1.2 m/s current.',
+          'Hydrostatic secret: alternating water scoops and air gulps compress cumulatively inside consecutive spiral turns, building 5–12 meters of delivery head through the hub!',
+          'Mount a heavy-duty dual O-ring brass Rotary Union Seal at the axle exit so high-pressure water enters the fixed bank delivery pipe cleanly without leaking.'
+        ],
+        exerciseAr: 'اختبر "مضخة الناعورة الحلزونية" لقطر عجلة 1.5م و4 لفات لمعرفة الصبيب اليومي باللتر.',
+        exerciseEn: 'Simulate a 1.5 m Wirtz Spiral Wheel in the calculator to inspect hourly & daily river pumping liters.'
+      },
+      {
+        id: 'olla-m4',
+        titleAr: 'تصنيع مضخة الحبل والغسالات PVC للآبار ≤15 م (بدّال يدوي/دراجة/رياح)',
+        titleEn: 'Fabricating DIY PVC Rope-Washer Well Pumps (≤15m Depth) With Scrap Tire Pistons',
+        durationMin: 16,
+        objectiveAr: 'تركيب مضخة آبار سطحية رخيصة يصونها الفلاح بنفسه بمفك وسكين في 10 دقائق.',
+        objectiveEn: 'Build zero-seal vertical PVC riser rope pumps driven by hand crank, pedal bicycle or small windmill.',
+        keyPointsAr: [
+          'البساطة المطلقة: حبل نايلون مضفر (8–10 مم) متواصل الحلقات تمر عليه أقراص مطاطية دائرية مقطوعة من إطارات سيارات مستعملة كل 35–40 سم، مع فاصل عقدة في الحبل لتثبيت كل قرص.',
+          'يدخل الحبل من أسفل البئر داخل دليل خرساني مقلوب ليلتف ويصعد داخل أنبوب PVC مقوى (قطر يتطابق بدقة مع الأقراص بفارق خلوص 1–1.5 مم فقط) — فترتفع أعمدة الماء بانسيابية رائعة دون صمامات معدنية معقدة!',
+          'اربط البكرة العلوية (المصنوعة من إطارين حديديين ملحومين على شكل V) بذراع تدوير يدوي أو بدال دراجة قديمة أو مروحة رياح لتضخ 1,200–2,500 لتر/ساعة من عمق 10–15 م بأقل مجهود.'
+        ],
+        keyPointsEn: [
+          'Zero seals or brass valves: cut tight rubber washer pistons from old car tires, knot-lock them every 35–40 cm along a continuous 8–10 mm braided nylon rope loop.',
+          'Guide the rope around a submerged concrete/PVC bottom pulley and pull it up a rigid PVC riser pipe sized just 1–1.5 mm wider than the rubber pistons.',
+          'Drive the top V-rimmed tire pulley via hand crank, stationary bicycle frame, or farm windmill to raise 1,200–2,500 L/hr reliably from 10–15 m wells.'
+        ],
+        exerciseAr: 'اختر وضع "مضخة الحبل PVC" واحسب عدد اللترات اليومية عند عمق 8 أمتار وقطر أنبوب 32 مم.',
+        exerciseEn: 'Test PVC Rope-Washer Pump @ 8m well depth and 32 mm riser diameter inside the calculator.'
       },
     ],
     quiz: [
@@ -3135,6 +3846,15 @@ export const COURSES_PART_2: IconCourse[] = [
         explanationAr: 'جيوب الهواء المضغوط بين أعمدة الماء المتتالية داخل اللفات الحلزونية هي التي تتراكم لتدفع الماء عدة أمتار خارج المحور!',
         explanationEn: 'Compressed air pockets trapped between alternating water coils sum together inside the spiral to push water uphill through the rotary hub.',
       },
+      {
+        questionAr: 'ما الفجوة المثالية (الخلوص) بين قطر الأقراص المطاطية والقطر الداخلي لأنبوب الصعود في مضخة الحبل (Rope Pump)؟',
+        questionEn: 'What clearance gap between rubber washer pistons and the inner PVC riser pipe yields smooth high efficiency in a DIY Rope Pump?',
+        optionsAr: ['خلوص دقيق بنحو 1 إلى 1.5 مم لمنع التسرب السريع دون احتكاك قاسٍ يمزق الحبل', 'فجوة واسعة 25 مم يمر منها كل الماء ساقطاً', 'تثبيت الأقراص بالمسامير داخل الأنبوب'],
+        optionsEn: ['Tight 1–1.5 mm clearance so water seals cleanly upward with minimal sliding friction', 'Wide 25 mm gap letting water drop back down', 'Nailing pistons solidly to pipe walls'],
+        correctIndex: 0,
+        explanationAr: 'خلوص 1–1.5 مم يسمح بانزلاق الحبل بخفة مع حجز 90%+ من عمود الماء الصاعد عند السرعة المعتدلة.',
+        explanationEn: 'A slim 1–1.5 mm gap balances low pulling resistance with >90% volumetric water capture up the riser pipe.',
+      },
     ],
   },
   {
@@ -3143,61 +3863,101 @@ export const COURSES_PART_2: IconCourse[] = [
     emoji: '🛸',
     levelAr: 'حصري وسري 🔒 — خبير هندسي',
     levelEn: 'Exclusive Secret 🔒 — Flagship Engineering',
-    durationMinutes: 35,
+    durationMinutes: 65,
     learnAnythingSlug: 'thermodynamics',
     learnAnythingTitleEn: 'Hybrid Vortex Cold Storage & Exhaust Recovery',
     titleAr: 'منظومة الفورتكس الهجينة المستقلة: السر الهندسي لبنك الثلج PCM وتجفيف +75°م 🔒',
     titleEn: 'Exclusive Flagship Blueprint: Hybrid Vortex + Eutectic PCM Bank + +75°C Dryer 🔒',
-    summaryAr: 'المخطط الحصري للمشتركين لكسر استهلاك الكمبريسور بنسبة 80% والجمع بين التبريد الدائم وتجفيف المحاصيل المجاني عبر بنك PCM وعزل PIR.',
-    summaryEn: 'Proprietary multi-stage architecture cutting air duty cycle 80% via eutectic brine PCM thermal storage & dual-end counter-flow heat recovery.',
-    prerequisitesAr: ['أنابيب الفورتكس الأساسية', 'عزل PIR 10–12 سم', 'تحضير ألواح المحلول الملحي 23% NaCl PCM'],
-    prerequisitesEn: ['Basic Ranque-Hilsch Vortex Tubes', '10–12 cm PIR insulation', 'Sealed 23% NaCl eutectic brine PCM plates'],
+    summaryAr: 'المخطط الحصري المتكامل لكسر استهلاك الكمبريسور بنسبة 80%: شحن خزان الهواء ميكانيكياً (ترومب/رياح) + عمود السيليكا (-20°م ندى)، هندسة ألواح الثلج الملحي 23% NaCl PCM للثبات 24س، نفق التجفيف المضاد للتيار +75°م، وإدارة النبض والجدوى.',
+    summaryEn: 'Proprietary flagship multi-stage cold-chain & crop-dryer system: mechanical air receiver charging, -20°C dew-point silica dryer, sealed 23% NaCl eutectic PCM bank (24h hold from 4h pulsed run), counter-flow +75°C crop dryer & dual-revenue ROI.',
+    prerequisitesAr: ['أنابيب الفورتكس الأساسية', 'عزل PIR 12 سم', 'تحضير ألواح المحلول الملحي 23% NaCl PCM محكمة اللحام'],
+    prerequisitesEn: ['Basic Ranque-Hilsch Vortex Tubes', '12 cm PIR insulation', 'Hermetically sealed 23% NaCl eutectic brine PCM plates'],
     conceptNodes: [
-      { id: 'vhp-1', labelAr: 'شحن الخزان ميكانيكياً (0 كهرباء)', labelEn: 'Wind/Hydro Mechanical Air Tank', tagAr: 'طاقة هوائية', tagEn: 'Air Tank', learnAnythingTopic: 'mechanics' },
-      { id: 'vhp-2', labelAr: 'تجفيف الهواء 5µm (-20°م ندى)', labelEn: '5µm -20°C Dew Point Silica Dryer', tagAr: 'منع التجمد', tagEn: 'Dew Point', learnAnythingTopic: 'thermodynamics' },
-      { id: 'vhp-3', labelAr: 'بنك الثلج الملحي 23% NaCl PCM', labelEn: '23% NaCl Eutectic PCM Cold Bank', tagAr: 'تخزين 24س', tagEn: 'PCM Bank', learnAnythingTopic: 'refrigeration' },
-      { id: 'vhp-4', labelAr: 'استرجاع الطرف الحار +75°م للتجفيف', labelEn: '+75°C Counter-Flow Crop Dryer', tagAr: 'تجفيف مجاني', tagEn: 'Heat Recovery', learnAnythingTopic: 'engineering' },
+      { id: 'vhp-1', labelAr: 'شحن خزان الهواء (12 بار) وعمود -20°م ندى', labelEn: '12 Bar Receiver & -20°C Silica Dryer', tagAr: 'تغذية هوائية', tagEn: 'Air & Dew', learnAnythingTopic: 'mechanics' },
+      { id: 'vhp-2', labelAr: 'بنك الثلج الملحي 23% NaCl PCM (ثبات 24س)', labelEn: '23% NaCl Eutectic PCM Cold Bank', tagAr: 'تخزين 24س', tagEn: 'PCM Bank', learnAnythingTopic: 'refrigeration' },
+      { id: 'vhp-3', labelAr: 'نفق الاسترجاع المضاد +75°م لتجفيف المحاصيل', labelEn: '+75°C Counter-Flow Crop Dryer', tagAr: 'تجفيف مجاني', tagEn: 'Heat Recovery', learnAnythingTopic: 'thermodynamics' },
+      { id: 'vhp-4', labelAr: 'برمجة النبضات 4–5س والجدوى المزدوجة', labelEn: '4–5h Pulsed Dispatch & Dual ROI', tagAr: 'اقتصاديات', tagEn: 'Dual ROI', learnAnythingTopic: 'engineering' },
     ],
     modules: [
       {
         id: 'vhp-m1',
-        titleAr: 'السر الأول: التغلب على تجمّد الفوهة (-20°م نقطة ندى) وتخزين البرودة في ألواح PCM 24 ساعة',
-        titleEn: 'Secret #1: Eliminating Nozzle Icing (-20°C Dew Point) & 24h Eutectic Brine PCM Storage',
-        durationMin: 18,
-        objectiveAr: 'تشغيل الفورتكس بنبضات قصيرة مركزة بدلاً من الهدر الكهربائي المستمر طوال اليوم.',
-        objectiveEn: 'Store supersonic Vortex cooling into sealed 23% NaCl brine eutectic plates so the cold chamber stays frozen 24h/day.',
+        titleAr: 'السر الهندسي الأول: خزان الضغط 12 بار وتجفيف الهواء إلى نقطة ندى -20°م',
+        titleEn: 'Stage 1 Air Conditioning: 12 Bar Receiver Banks & Regenerable -20°C Silica Desiccant',
+        durationMin: 16,
+        objectiveAr: 'القضاء نهائياً على تجمد الفوهة وتخزين الطاقة الهوائية من الرياح أو الماء أو PTO الجرار.',
+        objectiveEn: 'Eliminate nozzle icing 100% and buffer off-grid wind/hydro air into high-pressure steel receivers.',
         keyPointsAr: [
-          'سر الحماية الأول (منع الجليد): الهواء المضغوط الرطب يتجمد داخل فوهة الفورتكس عند وصوله لما دون الصفر! الحل الإلزامي هو فلتر فصل زيت/ماء + عمود حبيبات السيليكا جل بقدرة ترشيح 5 ميكرون لخفض نقطة الندى إلى -20°م قبل الدخول.',
-          'سر الكفاءة الثاني (بنك الثلج الملحي PCM): بدلاً من تبريد هواء فارغ يتبدد عند فتح الباب، يمر نفث الفورتكس مباشرة عبر ألواح مسطحة مملوءة بمحلول ملحي مشبع 23% NaCl (يتجمد عند -21°م ويمتص حرارة ذوبان كامنة هائلة).',
-          'النتيجة السحرية: يكفي تشغيل نبضات الفورتكس 4–5 ساعات يومياً من خزان ضغط مشحون بمضخة رياح أو تربين مائي لتبقى الغرفة المعزولة بـ 12 سم PIR باردة طوال 24 ساعة!'
+          'سر الحماية الأول: الهواء المضغوط الرطب يتجمد داخل فوهة الفورتكس عند وصوله لما دون الصفر! بعد فاصل الماء والطرد المركزي 5 ميكرون، يمر الهواء عبر عمودين توأميين مملوءين بحبيبات السيليكا جل الزرقاء لخفض نقطة الندى إلى -20°م قبل الفورتكس.',
+          'لأعلى استقلالية عن الكهرباء: اشحن خزانات استقبال فولاذية تتحمل 10–12 بار عبر ترومب مائي أو مكبس يديره طاحونة رياح أو تشغيل سريع نصف ساعة لـ PTO الجرار مع صمام تخفيض ضغط (Regulator) يثبت الإمداد للفورتكس عند 6.8 بار.',
+          'سر الصيانة الذكي: استغل عادم الفورتكس الحار (+75°م) مرة أسبوعياً لمدة 20 دقيقة لإعادة تنشيط وتجفيف عمود السيليكا المشبع بالرطوبة مجاناً!'
         ],
         keyPointsEn: [
-          'Trade Secret #1 (Zero Nozzle Frost): Moist compressed air freezes inside the vortex nozzle! A 5µm coalescing trap + silica desiccant column drops dew point to -20°C before the tube.',
-          'Trade Secret #2 (Eutectic PCM Cold Bank): Direct the sub-zero jet across slim sealed plates filled with 23% NaCl eutectic brine (freezing at -21°C with massive latent heat storage).',
-          'Result: Just 4–5 hours of pulsed operation from a wind/hydro-charged air tank holds a 12cm PIR chamber ice-cold for 24 hours nonstop!'
+          'Protection #1: after the 5µm coalescing trap, route supply air through twin packed silica-gel desiccant towers dropping dew point strictly below -20°C so internal swirl slots never frost shut.',
+          'Buffer mechanical wind/hydro/PTO energy inside 10–12 Bar steel receiver tanks behind a precision regulator feeding steady 6.8 Bar to the vortex manifold.',
+          'Zero-waste regeneration: pipe a 20-minute weekly bypass of the +75°C hot vortex exhaust back through the saturated desiccant column to bone-dry and reactivate silica beads for free!'
+        ],
+        exerciseAr: 'راجع حجم خزان الاستقبال والضغط التشغيلي اللازمين لتشغيل نبضي لمدة ساعة في الحاسبة.',
+        exerciseEn: 'Calculate air receiver liter capacity and pressure drop margin for pulsed off-grid runs.'
+      },
+      {
+        id: 'vhp-m2',
+        titleAr: 'السر الثاني: ألواح الثلج الملحي الأيوتكتيكي 23% NaCl PCM (ثبات الغرفة 24 ساعة)',
+        titleEn: 'Stage 2 Thermal Battery: 23% NaCl Eutectic Brine PCM Plates for 24h Autonomy',
+        durationMin: 17,
+        objectiveAr: 'تخزين البرودة الكامنة داخل ألواح معدنية لتحويل 4–5 ساعات تشغيل نبضي إلى تبريد مستمر 24س.',
+        objectiveEn: 'Store massive -21°C latent cold in sealed HDPE/stainless brine plates so cold rooms hold steady 24/7.',
+        keyPointsAr: [
+          'بدلاً من تبريد هواء فارغ يتبدد بمجرد فتح الباب، وجّه نفث الفورتكس المتجمد (-22°م) مباشرة عبر صفوف ألواح رقيقة مسطحة (سمك 3 سم) مصنوعة من ستانلس 316 أو HDPE محكم مملوءة بمحلول ملحي أيوتكتيكي مشبع (23.3% ملح نقي NaCl + 76.7% ماء مع ترك 10% فراغ للتمدد!).',
+          'هذا الخليط يتجمد بالكامل عند -21.1°م ويمتص حرارة كامنة هائلة (~230 ك.جول/كجم)؛ وبإضافة عزل PIR سمك 12 سم حول الغرفة، يكفي شحن الألواح 4–5 ساعات فقط نهاراً لتبقى الغرفة باردة 24 ساعة بدون ضجيج!',
+          'تستطيع تعديل التركيز الملحِي لـ 10% NaCl إذا أردت درجة حفظ خضر وألبان هادئة عند -6°م إلى +2°م بدلاً من التجميد.'
+        ],
+        keyPointsEn: [
+          'Instead of chilling empty air that escapes on every door opening, blast the -22°C vortex jet across slim 3 cm sealed 316 stainless or HDPE plates filled with 23.3% NaCl eutectic brine (leaving 10% expansion headspace!).',
+          'Eutectic 23.3% brine freezes crisp at -21.1°C (~230 kJ/kg latent enthalpy); inside a 12 cm PIR chamber, charging plates for just 4–5 hours holds steady storage temperatures for a full 24h silent cycle!',
+          'Swap salt mix down to 10% NaCl for -6°C chilled dairy/produce plate buffers without deep-freezing fresh greens.'
         ],
         exerciseAr: 'في حاسبة المنظومة الهجينة، اضبط الضغط على 7 بار وغرفة 6 م³ وقارن عدد ساعات النبض مع وزن ألواح PCM المطلوبة.',
         exerciseEn: 'Set 7 Bar and 6 m³ chamber inside the calculator to inspect required PCM plate mass & daily pulse hours.'
       },
       {
-        id: 'vhp-m2',
-        titleAr: 'السر الثاني: استرداد 100% من الطرف الحار (+75°م) وإدارة مخزن الهواء الميكانيكي',
-        titleEn: 'Secret #2: 100% Counter-Flow Hot-Exhaust Crop Drying & Mechanical Air Tank Sizing',
-        durationMin: 17,
-        objectiveAr: 'تحويل الطرف الساخن من طاقة ضائعة إلى خط تجفيف مدر للدخل وتزويد الخزان ميكانيكياً.',
-        objectiveEn: 'Monetize the +75°C exhaust stream and run zero-grid air compression bursts safely.',
+        id: 'vhp-m3',
+        titleAr: 'السر الثالث: استرداد 100% من الطرف الحار +75°م في نفق التجفيف المضاد للتيار',
+        titleEn: 'Stage 3 Dual Monetization: Counter-Flow +75°C Dry Exhaust Crop Tunnel',
+        durationMin: 16,
+        objectiveAr: 'تحويل العادم الحار الجاف من طاقة مهدرة إلى خط تجفيف عالي القيمة للأعشاب والتين والطماطم.',
+        objectiveEn: 'Monetize bone-dry +65–85°C hot exhaust through insulated multi-tray herb and fruit drying ducts.',
         keyPointsAr: [
-          'الربح المزدوج: كل أنبوب فورتكس يضخ 35% من الهواء ساخناً وجافاً تماماً (+65 إلى +85°م). مرر هذا الهواء عبر ممر مبطن بصواني الأعشاب والطماطم والفواكه فتجف بسرعة فائقة وخالية من الرطوبة!',
-          'لأعلى جدوى بدون كهرباء: اربط خزان استقبال فولاذي يتحمل 10–12 بار بمكبس هواء ميكانيكي يديره طاحونة رياح زراعية أو ساقية نهرية أو جرار زراعي لـ 30 دقيقة فقط يشحن الخزان لنبضات التبريد.',
-          'اضبط صمام التحكم على الطرف الساخن بنسبة تدفق بارد 65% لتحصل على أفضل توازن بين سعة التبريد BTU وحرارة التجفيف.'
+          'الربح المزدوج: كل أنبوب فورتكس يضخ 35% من الهواء جافاً تماماً (رطوبة نسبية <2%) وساخناً (+65 إلى +85°م). مرر هذا الهواء داخل قناة معزولة تمر عبر صواني الأعشاب والطماطم أو الفحم المضغوط فتجف بسرعة فائقة!',
+          'اضبط صمام المخروط الحار بحيث يحقق 65% تدفق بارد لـ PCM و35% هواء تجفيف حار، وإذا احتجت تجفيف أعشاب عطرية لا تتحمل >42°م، افتح صمام خلط هواء محيط بارد تلقائياً ليعدل حرارة مدخل الصواني.',
+          'معدل الاسترداد: كل 1,000 لتر/دقيقة هواء فورتكس يخرج ~350 لتر/دقيقة هواء تجفيف خالٍ من البخار يجفف دفعات مستمرة بالتوازي مع حفظ المنتجات بالثلاجة.'
         ],
         keyPointsEn: [
-          'Dual Monetization: 35% of the supply exits completely bone-dry at +65 to +85°C — channel it counter-flow across herb, fig, and tomato trays.',
-          'Zero-Grid Compression: Couple a 10–12 Bar steel receiver tank to a wind turbine, stream-driven crank piston, or short PTO run to buffer burst power cleanly.',
-          'Tune hot-end needle valve precisely for a 65% cold fraction to maximize total BTU/h cold extraction alongside drying heat.'
+          'Dual revenue: 35% of supply exits completely moisture-stripped (<2% RH) at +65–85°C—duct it counter-flow across insulated produce or briquette drying trays.',
+          'Set the hot-end cone valve cleanly at 65% cold fraction; when drying delicate mint/chamomile (≤42°C cap), bleed controlled ambient air via a bypass louver ahead of the first tray.',
+          'Every 1,000 L/min total supply generates ~350 L/min bone-dry heated air alongside peak cold storage output.'
         ],
         exerciseAr: 'افتح وضع "التبريد الصدمي + تجفيف الأعشاب" واحسب كمية المحصول المجفف يومياً من عادم التبريد.',
         exerciseEn: 'Select Dual Flash Chiller mode to check daily dry herb output recovered directly from cold-room exhaust.'
+      },
+      {
+        id: 'vhp-m4',
+        titleAr: 'نظام التحكم بالنبض الأوتوماتيكي (Thermal Duty Cycle) وتحليل الجدوى المزدوجة للمزرعة',
+        titleEn: 'Automated Pulsed Control Loops & Combined Cold+Dry ROI Engineering',
+        durationMin: 16,
+        objectiveAr: 'أتمتة إيقاف وتزويد النظام حسب درجة ذوبان PCM وحساب العائد الشامل للمزرعة.',
+        objectiveEn: 'Use simple thermostatic valves on PCM core temperature to slash air demand 80% and compute full payback.',
+        keyPointsAr: [
+          'اربط حساس حرارة مغروساً في وسط أحد ألواح الـ PCM بصمام سولينويد كهربائي صغير (12 فولت شمسية) أو صمام تمدد ميكانيكي: يفتح تدفق الفورتكس فقط عندما تصعد حرارة اللوح فوق -14°م ويغلق تلقائياً عند بلوغ -20°م، مما يكسر الاستهلاك 75–80%!',
+          'في فترات الذروة الزراعية (حصاد التين، التمر، التوت، الأسماك أو الأعشاب): تبيع المزرعة الأعشاب المجففة ناصعة الخضرة بالتوازي مع تأمين تبريد صدمي يحفظ الفواكه والألبان دون كهرباء شبكة.',
+          'عمر المنظومة يتجاوز 15 عاماً لأن أنبوب الفورتكس الستانلس وألواح HDPE لا تحتوي أي ضاغط فريون يحترق أو غاز تبريد ينضب.'
+        ],
+        keyPointsEn: [
+          'Control pulsed operation via a single thermal switch bolted to the core PCM plate (opening 12V air valve above -14°C and shutting off at -20°C), cutting daily air demand by 75–80%!',
+          'During peak seasonal harvest (figs, berries, fish, milk, herbs), the dual plant earns high-margin dried botanical sales directly off the cold room’s waste heat.',
+          'With zero refrigerant leaks and zero moving parts inside the chamber, hardware lasts >15 years reliably in off-grid zones.'
+        ],
+        exerciseAr: 'قارن اقتصاديات غرفة الفورتكس الهجينة PCM لمدة 5 سنوات مع تكلفة تشغيل مولد ديزل ومبرد تقليدي.',
+        exerciseEn: 'Review 5-year net farm payback when co-monetizing dried produce alongside zero-Freon cold storage.'
       },
     ],
     quiz: [
@@ -3219,6 +3979,15 @@ export const COURSES_PART_2: IconCourse[] = [
         explanationAr: 'الهواء الجاف يمنع التجمد الداخلي والطرف الحار الجاف يوفر طاقة تجفيف مجانية ترفع العائد الاقتصادي للنظام.',
         explanationEn: 'Dry air (-20°C dew point) guarantees smooth nozzle flow while the +75°C dry exhaust delivers free simultaneous crop drying.',
       },
+      {
+        questionAr: 'لماذا يجب ترك 10% فراغاً هوائياً داخل ألواح المحلول الملحي 23% NaCl PCM قبل إغلاقها، وكيف يُعاد تنشيط السيليكا جل مجاناً؟',
+        questionEn: 'Why leave 10% headspace inside sealed 23% NaCl PCM plates, and how can saturated silica-gel towers be regenerated at zero cost?',
+        optionsAr: ['لمنع انفجار الألواح عند تمدد التجمّد عند -21°م، وتجفيف السيليكا أسبوعياً بتمرير عادم الفورتكس الحار +75°م', 'لمنع خروج الملح للطبخ فقط وتبريد السيليكا بالماء', 'لرفع درجة الانجماد إلى +40°م'],
+        optionsEn: ['To prevent burst rupture during -21°C ice expansion, while regenerating silica gel weekly using hot +75°C vortex exhaust air', 'Only to pour cooking salt later', 'To raise freeze point to +40°C'],
+        correctIndex: 0,
+        explanationAr: 'يتمدد الماء المتجمد ~9% حجماً داخل اللوح، كما أن عادم الفورتكس الجاف +75°م يعيد للسيليكا جل قدرتها على الامتصاص بسهولة.',
+        explanationEn: 'Brine freezing expands ~9% in volume inside rigid containers, and bone-dry +75°C exhaust reactivates desiccant beads cleanly.',
+      },
     ],
   },
   {
@@ -3227,20 +3996,20 @@ export const COURSES_PART_2: IconCourse[] = [
     emoji: '🌱',
     levelAr: 'مبتدئ ← خبير أسمدة عضوية',
     levelEn: 'Beginner → Organic NPK Producer',
-    durationMinutes: 30,
+    durationMinutes: 55,
     learnAnythingSlug: 'composting',
     learnAnythingTitleEn: 'Thermophilic Animal Manure Composting & NPK Pelleting',
     titleAr: 'صناعة الأسمدة العضوية والمركبة NPK من المخلفات الحيوانية',
     titleEn: 'Animal Manure Composting, NPK Granulation & Aerated Bio-Tea Production',
-    summaryAr: 'تحويل روث الأبقار والأغنام وزرق الدواجن إلى ثروة سمادية معقمة بالتحكم العلمي في C:N والحرارة لإنتاج كمبوست وحبيبات NPK وشاي التقطير.',
-    summaryEn: 'Convert cattle, sheep & poultry manure into weed-free thermophilic compost, dry NPK pellets & drip liquid fertilizer.',
-    prerequisitesAr: ['فهم نسبة الكربون للنيتروجين C:N', 'مقياس حرارة طويل 60 سم للكومة'],
-    prerequisitesEn: ['Understanding C:N 28:1 balance', 'Long-stem 60cm compost core thermometer'],
+    summaryAr: 'منصة عملية لتحويل روث الأبقار والأغنام وزرق الدواجن إلى ثروة سمادية معقمة: هندسة الكومة، ضبط C:N عند 28:1 وتثبيت الأمونيا، التعقيم الحراري 55–68°م، التحبيب NPK التجاري وشاي التنقيط.',
+    summaryEn: 'Complete project masterclass converting cattle, sheep & poultry manure into sanitized humic compost: windrow engineering, C:N 28:1 N-locking, 55–68°C thermophilic sanitation & NPK pelleting/drip tea.',
+    prerequisitesAr: ['فهم نسبة الكربون للنيتروجين C:N', 'مقياس حرارة طويل 60 سم للكومة ومقياس EC/pH'],
+    prerequisitesEn: ['Understanding C:N 28:1 carbon-nitrogen stoichiometry', '60 cm long-stem core thermometer & EC/pH meter'],
     conceptNodes: [
-      { id: 'mnf-1', labelAr: 'موازنة الكربون والنيتروجين 28:1', labelEn: 'C:N 28:1 Carbon Balance', tagAr: 'توازن غذائي', tagEn: 'C:N 28:1', learnAnythingTopic: 'agronomy' },
-      { id: 'mnf-2', labelAr: 'تثبيت الأمونيا بالجبس والفحم الحيوي', labelEn: 'Biochar & Gypsum N-Lock', tagAr: 'حفظ النيتروجين', tagEn: 'N-Lock', learnAnythingTopic: 'chemistry' },
-      { id: 'mnf-3', labelAr: 'التعقيم الحراري 55–68°م', labelEn: '55–68°C Pathogen Sanitation', tagAr: 'تعقيم', tagEn: 'Sanitation', learnAnythingTopic: 'microbiology' },
-      { id: 'mnf-4', labelAr: 'شاي الكمبوست والتقطير 120 ميش', labelEn: '48h Aerated Drip Tea', tagAr: 'سماد سائل', tagEn: 'Compost Tea', learnAnythingTopic: 'irrigation' },
+      { id: 'mnf-1', labelAr: 'تأسيس المكمورة والصرف ومنصة الهواء', labelEn: 'Impervious Pad & Windrow Sizing', tagAr: 'تأسيس', tagEn: 'Pad Design', learnAnythingTopic: 'engineering' },
+      { id: 'mnf-2', labelAr: 'موازنة C:N 28:1 وتثبيت الأمونيا بالجبس', labelEn: 'C:N 28:1 & Biochar/Gypsum N-Lock', tagAr: 'خلطة', tagEn: 'C:N 28:1', learnAnythingTopic: 'chemistry' },
+      { id: 'mnf-3', labelAr: 'التعقيم الحراري 55–68°م (منحنى الفحص)', labelEn: '55–68°C Thermophilic Sanitation', tagAr: 'تعقيم', tagEn: 'Sanitation', learnAnythingTopic: 'microbiology' },
+      { id: 'mnf-4', labelAr: 'التحبيب NPK (رطوبة 12%) وشاي 120 ميش', labelEn: 'NPK Pelleting & 120-Mesh Drip Tea', tagAr: 'تسويق', tagEn: 'NPK Value', learnAnythingTopic: 'irrigation' },
     ],
     modules: [
       {
@@ -3251,37 +4020,77 @@ export const COURSES_PART_2: IconCourse[] = [
         objectiveAr: 'منع ضياع النيتروجين الثمين كغاز أمونيا نتن وتجهيز بيئة مثالية للبكتيريا الهوائية.',
         objectiveEn: 'Balance high-N poultry or cattle manure with straw/sawdust and biochar to prevent odor and N loss.',
         keyPointsAr: [
-          'المخلفات الحيوانية (وخصوصاً زرق الدجاج) غنية جداً بالنيتروجين (C:N ≈ 7:1): إذا كُوّمت وحدها تتعفن وتفقد 50% من قيمتها كغاز أمونيا سام وتحرق الجذور!',
-          'الحل العلمي: اخلط 3 أجزاء روث + جزء إلى جزئين قش/تبن/نشارة خشب جافة للوصول لنسبة C:N = 25–30:1، مع إضافة 3–5% فحم حيوي مطحون (Biochar) أو جبس زراعي لامتصاص الأمونيا وتثبيتها.',
-          'اختبار الرطوبة بقبضة اليد: اعصر قبضة من الخليط — يجب أن تتجمع وتلتصق كإسفنجة رطبة (55–60%) دون أن تتساقط منها قطرات ماء.'
+          'المخلفات الحيوانية (وخصوصاً زرق الدجاج C:N ≈ 7:1) تفقد 40–55% من النيتروجين كغاز أمونيا وتحرق الجذور إن استُعملت طازجة بدون تخمير.',
+          'اضبط الخلطة إلى C:N = 25–30:1 بمزج 3 أجزاء روث + 1.5 جزء تبن أو قش مفروم (2–5 سم)، وأضف 3–5% فحم حيوي مطحون (Biochar) و2% جبس زراعي لتثبيت الأمونيوم (NH₄⁺).',
+          'اضبط الرطوبة الأولية عند 55–60% (اختبار العصر باليد: يتماسك الخليط كإسفنجة رطبة دون تساقط قطرات ماء).'
         ],
         keyPointsEn: [
-          'Fresh poultry manure is super nitrogen-heavy (C:N ~7:1): piling it raw causes foul anaerobic ammonia gas loss and burns tender plant roots.',
-          'Blend chopped straw or dry sawdust (25–35% by weight) to hit ideal C:N = 25–30:1, plus 3–5% biochar or agricultural gypsum to chemically trap ammonium.',
-          'Squeeze test target moisture: 55–60% — feels like a wrung-out sponge that holds shape without dripping water.'
+          'Raw poultry manure (C:N ~7:1) volatilizes 40–55% of nitrogen as ammonia and scorches roots via excess salts and organic acids.',
+          'Blend 3 parts manure with ~1.5 parts chopped dry straw (2–5 cm) to reach C:N 25–30:1, plus 3–5% crushed biochar & 2% gypsum to bind ammonium.',
+          'Target 55–60% starting moisture (squeeze test: holds firm clump shape with moist sheen but zero dripping).'
         ],
         exerciseAr: 'جرب في الحاسبة 1000 كجم روث في وضع "سماد الدواجن المحبب" لمشاهدة كمية التبن والفحم الحيوي والجبس اللازمة.',
         exerciseEn: 'Test 1,000 kg poultry manure in the calculator to get exact straw, biochar/gypsum & watering quantities.'
       },
       {
         id: 'mnf-m2',
-        titleAr: 'التعقيم الحراري 55–68°م (قتل بذور الأعشاب)، التحبيب NPK، وشاي الكمبوست',
-        titleEn: 'Thermophilic 55–68°C Sanitation, Commercial NPK Pelleting & 48h Compost Tea',
-        durationMin: 15,
-        objectiveAr: 'إنتاج سماد تجاري معقم بالكامل يباع بأضعاف ثمن الروث الخام أو يضخ عبر أنابيب التنقيط.',
-        objectiveEn: 'Run pathogen/weed-seed kill cycles and turn compost into marketable NPK pellets or 120-mesh fertigation tea.',
+        titleAr: 'هندسة المكمورة (Windrow) والتهوية القسرية لمنع التعفن اللاهوائي',
+        titleEn: 'Windrow Geometry, Impervious Concrete Pad & Passive/Forced Aeration',
+        durationMin: 12,
+        objectiveAr: 'بناء موقع تسميد منظم يمنع تلوث المياه الجوفية ويحفظ الأكسجين >10% داخل الكومة.',
+        objectiveEn: 'Design trapezoidal windrows (1.5–1.8m high) over sloped seepage pads to maintain >10% pore O₂.',
         keyPointsAr: [
-          'خلال 48–72 ساعة ترتفع حرارة قلب الكومة ذاتياً إلى 55–68°م؛ الحفاظ على هذا النطاق 3–5 أيام (مع التقليب كل 3 أيام لإدخال الأكسجين) يقضي 100% على بذور الحشائش والذباب والسالمونيلا.',
-          'علامة النضج التام (14–28 يوماً): تعود الحرارة لدرجة الجو (~28°م)، يختفي الأثر الأموني، ويصبح السماد داكناً برائحة تراب الغابات جاهزاً للتجفيف عند 12% والكبس لحبيبات NPK.',
-          'لإنتاج شاي الكمبوست السائل: انقع كمبوستاً ناضجاً مع 0.5% دبس سكر داخل برميل مضخوخ بالأكسجين لمدة 48 ساعة ثم صفّه بمصفاة 120 ميش قبل التقطير.'
+          'ابنِ الكومة بارتفاع 1.5–1.7 م وعرض قاعدة 2.2–2.5 م على أرضية مائلة (1–2%) نحو حوض جمع العصارة لإعادة رشها على الكومة.',
+          'في المزارع الصغيرة، ضع أنابيب PVC مثقبة بقطر 110 مم أفقياً أسفل الكومة لخلق تهوية طبيعية مدفوعة بالحرارة الصاعدة (Passive Chimney Aeration).',
+          'تحكم في حجم الجزيئات حتى تتراوح المسامية الهوائية بين 35–45%؛ فالكبس الزائد يطرد الأكسجين وينتج غاز كبريتيد الهيدروجين H₂S.'
         ],
         keyPointsEn: [
-          'Within 48–72 hours aerobic microbes heat the core to 55–68°C; maintaining that window 3–5 days with turning sterilizes all weed seeds and pathogens.',
-          'Curing finish (14–28 days): temperature drops back to ambient (~28°C) with dark crumbly forest-soil aroma—ready to dry/pelletize at 12% moisture.',
-          'For 48h Aerated Compost Tea: steep mature compost + 0.5% molasses with continuous air stone aeration, then screen through 120-mesh for drip lines.'
+          'Stack trapezoidal windrows 1.5–1.7 m tall and 2.2–2.5 m wide on a 1–2% sloped pad draining leachate into a recirculation sump.',
+          'Embed perforated 110 mm PVC aeration pipes horizontally under small farm piles to induce natural convective chimney O₂ inflow.',
+          'Maintain 35–45% free air space—excess compaction excludes oxygen and triggers sour H₂S odor.'
+        ],
+        exerciseAr: 'احسب أبعاد المكمورة اللازمة لاستيعاب روث حظيرتك الأسبوعي بكثافة رطبة ~650 كجم/م³.',
+        exerciseEn: 'Calculate trapezoidal windrow length needed for your weekly barn manure tonnage (~650 kg/m³ wet bulk density).'
+      },
+      {
+        id: 'mnf-m3',
+        titleAr: 'التعقيم الحراري 55–68°م (قتل بذور الأعشاب)، وبروتوكول التقليب 3-6-9-15',
+        titleEn: 'Thermophilic 55–68°C Pathogen Sanitation & Core-Temp Turning Protocol',
+        durationMin: 14,
+        objectiveAr: 'ضمان القضاء التام على بذور الحشائش والنيماتودا والسالمونيلا دون احتراق الكائنات المفيدة.',
+        objectiveEn: 'Hold the 55–68°C thermophilic window safely for >72h consecutive cycles per zone without over-heating (>72°C).',
+        keyPointsAr: [
+          'تصل الكومة إلى 55–65°م خلال 48–72 ساعة؛ حافظ على بقاء القلب ≥55°م لمدة 3 أيام متواصلة ثم قلّب الكومة بوضع الطبقة الخارجية في المركز (تغطية شاملة بحد أدنى 3–5 تقليبات خلال 21 يوماً).',
+          'إذا تجاوزت الحرارة 70–72°م قَلّب فوراً ورش ماءً لأن الحرارة المفرطة تقتل البكتيريا المحبة للحرارة وتحول السماد إلى رماد عقيم.',
+          'معيار النضج الكيميائي الآمن للزرع: C:N < 18:1، موصلية EC < 3.5 dS/m (مخفف 1:5)، ودرجة حرارة مستقرة قريبة من حرارة الجو مع رائحة تراب الغابات.'
+        ],
+        keyPointsEn: [
+          'Hold core temp ≥55°C for 3 consecutive days per turn—fold outer cool edges into the core over 3–5 turns across 21 days for 100% weed-seed & Salmonella destruction.',
+          'If core temperature spikes past 70–72°C, turn and moisten immediately to avoid killing beneficial thermophiles and inducing chemical charring.',
+          'Finished compost QA thresholds: final C:N <18:1, 1:5 EC <3.5 dS/m, pH 6.8–7.8, and ambient stability with sweet forest-humus smell.'
         ],
         exerciseAr: 'اختبر كومة بدرجة حرارة 45°م داخل الحاسبة لملاحظة التنبيه الذكي لمرحلة التعقيم الحراري، ثم بدّل إلى 62°م.',
         exerciseEn: 'Test 45°C vs 62°C pile core temp in the calculator to observe pathogen sanitation threshold feedback.'
+      },
+      {
+        id: 'mnf-m4',
+        titleAr: 'التحبيب التجاري NPK، شاي الكمبوست المهوى 48س، واقتصاديات التعبئة 25 كجم',
+        titleEn: 'NPK Pellet Granulation (<12% Moisture), 120-Mesh Compost Tea & Commercial Margins',
+        durationMin: 14,
+        objectiveAr: 'رفع هامش الربح 4–6 أضعاف عبر التحبيب المخصب أو تصنيع المستخلصات السائلة القابلة للضخ.',
+        objectiveEn: 'Convert cured humic compost into dust-free bagged NPK granules or drip-ready bio-tea concentrates.',
+        keyPointsAr: [
+          'لإنتاج حبيبات NPK عضوية معدنية: جفف الكمبوست الناضج لغربلته على 2–3 مم (رطوبة 18–22% عند الكبس)، أضف صخر الفوسفات الطبيعي وبودرة الكبريت الزراعي والبنتونيت (2%) كمادة رابطة، ثم جفف الحبيبات لـ ≤12% رطوبة.',
+          'لشاي الكمبوست السائل: انقع 10 كجم كمبوست ناضج في كيس مسامي داخل 200 لتر ماء خالٍ من الكلور مع 0.5–1 لتر دبس سكر وتهوية مستمرة 24–48 ساعة (DO >6 مجم/لتر)، وصفِّ عبر شبكة 120 ميش قبل التقطير.',
+          'تعبئة الكمبوست المحبب في شوالات UV 25 كجم مضاد للرطوبة ترفع السعر التجاري للطن من 30$ (روث خام) إلى 180–260$/طن.'
+        ],
+        keyPointsEn: [
+          'For organo-mineral NPK pellets: screen cured compost to 2–3 mm at 18–22% moisture, fortify with rock phosphate/elemental sulfur + 2% bentonite binder, extrude, and dry ≤12% moisture.',
+          'For 48h Aerated Compost Tea: steep 10 kg mature compost in a porous mesh sock inside 200 L dechlorinated water + 0.5–1 L molasses with vigorous air stone bubbling (DO >6 mg/L), then strain 120-mesh for drip.',
+          'Value upgrade: bagging granulated bio-NPK into 25 kg UV-lined sacks multiplies net farm revenue 5–8× above raw manure dumping.'
+        ],
+        exerciseAr: 'قارن صافي العائد في الحاسبة بين بيع طن كمبوست سائب مقابل التحبيب 25 كجم وإنتاج شاي التنقيط.',
+        exerciseEn: 'Compare loose compost tonnage revenue vs bagged NPK pellet value & liquid drip tea yield in the calculator.'
       },
     ],
     quiz: [
@@ -3303,6 +4112,15 @@ export const COURSES_PART_2: IconCourse[] = [
         explanationAr: 'المدى الحراري 55–68°م يعقم السماد طبيعياً من الأعشاب الضارة والممرضات دون قتل الكائنات المفيدة المحبة للحرارة.',
         explanationEn: 'The 55–68°C thermophilic window kills weed seeds & pathogens without sterile incineration, leaving beneficial humus flora intact.',
       },
+      {
+        questionAr: 'ما الشرطان الأساسيان لضخ شاي الكمبوست في شبكات الري بالتنقيط دون انسداد النقاطات أو نمو بكتيريا لاهوائية ضارة؟',
+        questionEn: 'What two conditions guarantee safe drip-fertigation of Aerated Compost Tea without emitter clogging or anaerobic pathogens?',
+        optionsAr: ['تهوية نشطة مستمرة (DO >6 مجم/ل) طوال 24–48س والترشيح عبر مصفاة 120 ميش قبل الحقن', 'تخزين الشاي في برميل مغلق بدون هواء لمدة شهر', 'حقن الشاي مع التبن غير المصفى'],
+        optionsEn: ['Vigorous continuous aeration (DO >6 mg/L) for 24–48h plus 120-mesh fine filtration before injection', 'Storing un-aerated for 30 days sealed', 'Injecting unfiltered straw sludge'],
+        correctIndex: 0,
+        explanationAr: 'الأكسجين المذاب المرتفع يحفظ تفوق البكتيريا الهوائية النافعة، ومصفاة 120 ميش تحمي فتحات النقاطات من الانسداد.',
+        explanationEn: 'High dissolved oxygen prevents anaerobic pathogens while 120-mesh screening protects narrow drip emitters.',
+      },
     ],
   },
   {
@@ -3311,57 +4129,98 @@ export const COURSES_PART_2: IconCourse[] = [
     emoji: '🌊',
     levelAr: 'مبتدئ ← خبير هندسة هيدروليكية',
     levelEn: 'Beginner → Zero-Grid Pneumatic Builder',
-    durationMinutes: 30,
+    durationMinutes: 55,
     learnAnythingSlug: 'fluid-mechanics',
     learnAnythingTitleEn: 'Water Trompe Hydraulic Air Compression',
     titleAr: 'دورة كمبريسور شلال المياه (Trompe — ضغط 3 إلى 8 بار بلا كهرباء)',
     titleEn: 'Hydraulic Trompe Air Compressor: 3–8 Bar Compressed Air With Zero Moving Parts',
-    summaryAr: 'بناء أقدم وأذكى كمبريسور في التاريخ يعمل بجاذبية الماء فقط: بدون مكبس، بدون زيت، وبدون كهرباء لتشغيل الورش وأنابيب الفورتكس.',
-    summaryEn: 'Build the zero-maintenance Water Trompe compressor using stream head pressure to generate cool, dry, oil-free compressed air 24/7.',
-    prerequisitesAr: ['ساقية أو قناة جارية بفرق ارتفاع 3–10 أمتار', 'خزان فصل غاز/ماء محكم الغلق'],
-    prerequisitesEn: ['Flowing stream with 3–10m elevation head', 'Sealed underground separation pressure vessel'],
+    summaryAr: 'بناء أقدم وأذكى كمبريسور في التاريخ يعمل بجاذبية الماء فقط: فيزياء الشفط الفنتوري وتوازن العمود الهيدروستاتيكي (10م/بار)، تصميم البئر وغرفة الفصل تحت الأرض، والربط مع الفورتكس وتهوية الأسماك.',
+    summaryEn: 'End-to-end zero-moving-part Trompe blueprint: Venturi air entrainment sizing, 10m-per-bar isothermal shaft & chamber construction, H2O mist separation, Vortex/Airlift coupling & seasonal flow stabilization.',
+    prerequisitesAr: ['ساقية أو قناة جارية بفرق ارتفاع 3–10 أمتار', 'خزان فصل غاز/ماء محكم الغلق يتحمل الضغط'],
+    prerequisitesEn: ['Flowing stream with 3–10m elevation head', 'Pressure-rated underground air/water separation vessel'],
     conceptNodes: [
-      { id: 'trp-1', labelAr: 'رأس السحب الفنتوري Venturi', labelEn: 'Venturi Air Entrainment Head', tagAr: 'شفط الهواء', tagEn: 'Venturi', learnAnythingTopic: 'physics' },
-      { id: 'trp-2', labelAr: 'عمود الضغط الإيزوثيرمي 10م/بار', labelEn: 'Isothermal Hydrostatic Column', tagAr: 'فيزياء الضغط', tagEn: 'Hydrostatics', learnAnythingTopic: 'thermodynamics' },
-      { id: 'trp-3', labelAr: 'الربط المباشر مع الفورتكس والآبار Airlift', labelEn: 'Direct Vortex & Airlift Coupling', tagAr: 'تشغيل 24/24', tagEn: 'Coupling', learnAnythingTopic: 'engineering' },
+      { id: 'trp-1', labelAr: 'رأس السحب الفنتوري وشبك التصفية', labelEn: 'Intake Screens & Venturi Head', tagAr: 'شفط الهواء', tagEn: 'Venturi', learnAnythingTopic: 'physics' },
+      { id: 'trp-2', labelAr: 'عمود الضغط الإيزوثيرمي 10م/بار', labelEn: 'Isothermal Column (10m/Bar)', tagAr: 'فيزياء الضغط', tagEn: 'Hydrostatics', learnAnythingTopic: 'thermodynamics' },
+      { id: 'trp-3', labelAr: 'خزان الفصل السفلي ومصيدة التكثيف', labelEn: 'Underground Separator & Drain', tagAr: 'تصميم الخزان', tagEn: 'Separator', learnAnythingTopic: 'engineering' },
+      { id: 'trp-4', labelAr: 'الربط مع الفورتكس والآبار والمزارع السمكية', labelEn: 'Vortex, Airlift & Pond Aeration', tagAr: 'تطبيقات 24/7', tagEn: 'Coupling', learnAnythingTopic: 'aquaculture' },
     ],
     modules: [
       {
         id: 'trp-m1',
         titleAr: 'الفيزياء العبقرية للترومب: كيف يضغط الماء الساقط الهواء بدون أجزاء متحركة؟',
         titleEn: 'Trompe Physics: How Falling Water Compresses Air Without Any Pistons',
-        durationMin: 15,
+        durationMin: 14,
         objectiveAr: 'فهم سر الضغط الإيزوثيرمي البارد الذي يتفوق على الضاغط الكهربائي في جفاف الهواء.',
         objectiveEn: 'Understand isothermal hydrostatic compression and why Trompe air exits cooler and drier than piston compressors.',
         keyPointsAr: [
-          'عند سقوط ماء الساقية داخل أنبوب عمودي عبر فوهة شفط متعددة الفتحات (Venturi)، تنسحب فقاعات الهواء معه للأسفل رغماً عن طفوها.',
-          'بمجرد دخول الخليط لغرفة فصل مدفونة على عمق 10–80 م (أو خزان عميق بمخرج مرتفع)، ينفصل الهواء لأعلى القبة مضغوطاً بوزن عمود الماء (= 1 بار لكل 10 أمتار ارتفاع عمود الماء)!',
-          'أجمل ميزة: لأن الماء يمتص حرارة الانضغاط أولاً بأول (انضغاط إيزوثيرمي)، يخرج الهواء بارداً، جافاً نسبياً، وخالياً 100% من أي زيوت!'
+          'عند سقوط ماء الساقية داخل أنبوب عمودي عبر فوهة شفط متعددة الفتحات (Venturi)، تنسحب فقاعات الهواء معه للأسفل رغماً عن طفوها طالما سرعة النزول >1.2–1.5 م/ث.',
+          'بمجرد دخول الخليط لغرفة فصل مدفونة، ينفصل الهواء لأعلى القبة مضغوطاً بوزن عمود الماء الصاعد (~1 بار لكل 10.2 أمتار عمق عمود ماء!).',
+          'لأن الماء يمتص حرارة الانضغاط أولاً بأول (انضغاط إيزوثيرمي)، يخرج الهواء بارداً، خالياً 100% من أي زيوت، وأقل رطوبة من الضاغط الميكانيكي الساخن.'
         ],
         keyPointsEn: [
-          'As stream water drops down a vertical shaft past radial air intake tubes (Venturi), tiny bubbles get entrained downward faster than buoyancy.',
-          'Inside a deep buried separation chamber, air bubbles float to the domed ceiling compressed strictly by the water column height (~1 Bar per 10m column)!',
-          'Because water absorbs all heat of compression isothermally, Trompe air exits cool, oil-free, and dramatically drier than piston compressors.'
+          'As stream water drops down a vertical shaft past radial air intake tubes (Venturi), tiny bubbles get entrained downward as long as shaft velocity exceeds bubble rise rate (>1.2–1.5 m/s).',
+          'Inside a deep buried separation chamber, air floats to the domed ceiling compressed strictly by the rising tailwater column (~1 Bar per 10.2 m head).',
+          'Because water absorbs all heat of compression isothermally, Trompe air exits cool, 100% oil-free, and drier than hot piston compressors.'
         ],
         exerciseAr: 'في حاسبة Trompe، أدخل 40 لتر/ثانية وسقوط 8 أمتار ولاحظ قدرة الكيلووات المجانية المستمرة 24/24 ساعة.',
         exerciseEn: 'Enter 40 L/s stream flow and 8m head inside the Trompe calculator to inspect 24/7 free kW & output Bar.'
       },
       {
         id: 'trp-m2',
-        titleAr: 'تشغيل أنابيب الفورتكس ومضخات Airlift وتهوية المزارع السمكية',
-        titleEn: 'Driving Vortex Cooling, Airlift Pumps & Fish Ponds 24/7',
-        durationMin: 15,
-        objectiveAr: 'ربط الترومب بالمنظومات الإنتاجية في المزرعة لصفر فاتورة كهرباء.',
-        objectiveEn: 'Pipe zero-cost compressed air into Vortex cooling rooms, well airlifts, and dense aquaculture tanks.',
+        titleAr: 'تصميم رأس الشفط، عمود السقوط، وتلافي فقدان الهواء عبر المخرج المائي',
+        titleEn: 'Air-Entrainment Head Sizing, Shaft Velocity & Tailpipe Seal Engineering',
+        durationMin: 14,
+        objectiveAr: 'منع هروب فقاعات الهواء مع الماء العائد للنهر وضمان صبيب هواء مضغوط مستقر.',
+        objectiveEn: 'Prevent air blow-by out the discharge riser while avoiding intake vortex choking.',
         keyPointsAr: [
-          'إذا توفرت ساقية بسقوط 6.5 إلى 8.5 أمتار، يعطيك الترومب هواءً بضغط ~6–7.5 بار مستمر يكفي لتغذية غرفة تبريد الفورتكس مجاناً دون دفع سنتيم كهرباء!',
-          'في الآبار والترع، يمكن توجيه خط الترومب لأسفل ماسورة الغمر (Airlift Pump) لرفع آلاف اللترات يومياً بالفقاعات فقط بدون أي غاطس كهربائي يحترق.',
-          'ثبت دائماً شبك تصفية ثنائي في مدخل الساقية حتى لا تسد أوراق الأشجار أنابيب الشفط.'
+          'اجعل سرعة نزول الماء في الماسورة الهابطة بين 1.5 و2.5 م/ث (حجم الهواء المسحوب ≈ 0.4–0.6× حجم الماء تقريباً عند السقوط الحر المناسب).',
+          'يجب أن يكون قطر حجرة الفصل واسعاً (≥4× قطر ماسورة السقوط) لتنخفض سرعة الماء داخلها إلى <0.3 م/ث فتتحرر كل الفقاعات للأعلى قبل خروج الماء.',
+          'اربط أنبوب المخرج المائي بـ U-Trap أو قاعدة منخفضة في أسفل الغرفة لتشكل ختماً مائياً دائماً يمنع تسرب الهواء المضغوط إلى النهر.'
         ],
         keyPointsEn: [
-          'With 6.5–8.5m head drop, Trompe supplies 6–7.5 Bar continuous compressed air—ideal zero-watt power for Vortex cooling tubes!',
-          'In farm wells, piping Trompe air down an Airlift riser lifts thousands of liters daily using rising bubbles with zero submerged motors.',
-          'Always install dual coarse/fine intake screens upstream to stop leaves or silt from blocking the Venturi intake ports.'
+          'Keep downward water velocity in the downcomer pipe at 1.5–2.5 m/s so air entrainment reaches 40–60% of water volume flow.',
+          'Size the underground separator width ≥4× the downcomer diameter so water slows below 0.3 m/s and 100% of air bubbles disengage upward.',
+          'Draw tailwater discharge from the bottom sump floor to maintain a permanent water seal and stop pressurized air from blowing out the outlet.'
+        ],
+        exerciseAr: 'احسب قطر أنبوب النزول وغرفة الفصل في الحاسبة لتدفق نهر 35 لتر/ثانية بحيث لا تهرب الفقاعات.',
+        exerciseEn: 'Size downcomer diameter and separator cross-section for 35 L/s stream flow inside the Trompe calculator.'
+      },
+      {
+        id: 'trp-m3',
+        titleAr: 'الصيانة الوقائية: مصفاة المأخذ المزدوجة وحماية الضغط ومجفف الهواء',
+        titleEn: 'Intake Trash Screens, Over-Pressure Safety Valve & Downstream Air Filtration',
+        durationMin: 13,
+        objectiveAr: 'تشغيل المنظومة لسنوات بلا انسداد أو تآكل أو أخطار انفجار في غرفة الفصل.',
+        objectiveEn: 'Guard Venturi tubes against leaves/silt, prevent oxygen depletion hazards, and dry output air.',
+        keyPointsAr: [
+          'ركّب شبكتي تصفية متتاليتين عند المأخذ (خشنة 20 مم ثم ناعمة 4 مم بمساحة مائلة كبيرة للتنظيف الذاتي) حتى لا تسد أوراق الأشجار أنابيب الشفط الرفيعة.',
+          'انتبه لظاهرة ذوبان بعض الأكسجين في الماء تحت الضغط العالي: الهواء الخارج من الترومب قد تنخفض نسبة الأكسجين فيه من 21% إلى ~16–18% (ممتاز للفورتكس والتجفيف لكن لا يُنصح بتنفسه مباشرة داخل غرف مغلقة!).',
+          'أضف خزان استقبال سطحي مزود بصمام تفريغ تكثيف وصمام أمان ميكانيكي (PRV) قبل خط التشغيل.'
+        ],
+        keyPointsEn: [
+          'Install angled dual trash racks (20 mm coarse bar screen + 4 mm fine mesh) at the canal intake so leaves never clog radial air intake tubes.',
+          'Note Henry’s Law oxygen stripping: dissolved O₂ transfers slightly into pressurized water, dropping exit air O₂ to ~16–18% (perfect for pneumatic tools & Vortex cooling, never for breathing air lines!).',
+          'Fit an aboveground receiver buffer tank with a moisture drain trap and mechanical pressure relief valve (PRV).'
+        ],
+        exerciseAr: 'صمّم خط التصفية وصمام الأمان اللازمين لغرفة فصل بضغط تشغيلي 6 بار.',
+        exerciseEn: 'Check safety relief pressure settings and moisture trap sizing for a 6 Bar Trompe line.'
+      },
+      {
+        id: 'trp-m4',
+        titleAr: 'تشغيل أنابيب الفورتكس ومضخات Airlift وتهوية المزارع السمكية 24/24',
+        titleEn: 'Coupling With Vortex Cold Rooms, Well Airlifts & Aquaculture Ponds 24/7',
+        durationMin: 14,
+        objectiveAr: 'تحويل الهواء المجاني 24/7 إلى تبريد للمزرعة وضخ آبار وتهوية أحواض الأسماك.',
+        objectiveEn: 'Monetize continuous compressed air into off-grid cold rooms, borehole airlifting & pond aeration.',
+        keyPointsAr: [
+          'إذا توفر فرق ارتفاع 6.5–8.5 م (أو بئر عمود ماء 60 م في الوادي الجبلي)، يغذي الترومب أنابيب الفورتكس بضغط 6–7 بار على مدار الساعة لصفر فاتورة كهرباء!',
+          'في الآبار السطحية والترع (حتى ولو بضغط منخفض 1.5–2.5 بار من سقوط 15–25م عمود): تشغيل مضخة الفقاعات Airlift يرفع آلاف اللترات يومياً بدون أي غاطس كهربائي يحترق.',
+          'للمزارع السمكية الكثيفة والبيوفلوك: التهوية المستمرة 24 ساعة بالترومب (2 بار تكفي لحوض عمقه 1.5–2 م) تحمي الأسماك من نفوق انقطاع الكهرباء نهائياً.'
+        ],
+        keyPointsEn: [
+          'When steep site head yields 6–7.5 Bar continuous air, feed Ranque-Hilsch Vortex cooling rooms 24/7 at zero electric cost.',
+          'Even at modest 1.5–2.5 Bar head, Trompe drives Airlift riser pumps in shallow wells cleanly with zero burnable submerged motors.',
+          'In dense aquaculture or biofloc ponds, continuous 2 Bar Trompe air lines eliminate blackout DO crashes forever.'
         ],
         exerciseAr: 'اختر وضع "ضخ الآبار Airlift" في الحاسبة وقارن تدفق الهواء مع وضع "مغذي الفورتكس".',
         exerciseEn: 'Switch between Airlift Pump mode and Vortex Feeder mode inside the calculator to inspect pressure targets.'
@@ -3386,6 +4245,15 @@ export const COURSES_PART_2: IconCourse[] = [
         explanationAr: 'حسب الهيدروستاتيك، كل 10.2 أمتار من عمود الماء تولّد ضغطاً مقداره 1 بار (~14.5 PSI).',
         explanationEn: 'Hydrostatic pressure increases by ~1 Bar (14.5 PSI) per 10.2 meters of water column depth.',
       },
+      {
+        questionAr: 'لماذا يجب أن يكون قطر حجرة الفصل السفلية في الترومب أكبر بكثير من قطر أنبوب السقوط، مع وضع مخرج الماء في القاع؟',
+        questionEn: 'Why must the underground separation chamber be much wider than the downcomer pipe with its water outlet at the bottom?',
+        optionsAr: ['لإبطاء سرعة الماء حتى تصعد كل الفقاعات للقبة ومنع هروب الهواء المضغوط مع المخرج المائي', 'لزيادة حرارة الماء للغليان', 'لخلط الطين مع الهواء'],
+        optionsEn: ['To slow water velocity so bubbles rise cleanly to the dome and maintain a bottom water seal blocking air escape', 'To boil water', 'To mix mud into air'],
+        correctIndex: 0,
+        explanationAr: 'هبوط سرعة الماء دون 0.3 م/ث يسمح بانفصال الفقاعات، وختم الماء في القاع يمنع تنفيس الضغط عبر أنبوب الصرف.',
+        explanationEn: 'Slowing flow below 0.3 m/s frees buoyant bubbles while bottom water draw creates a continuous hydraulic seal.',
+      },
     ],
   },
   {
@@ -3394,61 +4262,101 @@ export const COURSES_PART_2: IconCourse[] = [
     emoji: '🪨',
     levelAr: 'مبتدئ ← مصنع فحم متكامل',
     levelEn: 'Beginner → Multi-Method Charcoal Plant',
-    durationMinutes: 40,
+    durationMinutes: 60,
     learnAnythingSlug: 'pyrolysis',
     learnAnythingTitleEn: 'Retort Charcoal, Briquetting & Biochar Pyrolysis',
     titleAr: 'الدورة الشاملة لصناعة الفحم بكل الطرق: العادي Retort، المضغوط، قوالب القشور، والحيوي',
     titleEn: 'Complete Charcoal Masterclass: Smokeless Retort Lump, Briquettes, Shell Cubes & Biochar',
-    summaryAr: 'إتقان جميع طرق التفحيم الحديثة: مضاعفة إنتاج الفحم العادي بدون دخان، وخلطات النشا المطبوخ لتصنيع الفحم المضغوط ومكعبات الشيشة والخل الخشبي.',
-    summaryEn: 'Master double-drum Retort lump charcoal, gelatinized-starch compressed briquettes, <3% ash nut-shell cubes & TLUD soil Biochar + wood vinegar.',
-    prerequisitesAr: ['تجفيف الخشب أو القشور لرطوبة ≤15%', 'ميزان دقيق لخلطة الغراء (النشا 7%)'],
-    prerequisitesEn: ['Pre-dry biomass ≤15% moisture', 'Digital scale for exact 7% starch binder cooking'],
+    summaryAr: 'إتقان خط تصنيع الفحم الاحترافي من الصفر: فرز الرطوبة ≤15%، هندسة أفران Retort المزدوجة (32% مردود بلا دخان) وتكثيف الخل الخشبي، جلتنة النشا 7% للفحم المضغوط ومكعبات القشور (<3% رماد)، والتجفيف الآمن والتعبئة.',
+    summaryEn: 'Full commercial charcoal engineering: ≤15% wood drying, smokeless double-drum Retort kilns (32% yield) + wood vinegar capture, cooked 7% starch briquettes, <3% ash nut-shell cubes, TLUD Biochar & cooling safety.',
+    prerequisitesAr: ['تجفيف الخشب أو القشور لرطوبة ≤15%', 'ميزان دقيق لخلطة الغراء (النشا 7%) وأجهزة قياس حرارة الفرن'],
+    prerequisitesEn: ['Pre-dry biomass ≤15% moisture', 'Digital scale for 7% starch binder cooking & kiln thermometer'],
     conceptNodes: [
-      { id: 'chr-1', labelAr: 'البرميل المزدوج Retort (مردود 32% بلا دخان)', labelEn: 'Double-Drum Retort (32% Smokeless)', tagAr: 'فحم عادي', tagEn: 'Lump Retort', learnAnythingTopic: 'chemistry' },
-      { id: 'chr-2', labelAr: 'الفحم المضغوط بغراء النشا المطبوخ 7%', labelEn: 'Briquetting with 7% Cooked Starch', tagAr: 'فحم مضغوط', tagEn: 'Briquettes', learnAnythingTopic: 'manufacturing' },
-      { id: 'chr-3', labelAr: 'مكعبات جفت الزيتون وقشور اللوز (رماد <3%)', labelEn: 'Olive Pit & Nut Shell Cubes', tagAr: 'فاخر', tagEn: 'Shell Cubes', learnAnythingTopic: 'materials' },
-      { id: 'chr-4', labelAr: 'الفحم الحيوي TLUD وتقطير الخل الخشبي', labelEn: 'TLUD Biochar & Wood Vinegar', tagAr: 'زراعي', tagEn: 'Biochar', learnAnythingTopic: 'agronomy' },
+      { id: 'chr-1', labelAr: 'تجفيف الخشب ≤15% وهندسة فرن Retort', labelEn: '≤15% Wood Moisture & Retort Design', tagAr: 'تجهيز', tagEn: 'Retort Prep', learnAnythingTopic: 'chemistry' },
+      { id: 'chr-2', labelAr: 'دورة التفحيم 450–520°م وتقطير الخل الخشبي', labelEn: '450–520°C Pyrolysis & Wood Vinegar', tagAr: 'تفحيم', tagEn: 'Pyrolysis', learnAnythingTopic: 'thermodynamics' },
+      { id: 'chr-3', labelAr: 'الفحم المضغوط بغراء النشا المطبوخ 7%', labelEn: 'Briquetting (7% Cooked Starch)', tagAr: 'فحم مضغوط', tagEn: 'Briquettes', learnAnythingTopic: 'manufacturing' },
+      { id: 'chr-4', labelAr: 'مكعبات القشور <3% رماد والبيوتشار TLUD', labelEn: '<3% Ash Shell Cubes & Biochar', tagAr: 'قيمة مضافة', tagEn: 'Shell & Biochar', learnAnythingTopic: 'agronomy' },
     ],
     modules: [
       {
         id: 'chr-m1',
-        titleAr: 'الفحم العادي المطور (Retort) بلا دخان + الفحم الحيوي TLUD والخل الخشبي',
-        titleEn: 'Smokeless Retort Lump Charcoal (Double Yield) & TLUD Biochar + Wood Vinegar',
-        durationMin: 20,
-        objectiveAr: 'الانتقال من الحفرة التقليدية المهدرة إلى أفران مغلقة تضاعف الإنتاج وتستخلص الخل الخشبي.',
-        objectiveEn: 'Replace smoky earth pits (15% yield) with gas-recirculating Retort kilns (32% yield) & TLUD condensers.',
+        titleAr: 'الفحم العادي المطور (Retort) بلا دخان ومضاعفة المردود إلى 32%',
+        titleEn: 'Smokeless Double-Drum Retort Charcoal Engineering (32% Yield vs 15% Earth Pit)',
+        durationMin: 16,
+        objectiveAr: 'استبدال الحفر التقليدية المهدرة بأفران استرجاع غاز التفحيم لإنتاج كربون ثابت >75%.',
+        objectiveEn: 'Replace smoky earth pits (15% yield) with gas-recirculating Retort kilns hitting 30–35% dense lump yield.',
         keyPointsAr: [
-          'مشكلة الحفرة التقليدية: تحرق نصف الخشب لتفحم النصف الآخر فيكون المردود 15% فقط مع دخان خانق!',
-          'الحل الهندسي (فرن Retort): برميل داخلي مغلق يوضع فيه الخشب الجاف (≤15% رطوبة) مع ماسورة توجه غازات الخشب المشتعلة لأسفل البرميل فتكمل التسخين ذاتياً — والنتيجة فحم عادي لامع بنسبة 30–35% بدون دخان!',
-          'في وضع TLUD يتم التفحيم بحرق اللهب من الأعلى للأسفل، وبوضع ماسورة تبريد مائلة يتكثف الخل الخشبي (Wood Vinegar) لاستخدامه مبيداً فطرياً وطارد حشرات طبيعي!'
+          'جفف الأخشاب (بلوط، زيتون، حمضيات، كينا) في الشمس والظل حتى رطوبة ≤15%؛ كل 10% رطوبة زائدة تضيع ساعات من الوقود لتبخير الماء بدل التفحيم.',
+          'الحفرة الترابية تحرق نصف الخشب لتفحيم الباقي (15% مردود + غازات سامة)، بينما يضع فرن Retort الخشب في حجرة معدنية مغلقة ويوجه غازات الانحلال الحراري القابلة للاشتعال أسفل الحجرة للتسخين الذاتي.',
+          'ذروة التفحيم الصحيحة تكون عند 450–520°م (بعد 300°م يتحول التفاعل لطارد للحرارة) ويُمنع تماماً فتح البرميل قبل أن تهبط حرارته الخارجية إلى <50°م.'
         ],
         keyPointsEn: [
-          'Traditional earth pits burn away half the wood inside, giving just ~15% charcoal yield and heavy toxic smoke.',
-          'Double-drum Retort kilns pipe hot pyrolysis wood-gas back underneath the sealed inner drum to self-heat cleanly—doubling yield to 30–35%!',
-          'TLUD flame-cap kilns carbonize pruning twigs cleanly for agricultural Biochar while a tilted chimney pipe condenses organic Wood Vinegar pesticide.'
+          'Season dense hardwoods (olive, oak, eucalyptus, citrus) down to ≤15% moisture before loading—wet wood burns extra fuel just boiling water.',
+          'Earth pits sacrifice half the charge (15% yield + dense smoke), whereas Retort kilns isolate wood in a sealed chamber and burn expelled wood-gas underneath for self-sustaining heating (30–35% yield).',
+          'Pyrolysis peaks at 450–520°C (exothermic past 300°C); NEVER unseal the retort drum until exterior shell cools below 50°C or oxygen triggers flash combustion.'
         ],
         exerciseAr: 'افتح الحاسبة على وضع "الفحم العادي المطور Retort" وأدخل 500 كجم خشب لمقارنة المردود وكمية الخل الخشبي.',
         exerciseEn: 'Select Smoke-Free Retort Lump inside the calculator for 500 kg dry wood to inspect charcoal & wood vinegar yields.'
       },
       {
         id: 'chr-m2',
-        titleAr: 'صناعة الفحم المضغوط والمكعبات الفاخرة (تراب الفحم + جفت الزيتون + النشا المطبوخ)',
-        titleEn: 'Commercial Compressed Briquettes & Premium Nut-Shell Cubes Formulation',
-        durationMin: 20,
-        objectiveAr: 'تحويل غبار الفحم الرخيص وجفت الزيتون وقشور اللوز/الجوز لقوالب صلبة عالية الربح.',
-        objectiveEn: 'Turn waste char fines and carbonized shells into dense >3-hour smokeless briquettes without crumbling.',
+        titleAr: 'الفحم الحيوي الزراعي TLUD وتكثيف وتصفية الخل الخشبي (Pyroligneous Acid)',
+        titleEn: 'TLUD Soil Biochar Inoculation & Condensing Pure Wood Vinegar Pesticide',
+        durationMin: 14,
+        objectiveAr: 'تحويل تقليم الأشجار وأغصان البساتين إلى بيوتشار وخل خشبي يباعان للقطاع الزراعي.',
+        objectiveEn: 'Turn orchard prunings into charged Biochar soil sponges plus refined wood vinegar biostimulant.',
         keyPointsAr: [
-          'القاعدة الذهبية للتجهيز: اطحن الفحم المتفحم (أو جفت الزيتون/قشور اللوز المتفحمة) إلى بودرة ناعمة جداً أقل من 1 مم في المطرقة الدوارة.',
-          'سر التماسك الذي يجهله المبتدئون: لا تخلط النشا بارداً أبداً! اطبخ 6–8% نشا (ذرة أو بطاطا/تابيوكا) في الماء المغلي حتى يصبح غراءً هلامياً شفافاً ثم اعجنه مع الفحم وبـ 2.5% طين أبيض.',
-          'تُكبس العجينة بالمكبس الحلزوني أو مكبس المكعبات ثم تُجفف في مجفف شمسي أو غازي عند 60–70°م لمدة 24 ساعة حتى تهبط الرطوبة دون 6%.'
+          'أفران TLUD (التغويز الموقّد من الأعلى) تحرق الغازات الصاعدة بشعلة زرقاء نظيفة فتنتج فحماً مسامياً نقياً (Biochar) بمساحة سطحية >250 م²/جم من أغصان التقليم.',
+          'مهم زراعياً: لا تضع البيوتشار جافاً مباشرة في التربة لأنه يسحب الرطوبة والنيتروجين أول موسم! اشحنه أولاً بنقعه 14 يوماً في شاي الكمبوست أو الدايجستيت أو FAA.',
+          'مرّر دخان المدخنة المائلة في أنبوب تبريد مائي عند خروج بخار 90–150°م لجمع الخل الخشبي الخام، ثم اتركه يرقد 90 يوماً لفصل القطران السفلي قبل تخفيفه 1:200–1:500 للرش.'
         ],
         keyPointsEn: [
-          'Grind carbonized char fines, olive pomace, or almond/coconut shells finer than 1 mm so particles interlock densely under screw pressure.',
-          'Secret Binder Rule: NEVER mix raw starch dry! Boil 6–8% cassava/cornstarch in water until translucent gel, then knead thoroughly with 2.5% white kaolin clay.',
-          'Extrude or stamp into dense briquettes/cubes and gently dry at 60–70°C for 24–48h until moisture drops below 6%.'
+          'TLUD top-lit updraft kilns carbonize thin orchard pruning twigs cleanly into high-porosity Biochar (>250 m²/g surface area).',
+          'Always charge/inoculate raw Biochar for 14 days in compost tea, biogas digestate, or FAA before soil incorporation so it never locks up early nitrogen.',
+          'Condense cool chimney smoke (90–150°C window) into raw Wood Vinegar, settle 90 days to separate heavy tars cleanly, and dilute clear amber middle layer 1:300 as natural antifungal foliar spray.'
+        ],
+        exerciseAr: 'احسب في الحاسبة عائد الخل الخشبي والبيوتشار اللازمين لشحن هكتار زراعي بـ 1.5–2 طن/هكتار.',
+        exerciseEn: 'Calculate Wood Vinegar and Biochar output required to enrich vegetable or orchard soil plots.'
+      },
+      {
+        id: 'chr-m3',
+        titleAr: 'صناعة الفحم المضغوط ومكعبات جفت الزيتون والقشور الفاخرة (<3% رماد)',
+        titleEn: 'Briquetting Charcoal Fines & Premium <3% Ash Nut-Shell / Olive-Pit Cubes',
+        durationMin: 16,
+        objectiveAr: 'تصنيع قوالب فحم عالية الكثافة تحترق >3 ساعات بدون شرار أو دخان أو تفتت.',
+        objectiveEn: 'Mill <1 mm char, cook 7% starch gel binder, extrude dense briquettes & olive-pit/almond-shell cubes.',
+        keyPointsAr: [
+          'اطحن تراب الفحم أو قشور اللوز/جوز الهند وجفت الزيتون المتفحم بمطرقة دوارة (Hammer Mill) لقياس <1 مم للحصول على كبس محكم خالٍ من الشقوق.',
+          'قاعدة الربط الذهبية: اطبخ 6–8% نشا (ذرة أو بطاطا/تابيوكا) في الماء المغلي (30–35% ماء من وزن الفحم) حتى يتكون غراء هلامي شفاف، ثم اعجن معه الفحم مع 2% طين كاولين أبيض فقط.',
+          'فحم قشور اللوز وجفت الزيتون المفحّم يعطي طاقة حرارية ~7,400 كيلو كالوري/كجم ورماداً أبيض <3% ويفوق فحم الخشب سعراً في التصدير.'
+        ],
+        keyPointsEn: [
+          'Hammer-mill carbonized fines, olive pits, or almond/coconut shells finer than 1 mm so screw or cube presses compact particles solidly.',
+          'Golden Binder Rule: cook 6–8% starch in boiling water (30–35% total kneading moisture) until a clear adhesive gel forms, then knead thoroughly with 2% white kaolin clay.',
+          'Nut-shell & olive-pomace cubes burn >3 hours at ~7,400 kcal/kg with <3% white ash and zero odor—commanding export pricing.'
         ],
         exerciseAr: 'اختبر وضع "الفحم المضغوط التجاري" لمعرفة وزن النشا والطين والماء المطلوب لعجن 500 كجم بودرة فحم.',
         exerciseEn: 'Run Compressed Charcoal Briquettes @ 500 kg fines inside the calculator for exact cooked-starch, clay & kneading water amounts.'
+      },
+      {
+        id: 'chr-m4',
+        titleAr: 'التجفيف المحكم لـ ≤6% رطوبة، اختبارات الجودة، وسلامة التعبئة في المصنع',
+        titleEn: 'Controlled Briquette Drying (≤6% Moisture), Drop/Burn QA & Safe Bagging',
+        durationMin: 14,
+        objectiveAr: 'منع تعفن القوالب بسبب النشا أو تشققها بالحرارة الزائدة أو اشتعالها الذاتي بالمخزن.',
+        objectiveEn: 'Dry starch-bound briquettes gently at 60–70°C without thermal cracking and prevent self-heating fires.',
+        keyPointsAr: [
+          'جفف الفحم المضغوط على رفوف جيدة التهوية داخل مجفف شمسي أو غرف تسخين هوائي لطيف (60–70°م) لـ 24–48 ساعة حتى تنخفض الرطوبة دون 6% (الحرارة >95°م تشقق القوالب فوراً!).',
+          'اختبار الجودة قبل التغليف: إسقاط القالب من ارتفاع 1.2 م على خرسانة يجب ألا يفتته (Shatter Index >92%)، وحرقه يجب ألا يطلق دخاناً أو فرقعة أو رائحة كيميائية.',
+          'لا تكدّس شوالات الفحم الجديد داخل مستودع مغلق قبل مرور 48 ساعة تهوية (Conditioning) في منطقة مفتوحة مظللة لتفادي التفاعل الطارد للحرارة مع أكسجين الجو.'
+        ],
+        keyPointsEn: [
+          'Dry pressed briquettes gently at 60–70°C inside solar tunnels or convective racks for 24–48h until moisture <6% (never blast >95°C or steam bursts crack cubes!).',
+          'QA benchmark: a 1.2 m concrete drop should keep >92% mass intact, with smokeless ignition and >3 hour ember life.',
+          'Condition freshly made charcoal 48 hours under shaded ventilation before stacking closed pallets to prevent spontaneous oxidation self-heating.'
+        ],
+        exerciseAr: 'تحقق من السعة المطلوبة لصواني التجفيف الشمسي لمعدل إنتاجك اليومي من القوالب.',
+        exerciseEn: 'Check tray rack surface needed to dry your daily briquette batch below 6% moisture within 48h.'
       },
     ],
     quiz: [
@@ -3470,6 +4378,15 @@ export const COURSES_PART_2: IconCourse[] = [
         explanationAr: 'الفحم الساخن يتحد بعنف مع الأكسجين فور الفتح؛ انتظر دائماً هبوط حرارة البرميل لما دون 50°م.',
         explanationEn: 'Hot carbon flash-ignites immediately upon oxygen contact; always wait until drum exterior cools safely below 50°C.',
       },
+      {
+        questionAr: 'لماذا يُنصح بـ "شحن" الفحم الحيوي (Biochar) في شاي الكمبوست أو السماد السائل 14 يوماً قبل خلطه بتربة المحاصيل؟',
+        questionEn: 'Why must raw Biochar be charged/inoculated in compost tea or digestate for 14 days before incorporating into crop soil?',
+        optionsAr: ['لملء مسامه الدقيقة بالميكروبات والمغذيات ومنع سحب النيتروجين من التربة في الموسم الأول', 'لجعله يحترق بسرعة في الحقل', 'لإزالة كل الكربون منه'],
+        optionsEn: ['To load its high-surface-area micropores with nutrients and microbes so raw char does not lock up soil nitrogen first season', 'To make it burn in the field', 'To strip out carbon'],
+        correctIndex: 0,
+        explanationAr: 'الفحم الحيوي الخام يشبه إسفنجة عطشى تلتهم الرطوبة والنيتروجين ما لم يُشبع عضوياً وميكروبياً أولاً.',
+        explanationEn: 'Uncharged biochar adsorbs soluble nitrate and moisture initially; pre-charging turns it into a slow-release microbial reef.',
+      },
     ],
   },
   {
@@ -3478,58 +4395,101 @@ export const COURSES_PART_2: IconCourse[] = [
     emoji: '🌫️',
     levelAr: 'مبتدئ ← خبير حصاد المياه الجوي',
     levelEn: 'Beginner → Atmospheric Water Harvester',
-    durationMinutes: 28,
+    durationMinutes: 50,
     learnAnythingSlug: 'hydrology',
     learnAnythingTitleEn: 'Fog Net, Radiative Dew & Air-Well Water Harvesting',
     titleAr: 'دورة حصد المياه من الضباب والندى والبئر الهوائي بدون كهرباء',
     titleEn: 'Zero-Power Atmospheric Water: Raschel Fog Nets, Dew Panels & Earth Air-Wells',
-    summaryAr: 'تعلم تصميم شبكات صيد الضباب في المرتفعات والسواحل وألواح التكثيف الليلي الإشعاعي والآبار الهوائية الأرضية لاستخلاص مياه شرب نقية.',
-    summaryEn: 'Design wind-facing Raschel fog collectors, insulated radiative dew roofs & buried earth-tube condensers for zero-grid water independence.',
-    prerequisitesAr: ['قياس اتجاه الرياح الرطبة السائدة', 'إنشاء ميزاب مائل نحو خزان مظلم'],
-    prerequisitesEn: ['Survey prevailing humid wind direction', 'Gravity gutter leading into dark covered cistern'],
+    summaryAr: 'تصميم أنظمة حصاد المياه الجوية بدون طاقة: مسح كفاءة المواقع والرياح (LWC)، شبكات Raschel المزدوجة المشدودة للرياح العاتية، أسطح الندى الإشعاعية المعزولة، البئر الهوائي الأرضي على عمق 3م، وفصل الغبار الأولي والمعالجة.',
+    summaryEn: 'Complete atmospheric water project design: coastal/ridge wind & LWC site scouting, wind-engineered double Raschel fog collectors, rear-insulated radiative dew roofs, 3m earth air-wells & potable first-flush filtration.',
+    prerequisitesAr: ['قياس اتجاه الرياح الرطبة السائدة وسرعتها بالأنيمومتر', 'إنشاء ميزاب مائل نحو خزان مظلم مغطى'],
+    prerequisitesEn: ['Survey prevailing humid wind direction & speed', 'Gravity gutter leading into dark covered cistern'],
     conceptNodes: [
-      { id: 'fog-1', labelAr: 'شبكة Raschel المزدوجة 35–50% تظليل', labelEn: 'Double Raschel Fog Mesh', tagAr: 'صيد الضباب', tagEn: 'Fog Net', learnAnythingTopic: 'hydrology' },
-      { id: 'fog-2', labelAr: 'التبريد الإشعاعي الليلي للندى', labelEn: 'Radiative Sky-Cooling Dew', tagAr: 'الندى الليلي', tagEn: 'Dew Foil', learnAnythingTopic: 'thermodynamics' },
-      { id: 'fog-3', labelAr: 'البئر الهوائي الأرضي على عمق 3 م', labelEn: '3m Subsurface Earth Air-Well', tagAr: 'تكثيف أرضي', tagEn: 'Air Well', learnAnythingTopic: 'engineering' },
+      { id: 'fog-1', labelAr: 'تقييم الموقع والرياح وشبك Raschel المزدوج', labelEn: 'Site LWC Survey & Double Raschel', tagAr: 'صيد الضباب', tagEn: 'Fog Net', learnAnythingTopic: 'hydrology' },
+      { id: 'fog-2', labelAr: 'هندسة الأعمدة والكابلات لمقاومة العواصف', labelEn: 'Wind-Load Rigging & Turnbuckles', tagAr: 'إنشاءات', tagEn: 'Structural', learnAnythingTopic: 'engineering' },
+      { id: 'fog-3', labelAr: 'التبريد الإشعاعي الليلي والبئر الهوائي 3م', labelEn: 'Radiative Dew & 3m Earth Air-Well', tagAr: 'تكثيف', tagEn: 'Dew & Earth', learnAnythingTopic: 'thermodynamics' },
+      { id: 'fog-4', labelAr: 'فصل الغبار First-Flush والتمعدن للشرب', labelEn: 'First-Flush & Potable Mineralizing', tagAr: 'جودة المياه', tagEn: 'Potable QA', learnAnythingTopic: 'chemistry' },
     ],
     modules: [
       {
         id: 'fog-m1',
-        titleAr: 'شبكات الضباب Raschel (12–32 لتر/م²) وأنظمة التنقية الأولية First-Flush',
-        titleEn: 'Sizing Double-Layer Raschel Fog Collectors & Clean First-Flush Filtration',
-        durationMin: 14,
-        objectiveAr: 'بناء حائط صيد ضباب يصمد للرياح العاتية وينتج مئات اللترات يومياً.',
-        objectiveEn: 'Rig durable coastal/mountain fog walls with taut tension cables and dust bypass valves.',
+        titleAr: 'تقييم الموقع وشبكات الضباب Raschel المزدوجة (35–50% تظليل) ومردود 12–32 لتر/م²',
+        titleEn: 'Fog Site Selection (3–8 m/s Wind) & Double-Layer 35–50% Raschel Collectors',
+        durationMin: 13,
+        objectiveAr: 'اختيار الموقع الجغرافي ذي العائد المائي الحقيقي وضبط كثافة خيوط الشبك لعدم صد الرياح.',
+        objectiveEn: 'Pick mountain/coastal ridges with high LWC and select 35–50% shade mesh so wind passes through efficiently.',
         keyPointsAr: [
-          'استخدم شبكة بولي إيثيلين Raschel بنسبة تظليل 35–50% مطوية طبقتين: الخيوط الدقيقة تلتقط قطيرات الضباب المعلقة وتدمجها حتى تثقل وتسقط للميزاب!',
-          'وجّه الشبكة عمودياً بزاوية 90° على اتجاه الرياح الرطبة السائدة، وثبّتها بكابلات فولاذية مشدودة حتى لا تتمزق عند الهبات القوية.',
-          'لحماية مياه الشرب: ركب أنبوب طرد أولي (First-Flush) يفرّغ أول 5 دقائق من الغبار العالق على الشبكة قبل فتح المسار لخزان التخزين المظلم.'
+          'أفضل المواقع هي المرتفعات الساحلية المواجهة للبحر (ارتفاع 400–1,200 م) ذات ضباب متكرر ورياح رطبة بسرعة 3–8 م/ث.',
+          'استخدم شبكة بولي إيثيلين Raschel مقاومة للأشعة UV بنسبة تظليل 35–50% مطوية طبقتين: المسام المفتوحة تسمح بمرور الهواء بينما تصطدم قطيرات الضباب بالخيوط وتندمج وتسقط للأسفل.',
+          'تجنب الشبك الضيق جداً (>75% تظليل) لأنه يعمل كجدار صلد يصد الرياح حول الحواف ويمزق الأعمدة في العواصف.'
         ],
         keyPointsEn: [
-          'Fold 35–50% shade Raschel polyethylene mesh double-layer: fine ribbons intercept microscopic fog droplets until they coalesce and slide down.',
-          'Orient frames 90° into humid prevailing coastal/ridge winds with tensioned guy-wires to survive high gusts safely.',
-          'Add a 5-minute first-flush sediment bypass valve before the dark covered cistern so initial airborne dust never spoils drinking water.'
+          'Target mountain ridges or coastal escarpments (400–1,200 m elevation) receiving steady 3–8 m/s advection fog.',
+          'Fold UV-stabilized 35–50% shade Raschel polyethylene mesh double-layer: fine ribbons strip droplets cleanly while letting airflow pass through.',
+          'Avoid overly dense >75% shade tarps—wind deflects around solid walls instead of flowing through, cutting harvest and ripping posts.'
         ],
         exerciseAr: 'أدخل مساحة 20 م² لـ 2 شبكة في الحاسبة واحسب الحصاد الشهري بالمتر المكعب.',
         exerciseEn: 'Enter 20 m² across 2 Raschel collectors in the calculator to compute monthly m³ pure water output.'
       },
       {
         id: 'fog-m2',
-        titleAr: 'مكثفات الندى الإشعاعي الليلي والبئر الهوائي على عمق 3 أمتار',
-        titleEn: 'Radiative Night Dew Roofs & Buried 3m Subsurface Earth-Tube Air Wells',
-        durationMin: 14,
-        objectiveAr: 'جمع الماء من الرطوبة حتى في الأيام الصافية الخالية من الضباب.',
-        objectiveEn: 'Harvest atmospheric dew every clear humid night or via deep soil-cooled air conduits without electricity.',
+        titleAr: 'الهندسة الإنشائية للشبكات: شد الكابلات، الزوايا 90°، والمزاب المانع للتبخر',
+        titleEn: 'Structural Rigging Against High Gusts, 90° Orientation & Wind-Safe Gutters',
+        durationMin: 12,
+        objectiveAr: 'تصميم حائط صيد ضباب يتحمل رياحاً بسرعة >90 كم/س دون تمزق أو تدمير للمزاب.',
+        objectiveEn: 'Anchor 4×10m frames against storm gusts with guy-wires, turnbuckles & low-sag troughs.',
         keyPointsAr: [
-          'أسطح الندى الإشعاعية: صفائح معدنية مائلة 30° مطلية بطلاء أبيض تيتاني عالي الانبعاث الحراري، مع عزل تام أسفل اللوح حتى تنخفض حرارتها تحت نقطة الندى بفقدان الحرارة نحو السماء الصافية.',
-          'البئر الهوائي الأرضي: مد أنابيب متعرجة (تسهيلاً للتبادل الحراري) على عمق 2.5–3 أمتار موصولة بمدخنة سحب شمسية في الأعلى لتمرير هواء الليل والنهار وتكثيف رطوبته على الجدران الباردة!'
+          'وجّه جدار الشبكة عمودياً بزاوية 90° على اتجاه الرياح الحاملة للضباب، مع ترك فجوة ≥5 م بين كل وحدة وأخرى لمنع حجب الهواء.',
+          'قسّم المشاريع الكبيرة إلى ألواح قياسية (مثال 4م ارتفاع × 10م طول = 40 م²) مثبتة بأعمدة حديد مجلفن وكابلات فولاذية مشدودة بشدادات (Turnbuckles) إلى كتل خرسانية أو أوتاد صخرية.',
+          'ركّب ميزاباً نصف دائري مبطناً بشريط مطاطي ملامساً لحافة الشبكة السفلية لمنع تطاير القطرات الساقطة بفعل الرياح.'
         ],
         keyPointsEn: [
-          'Radiative Dew Roofs: tilt insulated titanium-white coated foils 30° skyward; thermal radiation into clear night skies chills the top foil below ambient dew point!',
-          'Earth-Tube Air Wells: bury 2.5–3m deep drainage manifolds coupled to a passive solar chimney draft so humid air cools & condenses against cold soil walls.'
+          'Align frames strictly 90° perpendicular to fog wind with ≥5 m lateral spacing between units so wakes never starve adjacent collectors.',
+          'Build modular 4 m × 10 m panels supported by galvanized poles, tensioned steel aircraft cables, turnbuckles, and concrete/rock anchors.',
+          'Suspend a deep PVC half-pipe gutter tucked cleanly under the bottom mesh hem with rubber bungee tension to prevent wind-blown drip loss.'
+        ],
+        exerciseAr: 'راجع مساحة المزرعة لتقدير عدد الألواح القياسية 4×10 م المطلوبة لتأمين 500 لتر/يوم.',
+        exerciseEn: 'Calculate how many standard 4×10 m fog collector modules deliver 500 L/day across coastal fog months.'
+      },
+      {
+        id: 'fog-m3',
+        titleAr: 'مكثفات الندى الإشعاعي الليلي والبئر الهوائي الأرضي على عمق 2.5–3 أمتار',
+        titleEn: 'Radiative Night Dew Foil Roofs (0.3–0.6 L/m²) & Subsurface 3m Earth Air-Wells',
+        durationMin: 13,
+        objectiveAr: 'تأمين مصدر مائي بديل في الأيام الصافية والرطبة أو المناطق الصحراوية الخالية من الضباب الكثيف.',
+        objectiveEn: 'Harvest atmospheric humidity via clear-sky radiative cooling plates and buried ground-cooled conduits.',
+        keyPointsAr: [
+          'أسطح الندى الإشعاعية: صفائح معدنية أو بوليمرية بزاوية 30° مطلية بطلاء أبيض تيتاني عالي الانبعاث الحراري IR مع عزل بوليسترين/صوف صخري 5 سم من الأسفل لعزل حرارة السقف.',
+          'في الليالي الصافية الهادئة (رياح <2 م/ث)، يفقد السطح حرارته بالاشعاع للسماء فتبرد الصفيحة 3–6°م تحت نقطة الندى وتجمع 0.3–0.6 لتر/م² في الفجر.',
+          'البئر الهوائي الأرضي: مد حزمة أنابيب مموجة/خزفية على عمق 2.5–3 م تحت التربة (حرارة مستقرة ~17–19°م) ووصلها بمدخنة سحب شمسية في المخرج ليلاً ونهاراً لتكثيف الرطوبة على الجدران الباردة.'
+        ],
+        keyPointsEn: [
+          'Radiative Dew Roofs: tilt high-IR-emissivity TiO₂-white foils at 30° with 5 cm rear foam insulation blocking warm roof conduction underneath.',
+          'On calm clear nights (<2 m/s breeze), sky radiation chills the top foil 3–6°C below ambient dew point, yielding 0.3–0.6 L/m² by dawn.',
+          'Earth-Tube Air Wells: bury manifold pipes 2.5–3 m underground (~17–19°C constant earth sink) coupled to a solar chimney stack to draw & condense warm humid air.'
         ],
         exerciseAr: 'قارن عائد 50 م² بين "شبكة ضباب Raschel" و"مكثف الندى الإشعاعي" داخل الحاسبة.',
         exerciseEn: 'Compare 50 m² daily yield between Raschel Fog Wall and Radiative Night Dew Foil inside the calculator.'
+      },
+      {
+        id: 'fog-m4',
+        titleAr: 'التصفية الأولية First-Flush، التخزين المعتم، وإعادة تمعدن المياه للشرب الآمن',
+        titleEn: 'First-Flush Dust Bypass, Dark Cistern Storage & Mineralizing Water for Drinking/Irrigation',
+        durationMin: 12,
+        objectiveAr: 'رفع جودة المياه الجوية لتطابق معايير WHO للشرب وحفظها من الطحالب والبكتيريا.',
+        objectiveEn: 'Divert airborne dust, filter microbes cleanly, and restore balanced minerals to ultra-soft atmospheric water.',
+        keyPointsAr: [
+          'ركّب عمود طرد أولي أوتوماتيكي (First-Flush Diverter بسعة 0.5–1 لتر/م² شبكة) لصرف غبار ورواسب أول دقائق الضباب أو الندى قبل التحويل للخزان الرئيسي.',
+          'خزّن الماء في خزانات معتمة 100% ومدفونة جزئياً لمنع نمو الطحالب والتسخين، مع مصفاة رملية بطيئة ومرشح كربون نشط + تعقيم UV أو غلي عند الاستخدام للشرب.',
+          'بما أن مياه الضباب والندى مقطرة تقريباً (TDS <30 ppm)، تمريرها على طبقة حصى جيري/دولوميت نظيف يعيد إليها الكالسيوم والمغنيسيوم (TDS ~60–100 ppm، pH 7.2) لطعم صحي ومنع تآكل المواسير.'
+        ],
+        keyPointsEn: [
+          'Install an automatic First-Flush diverter column (0.5–1 L per m² collector) to dump settled dry-day dust before water enters the main tank.',
+          'Store harvest in 100% light-tight shaded/buried cisterns, polishing drinking output through slow-sand/activated-carbon filters and UV sterilization.',
+          'Pass ultra-soft low-TDS (<30 ppm) dew/fog water over washed food-grade limestone/dolomite gravel to restore Ca/Mg minerals (pH ~7.2, TDS 60–100 ppm).'
+        ],
+        exerciseAr: 'احسب سعة عمود First-Flush وحجم خزان الطوارئ اللازمين لشبكة بمساحة 80 م².',
+        exerciseEn: 'Size the First-Flush diverter volume and dark reserve cistern capacity for an 80 m² atmospheric collector setup.'
       },
     ],
     quiz: [
@@ -3545,11 +4505,20 @@ export const COURSES_PART_2: IconCourse[] = [
       {
         questionAr: 'كيف نوجّه شبكة صيد الضباب Raschel لتحصيل أكبر كمية ماء ممكنة؟',
         questionEn: 'How must a Raschel fog collector mesh be oriented relative to local damp winds?',
-        optionsAr: ['بشكل عمودي (90°) مواجهاً لاتجاه هبوب الرياح الرطبة والضباب', 'بشكل أفقي ملتصق بالتراب', 'داخل غرفة مغلقة دون تيار هواء'],
-        optionsEn: ['Vertically at 90° perpendicular to the prevailing fog-bearing wind direction', 'Laid flat horizontally on dirt', 'Inside a closed airless room'],
+        optionsAr: ['بشكل عمودي (90°) مواجهاً لاتجاه هبوب الرياح الرطبة والضباب وبنسبة تظليل 35–50%', 'بشكل أفقي ملتصق بالتراب', 'داخل غرفة مغلقة دون تيار هواء'],
+        optionsEn: ['Vertically at 90° perpendicular to prevailing fog winds using 35–50% shade open mesh', 'Laid flat horizontally on dirt', 'Inside a closed airless room'],
         correctIndex: 0,
-        explanationAr: 'المواجهة العمودية تعترض أكبر حجم ممكن من هواء الضباب المحمل بالقطرات.',
-        explanationEn: 'Perpendicular interception maximizes total fog-air volume passing cleanly through the double mesh.',
+        explanationAr: 'المواجهة العمودية مع مسامية 50–65% تسمح بمرور أقصى حجم من الضباب مع تصادم القطيرات دون صد الرياح كجدار صلب.',
+        explanationEn: 'Perpendicular interception with 35–50% open mesh captures fog droplets without deflecting wind around the frame.',
+      },
+      {
+        questionAr: 'لماذا تُمرر مياه الضباب والندى فوق طبقة حصى جيري نظيف (Limestone) قبل الشرب وتُجهز بنظام First-Flush؟',
+        questionEn: 'Why do atmospheric water systems include a First-Flush diverter and a clean limestone mineral bed for potable supply?',
+        optionsAr: ['لطرد الغبار العالق أول التشغيل واستعادة أملاح الكالسيوم/المغنيسيوم المفقودة في الماء شبه المقطر', 'لإضافة الطحالب الخضراء عمداً', 'لرفع ملوحة الماء إلى مستوى ماء البحر'],
+        optionsEn: ['To dump initial settled dust and remineralize ultra-soft (low-TDS) water up to balanced Ca/Mg drinking pH ~7.2', 'To grow green algae intentionally', 'To make seawater brine'],
+        correctIndex: 0,
+        explanationAr: 'الـ First-Flush يحمي الخزان من الأتربة المتراكمة، والحجر الجيري يوازن الرقم الهيدروجيني والمعادن الصحية للماء.',
+        explanationEn: 'First-Flush eliminates accumulated dust while limestone chips replenish healthy Ca/Mg balance and stabilize pH.',
       },
     ],
   },
@@ -3559,19 +4528,20 @@ export const COURSES_PART_2: IconCourse[] = [
     emoji: '🐣',
     levelAr: 'مبتدئ ← خبير تفقيس مقاوم للانقطاع',
     levelEn: 'Beginner → Off-Grid Hatchery Engineer',
-    durationMinutes: 30,
+    durationMinutes: 55,
     learnAnythingSlug: 'thermodynamics',
     learnAnythingTitleEn: 'Water-Jacket & PCM Thermal Incubator Engineering',
     titleAr: 'دورة مفرّخة البيض الحرارية الهجينة (صمود 48 ساعة عند انقطاع الكهرباء)',
     titleEn: 'Outage-Proof Hybrid Egg Incubator: Water Jacket, Biogas & 40°C Paraffin PCM',
-    summaryAr: 'صناعة فقاسة مقاومة لانقطاعات الكهرباء بقميص الماء الدافئ والغاز الحيوي أو شمع البارافين PCM المذبذب عند 40°م لحفظ 37.7°م تلقائياً.',
-    summaryEn: 'Build resilient off-grid incubators combining insulated water-jacket reservoirs, biogas/solar warming, and 40°C PCM wax thermal batteries.',
-    prerequisitesAr: ['ضبط حرارة 37.7°م بمقياس زئبقي/رقمي معاير', 'مادة عازلة فوم PIR/بوليسترين 5–10 سم'],
-    prerequisitesEn: ['Calibrated 37.7°C egg-level thermometer', '5–10cm foam/clay perimeter insulation'],
+    summaryAr: 'هندسة كاملة لفقاسة صامدة لانقطاعات الكهرباء: حساب الكتلة الحرارية للقميص المائي وأنابيب البارافين PCM (40°م)، التدفئة الهجينة بالبيوغاز/الشمسي، ضبط الرطوبة والتقليب والتهوية الحرجة في أيام التفقيس 18–21، ومعايرة واستبعاد البيض غير المخصب.',
+    summaryEn: 'Complete off-grid hatchery engineering: Water-Jacket & 40°C paraffin PCM thermal battery design, solar/biogas heat exchange, Day 1–21 humidity/turning/ventilation control, candling QA & emergency sanitation.',
+    prerequisitesAr: ['ضبط حرارة 37.7°م بمقياس زئبقي/رقمي معاير في مستوى البيض', 'عزل حراري خارجي PIR/بوليسترين 6–10 سم'],
+    prerequisitesEn: ['Calibrated 37.7°C egg-level thermometer', '6–10cm foam/PIR perimeter insulation'],
     conceptNodes: [
-      { id: 'tinc-1', labelAr: 'القميص المائي العازل (Thermal Mass)', labelEn: 'Insulated Water-Jacket Heat Mass', tagAr: 'ثبات حراري', tagEn: 'Water Jacket', learnAnythingTopic: 'thermodynamics' },
-      { id: 'tinc-2', labelAr: 'أنابيب شمع البارافين PCM 40°م', labelEn: '40°C Paraffin Wax PCM Tubes', tagAr: 'صمود 48س', tagEn: 'PCM Buffer', learnAnythingTopic: 'materials' },
-      { id: 'tinc-3', labelAr: 'التقليب وتوسيع التهوية في اليوم 18', labelEn: 'Day 1–18 Turning & Lockdown Vents', tagAr: 'نجاح الفقس', tagEn: 'Hatching', learnAnythingTopic: 'biology' },
+      { id: 'tinc-1', labelAr: 'القميص المائي العازل وبنك 40°م PCM', labelEn: 'Water Jacket & 40°C Paraffin PCM', tagAr: 'صمود 48س', tagEn: 'Thermal Mass', learnAnythingTopic: 'thermodynamics' },
+      { id: 'tinc-2', labelAr: 'التبادل الحراري الهجين (بيوغاز/شمسي)', labelEn: 'Biogas & Solar Heat Exchanger', tagAr: 'طاقة هجينة', tagEn: 'Dual Heat', learnAnythingTopic: 'energy' },
+      { id: 'tinc-3', labelAr: 'فحص الشفوفية 7/14 وضبط 11–13% فقدان وزن', labelEn: 'Candling & 11–13% Egg Weight Loss', tagAr: 'ضبط الفقس', tagEn: 'Humidity QA', learnAnythingTopic: 'biology' },
+      { id: 'tinc-4', labelAr: 'مرحلة التثبيت 18–21 (تهوية O₂ & تعقيم)', labelEn: 'Day 18–21 Lockdown & Biosecurity', tagAr: 'تفقيس آمن', tagEn: 'Hatching', learnAnythingTopic: 'poultry' },
     ],
     modules: [
       {
@@ -3582,32 +4552,74 @@ export const COURSES_PART_2: IconCourse[] = [
         objectiveAr: 'القضاء على الكارثة الكبرى في التفقيس وهي موت الأجنة أثناء انقطاع التيار ليلاً.',
         objectiveEn: 'Eliminate embryo mortality during grid failures using high-heat-capacity water jackets and phase-change wax tubes.',
         keyPointsAr: [
-          'المفرخات الكهربائية العادية (الهواء فقط) تبرد خلال 30 دقيقة من انقطاع الكهرباء لأن الهواء لا يخزن حرارة! أما الماء فله سعة حرارية تفوق الهواء بأكثر من 3,000 ضعف لكل لتر!',
-          'قم ببناء قميص مائي معدني يحيط بحجرة البيض من 4 جهات مع عزل خارجي 5–8 سم فوم؛ عند تسخين الماء بغاز الميثان (البيوغاز) أو السخان الشمسي، تبقى الحجرة عند 37.7°م أكثر من 14 ساعة تلقائياً.',
-          'بإضافة أنابيب مملوءة بشمع البارافين ذي نقطة انصهار 39–41°م، تصمد الفقاسة حتى 48 ساعة في أيام الغيوم أو الانقطاع الطويل!'
+          'المفرخات الكهربائية العادية (الهواء فقط) تبرد خلال 30 دقيقة من انقطاع الكهرباء لأن الهواء لا يخزن حرارة! أما الماء فله سعة حرارية تفوق الهواء بأكثر من 3,000 ضعف لكل لتر (4.18 ك.جول/كجم.°م).',
+          'ابْنِ قميصاً مائياً معدنياً (أو حائطين من الصاج المجلفن بينهما 4–6 سم ماء معزول خارجياً بـ 8 سم PIR)؛ عند تسخين الماء لـ 38.5–39.5°م يثبت جو البيض عند 37.7°م >14 ساعة.',
+          'بإضافة أنابيب نحاسية/ألمنيوم مغلقة تحتوي شمع بارافين نقي ذي نقطة انصهار 39–41°م (حرارة كامنة ~200 ك.جول/كجم)، تصمد الفقاسة حتى 48 ساعة مع فقدان حراري <0.4°م فقط!'
         ],
         keyPointsEn: [
-          'Standard air-box electric incubators crash thermally within 30 minutes of a blackout; water stores >3,000× more thermal energy per liter than air!',
-          'Surround the egg chamber with an insulated metal water-jacket reservoir heated via biogas micro-burner or solar thermal loop to hold 37.7°C >14h per charge.',
-          'Adding sealed tubes of 39–41°C melting paraffin wax PCM extends safe thermal hold up to 48 hours without sun or electricity!'
+          'Air-box electric incubators crash thermally within 30 minutes of an outage; water holds >3,000× more thermal energy per liter than air!',
+          'Enclose the egg bay in a sealed 4–6 cm metal water jacket wrapped in 8 cm PIR insulation; heated to 38.5–39.5°C it stabilizes eggs at 37.7°C >14 hours unattended.',
+          'Embed sealed tubes of 39–41°C melting paraffin wax PCM (~200 kJ/kg latent heat) to stretch blackout resilience up to 48 hours with <0.4°C drift!'
         ],
         exerciseAr: 'أدخل 200 بيضة في وضع "شمسي + شمع PCM" وتحقق من سعة خزان الماء ووزن شمع البارافين المحسوب.',
         exerciseEn: 'Enter 200 eggs inside Solar Thermal + PCM mode to size exact water jacket liters & paraffin tube mass.'
       },
       {
         id: 'tinc-m2',
-        titleAr: 'ضبط الرطوبة وتهوية الأكسجين القاتلة في الأيام 18–21',
-        titleEn: 'Humidity Bowls & Critical Day 18–21 Metabolic Heat Ventilation',
-        durationMin: 15,
-        objectiveAr: 'منع اختناق الأجنة وارتفاع الحرارة الذاتي في آخر 3 أيام من التفقيس.',
-        objectiveEn: 'Balance lockdown humidity (70% RH) and natural convective fresh-air venting during hatching.',
+        titleAr: 'التدفئة بالغاز الحيوي والسخان الشمسي والثرموستات الميكانيكي (Ether Wafer)',
+        titleEn: 'Biogas/Solar Thermal Heat Exchange & Non-Electric Ether-Wafer Dampers',
+        durationMin: 13,
+        objectiveAr: 'تحقيق استقلالية طاقوية 100% أو ربط احتياطي ذكي يفصل اللهب/التيار تلقائياً عند 37.8°م.',
+        objectiveEn: 'Regulate thermal input automatically without microprocessors using thermostatic mixing valves or ether wafers.',
         keyPointsAr: [
-          'أول 18 يوماً: تقليب لطيف 3–5 مرات يومياً + وعاء ماء مفتوح بمساحة صغيرة يعطي رطوبة 52–55%.',
-          'من اليوم 18 إلى 21: أوقف التقليب، زد مساحة تبخر الماء لـ 65–72% رطوبة لتليين الغشاء، وافتح ثقوب التهوية العلوية تدريجياً لأن الأجنة الحية تُنتج حرارة وأكسيد كربون كبيراً!'
+          'لا تدخل عادم شعلة الغاز داخل غرفة البيض أبداً! سخّن خزان ماء خارجي بالبيوغاز أو المجمّع الشمسي ودوّر الماء الساخن عبر مبادل أو القميص المائي فقط لمنع تسمم الأجنة بـ CO₂ وCO.',
+          'عند غياب الكهرباء، يتحكم صمام ثرموستاتي ميكانيكي (Ether Wafer Thermostat) بتمدد الإيثر عند 37.7°م ليفتح فتحة تنفيس علوية أو يخفض تدفق الهواء الساخن تلقائياً.',
+          'عاير الثرمومتر دائماً بوضع حساسه تماماً في منتصف ارتفاع صف البيض، لأن الهواء الساخن يتجمع في القمة أعلى بـ 0.8–1.5°م.'
         ],
         keyPointsEn: [
-          'Days 1–18: Turn eggs gently 3–5×/day while a modest warm water pan holds 52–55% RH cleanly.',
-          'Days 18–21 (Lockdown): Stop turning, widen sponge/water surface for 65–72% RH, and open top exhaust ports wider so living embryos get fresh O₂ without overheating!'
+          'NEVER route open burner exhaust fumes inside the egg chamber! Heat an external water boiler via biogas/solar collector and circulate clean hot water through the closed jacket only.',
+          'In 100% non-electric units, an expanding ether-wafer bellows automatically cracks a top relief damper whenever chamber air rises past 37.8°C.',
+          'Always calibrate thermometer probes horizontally at exact egg-center height—ceiling air can read 1°C hotter than the tray.'
+        ],
+        exerciseAr: 'اختبر سيناريو انقطاع الكهرباء لمدة 24 ساعة وتحقق من كمية الماء الدافئ البديل المطلوب للحفاظ على 37.7°م.',
+        exerciseEn: 'Verify standby hot-water reserve volume needed for an unattended 24-hour solar-cloud or outage stretch.'
+      },
+      {
+        id: 'tinc-m3',
+        titleAr: 'جدول التقليب (1–18 يوماً)، الرطوبة 52–55%، وفحص الشفوفية ووزن البيض',
+        titleEn: 'Days 1–18 Turning, 52–55% RH, Day-7/14 Candling & 11–13% Moisture Loss Tracking',
+        durationMin: 14,
+        objectiveAr: 'رفع نسبة الفقس الفعلي للبيض المخصب إلى >88% عبر مراقبة تبخر الغرفة الهوائية.',
+        objectiveEn: 'Track egg moisture loss (target 11–13% by Day 18) and purge dead-in-shell clears early at Day 7 & 14.',
+        keyPointsAr: [
+          'الأيام 1–18: قلّب البيض بلطف بزاوية ±45° 3–5 مرات يومياً (أو أوتوماتيكياً بمؤقت بطارية 12 فولت) لمنع التصاق الجنين بالغشاء الداخلي، مع وعاء ماء يعطي رطوبة 50–55%.',
+          'الطريقة العلمية الوحيدة لضبط الرطوبة هي وزن سلة من 20 بيضة بالجرام يوم الوضع ثم يوم 18: الفقدان المثالي للوزن 11–13%؛ أقل من 10% (رطوبة زائدة) يغرق الصوص عند الفقس.',
+          'افحص البيض ضوئياً (Candling) في اليوم 7 و14 وأخرج البيض اللائح (الشفاف) والفاسد فوراً قبل أن ينفجر ويعدي سائر الفقاسة بالبكتيريا.'
+        ],
+        keyPointsEn: [
+          'Days 1–18: Gently tilt eggs ±45° 3–5× daily to prevent embryonic membrane adhesion while holding 50–55% RH.',
+          'Weigh a marked 20-egg sample tray at set and Day 18: target 11–13% cumulative weight loss (under 10% loss indicates excessive humidity that drowns chicks).',
+          'Candle eggs at Days 7 and 14—promptly cull infertile clears and dead blood-rings before gas-pressure "exploders" contaminate the tray.'
+        ],
+        exerciseAr: 'احسب الوزن المستهدف لصينية بيض وزنها الأولي 1,200 جم عند وصولها لليوم 18.',
+        exerciseEn: 'Compute the Day-18 target tray weight (11–13% moisture loss) for a starting batch of twenty 60 g eggs (1,200 g).'
+      },
+      {
+        id: 'tinc-m4',
+        titleAr: 'أيام التثبيت القاتلة 18–21: تهوية الأكسجين وتصريف الحرارة الذاتية والتعقيم',
+        titleEn: 'Critical Lockdown Days 18–21: Raising Vents, O₂ Cooling & Post-Hatch Sanitation',
+        durationMin: 13,
+        objectiveAr: 'منع اختناق الأجنة وارتفاع الحرارة الذاتي في آخر 3 أيام من التفقيس.',
+        objectiveEn: 'Balance 65–72% hatching humidity with wide open exhaust vents to dissipate late metabolic embryo heat.',
+        keyPointsAr: [
+          'في اليوم 18: أوقف التقليب تماماً، انقل البيض لصواني التفقيس المسطحة ذات الشبك مانع الانزلاق، وارفع الرطوبة لـ 65–72% لتليين غشاء القشرة.',
+          'أخطر خطأ يقتل الكتاكيت جاهزة الفقس هو إغلاق التهوية لرفع الرطوبة! الأجنة في اليوم 19–20 تنتج حرارة ذاتية كبيرة وتحتاج فتحة تهوية أوسع لتبادل O₂ وCO₂.',
+          'بعد إخراج الكتاكيت الجافة، اغسل كامل الفقاسة بماء ساخن وطهرها بمركب أمونيوم رباعي أو بيروكسيد الهيدروجين (H₂O₂) قبل الدفعة التالية.'
+        ],
+        keyPointsEn: [
+          'At Day 18 lockdown: halt turning, transfer eggs onto non-slip hatch mesh trays, and widen sponge/water surface for 65–72% RH.',
+          'Deadly novice mistake: closing air vents completely to trap moisture! Day 19–20 embryos generate heavy metabolic heat and demand wider top exhaust vents for fresh O₂.',
+          'After chicks fluff dry, strip hatch down completely, scrub trays hot, and disinfect with quaternary ammonium or H₂O₂ before reloading.'
         ],
         exerciseAr: 'غيّر عمر الدورة إلى 10 مقابل 20 في الحاسبة لملاحظة تحديث خطة الرطوبة والتقليب فوراً.',
         exerciseEn: 'Compare Day 10 vs Day 20 in the calculator to verify exact lockdown turning & RH alerts.'
@@ -3632,6 +4644,15 @@ export const COURSES_PART_2: IconCourse[] = [
         explanationAr: 'الصوص قبل الفقس يتنفس بقوة وينتج حرارة إضافية، بينما يحتاج رطوبة عالية حتى لا يجف الغشاء حوله.',
         explanationEn: 'Late embryos consume high oxygen and emit strong metabolic heat while needing ~70% RH so membranes stay supple.',
       },
+      {
+        questionAr: 'ما نسبة فقدان الوزن المثالية للبيض من يوم وضعه حتى اليوم 18 لضمان حجم صحيح لغرفة الهواء؟',
+        questionEn: 'What cumulative egg weight loss from set day to Day 18 confirms ideal air-cell size and incubation humidity?',
+        optionsAr: ['نحو 11% إلى 13% من الوزن الأولي للبيضة', '0% (لا يفقد البيض أي وزن)', '50% من الوزن'],
+        optionsEn: ['Around 11% to 13% of initial fresh egg weight', '0% weight loss', '50% weight loss'],
+        correctIndex: 0,
+        explanationAr: 'تبخر 11–13% من ماء البيضة ينشئ الغرفة الهوائية المناسبة لكي يبدأ الكتكوت تنفسه الرئوي الأول بأمان.',
+        explanationEn: 'Losing 11–13% moisture forms the correct internal air cell volume needed for internal pipping before hatch.',
+      },
     ],
   },
   {
@@ -3640,55 +4661,98 @@ export const COURSES_PART_2: IconCourse[] = [
     emoji: '🍶',
     levelAr: 'مبتدئ ← مصنع حيويات زراعية',
     levelEn: 'Beginner → Bio-Fermentation & Probiotic Maker',
-    durationMinutes: 28,
+    durationMinutes: 50,
     learnAnythingSlug: 'microbiology',
     learnAnythingTitleEn: 'Natural Vinegar Brewing & EM1 / LAB Probiotic Expansion',
     titleAr: 'دورة صناعة الخل الطبيعي وإكثار بكتيريا EM1 ومصل اللاكتيك LAB',
     titleEn: 'Farm Fermentation: Artisan Fruit Vinegar, 20× Active EM1 & Zero-Cost LAB Serum',
-    summaryAr: 'تحويل فائض الفاكهة لخل نقي 6%، ومضاعفة 1 لتر EM1 إلى 20 لتراً بكلفة رمزية لرفع مناعة الحيوان والقضاء على أمونيا الحظائر.',
-    summaryEn: 'Brew 6% raw date/apple vinegar from surplus fruit, expand EM1 20× cheaply with molasses, and culture zero-cost LAB serum for livestock & soil.',
-    prerequisitesAr: ['ماء بئر أو مطر خالٍ 100% من الكلور', 'دبس قصب أو سكر غير مكرر'],
-    prerequisitesEn: ['100% chlorine-free rain or well water', 'Unrefined sugarcane molasses'],
+    summaryAr: 'بروتوكول التخمير الميكروبي المضمون في المزرعة: تحضير ماء 0 كلور وتعقيم الأواني، إكثار EM1 بـ 20 ضعفاً (pH ≤3.5)، عزل مصل اللاكتيك المجاني LAB من الأرز والحليب، التخمير الثنائي للخل (5–6% حمض أسيتيك)، وجرعات الحظائر والمحاصيل.',
+    summaryEn: 'Complete bio-fermentation protocol: 0-chlorine water & sanitation, 20× EM1 expansion (pH ≤3.5), zero-cost wild LAB whey serum, two-stage 6% raw vinegar brewing, plus livestock barn odor & soil application rates.',
+    prerequisitesAr: ['ماء بئر أو مطر خالٍ 100% من الكلور', 'دبس قصب أو سكر غير مكرر ومقياس pH رقمي أو شرائط'],
+    prerequisitesEn: ['100% chlorine-free rain or well water', 'Unrefined sugarcane molasses & pH strips/meter'],
     conceptNodes: [
-      { id: 'vem-1', labelAr: 'التخمير الثنائي للخل (كحولي ← أسيتيك)', labelEn: 'Two-Stage Acetobacter Brewing', tagAr: 'خل طبيعي', tagEn: 'Vinegar', learnAnythingTopic: 'fermentation' },
-      { id: 'vem-2', labelAr: 'إكثار 20× لبكتيريا EM1 النشطة', labelEn: '20× Active EM1 Multiplication', tagAr: 'بروبيوتيك', tagEn: 'EM1', learnAnythingTopic: 'microbiology' },
-      { id: 'vem-3', labelAr: 'استخلاص مصل LAB من ماء الأرز والحليب', labelEn: 'Zero-Cost Rice-Milk LAB Serum', tagAr: 'مناعة القطيع', tagEn: 'LAB Serum', learnAnythingTopic: 'livestock' },
+      { id: 'vem-1', labelAr: 'الماء الخالي من الكلور وتعقيم المخمرات', labelEn: '0-Chlorine Water & Vessel Hygiene', tagAr: 'تجهيز', tagEn: 'Hygiene', learnAnythingTopic: 'safety' },
+      { id: 'vem-2', labelAr: 'إكثار 20× لبكتيريا EM1 (pH ≤3.5)', labelEn: '20× Active EM1 (pH ≤3.5)', tagAr: 'بروبيوتيك', tagEn: 'EM1', learnAnythingTopic: 'microbiology' },
+      { id: 'vem-3', labelAr: 'مصل LAB من غسيل الأرز والحليب', labelEn: 'Zero-Cost Rice-Milk LAB Serum', tagAr: 'مصل لاكتيك', tagEn: 'LAB Serum', learnAnythingTopic: 'livestock' },
+      { id: 'vem-4', labelAr: 'التخمير الثنائي للخل 6% وتطبيقات الحقل', labelEn: '6% Vinegar Brewing & Field Dosing', tagAr: 'خل وجرعات', tagEn: 'Vinegar', learnAnythingTopic: 'fermentation' },
     ],
     modules: [
       {
         id: 'vem-m1',
-        titleAr: 'قواعد إكثار EM1 (1:20) واستخلاص مصل حمض اللاكتيك LAB من الصفر',
-        titleEn: 'Multiplying EM1 20× Cheaply & Culturing Wild LAB Serum From Rice-Wash Water',
-        durationMin: 14,
-        objectiveAr: 'خفض فاتورة البروبيوتيك والمطهرات الحيوية في المزرعة بنسبة 95%.',
-        objectiveEn: 'Cut farm probiotic and barn odor-control costs 95% via safe anaerobic sugar fermentation.',
+        titleAr: 'التجهيز الميكروبي: تحضير ماء 0 كلور وتعقيم البراميل الغذائية بدون صابون كيماوي',
+        titleEn: 'Bio-Clean Water Setup: Off-Gassing Chlorine & Safe Vessel Sanitation',
+        durationMin: 12,
+        objectiveAr: 'منع تلوث المزارع الميكروبية ببكتيريا التعفن أو موتها بقايا الكلور والمنظفات.',
+        objectiveEn: 'Ensure fermenters favor beneficial lactic/yeast flora without chlorine kill or toxic detergents.',
         keyPointsAr: [
-          'ممنوع تماماً ماء الصنبور المعالج بالكلور! اترك الماء مكشوفاً 48 ساعة أو استخدم ماء بئر/مطر؛ لأن الكلور يقتل الميكروبات في لحظتها.',
-          'خلطة EM1 النشط: 5% أم EM1 + 5% دبس سكر أسود + 90% ماء دافئ خالٍ من الكلور داخل غالون مغلق تماماً عند 32–36°م لـ 7–10 أيام (نفس عنه الغاز قليلاً أول 4 أيام) حتى ينخفض pH إلى 3.5.',
-          'استخلاص LAB المجاني: احفظ ماء غسل الأرز في وعاء مهوى 3 أيام ثم أضف عليه 10 أضعاف حجمه حليباً طازجاً لـ 5 أيام؛ المصل الأصفر في الوسط هو بروبيوتيك نقي مذهل!'
+          'ممنوع تماماً ماء الصنبور المعالج بالكلور! اترك الماء في حوض مفتوح 48 ساعة مع تهوية، أو غليه وتبريده، أو استخدم ماء المطر/البئر النقي.',
+          'استخدم براميل HDPE غذائية أو زجاجية ونظّفها بماء ساخن وقليل من الخل أو البيكربونات بدلاً من منظفات الكلور أو الفينول التي تقتل اللقاح الأولي.',
+          'احتفظ بدبس قصب السكر الأسود غير الكبريتي (Unsulphured Blackstrap Molasses) لتغذية الميكروبات بالمعادن النادرة والسكريات.'
         ],
         keyPointsEn: [
-          'NEVER use chlorinated tap water! Let water off-gas 48h or use rainwater/well water so chlorine never kills your microbes.',
-          'Active EM1 Formula: 5% Mother EM1 + 5% sugarcane molasses + 90% warm water sealed anaerobically at 32–36°C for 7–10 days (burp gas gently days 1–4) until pH ≤3.5.',
-          'Zero-Cost LAB Serum: Capture lactobacilli in rice-wash water (3d covered cloth), then pour 1:10 into fresh milk for 5 days; siphon the bright yellow whey serum!'
+          'NEVER use chlorinated tap water! Off-gas water 48 hours under aeration or draw clean rainwater/well water so residual chlorine does not sterilize cultures.',
+          'Ferment strictly in food-grade HDPE drums or glass carboys rinsed with hot water & vinegar—never bleach or phenolic residues.',
+          'Source unsulphured blackstrap molasses or raw date syrup to supply clean carbon energy plus trace minerals.'
+        ],
+        exerciseAr: 'اختبر pH الماء المجهز وتأكد من خلوه التام من رائحة الكلور قبل بدء أي مزرعة بكتيرية.',
+        exerciseEn: 'Test prepared batch water for zero residual chlorine and neutral starting pH prior to inoculation.'
+      },
+      {
+        id: 'vem-m2',
+        titleAr: 'قواعد إكثار EM1 بـ 20 ضعفاً (5% أم + 5% دبس + 90% ماء عند pH ≤3.5)',
+        titleEn: 'Multiplying EM1 20× Cheaply (5% Mother : 5% Molasses : 90% Water @ 32–36°C)',
+        durationMin: 13,
+        objectiveAr: 'مضاعفة كل 1 لتر EM1 أصلي إلى 20 لتر نشط بتكلفة زهيدة مع ضمان حموضة الأمان.',
+        objectiveEn: 'Expand mother EM1 anaerobically for 7–10 days until crisp cider aroma and stable pH 3.3–3.5.',
+        keyPointsAr: [
+          'الخلطة القياسية: 5% أم EM1 أصلية + 5% دبس قصب مذاب في ماء دافئ + 90% ماء 0 كلور داخل غالون مملوء حتى العنق لتقليل الأكسجين، ويُحفظ مظلماً على 32–36°م لمدة 7–10 أيام.',
+          'نفس عنه الغاز قليلاً (أو ركّب Airlock) خلال الأيام 2–5؛ تتوقف الفقاعات ويهبط الرقم الهيدروجيني إلى pH 3.3–3.5 مع رائحة خل وتفاح لطيفة.',
+          'تجنب إعادة إكثار EM1 المنشط نفسه من الجيل الثاني أو الثالث (أعد التوسيع دائماً من الأم الأصلية للمحافظة على توازن البكتيريا الفوتوتروفية واللاكتيك والخمائر).'
+        ],
+        keyPointsEn: [
+          'Standard 20× formula: 5% Mother EM1 + 5% warm-dissolved molasses + 90% pure water filled nearly to the rim (minimal headspace) at 32–36°C for 7–10 days.',
+          'Vent CO₂ pressure gently days 2–5 (or fit an airlock) until gas subsides and pH reaches 3.3–3.5 with pleasant sweet-sour cider scent.',
+          'Never multiply F1 Extended EM again for F2/F3 batches—always expand directly from the pure balanced stock bottle.'
         ],
         exerciseAr: 'احسب في الحاسبة كميات الأم والدبس لتحضير دفعة 200 لتر EM1 نشط وتعرف على حجم محلول الرش الناتج.',
         exerciseEn: 'Calculate a 200 L Active EM1 batch inside the calculator to inspect mother culture, molasses & diluted spray reach.'
       },
       {
-        id: 'vem-m2',
-        titleAr: 'صناعة الخل الطبيعي من فائض التمور والتفاح (تخمير مرحلتين لـ 6% حموضة)',
-        titleEn: 'Turning Surplus Dates, Figs & Apples Into Pure 6% Raw Vinegar',
-        durationMin: 14,
-        objectiveAr: 'استغلال الفائض الزراعي لمنتج صحي مربح جداً وطويل العمر.',
-        objectiveEn: 'Run distinct anaerobic yeast + aerobic Acetobacter phases for clean natural 6% acidity.',
+        id: 'vem-m3',
+        titleAr: 'عزل واستخلاص مصل حمض اللاكتيك المجاني LAB من غسيل الأرز والحليب',
+        titleEn: 'Culturing Wild Zero-Cost LAB Serum From Rice-Wash Water & Fresh Milk',
+        durationMin: 12,
+        objectiveAr: 'إنتاج أقوى معزز مناعة ومزيل روائح أمونيا الحظائر من خامات المطبخ بـ 0 تكلفة شراء.',
+        objectiveEn: 'Isolate vigorous wild Lactobacillus cultures locally and preserve shelf-stable serum.',
         keyPointsAr: [
-          'المرحلة الأولى (14 يوماً مغلقة): تُهرس الثمار مع ماء نقي وقليل من خميرة الخبز أو فواكه برية وتحفظ بقفل هوائي لتتحول السكريات لكحول طبيعي.',
-          'المرحلة الثانية (30–45 يوماً مهواة): يُصفى السائل ويوضع مع قليل من "أم الخل" تحت قماش شاش نظيف يسمح للأكسجين بالدخول عند 26–30°م فتنتج البكتيريا خلاً نقياً بتركيز 5–6%!'
+          'الخطوة 1: اشطف 250 جم أرز في 500 مل ماء 0 كلور واحفظ الماء فقط في وعاء مغطى بشاش بمكان مظلم 3 أيام (25–30°م) لتكاثر بكتيريا اللاكتيك البرية.',
+          'الخطوة 2: اسكب 1 جزء من ماء الأرز المخمر الصافي (الطبقة الوسطى) في 10 أجزاء حليب طازج غير مبستر/كامل الدسم واتركه مغطى بشاش 5–7 أيام حتى ينفصل خثر الجبن في الأعلى ومصل أصفر رائق بالأسفل.',
+          'اسحب المصل الأصفر الصافي (هذا هو LAB!)، وامزجه بوزن مساوٍ (1:1) من السكر البني أو الدبس لحفظه حياً خارج الثلاجة لشهور طويلة.'
         ],
         keyPointsEn: [
-          'Stage 1 (14d Anaerobic Airlock): Mash ripe dates/apples with pure water so yeasts cleanly convert fruit sugars into alcohol.',
-          'Stage 2 (30–45d Aerobic Cheesecloth): Strain mash, seed Mother of Vinegar, and hold at 26–30°C under breathable cloth until Acetobacter converts alcohol cleanly into 5–6% acetic acid!'
+          'Step 1: Rinse raw rice in chlorine-free water, pour cloudy rice-wash liquid into a cloth-covered jar in dark room temp (25–30°C) for 3 days.',
+          'Step 2: Siphon 1 part middle rice-wash liquid into 10 parts fresh milk and rest 5–7 days until fat curds float above bright yellow whey.',
+          'Extract the clear yellow whey (pure concentrated LAB) and mix 1:1 by weight with brown sugar/molasses so it stabilizes at room temperature for months.'
+        ],
+        exerciseAr: 'صمّم دفعة مصل LAB من 5 لتر حليب وقدّر كمية الجبن البروتيني المفصول (طعام للدواجن والأسماك) ولترات المصل.',
+        exerciseEn: 'Plan a 5 L LAB batch estimating both recovered protein curds (for poultry/fish feed) and stabilized serum yield.'
+      },
+      {
+        id: 'vem-m4',
+        titleAr: 'التخمير الثنائي للخل الطبيعي (5–6% أسيتيك) وبروتوكولات الاستخدام بالحظيرة والحقل',
+        titleEn: 'Two-Stage 6% Fruit Vinegar Brewing & Barn/Crop Dosing Protocols',
+        durationMin: 13,
+        objectiveAr: 'إنتاج خل غذائي وعلاجي عالي الجودة وضبط تركيزات التطبيق الآمنة دون حرق النباتات.',
+        objectiveEn: 'Separate anaerobic ethanol stage from aerobic acetic oxidation, then apply safe EM/LAB/Vinegar dilutions.',
+        keyPointsAr: [
+          'الخل الطبيعي (مرحلتان صارمتان): 14 يوماً مغلقاً بقفل هوائي (خمائر تحول سكر التمر/التفاح لكحول 6–8%) ثم تصفية وإضافة 10% أم خل مع تغطية بشاش مسامي لـ 30–45 يوماً (بكتيريا Acetobacter تستهلك الأكسجين وتحوله لخل 5–6%).',
+          'جرعات الحيوان: 1–2 مل EM1 أو LAB في كل لتر ماء شرب للدواجن والمجترات يحسن التحويل الغذائي ويخفض الإسهال، والرش 1:50 على فرشة الدجاج والاسطبل يمتص الأمونيا.',
+          'جرعات التربة والمحاصيل: ضخ 5–10 لتر EM1/هكتار بالتنقيط لتنشيط تحلل المادة العضوية، أو رش 1:300 مع FAA لتعزيز المناعة الورقية.'
+        ],
+        keyPointsEn: [
+          'Two-Stage Vinegar: 14d airlock yeast fermentation (fruit sugar -> 6–8% alcohol), followed by siphoning, seeding 10% vinegar mother, and 30–45d breathable cheesecloth aeration until 5–6% acetic acidity.',
+          'Livestock Dosing: dose 1–2 mL/L EM1 or LAB in drinking water for gut health & lower FCR, plus 1:50 barn-litter misting to drop toxic ammonia.',
+          'Crop Dosing: fertigate 5–10 L/ha active EM1 into root zones or foliar mist at 1:300 alongside plant bio-nutrients.'
         ],
         exerciseAr: 'اختبر وضع "خل التمر/التفاح الطبيعي" لدفعة 150 لتر وراجع الجدول المرحلي.',
         exerciseEn: 'Run Natural Vinegar mode for 150 L inside the calculator and inspect the two-phase brewing timeline.'
@@ -3713,6 +4777,15 @@ export const COURSES_PART_2: IconCourse[] = [
         explanationAr: 'انخفاض الرقم الهيدروجيني لـ ≤3.5 مع رائحة التخمير المنعشة يثبت غلبة بكتيريا اللاكتيك والخمائر المفيدة.',
         explanationEn: 'Dropping below pH 3.5 alongside a clean sweet-tart cider scent guarantees healthy lactic acid dominance.',
       },
+      {
+        questionAr: 'كيف يُحفظ مصل حمض اللاكتيك المستخلص من الحليب (LAB) ليبقى نشطاً شهوراً خارج الثلاجة؟',
+        questionEn: 'How can harvested yellow LAB whey serum be stabilized at room temperature for months without refrigeration?',
+        optionsAr: ['بخلطه مع وزن مساوٍ 1:1 من السكر البني أو الدبس الأسود في وعاء مهوى بغطاء غير محكم', 'بغليه على نار قوية ساعة كاملة', 'بإضافة مبيض الكلور'],
+        optionsEn: ['Mixing equal weight 1:1 with brown sugar or blackstrap molasses via osmotic dormancy', 'Boiling hard for one hour', 'Adding bleach'],
+        correctIndex: 0,
+        explanationAr: 'الضغط الأسموزي للسكر بنسبة 1:1 يدخل البكتيريا في سكون حيوي آمن دون موتها، وتنشط فور تخفيفها بالماء.',
+        explanationEn: 'Equal-weight sugar places lactobacilli into safe osmotic dormancy until diluted back into water.',
+      },
     ],
   },
   {
@@ -3721,58 +4794,101 @@ export const COURSES_PART_2: IconCourse[] = [
     emoji: '🧬',
     levelAr: 'مبتدئ ← خبير تثمين البروتين الحيوي',
     levelEn: 'Beginner → Bio-Nutrient & Gelatin Formulator',
-    durationMinutes: 28,
+    durationMinutes: 50,
     learnAnythingSlug: 'biochemistry',
     learnAnythingTitleEn: 'Fish Amino Acid (FAA), Bone WCA & Gelatin Extraction',
     titleAr: 'دورة استخلاص الأحماض الأمينية السمكية FAA، كالسيوم العظام WCA والجيلاتين',
     titleEn: 'Upcycling Fish Offal & Bones: Liquid FAA Bio-Fertilizer, WCA Calcium & Pure Gelatin',
-    summaryAr: 'تحويل أحشاء ورؤوس الأسماك وعظام الذبائح الرخيصة إلى أغلى المحفزات العضوية الزراعية (تخفيف 1:800) وكالسيوم فوري وجيلاتين نقي.',
-    summaryEn: 'Turn cheap fish scrap and slaughter bones into premium 1:800 organic amino fertilizers, water-soluble fruiting calcium WCA, and 78°C gelatin.',
-    prerequisitesAr: ['تقطيع بقايا الأسماك دون غسلها أو تعريضها للشمس المباشرة', 'ميزان لضبط نسبة 1:1'],
-    prerequisitesEn: ['Chop fresh fish waste cleanly without sun-baking', 'Scale for exact 1:1 sugar balance'],
+    summaryAr: 'بروتوكول تثمين مخلفات الأسماك والذبائح بمستوى JADAM/KNF: فرز وتقطيع المخلفات والتهوية، التخمير الأسموزي 1:1 مع السكر (منع الدود والتعفن)، استخلاص الكالسيوم WCA والفوسفور WCP بالخل، الجيلاتين على 78°م، وبرامج الرش والتنقيط.',
+    summaryEn: 'Full circular bio-extraction guide: fish offal & bone prep, 1:1 osmotic FAA digestion (zero putrid odor), charcoal-roasted Bone WCA/WCP with vinegar, precision 78°C gelatin extraction & 1:800 crop dosing.',
+    prerequisitesAr: ['تقطيع بقايا الأسماك دون غسلها أو تعريضها للشمس المباشرة', 'ميزان لضبط نسبة 1:1 ومقياس حرارة رقمي دقيق للجيلاتين'],
+    prerequisitesEn: ['Chop fresh fish waste cleanly without sun-baking', 'Scale for exact 1:1 ratio & probe thermometer for gelatin'],
     conceptNodes: [
-      { id: 'faa-1', labelAr: 'تخمير سمك + سكر 1:1 البارد (60 يوماً)', labelEn: '1:1 Cold Fish Amino Fermentation', tagAr: 'أحماض أمينية', tagEn: 'FAA 1:800', learnAnythingTopic: 'agriculture' },
-      { id: 'faa-2', labelAr: 'تذويب كالسيوم العظام المحمصة بالخل WCA', labelEn: 'Vinegar Bone Calcium WCA', tagAr: 'منع عفن الثمار', tagEn: 'Bone WCA', learnAnythingTopic: 'chemistry' },
-      { id: 'faa-3', labelAr: 'استخلاص الجيلاتين عند 75–82°م (بلا غليان)', labelEn: '75–82°C Gentle Gelatin Simmer', tagAr: 'كولاجين', tagEn: 'Gelatin', learnAnythingTopic: 'biochemistry' },
+      { id: 'faa-1', labelAr: 'تجهيز مخلفات السمك ونظام 1:1 الأسموزي', labelEn: 'Fish Offal Prep & 1:1 Osmotic Sugar', tagAr: 'أحماض أمينية', tagEn: 'FAA Prep', learnAnythingTopic: 'agriculture' },
+      { id: 'faa-2', labelAr: 'منع الذباب والرائحة وإضافة LAB/الفحم', labelEn: 'Zero-Odor Sealing & LAB Polish', tagAr: 'تخمير نظيف', tagEn: 'Fermentation', learnAnythingTopic: 'microbiology' },
+      { id: 'faa-3', labelAr: 'كالسيوم العظام WCA وفوسفور WCP بالخل', labelEn: 'Vinegar Bone WCA & WCP', tagAr: 'إزهار وثمار', tagEn: 'Bone WCA/WCP', learnAnythingTopic: 'chemistry' },
+      { id: 'faa-4', labelAr: 'الجيلاتين عند 78°م وجرعات 1:800', labelEn: '78°C Gelatin & 1:800 Drip Programs', tagAr: 'تثمين', tagEn: 'Gelatin & Dosing', learnAnythingTopic: 'biochemistry' },
     ],
     modules: [
       {
         id: 'faa-m1',
         titleAr: 'إنتاج سماد الأحماض الأمينية السمكي FAA بوزن 1:1 (سر التغلب على الرائحة)',
         titleEn: 'Brewing High-Value Fish Amino Acid (1:1 Weight Ratio & Zero Foul Odor)',
-        durationMin: 14,
-        objectiveAr: 'تحويل 100 كجم نفايات أسماك إلى محفز نمو عضوي يغطي قرابة 100 ألف لتر رش.',
-        objectiveEn: 'Digest fish trimmings cleanly into odor-free soy-scented liquid amino acids via osmotic sugar extraction.',
+        durationMin: 13,
+        objectiveAr: 'تحويل 100 كجم نفايات أسماك إلى محفز نمو عضوي برائحة الصويا يغطي ~80,000 لتر رش.',
+        objectiveEn: 'Digest fish trimmings cleanly into soy-scented liquid amino acids via osmotic sugar extraction.',
         keyPointsAr: [
-          'السر الأساسي لمنع التعفن وظهور الدود: يجب أن يكون وزن السكر البني أو الدبس **مساوياً تماماً 1:1 لوزن مخلفات السمك** (مثال: 50 كجم سمك + 50 كجم دبس/سكر بني)!',
-          'الضغط الأسموزي للسكر يسحب العصارة فوراً ويحفظها دون نار أو كهرباء؛ رش السطح بطبقة سكر إضافية واترك البرميل في الظل 45–60 يوماً بغطاء قماشي أول أسبوعين.',
-          'السائل المصفى برائحة صوص الصويا اللذيذة يُخفف للزراعة بنسبة 1:500 إلى 1:1000 ويُعطي تفجيراً للبراعم والنمو الخضري!'
+          'السر الأساسي لمنع التعفن وظهور الدود: يجب أن يكون وزن السكر البني أو الدبس **مساوياً تماماً 1:1 لوزن مخلفات السمك** (مثال: 50 كجم رأس وأحشاء سمك مقطعة + 50 كجم دبس/سكر بني).',
+          'الضغط الأسموزي للسكر يسحب العصارة فوراً ويحفظها؛ ضع نصف السكر مخلوطاً بالسمك ورش النصف الثاني كغطاء عازل فوق السطح ثم أضف 2% مصل LAB ومصيدة قماش تنفسية.',
+          'بما أن دهن السمك أحياناً يطفو بعد أسابيع، رش طبقة رقيقة من الفحم النباتي المسحوق أو كشط الدهن قبل التصفية بعد 45–60 يوماً في الظل.'
         ],
         keyPointsEn: [
-          'The Secret Against Putrefaction: Match brown sugar or molasses **1:1 by exact weight** to fish offal (50 kg fish + 50 kg sugar)!',
-          'Osmotic pressure pulls cellular amino acids out safely without heat; cap the surface with extra dry sugar and store in cool shade 45–60 days.',
-          'The strained soy-sauce-scented liquid dilutes 1:500 to 1:1000 in drip or foliar spray, delivering instant bio-available nitrogen & peptides.'
+          'The Secret Against Putrefaction: Match brown sugar or molasses **1:1 by exact weight** to chopped fish offal (50 kg fish + 50 kg sugar)!',
+          'Blend 60% of the sugar through the fish pieces, cap the top tightly with the remaining 40% dry sugar, mist 2% LAB serum, and fit a fly-proof breathable cotton cloth.',
+          'After 45–60 days in cool shade, skim floating oil cleanly and strain clear soy-scented amino concentrate.'
         ],
         exerciseAr: 'أدخل 100 كجم مخلفات سمك في الحاسبة وشاهد كمية اللترات الزراعية المغطاة بعد التخفيف 1:800.',
         exerciseEn: 'Enter 100 kg fish waste inside FAA mode to calculate total concentrated yield & 1:800 diluted spray liters.'
       },
       {
         id: 'faa-m2',
-        titleAr: 'تذويب كالسيوم العظام بالخل (WCA/WCP) واستخلاص الجيلاتين عند 78°م',
-        titleEn: 'Soluble Bone Calcium (WCA) With Vinegar & Precision 78°C Gelatin Extraction',
-        durationMin: 14,
-        objectiveAr: 'تحويل عظام الذبائح إلى مكمل إزهار وتماسك ثمار (WCA) أو جيلاتين نقي.',
-        objectiveEn: 'Extract ionic Ca/P cleanly with natural vinegar or gently simmer collagen into firm high-Bloom gelatin.',
+        titleAr: 'تذويب كالسيوم القشور WCA وفوسفور العظام المحمصة بالخل WCP',
+        titleEn: 'Soluble Eggshell Calcium (WCA) & Roasted Bone Phosphorus (WCP) via Natural Vinegar',
+        durationMin: 12,
+        objectiveAr: 'صناعة مكملات التزهير ومنع عفن الطرف الزهري للثمار محلياً بكلفة لا تذكر.',
+        objectiveEn: 'React roasted calcium carbonate and bone hydroxyapatite with natural acetic acid for ionic availability.',
         keyPointsAr: [
-          'لكالسيوم WCA: حمّص العظام أو قشور البيض على النار حتى يسود لونها وتتفتت الرطوبة، ثم انقعها في 10 أضعاف وزنها خلاً طبيعياً (مثل خل التفاح أو التمر المصنوع في أيقونة الخل!) مدة 10 أيام حتى تتوقف الفقاعات.',
-          'للجيلاتين والكولاجين: بعد تنظيف العظام وإزالة الدهون ونقعها بخل مخفف، لا تترك الماء يغلي أبداً! حافظ على 75–82°م لـ 4–6 ساعات ثم صفِّ وبرد السائل في صوانٍ ليتجمد ويجفف.'
+          'لكالسيوم WCA (منع تشقق الثمار وعفن الطرف الزهري في الطماطم والفلفل): حمّص قشور البيض أو المحار في مقلاة جافة حتى يصبح لونها بنياً فاتحاً لحرق الأغشية البروتينية، ثم اسحقها وضع 1 جزء قشور : 10 أجزاء خل طبيعي 5–6%.',
+          'لفوسفور WCP (تحفيز التزهير والعقد ونمو الجذور): أشوِ عظام الأبقار/الأغنام أو عظام السمك على نار هادئة حتى تفقد الدهن وتسود تماماً دون تحولها لرماد أبيض، ثم انقع 1 عظام : 10 خل طبيعي لمدة 15–20 يوماً.',
+          'اترك الوعاء غير محكم الغلق أثناء التفاعل لأن تحرير غاز CO₂ مستمر، وبعد توقف الفقاعات تماماً صفّ المستخلص للرش الورقي أو التقطير.'
         ],
         keyPointsEn: [
-          'For WCA/WCP: Roast animal or fish bones gently until lightly charred/dry, then steep in 10× natural vinegar for 10 days until CO₂ bubbling ceases completely!',
-          'For Gelatin/Collagen: Clean & degrease bones/hides, then extract STRICTLY at 75–82°C for 4–6 hours—never hard boil or collagen strands snap and lose gel strength!'
+          'For WCA (blocks blossom-end rot & fruit cracking): toast clean crushed eggshells or oyster shells lightly brown to burn off membrane proteins, then react 1 part shell : 10 parts 5–6% raw vinegar.',
+          'For WCP (bloom, root & fruit-set booster): char animal or fish bones gently over coals until black (not white ash), crush, and steep 1 part bone : 10 parts raw vinegar for 15–20 days.',
+          'Leave lids loosely vented during fizzing until all CO₂ bubbling stops, then strain liquid Ca/P concentrate cleanly.'
         ],
-        exerciseAr: 'بدّل في الحاسبة بين "كالسيوم العظام WCA" و"استخلاص الجيلاتين" وقارن المكونات والناتج النهائي.',
-        exerciseEn: 'Toggle between Bone WCA and Collagen Gelatin modes inside the calculator to inspect exact ingredient multipliers.'
+        exerciseAr: 'بدّل في الحاسبة إلى "كالسيوم العظام WCA" لحساب لترات الخل المطلوبة لـ 25 كجم عظام أو قشور.',
+        exerciseEn: 'Switch to Bone/Shell WCA inside the calculator to inspect exact vinegar volume for 25 kg bone material.'
+      },
+      {
+        id: 'faa-m3',
+        titleAr: 'استخلاص الجيلاتين والكولاجين النقي عند 75–82°م (بدون غليان مدمر للبوليمر)',
+        titleEn: 'Precision Gelatin & Hydrolyzed Collagen Extraction at 75–82°C',
+        durationMin: 13,
+        objectiveAr: 'تجنب سلق العظام والجلود عند 100°م وإنتاج جيلاتين شفاف بقوة تماسك Bloom عالية.',
+        objectiveEn: 'Degrease & acid-condition collagen tissue cleanly, then extract strictly at 75–82°C for crisp gelling.',
+        keyPointsAr: [
+          'تحضير المادة الخام: نظّف العظام المسامية وأرجل الدجاج/جلود السمك والماشية بالماء البارد، وانزع كل الشحوم الطافية ثم انقعها 24س في ماء بارد محمض بـ 1% خل لتطريّة ألياف الكولاجين.',
+          'القانون الذهبي للاستخلاص: **لا تترك الماء يغلي أبداً!** حافظ على حرارة الوعاء 75–82°م (أو 60°م لجيلاتين قشور وأشواك السمك البارد) لمدة 4–6 ساعات؛ الغليان 100°م يقص سلاسل البروتين ويُفقد الجيلاتين تماسكه.',
+          'صفِّ السائل الدافئ عبر قماش دقيق، برّده في صوانٍ ستانلس مسطحة بعمق 1 سم على 4°م ليتجمد ثم قطّعه وجففه بتيار هواء دافئ ≤45°م حتى <10% رطوبة.'
+        ],
+        keyPointsEn: [
+          'Raw Prep: trim and wash bones, hides, or fish skins cold, skim all lipids, and condition 24h in 1% diluted vinegar soak to swell collagen matrix.',
+          'Golden Rule: **NEVER hard boil!** Hold water gently at 75–82°C (or 60°C for cold-water fish skins) for 4–6h—100°C boiling shears protein polymers and kills gel Bloom strength.',
+          'Filter hot through fine cloth, cast 1 cm deep sheets in chilled stainless pans at 4°C, slice, and dry in clean airflow ≤45°C down below 10% moisture.'
+        ],
+        exerciseAr: 'بدّل في الحاسبة إلى "استخلاص الجيلاتين" لمعرفة الوزن المتوقع من الجيلاتين الجاف لكل 100 كجم عظام/جلود.',
+        exerciseEn: 'Select Collagen Gelatin mode in the calculator to compute expected dry high-Bloom gelatin yield per 100 kg bones.'
+      },
+      {
+        id: 'faa-m4',
+        titleAr: 'جدول التغذية المتكامل للمحاصيل: تحويل المراحل الخضرية والزهرية بتخفيف 1:500 – 1:1000',
+        titleEn: 'Crop Stage Fertigation Program: Vegetative FAA vs Reproductive WCA/WCP Ratios',
+        durationMin: 12,
+        objectiveAr: 'تطبيق الأحماض الأمينية والكالسيوم في التوقيت الفيزيولوجي الصحيح لتفادي النمو الخضري الزائد.',
+        objectiveEn: 'Match nitrogen-heavy FAA to vegetative flush and shift cleanly to WCA/WCP once flowering begins.',
+        keyPointsAr: [
+          'المرحلة الخضرية (إنشاء السيقان والأوراق): رُش أو قطّر FAA مخففاً 1:500–1:800 (1.5–2 مل/لتر ماء) أسبوعياً لتفجير النموات الجديدة بـ N العضوي الجاهز.',
+          'عند التزهير وعقد الثمار: أوقف FAA الصافي أو قلله إلى 1:1000 وأضف 1:500 من WCP (عظام بالخل) لدفع التزهير، ثم 1:500 من WCA (قشور/عظام) لمنع عفن الطرف الزهري وتشقق الطماطم والرمان.',
+          'قيمة اقتصادية: 1 لتر FAA مركز يغطي 800 لتر محلول رش، أي ما يعادل عشرات الدولارات من الأسمدة الأمينية المستوردة بكلفة تصنيع متواضعة جداً.'
+        ],
+        keyPointsEn: [
+          'Vegetative Growth: drench or foliar spray FAA diluted 1:500–1:800 (1.5–2 mL/L) weekly for rapid leaf expansion without chemical nitrate burn.',
+          'Transition to Bloom & Fruit Set: taper pure N-rich FAA and shift to 1:500 WCP (for flower induction) followed by 1:500 WCA (to harden fruit skins and stop blossom-end rot).',
+          'Economics: 1 L concentrated FAA extends across 800 L foliar spray—replacing expensive imported liquid amino fertilizers at <10% cost.'
+        ],
+        exerciseAr: 'صمّم خطة رش لـ 1,000 م² بيوت محمية باستعمال 1.5 مل/لتر من ناتج مشروعك المحلي.',
+        exerciseEn: 'Plan an 800 L greenhouse fertigation & foliar pass showing exact mL concentrate needed from your farm batch.'
       },
     ],
     quiz: [
@@ -3794,6 +4910,15 @@ export const COURSES_PART_2: IconCourse[] = [
         explanationAr: 'التسخين اللطيف 75–82°م يحافظ على طول سلاسل الكولاجين النقية التي تشكل القوام المطاطي المتماسك.',
         explanationEn: 'Gentle 75–82°C extraction preserves intact collagen peptide chains essential for crystal-clear high-Bloom gelling.',
       },
+      {
+        questionAr: 'في أي مرحلة فسيولوجية للنبات يُنصح بتقليل سماد FAA الغني بالنيتروجين والتحول إلى رش WCA و WCP؟',
+        questionEn: 'At which crop growth transition should growers taper high-N FAA and shift toward WCA (calcium) and WCP (phosphorus)?',
+        optionsAr: ['عند بداية التزهير وعقد الثمار لمنع الهياج الخضري وتقوية القشرة ومنع عفن الطرف الزهري', 'قبل زراعة البذرة بـ 6 أشهر', 'بعد حصاد المحصول وجفاف النبات'],
+        optionsEn: ['At flower induction and fruit set to avoid excessive leafy growth and harden fruit skins against blossom-end rot', '6 months before planting', 'After dead harvest'],
+        correctIndex: 0,
+        explanationAr: 'الإفراط في النيتروجين وقت التزهير يسقط الأزهار، بينما الفوسفور WCP والكالسيوم WCA يرفعان نسبة العقد وجودة الثمار.',
+        explanationEn: 'Excess nitrogen during bloom drops blossoms; WCP phosphorus boosts fruit set while WCA calcium prevents blossom-end rot.',
+      },
     ],
   },
   {
@@ -3802,57 +4927,98 @@ export const COURSES_PART_2: IconCourse[] = [
     emoji: '🧶',
     levelAr: 'مبتدئ ← مشغل مصنع غزل صوفي',
     levelEn: 'Beginner → Mini-Mill Fiber & Yarn Operator',
-    durationMinutes: 35,
+    durationMinutes: 55,
     learnAnythingSlug: 'textile-engineering',
     learnAnythingTitleEn: 'Wool Scouring, Drum Carding, Spinning & Felt Pressing',
     titleAr: 'دورة العمل على آلات تحويل الصوف والوبر لخيوط ولبّاد (كهربائية و0 كهرباء)',
     titleEn: 'Mini-Mill & Pedal Wool Spinning: Scouring, Carding, Twisting, Felt & Lanolin',
-    summaryAr: 'إتقان سلسلة تشغيل آلات غزل الصوف ووبر الإبل من الصفر: مفكك الصوف، الغسل في 3 أحواض عند 60°م بدون فرك، استخلاص شمع اللانولين، ماكينة التمشيط Carder، والغزل الكهربائي أو بدولاب الدواسة 0 كهرباء.',
-    summaryEn: 'Master every fiber-mill machine from greasy fleece to 2-ply/3-ply yarn: Picker opening, zero-agitation 60°C scouring + lanolin capture, electric vs bicycle-pedal drum carders & flywheel spinning.',
-    prerequisitesAr: ['فرز الصوف المتسخ وإزالة الروث (Skirting) قبل أي غسل', 'ميزان حرارة مائي لضبط 58–62°م'],
-    prerequisitesEn: ['Skirt soiled fleece tags dry before washing', 'Water thermometer calibrated around 60°C'],
+    summaryAr: 'سلسلة تصنيع الصوف والوبر التجارية واليدوية بالكامل: الفرز الجاف والتدريج (Skirting)، الغسل الهادئ في 3 أحواض عند 60°م واستخلاص شمع اللانولين، التفكيك والتمشيط Carding (محرك vs دواسة 0 كهرباء)، الغزل والزوي المعاكس 2-Ply وتثبيت البخار، وصناعة اللباد المضغوط.',
+    summaryEn: 'End-to-end wool & camel-hair mini-mill blueprint: dry fleece skirting/grading, zero-agitation 60°C 3-tub scouring + crude lanolin recovery, picker & drum carder settings, motorized vs 0-power pedal Z/S spinning & felt pressing.',
+    prerequisitesAr: ['فرز الصوف المتسخ وإزالة الروث (Skirting) جافاً قبل أي غسل', 'ميزان حرارة مائي لضبط 58–62°م ومصفاة أو طارد مركزي لعصر الماء بدون عصر التوائي'],
+    prerequisitesEn: ['Skirt soiled fleece tags dry before washing', '60°C water thermometer & gentle spin/press drainer'],
     conceptNodes: [
-      { id: 'wol-1', labelAr: 'الغسل الهادئ عند 60°م واستخلاص اللانولين', labelEn: 'Zero-Agitation 60°C Scour & Lanolin', tagAr: 'منع التلبد', tagEn: 'Scouring', learnAnythingTopic: 'chemistry' },
-      { id: 'wol-2', labelAr: 'آلة التمشيط Carder (كهربائية / بدّال دراجة)', labelEn: 'Drum Carder (Motor / Pedal Chain)', tagAr: 'تمشيط', tagEn: 'Carding', learnAnythingTopic: 'mechanics' },
-      { id: 'wol-3', labelAr: 'الغزل، الزوي 2-Ply، وتثبيت البخار', labelEn: 'Ring/Treadle Spinning & Steam-Set Ply', tagAr: 'خيوط ولبّاد', tagEn: 'Spinning', learnAnythingTopic: 'textiles' },
+      { id: 'wol-1', labelAr: 'الفرز الجاف Skirting وتصنيف النعومة بالميكرون', labelEn: 'Dry Skirting & Micron Grading', tagAr: 'فرز أولي', tagEn: 'Grading', learnAnythingTopic: 'agriculture' },
+      { id: 'wol-2', labelAr: 'الغسل في 3 أحواض على 60°م وكشط اللانولين', labelEn: '3-Tub 60°C Scour & Lanolin Wax', tagAr: 'غسيل', tagEn: 'Scouring', learnAnythingTopic: 'chemistry' },
+      { id: 'wol-3', labelAr: 'التفكيك والتمشيط Carder (كهربائي / بدّال دراجة)', labelEn: 'Picker & Carder (Motor / Pedal)', tagAr: 'تمشيط', tagEn: 'Carding', learnAnythingTopic: 'mechanics' },
+      { id: 'wol-4', labelAr: 'الغزل، الزوي 2-Ply، تثبيت البخار واللباد', labelEn: 'Spin, 2-Ply Steam-Set & Pressed Felt', tagAr: 'منتج نهائي', tagEn: 'Yarn & Felt', learnAnythingTopic: 'textiles' },
     ],
     modules: [
       {
         id: 'wol-m1',
-        titleAr: 'السر الأول للماكينات: الغسل الهادئ في 3 أحواض على 60°م وكشط اللانولين',
-        titleEn: 'Machine Prep Secret: 3-Tub 60°C Still Scouring & Crude Lanolin Wax Recovery',
-        durationMin: 17,
-        objectiveAr: 'تنظيف الصوف ببياض ناصع ومنع تلبده القاتل الذي يتلف أسنان ماكينة التمشيط.',
-        objectiveEn: 'Dissolve wool grease cleanly without felting scales so carding drums flow effortlessly.',
+        titleAr: 'الفرز الجاف والتدريج (Skirting): فصل الكتف عن الأطراف وإزالة الشوائب النباتية',
+        titleEn: 'Dry Fleece Skirting & Grading: Separating Fine Shoulder Locks From Skirt Waste',
+        durationMin: 12,
+        objectiveAr: 'رفع جودة الخيط وتوحيد نعومته ومنع تكسر أسنان الماكينات بالأشواك والكتل الطينية.',
+        objectiveEn: 'Protect carding cloth teeth and separate high-value fine spinning wool from coarse felting wool.',
         keyPointsAr: [
-          'أخطر خطأ يدمّر الصوف قبل دخول الماكينة هو فركه أو تحريكه دائرياً في الماء! لأن حراشف الصوف تشتبك فوراً وتتحول لكتلة صلبة لا تفكها حتى الآلات.',
-          'استخدم 3 أحواض على حرارة **58–62°م**: الحوض 1 بمنظف متعادل (pH 7) لنقع 20 دقيقة وكشط طبقة شمع اللانولين الطافي من السطح؛ الحوض 2 شطف دافئ بنفس الحرارة؛ الحوض 3 شطف أخير منعش، بالضغط العمودي اللطيف فقط وبشبكة رفع!',
-          'بعد التجفيف في الظل حتى رطوبة 11%، مرّر الصوف في آلة التفكيك (Picker) ورش رذاذ 1% زيت زيتون مع الماء لتليين الشعيرات ومنع تطايرها بالكهرباء الساكنة.'
+          'افرد الجزة كاملة على طاولة شبكية (سلك 25 مم) ليتساقط التراب والقصاصات القصيرة تلقائياً (Second Cuts) التي تفسد الخيط بعمل كريات (Pills).',
+          'انزع الحواف الملوثة بالروث والأطراف المتشابكة وأزل الأشواك والحسك يدوياً؛ استخدم صوف الكتف والظهر الناعم للغزل، والأطراف الخشنة لصناعة اللباد.',
+          'توقع خسارة وزن شوائب ودهن اللانولين بين 35–50% عند غسل صوف الأغنام، لذا احسب التسعير على الصافي المغسول وليس الوزن الدهني الخام.'
         ],
         keyPointsEn: [
-          'The #1 workshop disaster is stirring or rubbing fleece in water—microscopic wool scales interlock into solid felt before touching the carder!',
-          'Use a 3-tub line held strictly at **58–62°C**: Tub #1 melts raw lanolin wax with pH-neutral soap (20-min still soak + skim golden lanolin cream off top); Tubs #2–3 rinse gently via mesh lift baskets with zero stirring.',
-          'Shade-dry to 11% moisture, fluff through a mechanical Picker box, and lightly mist a 1% olive-oil emulsion before drum carding to prevent static snapping.'
+          'Spread the skirted fleece over a 25 mm wire mesh table so loose dirt, manure dags, and short double-cuts drop straight through.',
+          'Grade clean soft shoulder/rib wool for fine yarn spinning while routing coarser leg britch wool into acoustic or footwear felt.',
+          'Account for 35–50% scouring shrinkage (lanolin grease, suint salts, and sand) when pricing raw fleece vs clean scoured yield.'
+        ],
+        exerciseAr: 'قدّر نسبة التصافي النظيفة لـ 200 كجم صوف مغربي/جزائري خشن مقابل صوف رفيع في الحاسبة.',
+        exerciseEn: 'Test clean scoured yield on 200 kg coarse vs fine fleece inside the Wool Mini-Mill calculator.'
+      },
+      {
+        id: 'wol-m2',
+        titleAr: 'الغسل الهادئ في 3 أحواض على 58–62°م واستخلاص شمع اللانولين',
+        titleEn: 'Zero-Agitation 3-Tub 60°C Scouring & Crude Lanolin Wax Recovery',
+        durationMin: 15,
+        objectiveAr: 'تنظيف الصوف ببياض ناصع ومنع تلبده القاتل وحجز اللانولين التجميلي ذي القيمة العالية.',
+        objectiveEn: 'Dissolve wool grease cleanly without felting scales and skim valuable natural lanolin cream.',
+        keyPointsAr: [
+          'أخطر خطأ يدمّر الصوف قبل دخول الماكينة هو فركه أو تحريكه دائرياً في الماء! لأن حراشف الصوف تشتبك فوراً وتتحول لكتلة صلبة لا تفكها الآلات.',
+          'استخدم 3 أحواض على حرارة **58–62°م**: الحوض 1 بمنظف متعادل (pH 7 مثل صابون قشتالي أو منظف صوف) لنقع 20 دقيقة وكشط طبقة شمع اللانولين الطافي من السطح؛ الحوض 2 شطف دافئ بنفس الحرارة؛ الحوض 3 شطف أخير بالضغط العمودي فقط.',
+          'يُعصر الصوف في نشافة طرد مركزي (Spin Extractor بدون تسخين أو فرك) ويُجفف بالظل لرطوبة ~11%؛ لا تلوِ الصوف باليد ولا تنقله فجأة من ماء ساخن إلى بارد (صدمة التلبيد!).'
+        ],
+        keyPointsEn: [
+          'The #1 disaster is stirring or rubbing wet fleece—microscopic cuticle scales interlock permanently into hard felt!',
+          'Run 3 tubs held strictly at **58–62°C**: Tub #1 dissolves wax with pH-neutral scour (20 min still soak + skim golden lanolin fat); Tubs #2–3 rinse gently via mesh lift baskets.',
+          'Extract water using a spin dryer (never wring by hand) and shade-dry cleanly to ~11% moisture; avoid sudden cold rinse shocks.'
         ],
         exerciseAr: 'أدخل 200 كجم صوف خام في الحاسبة وشاهد كمية اللتر المائي للأحواض الثلاثة ووزن اللانولين المسترجع تلقائياً.',
         exerciseEn: 'Enter 200 kg raw wool inside the calculator to inspect 3-tub water volume and recoverable crude lanolin kg.'
       },
       {
-        id: 'wol-m2',
-        titleAr: 'تشغيل الكاردنج والغزل (خط المصنع الكهربائي vs ورشة 0 كهرباء بالدواسة) + اللباد',
-        titleEn: 'Electric Mini-Mill vs 0-Power Pedal Carding/Spinning, 2-Ply Twisting & Felt Pressing',
-        durationMin: 18,
-        objectiveAr: 'إنتاج خيوط متجانسة لا تلتف على نفسها أو صفائح لباد صوفي مضغوط في أي بيئة.',
-        objectiveEn: 'Run drum carders and spinners cleanly (motorized or pedal-powered), balance S/Z ply twist, and wet-press acoustic felt.',
+        id: 'wol-m3',
+        titleAr: 'آلات التفكيك Picker والتمشيط Carder (خط المصنع الكهربائي vs بدّال الدراجة 0 كهرباء)',
+        titleEn: 'Mechanical Picker Opening & Electric vs 0-Power Pedal Drum Carding',
+        durationMin: 14,
+        objectiveAr: 'توجيه الألياف المتشابكة في فتائل متوازية ناعمة دون تقطيعها أو حرقها بالكهرباء الساكنة.',
+        objectiveEn: 'Open scoured locks, mist 1% conditioning oil, and card smooth roving batts on motorized or pedal drums.',
         keyPointsAr: [
-          'في الخط الكهربائي: تتدرج الأسنان في ماكينة Carder من خشنة إلى ناعمة ثم تنسحب لفتائل (Roving) تدخل غزّالة الحلقة Ring Spinner ثم تُزوى بعكس اتجاه البرم الأول (Z ثم S) لصنع خيط 2-Ply متوازن.',
-          'في نظام 0 كهرباء: يمكنك تشغيل أسطوانة التمشيط بربطها ببدّال وترس دراجة هوائية (نسبة سرعة 1:4) مع غزلها على دولاب دواسة ذي حدافة ثقيلة، وبري الشلات بالبخار 10 دقائق لإزالة أي التواء.',
-          'لصناعة اللباد (Felt): رُصّ 4 طبقات متعامدة من الصوف الممشط، بلّلها بماء ساخن وصابون، واضغطها بالاهتزاز والمكبس لتصنيع عوازل، نعال، وزرابي.'
+          'رش الصوف المغسول الجاف برذاذ خفيف (1% زيت زيتون أو زيت تمشيط + 9% ماء) ثم ادفعه في صندوق التفكيك (Swing Picker) لفتح الكتل وإسقاط بقية القش.',
+          'في ماكينة التمشيط (Drum Carder): مرره على أسنان خشنة (72 TPI) أولاً ثم ناعمة (120 TPI) لسحب شرائط متساوية (Roving Sliver)؛ اضبط سرعة الأسطوانة الصغيرة Licker-in بنسبة أقل من الأسطوانة الكبرى لعدم تمزيق طول الشعيرة.',
+          'في الورش بدون كهرباء: تُربط أسطوانة التمشيط ببدّال وترس دراجة هوائية (نسبة تروس 1:4) لتعطي نفس انسيابية التمشيط بمجهود ساقي مريح.'
         ],
         keyPointsEn: [
-          'Electric Mini-Mill flow: Picker -> Roller/Drum Carder creating uniform roving sliver -> Ring Spinner twisting clockwise (Z-twist) -> Plying Twister bundling 2–3 strands counter-clockwise (S-ply) so yarn hangs dead straight.',
-          'Zero-Electricity Mechanical workflow: Chain-drive your drum carder using a 1:4 bicycle crankset coupled with a heavy-flywheel treadle wheel, then steam hanks 10 min to permanently set the twist.',
-          'For Pressed Felt: Cross-layer 4 carded wool batts at 90°, soak with hot neutral soapy water, and agitate under compression plates for durable insulation & footwear felt.'
+          'Mist scoured dry wool lightly with a 1% olive-oil emulsion + water (anti-static lubricant), then pass through a Swing Picker to fluff locks and drop chaff.',
+          'Feed locks slowly across Drum Carder teeth (72 TPI coarse pass, then 120 TPI finish pass) to produce uniform smooth roving strips without snapping staple length.',
+          'Zero-Grid Option: drive the carding cylinder off a 1:4 bicycle crankset and chain sprocket for steady, effortless leg-powered output.'
+        ],
+        exerciseAr: 'احسب في الحاسبة الزمن والعمالة المطلوبة لتجهيز 50 كجم فتائل ممشطة مقارنة بالتشغيل الكهربائي vs البدّال.',
+        exerciseEn: 'Compare throughput hours between an Electric Mini-Mill vs Zero-Power Pedal Carder for 50 kg roving.'
+      },
+      {
+        id: 'wol-m4',
+        titleAr: 'الغزل، الزوي المعاكس 2-Ply وتثبيت البخار، وصناعة اللباد التجاري + تنقية اللانولين',
+        titleEn: 'Ring/Treadle Spinning, Counter-Twisting 2-Ply, Steam Setting, Felt & Lanolin Refining',
+        durationMin: 14,
+        objectiveAr: 'إنتاج خيوط احترافية متزنة صالحة للنسيج والزرابي، أو صفائح لباد صوفي مضغوط، وتنقية اللانولين.',
+        objectiveEn: 'Balance S/Z ply twist permanently, steam-set hanks, hot-press 4-layer acoustic felt & clarify lanolin balm.',
+        keyPointsAr: [
+          'اغزل الخيط المفرد باتجاه عقارب الساعة (Z-Twist) على غزّالة الحلقة Ring Spinner أو دولاب الدواسة الثقيل، ثم ازوِ خيطين أو ثلاثة معاً بعكس الاتجاه (S-Ply) ليتعادل العزم ولا يلتف الخيط عند الحياكة.',
+          'عرّض شلات الخيوط لبخار دافئ 10 دقائق ثم علقها لتجف بلا شد مفرط لترتاح ألياف الكيراتين وتثبت استقامتها نهائياً.',
+          'لصناعة اللباد المضغوط (Felt): صف 4 طبقات متعامدة (90°) من الصوف الممشط، بللها بماء ساخن وصابون، واضغطها بالمكبس الاهتزازي لصنع العوازل والسجاد والنعال؛ وصفِّ شمع اللانولين بالترشيح والغسل لصنع مراهم طبيعية مربحة.'
+        ],
+        keyPointsEn: [
+          'Spin single strands clockwise (Z-twist) on motorized Ring Spinners or heavy-flywheel treadle wheels, then ply 2–3 strands counter-clockwise (S-ply) so finished yarn hangs dead straight.',
+          'Steam-bath loose hanks for 10 minutes and air dry unstretched so wool keratin locks in its balanced ply memory.',
+          'For Pressed Felt: cross-lay 4 carded batts at 90°, wet with hot soapy water, and agitate under press plates for insulation/footwear felt while refining skimmed lanolin for natural skincare balms.'
         ],
         exerciseAr: 'قارن في الحاسبة بين وضع "المصنع المصغر الكهربائي" و"ورشة 0 كهرباء بالدواسة" و"كبس اللباد + اللانولين".',
         exerciseEn: 'Switch between Electric Mini-Mill, Zero-Electricity Pedal Spinner, and Felt + Lanolin inside the calculator.'
@@ -3876,6 +5042,15 @@ export const COURSES_PART_2: IconCourse[] = [
         correctIndex: 0,
         explanationAr: 'الزوي المعاكس يعادل عزم الدوران الداخلي، وحمام البخار يريح ألياف الكيراتين ويثبت استقامة الخيط للأبد.',
         explanationEn: 'Opposite-direction plying neutralizes rotational torque, and moist steaming relaxes keratin memory permanently.',
+      },
+      {
+        questionAr: 'لماذا يجب فرد الجزة جافة فوق طاولة شبكية وعمل "Skirting" قبل إنزالها في أحواض الغسيل؟',
+        questionEn: 'Why must wool fleeces undergo dry table skirting and grading before entering hot scouring tubs?',
+        optionsAr: ['لإزالة الكتل الطينية والقصاصات القصيرة (Second Cuts) وفصل الكتف الناعم عن الأطراف الخشنة قبل التلف', 'لزيادة كمية التراب داخل حوض اللانولين', 'لجعل الصوف أصعب في التمشيط'],
+        optionsEn: ['To drop sand and short double-cuts dry while separating soft yarn locks from coarse felting wool', 'To dirty lanolin wax intentionally', 'To make carding harder'],
+        correctIndex: 0,
+        explanationAr: 'الفرز الجاف يخفض تلوث اللانولين، يحمي أسنان الماكينة من الأشواك، ويمنع تكون كرات الوبر من الشعيرات القصيرة.',
+        explanationEn: 'Dry skirting removes dirt before washing, protects carding teeth from burrs, and eliminates pilling short fibers.',
       },
     ],
   },
@@ -3940,6 +5115,46 @@ export const COURSES_PART_2: IconCourse[] = [
         exerciseAr: 'اختبر إدخال حرارة 37°م ثم 8°م في الحاسبة لملاحظة التنبيهات الفورية لنقص اللقاح أو الرطوبة الفطرية.',
         exerciseEn: 'Test 37°C and 8°C ambient temperatures in the calculator to trigger heat and blight advisories.'
       },
+      {
+        id: 'veg-m3',
+        titleAr: 'برنامج التسميد بالتنقيط حسب المراحل (إنبات ← إزهار ← تسمين ثمار) وتفادي سمية الأملاح',
+        titleEn: 'Stage-Matched Drip NPK Curve (Vegetative → Flowering → Bulking) & Salinity Leaching',
+        durationMin: 16,
+        objectiveAr: 'رفع الإنتاجية إلى 20–28 كجم/م² للطماطم عبر موازنة البوتاسيوم والنيتروجين والكالسيوم.',
+        objectiveEn: 'Reach 20–28 kg/m² greenhouse tomato yields by shifting N:K ratios cleanly per phenological stage.',
+        keyPointsAr: [
+          'طور الشتلة والنمو الخضري (أول 30 يوماً): يغلب الفوسفور للتجذير + نيتروجين معتدل (1.2–1.6 mS/cm) مع فصل خزان نترات الكالسيوم A عن خزان البوتاسيوم والفوسفات B.',
+          'طور العقد وإثمار الدفعات الأولى: ارفع نسبة البوتاسيوم K إلى النيتروجين N بمعدل 1.6 : 1 حتى لا تستطيل النباتات خضرياً على حساب الأزهار وتقل حلاوة الثمار.',
+          'قم بدفعة غسيل ملحي (Leaching 15% ماء صافي) كل 14 يوماً إذا ارتفع EC مستخلص التربة فوق 3.0 mS/cm.'
+        ],
+        keyPointsEn: [
+          'Days 1–30 vegetative stage: focus on P-rooting and balanced N (1.2–1.6 mS/cm) keeping Tank A (Ca) separate from Tank B (P/K/Mg).',
+          'Fruiting stage: shift K:N ratio toward 1.6:1 to maximize fruit fill, firmness, and °Brix instead of excessive leafy vigor.',
+          'Run a 15% clear-water leaching flush every 14 days whenever root-zone extract EC climbs above 3.0 mS/cm.'
+        ],
+        exerciseAr: 'راجع جدول التسميد المرحلي لـ ITCMI داخل التطبيق وافصل أسمدة الكالسيوم عن الكبريتات والفوسفات.',
+        exerciseEn: 'Set up separate Tank A and Tank B mixing schedules following ITCMI fertigation curves.'
+      },
+      {
+        id: 'veg-m4',
+        titleAr: 'التلقيح، التقليم والتوريب، وسلسلة ما بعد الحصاد لرفع الربحية',
+        titleEn: 'Trellising, Bumblebee Pollination, Cold-Room Pre-Cooling & Unit Margin',
+        durationMin: 15,
+        objectiveAr: 'تخفيض الفاقد التسويقي إلى <5% ومضاعفة العائد بالحصاد المبكر.',
+        objectiveEn: 'Cut post-harvest shrink below 5% and capture early-season off-peak pricing.',
+        keyPointsAr: [
+          'أزل السرطانات الجانبية (الأفرع الإبطية) أسبوعياً في الطماطم غير محدودة النمو وابقِ ساقاً رئيسياً واحداً أو ساقين للتهوية وتكبير الثمار.',
+          'تنظيف الأوراق السفلية أسفل العنقود الثمري الأول بعد تلونه يسرع النضج ويمنع زحف الندوة والأعفان من التربة.',
+          'اجنِ الثمار صباحاً وبرّدها مبدئياً إلى 10–12°م (تجنب التبريد دون 8°م للطماطم حتى لا تفقد النكهة) في صناديق مهواة.'
+        ],
+        keyPointsEn: [
+          'Prune axillary suckers weekly on indeterminate greenhouse tomatoes to channel energy into uniform marketable clusters.',
+          'Strip yellowing lower leaves below the ripening truss to speed airflow and stop soil-splash fungal transfer.',
+          'Harvest in cool morning hours and pre-cool tomatoes to 10–12°C (never <8°C chilling injury) in vented crates.'
+        ],
+        exerciseAr: 'احسب نقطة التعادل في محصولك مقارنةً بالزراعة المكشوفة بناءً على فرق السعر المبكر.',
+        exerciseEn: 'Estimate early tunnel revenue uplift vs open-field harvest pricing inside your crop budget.'
+      },
     ],
     quiz: [
       {
@@ -3960,6 +5175,15 @@ export const COURSES_PART_2: IconCourse[] = [
         explanationAr: 'تهوية الصباح الباكر تخرج الهواء المشبع ببخار الماء المتراكم ليلاً قبل أن تتكاثر أبواغ الفطريات على الأوراق.',
         explanationEn: 'Dawn venting rapidly exhausts cold saturated air before condensation fuels fungal spore germination.',
       },
+      {
+        questionAr: 'ما النسبة المتوازنة للبوتاسيوم مقابل النيتروجين (K:N) خلال مرحلة العقد وتسمين الثمار في البيوت المحمية؟',
+        questionEn: 'How should the Potassium-to-Nitrogen (K:N) ratio shift during greenhouse fruit fill?',
+        optionsAr: ['رفع البوتاسيوم ليصبح أعلى من النيتروجين (~1.6 : 1) لتثبيت العقد وزيادة الحلاوة والصلابة', 'مضاعفة اليوريا 300% فقط', 'منع البوتاسيوم تماماً'],
+        optionsEn: ['Elevate Potassium above Nitrogen (~1.6:1 K:N) for firm fruit fill & sugar accumulation', 'Triple urea', 'Eliminate K'],
+        correctIndex: 0,
+        explanationAr: 'الإفراط في النيتروجين وقت الإثمار يؤدي لنمو خضري غزير على حساب الثمار ويجذب حشرات المن والذبابة البيضاء.',
+        explanationEn: 'Excess N during fruiting causes leafy overgrowth, hollow fruit, and heavy aphid/whitefly attraction.',
+      },
     ],
   },
   {
@@ -3968,7 +5192,7 @@ export const COURSES_PART_2: IconCourse[] = [
     emoji: '♻️',
     levelAr: 'متقدم ← مدير مزرعة مستدامة متكاملة',
     levelEn: 'Advanced → Integrated Circular Farm Director',
-    durationMinutes: 35,
+    durationMinutes: 65,
     learnAnythingSlug: 'permaculture',
     learnAnythingTitleEn: 'Closed-Loop Waste-to-Feed Economics & Seasonal Farm Planning',
     titleAr: 'هندسة المزرعة الدائرية وتقليص تكلفة العلف والوقود + التقويم السنوي',
@@ -3981,6 +5205,7 @@ export const COURSES_PART_2: IconCourse[] = [
       { id: 'cir-1', labelAr: 'موازنة الكتلة: روث ← بيوغاز + سماد سائل', labelEn: 'Mass Balance: Manure -> Biogas + Slurry', tagAr: 'طاقة وسماد', tagEn: 'Biogas', learnAnythingTopic: 'renewable-energy' },
       { id: 'cir-2', labelAr: 'استرجاع البروتين (أزولا + شعير + BSF)', labelEn: 'Feed Offset (Azolla + Hydro + BSF)', tagAr: 'توفير علف', tagEn: 'Feed Loop', learnAnythingTopic: 'ecology' },
       { id: 'cir-3', labelAr: 'تخطيط التقويم الزراعي الـ 12 شهراً', labelEn: '12-Month Multi-Institute Calendar', tagAr: 'تخطيط سنوي', tagEn: 'Calendar', learnAnythingTopic: 'agriculture' },
+      { id: 'cir-4', labelAr: 'تحليل الجدوى وحماية المياه المغلقة', labelEn: 'ROI Cashflow & Biosecurity Barrier', tagAr: 'اقتصاد', tagEn: 'Economics', learnAnythingTopic: 'economics' },
     ],
     modules: [
       {
@@ -4023,6 +5248,44 @@ export const COURSES_PART_2: IconCourse[] = [
         exerciseAr: 'افتح تبويب "التقويم (12 شهراً)" في لوحة النتائج وجرّب فلترة الأشهر 3 و7 و10 لكل قطاع.',
         exerciseEn: 'Open the 12-Month Calendar tab in ResultsView and filter Months 3, 7, and 10 across sectors.'
       },
+      {
+        id: 'cir-m3',
+        titleAr: 'حاجز الأمان الحيوي الدائري: منع انتقال الأمراض والمعادن عبر الدورات المغلقة',
+        titleEn: 'Circular Biosecurity Barrier: Preventing Pathogen Carryover Between Units',
+        durationMin: 15,
+        objectiveAr: 'ضمان ألا ينقل الروث أو مياه الصرف طفيليات أو سالمونيلا إلى الأحواض أو المحاصيل الورقية.',
+        objectiveEn: 'Insert thermal/retention kill-steps (biogas/compost/UV) so waste-to-feed loops stay 100% pathogen-safe.',
+        keyPointsAr: [
+          'لا تطعم الأزولا أو الدود روثاً طازجاً محتوياً على مضادات حيوية أو أدوية ديدان حديثة (Ivermectin يقتل دود الفيرمي خلال ساعات!).',
+          'المرور عبر الهاضم اللاهوائي (≥25 يوماً) أو الكمبوست الحراري (55–65°م) يعقم الروث تماماً قبل دخوله للخضروات الورقية.',
+          'تُروى الخضروات التي تؤكل نيئة في التربة أو تحت الجذر بالسماد السائل وليس رشاً مباشراً على الأوراق.'
+        ],
+        keyPointsEn: [
+          'Never feed manure from animals recently dosed with dewormers (Ivermectin kills vermicompost earthworms immediately!) or strong antibiotics.',
+          'Always pass raw manure through a ≥25-day biogas retention or 55–65°C thermophilic compost before applying to crops.',
+          'Apply bio-slurry exclusively to root zones (sub-canopy drip), never sprayed directly onto raw salad leaves.'
+        ],
+        exerciseAr: 'أنشئ جدول فاصل زمني (7–14 يوماً) بين الجرعات الدوائية للقطيع واستغلال مخلفاته في الفيرمي والبيوغاز.',
+        exerciseEn: 'Add a 10-day post-deworming manure hold rule to your farm SOP before worm-bed feeding.'
+      },
+      {
+        id: 'cir-m4',
+        titleAr: 'تحليل الجدوى المالية وتدفق النقد بين الدورات السريعة والموسمية',
+        titleEn: 'Circular Cashflow Architecture: Pairing Weekly Income With Seasonal Harvests',
+        durationMin: 15,
+        objectiveAr: 'تحقيق تمويل ذاتي للمزرعة بحيث تغطي منتجات الدورة القصيرة نفقات المشاريع الطويلة.',
+        objectiveEn: 'Eliminate cashflow gaps by matching fast weekly products to seasonal crop/livestock cycles.',
+        keyPointsAr: [
+          'اربط نشاطاً مدرّاً للسيولة الأسبوعية (بيض المائدة، الخضروات الورقية، الزبدة/الجبن، الفطر المحاري) لتمويل علف التسمين (أغنام/أبقار/بوري) دون قروض.',
+          'احسب التوفير المركب: توفير العلف (30%) + توفير السماد الكيميائي (70%) + توفير غاز التدفئة (80%) يرفع صافي الربح الصافي أكثر من 45%.'
+        ],
+        keyPointsEn: [
+          'Pair weekly cash-flow units (eggs, greens, fresh cheese, oyster mushrooms) to self-fund slower 6–12 month grow-out livestock/fish.',
+          'Stacked savings (30% feed + 70% chemical fertilizer + 80% heating fuel) elevate whole-farm net margin by >45%.'
+        ],
+        exerciseAr: 'دوّن صافي الوفر الشهري المحسوب في الحاسبة للسماد والغاز والعلف واحسب مدة استرداد استثمار المزرعة الدائرية.',
+        exerciseEn: 'Sum monthly biogas, digestate NPK & Azolla/BSF savings to determine circular CAPEX payback months.'
+      },
     ],
     quiz: [
       {
@@ -4043,6 +5306,15 @@ export const COURSES_PART_2: IconCourse[] = [
         explanationAr: 'حرارة أغسطس تعقم التربة مجاناً تحت البلاستيك، بينما يضمن بذر سبتمبر جذوراً قوية للفصة قبل برودة الشتاء.',
         explanationEn: 'August solar radiation sterilizes pathogens naturally under clear film, and September sowing establishes deep alfalfa roots before winter.',
       },
+      {
+        questionAr: 'ما الإجراء الوقائي الإلزامي عند استغلال روث ماشية تم علاجها حديثاً بمضادات الطفيليات (مثل الإيفرمكتين) في وحدة الفيرمي كومبوست؟',
+        questionEn: 'What safety rule applies before feeding manure from recently dewormed livestock into red-wiggler vermicompost beds?',
+        optionsAr: ['عزل الروث لمدة 10–14 يوماً وتحويله للكمبوست الحراري أولاً لأن بقايا الإيفرمكتين تقتل ديدان الأرض', 'وضعه طازجاً على الدود فوراً', 'خلطه بالكلور'],
+        optionsEn: ['Hold/pre-compost the manure 10–14 days because residual dewormers like ivermectin kill earthworms rapidly', 'Feed fresh immediately', 'Add bleach'],
+        correctIndex: 0,
+        explanationAr: 'مبيدات الديدان والمضادات القوية تخرج مع الروث وتبيد مزرعة الفيرمي كومبوست أو تعطل بكتيريا البيوغاز ما لم تُعزل.',
+        explanationEn: 'Anthelmintic residues pass into feces and can wipe out earthworm colonies unless held and aerobically pre-composted.',
+      },
     ],
   },
   {
@@ -4051,26 +5323,27 @@ export const COURSES_PART_2: IconCourse[] = [
     emoji: '⚓',
     levelAr: 'مبتدئ ← محترف',
     levelEn: 'Beginner → Pro',
-    durationMinutes: 45,
+    durationMinutes: 60,
     learnAnythingSlug: 'fisheries',
     learnAnythingTitleEn: 'Sustainable Marine Capture Fisheries & Cold-Chain',
     titleAr: 'دورة الصيد البحري المستدام وسلسلة التبريد على متن القوارب (CNRDPA/FAO)',
     titleEn: 'Marine Capture Fisheries: Gear Selectivity, Cold-Chain & Histamine Defense',
-    summaryAr: 'تعلم تقنين شباك الصيد البحري (≥40 ملم)، احترام الراحة البيولوجية، حساب الثلج المجروش 1.2–1.6:1، ومنع تكون الهيستامين في الأسماك الزرقاء.',
-    summaryEn: 'Master FAO/CNRDPA capture fishery rules: legal mesh sizes, biological rest closures, 1.2–1.6:1 flake ice cold-chain, and pelagic histamine prevention.',
+    summaryAr: 'تعلم تقنين شباك الصيد البحري (≥40 ملم)، احترام الراحة البيولوجية، حساب الثلج المجروش 1.2–1.6:1، ومنع تكون الهيستامين في الأسماك الزرقاء واقتصاديات القارب.',
+    summaryEn: 'Master FAO/CNRDPA capture fishery rules: legal mesh sizes, biological rest closures, 1.2–1.6:1 flake ice cold-chain, pelagic histamine prevention & boat economics.',
     prerequisitesAr: ['حساب نسبة الثلج للمصيد والرحلة', 'معايير الفرز والصناديق المعزولة 30 كجم'],
     prerequisitesEn: ['Flake ice sizing per trip', 'Histamine control below 4°C'],
     conceptNodes: [
       { id: 'mrf-1', labelAr: 'سلسلة التبريد 0–2°م على السطح', labelEn: 'On-Board 0–2°C Flake Ice Chain', tagAr: 'تبريد', tagEn: 'Cold-Chain', learnAnythingTopic: 'food-preservation' },
       { id: 'mrf-2', labelAr: 'منع الهيستامين في السردين والتونة', labelEn: 'Pelagic Histamine Prevention', tagAr: 'سلامة', tagEn: 'Safety', learnAnythingTopic: 'food-safety' },
       { id: 'mrf-3', labelAr: 'انتقائية الشباك والراحة البيولوجية', labelEn: 'Mesh Selectivity & Biological Rest', tagAr: 'استدامة', tagEn: 'Sustainability', learnAnythingTopic: 'marine-biology' },
+      { id: 'mrf-4', labelAr: 'التفريغ والصيانة واقتصاديات الميناء', labelEn: 'Landing QC & Boat Economics', tagAr: 'اقتصاد', tagEn: 'Port Economics', learnAnythingTopic: 'economics' },
     ],
     modules: [
       {
         id: 'mrf-m1',
         titleAr: 'ضبط سلسلة التبريد بالثلج المجروش والماء المبرد (Slurry Ice)',
         titleEn: 'Sizing Flake Ice (1.2–1.6:1) & Seawater Slurry Pre-Chilling',
-        durationMin: 20,
+        durationMin: 16,
         objectiveAr: 'خفض حرارة لب السمك من +22°م إلى <2°م خلال أقل من 45 دقيقة بعد السحب.',
         objectiveEn: 'Pull fish core temperature down from 22°C to <2°C within 45 minutes of hauling.',
         keyPointsAr: [
@@ -4090,7 +5363,7 @@ export const COURSES_PART_2: IconCourse[] = [
         id: 'mrf-m2',
         titleAr: 'انتقائية الشباك، الراحة البيولوجية، وسجل الصيد اليومي',
         titleEn: 'Legal Mesh Compliance, Biological Rest & Catch Logbooks',
-        durationMin: 25,
+        durationMin: 15,
         objectiveAr: 'حماية الأمهات والأسماك الصغيرة لضمان وفرة المصيد في المواسم القادمة.',
         objectiveEn: 'Protect spawning juveniles via legal mesh sizes and seasonal fishery closures.',
         keyPointsAr: [
@@ -4106,6 +5379,46 @@ export const COURSES_PART_2: IconCourse[] = [
         exerciseAr: 'بدّل بين الصيد السطحي بالجياب والصيد القاعي وشاهد اختلاف احتياج التبريد وفتحة الشبكة.',
         exerciseEn: 'Compare Purse Seine vs Bottom Trawl vs Longline methods inside the calculator.'
       },
+      {
+        id: 'mrf-m3',
+        titleAr: 'منع التسمم بالهيستامين، التدريج الحجمي، وسلامة القارب',
+        titleEn: 'Histamine Control, Sensory Freshness Grading & Crew Safety',
+        durationMin: 15,
+        objectiveAr: 'رفع جودة الإنزال لتصنيف الدرجة الأولى (Extra) ومنع رفض الشحنات عند الفحص البيطري.',
+        objectiveEn: 'Achieve top Extra-Grade dockside inspections and zero spoiled-crate rejections.',
+        keyPointsAr: [
+          'غسل ظهر السفينة والصناديق بمطهر غذائي بعيداً عن مياه الميناء الملوثة بالوقود قبل كل إبحار.',
+          'فحص علامات الطزاجة الثلاث عند الفرز: خياشيم حمراء زاهية دون مخاط، عيون محدبة صافية غير غائرة، وجلد مرن يرتد عند الضغط.',
+          'تجويف الأسماك الكبيرة (>1.5 كجم) ونزع الأحشاء بسرعة على لوح نظيف مبرّد يطيل فترة الصلاحية إلى 10 أيام على الثلج.'
+        ],
+        keyPointsEn: [
+          'Sanitize deck boards and fish holds cleanly before departure using food-safe disinfectant away from harbor fuel slicks.',
+          'Grade catch visually by bright red gills, clear convex eyes, and firm elastic flesh.',
+          'Gut and bleed large demersal fish (>1.5 kg) promptly into clean ice slush to stretch chilled shelf life past 10 days.'
+        ],
+        exerciseAr: 'أنشئ قائمة تفتيش نظافة الصناديق المعزولة والثلج ومضخة النزح قبل الخروج من الميناء.',
+        exerciseEn: 'Log pre-departure insulated hold sanitation and ice-weight checks.'
+      },
+      {
+        id: 'mrf-m4',
+        titleAr: 'اقتصاديات القارب وتقليل استهلاك الديزل والفاقد ما بعد الصيد',
+        titleEn: 'Vessel Fuel Efficiency & Reducing Post-Harvest Loss Below 3%',
+        durationMin: 14,
+        objectiveAr: 'تعظيم صافي حصة الطاقم بخفض كلفة الوقود وتعظيم سعر البيع في المزاد.',
+        objectiveEn: 'Boost crew net profit by trimming diesel burn and selling sorted Extra-grade boxes.',
+        keyPointsAr: [
+          'الوقود البحري يمثل 35–50% من كلفة الرحلة؛ خفض سرعة الإبحار 10% يخفض استهلاك الديزل بنسبة ~25% (قانون المكعب الهيدروديناميكي).',
+          'البيع المفروز حسب الحجم والنوع في صناديق معزولة يرفع سعر المزاد بمقدار 30–40% مقارنة بالبيع العشوائي المختلط.',
+          'تحويل مخلفات التنظيف والرؤوس غير القابلة للبيع إلى سماد أحماض أمينية FAA (تخفيف 1:800) يدر دخلاً جانبياً ممتازاً.'
+        ],
+        keyPointsEn: [
+          'Marine diesel consumes 35–50% of trip expenses; slowing steaming speed by 10% cuts fuel burn roughly 25%.',
+          'Pre-sorting catch by species and size inside clean iced boxes lifts port auction price by 30–40%.',
+          'Upcycle unsellable trimmings and offal into high-value Fish Amino Acid (FAA) bio-fertilizer.'
+        ],
+        exerciseAr: 'احسب في الحاسبة فارق الخسارة عند بقاء 200 كجم دون ثلج كافٍ مقارنةً بسلسلة تبريد 1.5:1.',
+        exerciseEn: 'Compare spoilage penalty vs full 1.5:1 flake ice investment for a 200 kg summer haul.'
+      },
     ],
     quiz: [
       {
@@ -4117,6 +5430,24 @@ export const COURSES_PART_2: IconCourse[] = [
         explanationAr: 'تكوّن الهيستامين يتسارع فوق 4°م ولا يزول بالطبخ لاحقاً؛ التبريد الفوري للثلج 0–2°م هو الحل الوحيد.',
         explanationEn: 'Histamine forms quickly >4°C and is heat-stable even after cooking; rapid icing to 0–2°C is essential.',
       },
+      {
+        questionAr: 'ما الذي تحققه خفض سرعة القارب بنسبة 10% أثناء الذهاب والعودة من منطقة الصيد اقتصادياً؟',
+        questionEn: 'What economic gain comes from reducing vessel cruising speed by 10% on transit runs?',
+        optionsAr: ['انخفاض استهلاك وقود الديزل بنسبة تصل إلى ~25%', 'تضاعف استهلاك الوقود', 'تلف الشباك'],
+        optionsEn: ['Cuts diesel fuel consumption by roughly ~25%', 'Doubles fuel burn', 'Damages nets'],
+        correctIndex: 0,
+        explanationAr: 'مقاومة الماء تزداد مع مكعب السرعة، لذا فإن التهدئة الطفيفة توفر ثلث ميزانية الوقود تقريباً.',
+        explanationEn: 'Hydrodynamic drag scales sharply with speed; modest throttling saves roughly a quarter of marine fuel bills.',
+      },
+      {
+        questionAr: 'لماذا يجب ألا يتعدى وزن السمك في الصندوق المعزول الواحد 30 كجم مع تبادل طبقات الثلج القشري؟',
+        questionEn: 'Why should onboard fish crates stay capped around 30 kg layered with soft flake ice?',
+        optionsAr: ['لمنع تهشم الطبقات السفلية وضمان تلامس الثلج مع كل سمكة بسرعة', 'لزيادة مساحة المخلفات', 'لإذابة البلاستيك'],
+        optionsEn: ['Prevents crushing lower layers and ensures uniform zero-delay heat extraction', 'Creates waste', 'Melts crates'],
+        correctIndex: 0,
+        explanationAr: 'الضغط الميكانيكي يمزق جدار البطن ويطلق إنزيمات التحلل، والثلج القشري يبرد بلطف دون جرح الجلد.',
+        explanationEn: 'Overstacking crushes viscera and accelerates enzymatic spoilage; 30 kg flake-iced layers keep Extra grade intact.',
+      },
     ],
   },
   {
@@ -4125,26 +5456,27 @@ export const COURSES_PART_2: IconCourse[] = [
     emoji: '🛶',
     levelAr: 'مبتدئ ← متوسط',
     levelEn: 'Beginner → Intermediate',
-    durationMinutes: 40,
+    durationMinutes: 55,
     learnAnythingSlug: 'freshwater-fisheries',
     learnAnythingTitleEn: 'Inland Reservoir & Dam Fisheries Management',
     titleAr: 'دورة الصيد القاري المستدام بالسدود والبحيرات العذبة (CNRDPA)',
     titleEn: 'Inland Capture Fisheries: Selective Nets, Spawning Rest & Ice Preservation',
-    summaryAr: 'تطبيق تقنيات الصيد الرشيد في السدود والبحيرات: الشباك الانتقائية ≥60 ملم، تحرير الزريعة الحية، احترام موسم التكاثر الربيعي، والتثليج الصحي.',
-    summaryEn: 'Manage reservoir and river fisheries sustainably with ≥60 mm selective nets, live juvenile release, spring spawning closures, and clean freshwater icing.',
+    summaryAr: 'تطبيق تقنيات الصيد الرشيد في السدود والبحيرات: الشباك الانتقائية ≥60 ملم، تحرير الزريعة الحية، احترام موسم التكاثر الربيعي، التطهير من الطعم الطيني، والتثليج الصحي.',
+    summaryEn: 'Manage reservoir and river fisheries sustainably with ≥60 mm selective nets, live juvenile release, spring spawning closures, geosmin purging, and clean freshwater icing.',
     prerequisitesAr: ['مبادئ استدامة المخزون في السدود', 'نظافة غسل وحفظ سمك المياه العذبة'],
     prerequisitesEn: ['Reservoir stock sustainability', 'Clean freshwater catch sanitation'],
     conceptNodes: [
       { id: 'inf-1', labelAr: 'الشباك الانتقائية ≥60 ملم وإطلاق الصغار', labelEn: 'Selective ≥60mm Nets & Release', tagAr: 'حماية المخزون', tagEn: 'Stock', learnAnythingTopic: 'fisheries' },
       { id: 'inf-2', labelAr: 'الوقاية من الشباك المهملة Ghost Nets', labelEn: 'Zero Ghost-Net Recovery', tagAr: 'بيئة', tagEn: 'Ecology', learnAnythingTopic: 'ecology' },
-      { id: 'inf-3', labelAr: 'التثليج النظيف بعيداً عن طين الشاطئ', labelEn: 'Clean Freshwater Icing (0–2°C)', tagAr: 'جودة', tagEn: 'Hygiene', learnAnythingTopic: 'food-safety' },
+      { id: 'inf-3', labelAr: 'التطهير بالماء الجاري والتثليج 0–2°م', labelEn: 'Clean Purging & 0–2°C Icing', tagAr: 'جودة', tagEn: 'Hygiene', learnAnythingTopic: 'food-safety' },
+      { id: 'inf-4', labelAr: 'تنظيم جمعيات الصيادين والاستزراع التكميلي', labelEn: 'Co-op Restocking & Market Prep', tagAr: 'إدارة', tagEn: 'Management', learnAnythingTopic: 'economics' },
     ],
     modules: [
       {
         id: 'inf-m1',
         titleAr: 'إدارة مخزون السدود والشباك الانتقائية ومواسم التكاثر',
         titleEn: 'Reservoir Stock Stewardship, Selective ≥60mm Gear & Spawning Bans',
-        durationMin: 20,
+        durationMin: 15,
         objectiveAr: 'رفع متوسط وزن السمكة المصطادة وحفظ التكاثر الطبيعي للكارب والشبوط والساندر.',
         objectiveEn: 'Increase average harvest weight while protecting natural spring carp and pikeperch spawning.',
         keyPointsAr: [
@@ -4164,7 +5496,7 @@ export const COURSES_PART_2: IconCourse[] = [
         id: 'inf-m2',
         titleAr: 'غسل وتثليج سمك المياه العذبة وتسويقه طازجاً دون تلوث',
         titleEn: 'Clean Washing, Chilled Packaging & Traceable Freshwater Sales',
-        durationMin: 20,
+        durationMin: 14,
         objectiveAr: 'منع التلوث البكتيري الناتج عن الطين أو الماء الراكد قرب ضفاف السدود.',
         objectiveEn: 'Eliminate muddy off-flavors and bacterial contamination during shoreline landing.',
         keyPointsAr: [
@@ -4180,6 +5512,44 @@ export const COURSES_PART_2: IconCourse[] = [
         exerciseAr: 'اطبع التقرير الفني للصيد القاري وتحقق من إرشادات الغسيل والشباك الانتقائية.',
         exerciseEn: 'Check the CNRDPA/FAO technical standard notes inside ResultsView for your catch plan.'
       },
+      {
+        id: 'inf-m3',
+        titleAr: 'إزالة الطعم الطيني (Geosmin Purging) وحفظ الحيوية للأنواع عالية القيمة',
+        titleEn: 'Live Tank Purging (Geosmin Removal) for Carp, Barbel & Pikeperch',
+        durationMin: 14,
+        objectiveAr: 'رفع جودة الطعم وإزالة أي نكهة طحلبية لسمك السدود خلال 24–48 ساعة.',
+        objectiveEn: 'Purge off-flavor compounds cleanly in aerated flow-through holding tanks before marketing.',
+        keyPointsAr: [
+          'في السدود التي تنشط فيها الطحالب صيفاً، يكتسب الكارب والشبوط نكهة طينية (Geosmin/MIB) تخفض سعره في السوق.',
+          'وضع المصيد الحى في أحواض إسمنتية أو أقفاص ماء نظيف متجدد ومهوّى لمدة 24–48 ساعة دون تغذية يصفّي الأمعاء ويزيل الطعم الطيني تماماً!',
+          'فرز الأسماك الثمينة (الساندر والأنقليس) وتسويقها حية أو مبردة عند 0–2°م يضاعف هامش الربح.'
+        ],
+        keyPointsEn: [
+          'Summer algae blooms in warm dams impart muddy geosmin/MIB flavors into benthic fish.',
+          'Holding live catch 24–48h in clean aerated flow-through water without feed flushes gut contents and clears off-flavors.',
+          'Grade premium species (Pikeperch, Eel) live or 0–2°C chilled to capture upper urban market tiers.'
+        ],
+        exerciseAr: 'جهز حوض تطهير (Purging Tank) صغيراً بماء نقي ومهوى بالقرب من نقطة التفريغ في السد.',
+        exerciseEn: 'Design a clean aerated 48-hour live purging trough at your landing site.'
+      },
+      {
+        id: 'inf-m4',
+        titleAr: 'القيمة المضافة والتثمين: التقطيع فيليه والتدخين وتوثيق الحصص',
+        titleEn: 'Value-Added Freshwater Processing (Filleting/Smoking) & Stock Records',
+        durationMin: 12,
+        objectiveAr: 'زيادة مبيعات السد عبر التنظيف الصحي والتجفيف والتدخين ومراقبة الجهد الصيدي CPUE.',
+        objectiveEn: 'Add fillet/smoked value while monitoring Catch Per Unit Effort (CPUE) seasonally.',
+        keyPointsAr: [
+          'السمك المنظف والمفرغ من الحراشف والأشواك (فيليه كارب/ساندر) يجد إقبالاً واسعاً في المطاعم بضعف سعر السمك الكامل.',
+          'تتبع الجهد الصيدي (CPUE = كجم مصطاد ÷ طول الشباك × ساعات النصب) ينبه الجمعية مبكراً إذا بدأ مخزون السد بالتراجع.'
+        ],
+        keyPointsEn: [
+          'Descaled, gutted, and filleted carp/pikeperch cuts unlock urban restaurant contracts at double whole-fish prices.',
+          'Tracking Catch Per Unit Effort (CPUE) lets co-ops tighten mesh rules before reservoir stocks decline.'
+        ],
+        exerciseAr: 'احسب مؤشر CPUE للرحلات الثلاث الأخيرة وقارنه بمتوسط الموسم الماضي.',
+        exerciseEn: 'Compute CPUE across your last 3 reservoir deployments to monitor stock health.'
+      },
     ],
     quiz: [
       {
@@ -4191,6 +5561,24 @@ export const COURSES_PART_2: IconCourse[] = [
         explanationAr: 'بكتيريا الطين والرواسب على سطح السد تلوث الغلاصم واللحم وتقصر مدة الصلاحية بسرعة.',
         explanationEn: 'Shoreline silt carries spoilage bacteria that taint gills and shorten chilled shelf life.',
       },
+      {
+        questionAr: 'كيف يُزال الطعم الطيني أو الطحلبي (Geosmin) من أسماك السدود صيفاً قبل البيع؟',
+        questionEn: 'How are muddy geosmin off-flavors cleared from reservoir fish before retail sale?',
+        optionsAr: ['حفظها حية في ماء نقي متجدد ومهوى 24–48 ساعة بدون تغذية (تطهير حي)', 'رشها بالعطر', 'تركها تحت الشمس'],
+        optionsEn: ['Hold live catch 24–48h in clean aerated flow-through water without feeding', 'Spray perfume', 'Sun-bake'],
+        correctIndex: 0,
+        explanationAr: 'الماء النقي المتجدد يطرد مركبات الجيوسمين من الخياشيم والدم خلال يومين ويعيد للطعم نقاءه.',
+        explanationEn: 'Clean water depuration flushes geosmin naturally across gills within 48 hours.',
+      },
+      {
+        questionAr: 'ما الفائدة المباشرة من الالتزام بفتحة عين شبكة ≥60 ملم وتجنب الشباك المهملة في السد؟',
+        questionEn: 'What does enforcing ≥60 mm mesh selectivity and recovering lost nets achieve?',
+        optionsAr: ['السماح للصغار بالوصول لسن التكاثر ورفع متوسط وزن وحجم المصيد المستدام', 'منع وصول الماء للسد', 'رفع ملوحة السد'],
+        optionsEn: ['Lets juveniles reach spawning maturity and boosts sustainable harvest weight', 'Blocks dam inflow', 'Raises salinity'],
+        correctIndex: 0,
+        explanationAr: 'ترك الأمهات والشباك الآمنة يحافظ على تجدد الكتلة الحيوية ويمنع القتل الصامت بالشباك المفقودة.',
+        explanationEn: 'Selective mesh secures breeding cohorts while net retrieval stops ghost-fishing depletion.',
+      },
     ],
   },
   {
@@ -4199,26 +5587,27 @@ export const COURSES_PART_2: IconCourse[] = [
     emoji: '🐟',
     levelAr: 'مبتدئ ← خبير أكوابونيك',
     levelEn: 'Beginner → Aquaponics Pro',
-    durationMinutes: 60,
+    durationMinutes: 70,
     learnAnythingSlug: 'aquaponics',
     learnAnythingTitleEn: 'Integrated Aquaponics & Biofilter Engineering',
     titleAr: 'دورة الأكوابونيك المتكاملة (تربية المائيات مع الزراعة بدون تربة — FAO 589)',
     titleEn: 'Aquaponics Mastery: Nitrification, Feeding Rate Ratios & Coupled Crop Design',
-    summaryAr: 'صمّم مزرعة أكوابونيك متوازنة توفّر 90% من الماء: دورة النيتروجين وتدوير الفلتر الحيوي، حساب مساحة الخضر من علف الأسماك (45–70 جم/م²)، وحل لغز pH 6.8–7.0 والحديد المخلبي.',
-    summaryEn: 'Design balanced closed-loop farms saving 90% water: biofilter cycling, sizing DWC/media/fruiting beds by FAO feeding-rate ratio (45–70 g/m²), and managing pH 6.8–7.0 + chelated iron.',
+    summaryAr: 'صمّم مزرعة أكوابونيك متوازنة توفّر 90% من الماء: دورة النيتروجين وتدوير الفلتر الحيوي، حساب مساحة الخضر من علف الأسماك (45–70 جم/م²)، وحل لغز pH 6.8–7.0 والحديد المخلبي والطوارئ.',
+    summaryEn: 'Design balanced closed-loop farms saving 90% water: biofilter cycling, sizing DWC/media/fruiting beds by FAO feeding-rate ratio (45–70 g/m²), managing pH 6.8–7.0 + chelated iron & failover.',
     prerequisitesAr: ['أساسيات تربية أسماك البلطي', 'الزراعة المائية NFT وDWC'],
     prerequisitesEn: ['Freshwater tilapia basics', 'Hydroponic plant nutrition'],
     conceptNodes: [
       { id: 'aqp-1', labelAr: 'الترشيح الميكانيكي والحيوي (النترجة)', labelEn: 'Swirl Solids + Biofilter Nitrification', tagAr: 'بكتيريا', tagEn: 'Biofilter', learnAnythingTopic: 'microbiology' },
       { id: 'aqp-2', labelAr: 'نسبة العلف للمساحة (45–70 جم/م²)', labelEn: 'FAO Feeding Rate Ratio (45–70 g/m²)', tagAr: 'تصميم', tagEn: 'Sizing', learnAnythingTopic: 'agriculture' },
       { id: 'aqp-3', labelAr: 'توازن pH 6.8–7.0 والحديد والكالسيوم', labelEn: 'pH 6.8–7.0 Compromise & Fe/Ca/K', tagAr: 'كيمياء الماء', tagEn: 'Chemistry', learnAnythingTopic: 'aquaponics' },
+      { id: 'aqp-4', labelAr: 'هندسة التدفق، الطوارئ والربحية', labelEn: 'Hydraulics, Backup Power & ROI', tagAr: 'تشغيل', tagEn: 'Engineering', learnAnythingTopic: 'engineering' },
     ],
     modules: [
       {
         id: 'aqp-m1',
         titleAr: 'الثالوث الحيوي في الأكوابونيك وتدوير الفلتر الحيوي (Cycling)',
         titleEn: 'The Aquaponic Triad & 21–35 Day Biofilter Nitrification Cycling',
-        durationMin: 20,
+        durationMin: 18,
         objectiveAr: 'بناء مستعمرة بكتيريا Nitrosomonas وNitrobacter لتحويل أمونيا الأسماك السامة إلى نترات سماد نباتي.',
         objectiveEn: 'Establish Nitrosomonas & Nitrobacter biofilms converting toxic fish ammonia into clean plant nitrate.',
         keyPointsAr: [
@@ -4238,7 +5627,7 @@ export const COURSES_PART_2: IconCourse[] = [
         id: 'aqp-m2',
         titleAr: 'حساب مساحة الخضر من علف الأسماك، وتوازن pH 6.8–7.0 والعناصر النادرة',
         titleEn: 'Feeding-Rate Ratio Sizing, pH Compromise (6.8–7.0) & Chelated Iron',
-        durationMin: 25,
+        durationMin: 18,
         objectiveAr: 'تجنب تجويع النباتات أو تسميم الأسماك وضمان إنتاج طماطم وورقيات خضراء زاهية.',
         objectiveEn: 'Balance daily fish pellets cleanly to plant area and fix iron/calcium/potassium deficiencies safely.',
         keyPointsAr: [
@@ -4253,6 +5642,46 @@ export const COURSES_PART_2: IconCourse[] = [
         ],
         exerciseAr: 'قارن في الحاسبة بين نظام طوافات DWC (45 جم/م²) ونظام الثمريات (70 جم/م²) لنفس وزن الأسماك.',
         exerciseEn: 'Switch between DWC Leafy Rafts and Fruiting Crops inside Aquaponics to compare grow-bed m² sizing.'
+      },
+      {
+        id: 'aqp-m3',
+        titleAr: 'هندسة التدفق، أنبوب السيفون الجرسي (Bell Siphon)، وحماية انقطاع الكهرباء',
+        titleEn: 'Flow Rates, Bell Siphon Hydraulics & Zero-Loss Blackout Protection',
+        durationMin: 17,
+        objectiveAr: 'منع جفاف حوض الأسماك عند تسرب أو انسداد، وتوفير 24 ساعة هواء احتياطي.',
+        objectiveEn: 'Design flood-proof standpipes and solar/battery air backup so fish survive any power cut.',
+        keyPointsAr: [
+          'ثبّت مضخة الغمر في حوض السامب (Sump Tank) وليس داخل حوض الأسماك مباشرة، حتى لا يفرغ حوض الأسماك كله لو انقطع أنبوب أو تسربت أحواض الزراعة!',
+          'معدل التدوير القياسي: تدوير حجم حوض الأسماك 1–2 مرة في الساعة عبر الفلاتر وأحواض الطوافات.',
+          'اربط منفاخ الهواء بعاكس وبطارية شمسية أوتوماتيكية (12V UPS)؛ توقف الهواء 45 دقيقة فقط في كثافة 30 كجم/م³ يكفي لنفوق القطيع.'
+        ],
+        keyPointsEn: [
+          'Place the main water pump inside the lowest Sump Tank — never at the bottom of the fish tank — so plumbing leaks never drain the fish dry.',
+          'Target 1x–2x hourly fish-tank volume turnover through swirl filter, biofilter, and plant beds.',
+          'Back up air blowers with a 12V solar/battery UPS transfer switch; dense tanks lose lethal DO within 45 minutes of power outage.'
+        ],
+        exerciseAr: 'افحص ارتفاع ماسورة الفائض (Standpipe) للتأكد من بقاء 75% على الأقل من ماء حوض السمك محمياً وقت الطوارئ.',
+        exerciseEn: 'Verify standpipe safety height so fish tanks stay ≥75% filled even if pump stops.'
+      },
+      {
+        id: 'aqp-m4',
+        titleAr: 'التعدين الحيوي للرواسب والوقاية العضوية واقتصاديات المزرعة المدمجة',
+        titleEn: 'Solids Mineralization, Bio-Pest Control & Coupled Farm Economics',
+        durationMin: 17,
+        objectiveAr: 'تسميد الأنظمة بعناصر التمعدن العضوي وتحقيق عائد مزدوج (سمك + خضر فاخرة).',
+        objectiveEn: 'Recover trapped phosphorus/potassium from fish sludge safely and balance dual-crop margins.',
+        keyPointsAr: [
+          'أضف أحجار تهوية لخزان تعدين الرواسب (Mineralization Tank) لمدة 14 يوماً لإطلاق الفوسفور والعناصر النادرة من الفضلات الصلبة وإرجاع السائل الصافي للنظام.',
+          'استخدم المكافحة الحيوية فقط: النيم الطبيعي على الأوراق (دون تنقيط بالماء)، بكتيريا Bt، وصابون البوتاسيوم JWA بعيداً عن الماء.',
+          'الورقيات السريعة (خس/ريحان/نعناع 28–35 يوماً) تغطي الكاش فلو الشهري بينما ينمو البلطي على مدى 6–7 أشهر.'
+        ],
+        keyPointsEn: [
+          'Aerate captured solids in a separate mineralization vat for 14 days to liberate locked P, K, and micronutrients before returning clear supernatant.',
+          'Apply strictly fish-safe biocontrols (Bt, neem/soft soap cautiously off-water, zero copper or synthetic pesticides).',
+          'Cycle 30-day leafy crops (lettuce, basil, mint) continuously to pay monthly power/feed bills while fish mature.'
+        ],
+        exerciseAr: 'احسب دورة الخس الشهرية × سعر السوق وأضفها لعائد حصاد البلطي لمعرفة استرداد رأس المال.',
+        exerciseEn: 'Model 10 annual lettuce crops + 1.8 fish harvests/year to map coupled payback timelines.'
       },
     ],
     quiz: [
@@ -4274,9 +5703,551 @@ export const COURSES_PART_2: IconCourse[] = [
         explanationAr: 'النحاس والمبيدات تقضي على الأسماك ومستعمرات النترجة في دقائق؛ لذا تعتمد الزراعة المدمجة على المكافحة الحيوية فقط.',
         explanationEn: 'Copper and pesticides rapidly kill both fish and nitrifiers in the closed loop; only biological pest control is safe.',
       },
+      {
+        questionAr: 'أين يجب وضع مضخة رفع الماء في نظام الأكوابونيك المغلق لحماية الأسماك من الجفاف عند أي تسرب؟',
+        questionEn: 'Where must the main circulation pump sit inside an aquaponics loop to prevent draining the fish tank during leaks?',
+        optionsAr: ['داخل خزان التجميع السفلي (Sump Tank) وليس في قاع حوض الأسماك', 'في قاع حوض الأسماك مباشرة', 'فوق سطح الدفيئة بدون أنابيب'],
+        optionsEn: ['Inside the lowest Sump Tank — never on the fish tank bottom', 'On fish tank bottom', 'On roof'],
+        correctIndex: 0,
+        explanationAr: 'الاعتماد على فائض الجاذبية من حوض الأسماك إلى السامب يعني أن أي عطل أو تسرب لن يفرغ حوض الأسماك أبداً.',
+        explanationEn: 'Gravity overflow into the sump ensures fish remain fully submerged even if a pipe bursts downstream.',
+      },
+    ],
+  },
+  {
+    iconId: 'mullet',
+    category: 'aquatic',
+    emoji: '🐟',
+    levelAr: 'مبتدئ ← مستثمر مائيات عذبة',
+    levelEn: 'Beginner → Polyculture Specialist',
+    durationMinutes: 60,
+    learnAnythingSlug: 'mullet-aquaculture',
+    learnAnythingTitleEn: 'Freshwater Mullet Acclimation, Polyculture & Bottarga',
+    titleAr: 'دورة تربية سمك بوري المياه العذبة وتأقلم الزريعة في البرك المختلطة',
+    titleEn: 'Freshwater Mullet Farming: Salinity Step-Down, Polyculture & Bottarga Value',
+    summaryAr: 'منهج علمي متكامل لتربية البوري الرمادي والطوبار: تأقلم الزريعة، تحضير البرك الترابية والأسمدة الخضراء، التغذية المركبة (26–34% بروتين)، وشبك القفز وتصنيع البوتارغ.',
+    summaryEn: 'Complete project masterclass on Mugil cephalus & Liza ramada: gradual salinity acclimation, pond fertilization, polyculture FCR (1.2–1.5), jump barriers & Bottarga roe processing.',
+    prerequisitesAr: ['قياس ملوحة الحوض ومياه المصدر بالرفراكتوميتر', 'تجهيز شبك محيطي بارتفاع 40 سم لمنع قفز البوري'],
+    prerequisitesEn: ['Salinity refractometer during acclimation', '40 cm jump-net perimeter around tanks/ponds'],
+    conceptNodes: [
+      { id: 'mlt-1', labelAr: 'تخفيض الملوحة التدريجي (≤5 ppt/يوم)', labelEn: 'Step-Down Acclimation (≤5 ppt/d)', tagAr: 'تأقلم', tagEn: 'Osmotic', learnAnythingTopic: 'biology' },
+      { id: 'mlt-2', labelAr: 'إخصاب البرك والغذاء الطبيعي القاعي', labelEn: 'Green-Water Pond & Detritus', tagAr: 'تغذية', tagEn: 'Nutrition', learnAnythingTopic: 'ecology' },
+      { id: 'mlt-3', labelAr: 'الدمج مع البلطي والكارب (15–25%)', labelEn: 'Polyculture With Tilapia & Carp', tagAr: 'كفاءة', tagEn: 'Polyculture', learnAnythingTopic: 'aquaculture' },
+      { id: 'mlt-4', labelAr: 'الحصاد وصناعة بطارخ البوتارغ الفاخرة', labelEn: 'Harvest & Bottarga Roe Value-Add', tagAr: 'اقتصاد', tagEn: 'Bottarga', learnAnythingTopic: 'economics' },
+    ],
+    modules: [
+      {
+        id: 'mlt-m1',
+        titleAr: 'الانتقال الأسموزي السليم من المصب إلى الماء العذب وتأقلم الزريعة (>90% بقاء)',
+        titleEn: 'Safe Salinity Step-Down Protocol & Nursery Pond Stocking (>90% Survival)',
+        durationMin: 15,
+        objectiveAr: 'نقل زريعة البوري (2–5 سم) من ماء المصبات المالح للماء العذب دون صدمة خلوية.',
+        objectiveEn: 'Acclimate wild or hatchery mullet fry cleanly from brackish water to <1 ppt freshwater.',
+        keyPointsAr: [
+          'افحص ملوحة أكياس النقل بالرفراكتوميتر وأعدّل ملوحة حوض الاستقبال لتطابقها بالضبط في أول ساعة.',
+          'خفّض الملوحة ببطء شديد (3–5 ppt كل 24 ساعة) على مدى 4–6 أيام مع تهوية مستمرة (>6 ملغ/ل) حتى تتأقلم خلايا الخياشيم.',
+          'ركّب شبكاً محيطياً بارتفاع 40–50 سم فوق منسوب الماء خاصة قرب مداخل الضخ لأن البوري يقفز عالياً ضد التيار.'
+        ],
+        keyPointsEn: [
+          'Match receiving tank salinity to transport bag salinity initially using a refractometer.',
+          'Step down salinity gradually at 3–5 ppt per 24h over 4–6 days under continuous aeration (>6 mg/L DO).',
+          'Fit 40–50 cm vertical jump-netting around walls and inflow chutes to prevent fry jumping onto banks.'
+        ],
+        exerciseAr: 'احسب في حاسبة البوري مساحة البركة وشبك الحماية المطلوب لاستقبال 2,000 إصبعية بوري.',
+        exerciseEn: 'Size a 2,000-fry Mugil nursery pond and jump perimeter barrier inside the Mullet calculator.'
+      },
+      {
+        id: 'mlt-m2',
+        titleAr: 'تجهيز البرك الترابية وتغذية البوري (28–34% بروتين + الفيتوبلانكتون)',
+        titleEn: 'Pond Fertilization, Benthic Biofilm & Mullet Dietary Protein (28–34% CP)',
+        durationMin: 15,
+        objectiveAr: 'خفض كلفة العلف بنسبة 25–35% عبر استغلال طبيعة البوري الرعوية في قاع البركة.',
+        objectiveEn: 'Cut artificial feed reliance 25–35% by cultivating natural benthic diatoms and detritus.',
+        keyPointsAr: [
+          'قبل الغمر بـ 10 أيام، جفف قاع البركة، ورش 100–150 كجم جير زراعي/هكتار لتعقيم الطفيليات وتثبيت القلوية، ثم اسمد بكمبوست معقم لإنتاج لون أخضر (شفافية قرص سيكي 30–35 سم).',
+          'البوري ينتقل من 36% بروتين في الحضانة إلى 26–30% بروتين في التسمين، ويهضم نخالة الأرز والقمح والأزولا المفرومة ببراعة.',
+          'راقب الأكسجين فجراً (>4.5 ملغ/ل) لأن تحلل رواسب القاع ليلاً قد يستنزف الأكسجين فجأة.'
+        ],
+        keyPointsEn: [
+          'Sun-dry and lime earthen ponds (100–150 kg CaCO₃/ha) then fertilize for a healthy green plankton bloom (30–35 cm Secchi visibility).',
+          'Step protein down from 36% in fry starter to 26–30% during pond grow-out; mullets digest rice bran and Azolla efficiently.',
+          'Monitor dawn DO (>4.5 mg/L) strictly in fertile green-water ponds.'
+        ],
+        exerciseAr: 'شغّل وضع الاستزراع المختلط في الحاسبة وقارن استهلاك العلف اليومي مع التسمين المكثف.',
+        exerciseEn: 'Toggle Polyculture vs Intensive mode in the calculator to evaluate daily feed savings.'
+      },
+      {
+        id: 'mlt-m3',
+        titleAr: 'دمج البوري مع البلطي والكارب (Polyculture) والوقاية من الأمراض',
+        titleEn: 'Polyculture Synergy (15–25% Mullet Share) & Gill Biosecurity',
+        durationMin: 15,
+        objectiveAr: 'تنظيف قاع الأحواض من بقايا علف البلطي ومنع طفيليات الخياشيم البكتيرية.',
+        objectiveEn: 'Use mullet as biological pond cleaners alongside tilapia/carp while guarding gill health.',
+        keyPointsAr: [
+          'نسبة 15–25% بوري مع 75–85% بلطي أو كارب شائع تجعل البوري يستهلك فضلات الأعلاف والطحالب الساقطة بالقاع فيحسن جودة الماء للجميع.',
+          'تجنب الإمساك بالبوري بشباك خشنة؛ قشوره تسقط بسهولة فتفتح المجال لبكتيريا Aeromonas والفطريات (Saprolegnia) شتاءً.',
+          'حافظ على حرارة الماء بين 18 و28°م وخزّن العلف جافاً بعيداً عن السموم الفطرية.'
+        ],
+        keyPointsEn: [
+          'Stocking 15–25% mullet with 75–85% tilapia/carp clears bottom organic waste and boosts total pond tonnage.',
+          'Handle fish gently with soft knotless nets; scale loss rapidly invites Aeromonas or winter Saprolegnia fungus.',
+          'Keep temperature 18–28°C and feed mold-free extruded/pelleted rations.'
+        ],
+        exerciseAr: 'صمم تركيبة حوض مدمج بمساحة 1,000 م²: كم سمكة بلطي وكم سمكة بوري؟',
+        exerciseEn: 'Design a 1,000 m² polyculture pond splitting tilapia/carp and 20% mullet stocks.'
+      },
+      {
+        id: 'mlt-m4',
+        titleAr: 'الحصاد الانتقائي بعد 12 شهراً وتثمين بطارخ البوتارغ (Boutargue)',
+        titleEn: 'Harvest Handling & High-Margin Bottarga (Cured Mullet Roe) Processing',
+        durationMin: 15,
+        objectiveAr: 'رفع العائد الاقتصادي للسمكة 3 أضعاف عبر التسويق الطازج والبطارخ المملحة.',
+        objectiveEn: 'Triple gross profit per fish through iced fresh sales and traditional salt-cured Bottarga.',
+        keyPointsAr: [
+          'تستغرق الدورة 10–14 شهراً للوصول إلى وزن 400–650 جم (مع وصول الإناث السليمة لأعلى وزن قبل التبويض الخريفي).',
+          'في السدود الساحلية والبحيرات، استخراج بطارخ الإناث السليمة وتمليحها بملح بحري خشن 4–6 ساعات ثم تجفيفها بين لوحين وتشميعها بشمع النحل يدر عائداً فاخراً (Boutargue).',
+          'صوّم الأسماك 24 ساعة بماء نظيف جارٍ قبل البيع لإفراغ الأمعاء وإزالة أي أثر لرائحة الطمي.'
+        ],
+        keyPointsEn: [
+          'Grow-out reaches 400–650 g market weight in 10–14 months, with females carrying prized autumn roe.',
+          'Carefully excise intact egg sacs, cure lightly in coarse sea salt 4–6h, press-dry under shade, and seal in beeswax as premium Bottarga.',
+          'Fast fish 24h in clean running water before harvest to ensure sweet, mud-free flesh.'
+        ],
+        exerciseAr: 'احسب عائد بيع 1,000 سمكة بوري طازجة مقارنة باستخلاص 15% بطارخ مجففة.',
+        exerciseEn: 'Compare whole fresh fish revenue vs added Bottarga cured roe value in your business plan.'
+      },
+    ],
+    quiz: [
+      {
+        questionAr: 'ما السر الهندسي المهم عند حواف برك أو أحواض تربية سمك البوري؟',
+        questionEn: 'What physical safeguard is essential along pond or tank walls when farming Mullet?',
+        optionsAr: ['تركيب شبك حماية بارتفاع 40–50 سم فوق السطح لمنع قفز البوري للخارج', 'إطفاء الأكسجين نهاراً', 'زيادة الملح إلى 80 ppt'],
+        optionsEn: ['Install a 40–50 cm perimeter jump barrier because mullet leap over banks when startled', 'Turn off aeration', 'Raise salt to 80 ppt'],
+        correctIndex: 0,
+        explanationAr: 'سمك البوري يمتاز بسلوك القفز القوي عند التدفقات المائية والفزع، لذا تحمي الشباك المحيطية المحصول الكامل.',
+        explanationEn: 'Mullets strongly leap at inflow currents and disturbances; perimeter netting prevents costly stock losses.',
+      },
+      {
+        questionAr: 'بأي معدل يُسمح بخفض الملوحة يومياً عند تأقلم زريعة البوري من المصبات المالحة إلى أحواض المياه العذبة؟',
+        questionEn: 'At what daily rate should salinity be stepped down when acclimating marine/estuarine mullet fry to freshwater?',
+        optionsAr: ['تدريجياً ببطء 3–5 ppt كل 24 ساعة على مدى 4–6 أيام', 'نقلها فوراً في دقيقة واحدة', 'رفع الملوحة 50 ppt'],
+        optionsEn: ['Gradually at 3–5 ppt per 24h over 4–6 days with full aeration', 'Drop directly in 1 minute', 'Raise to 50 ppt'],
+        correctIndex: 0,
+        explanationAr: 'التدرج الأسموزي يمكّن خلايا الكلوريد في الخياشيم من التحول لحبس الأملاح بدلاً من طردها، فترتفع نسبة النجاة فوق 90%.',
+        explanationEn: 'Slow osmoregulatory transition lets gill chloride cells switch polarity safely, keeping fry survival >90%.',
+      },
+      {
+        questionAr: 'ما الدور البيئي والاقتصادي لدمج 15–25% بوري مع أسماك البلطي أو الكارب في الأحواض الترابية؟',
+        questionEn: 'What benefit comes from stocking 15–25% mullet alongside tilapia or carp in green-water ponds?',
+        optionsAr: ['يلتقط بقايا العلف والطحالب من القاع فينظف الحوض ويخفض معامل التحويل FCR الإجمالي', 'يفترس البلطي الكبير', 'يرفع ملوحة الماء'],
+        optionsEn: ['Benthic grazing cleans bottom detritus/algae, boosting water quality and lowering whole-pond FCR', 'Eats adult tilapia', 'Salinizes water'],
+        correctIndex: 0,
+        explanationAr: 'البوري يقتات في القاع بينما يقتات البلطي في الطبقة الوسطى والسطحية، فتتكامل السلسلة الغذائية بأقل هدر.',
+        explanationEn: 'Bottom detritus feeding turns wasted pond nutrients into marketable mullet biomass with zero competition.',
+      },
+    ],
+  },
+  {
+    iconId: 'eel',
+    category: 'aquatic',
+    emoji: '🐍',
+    levelAr: 'متخصص ← صيد البحيرات وتربية RAS',
+    levelEn: 'Specialist → Lagoon & RAS Operator',
+    durationMinutes: 70,
+    learnAnythingSlug: 'european-eel-management',
+    learnAnythingTitleEn: 'European Eel Lagoon Capture & RAS Grow-Out',
+    titleAr: 'دورة صيد وتربية الأنقليس الأوروبي (الجزائر: الأوبيرة/الملاح | تونس: إشكل/بنزرت)',
+    titleEn: 'European Eel Capture & RAS Farming (Algeria & Tunisia Lagoons — CITES/GFCM)',
+    summaryAr: 'الدليل المتكامل لمهنيي البحيرات الجزائرية والتونسية ومستثمري RAS: الصيد الانتقائي بشباك الكابيتشاد، تغذية وفطام الزريعة (52% ← 46%)، الفرز، النقل الحي (6–10°م)، والامتثال CITES/GFCM.',
+    summaryEn: 'Complete technical manual for Algeria & Tunisia lagoons and RAS farms: selective capetchade fyke capture, paste weaning (52% → 46% CP), 4-week grading, 6–10°C live transport & CITES compliance.',
+    prerequisitesAr: ['الالتزام بتراخيص الصيد والحجم القانوني (>30–35 سم) وفترات الراحة البيولوجية', 'مصافي فائض محكمة ضد تسلق الأنقليس ليلاً'],
+    prerequisitesEn: ['Compliance with national quotas, minimum size (>30–35 cm) & seasonal closures', 'Escape-proof fine overflow mesh screens for RAS tanks'],
+    conceptNodes: [
+      { id: 'eel-1', labelAr: 'صيد البحيرات بالكابيتشاد (الأوبيرة/إشكل)', labelEn: 'Lagoon Capetchade Fyke Capture', tagAr: 'مغاربي', tagEn: 'Lagoons', learnAnythingTopic: 'fisheries' },
+      { id: 'eel-2', labelAr: 'فطام الزريعة وتسمين RAS (52% ← 46%)', labelEn: 'Glass Eel Weaning & RAS (52%→46%)', tagAr: 'تسمين', tagEn: 'RAS', learnAnythingTopic: 'aquaculture' },
+      { id: 'eel-3', labelAr: 'الفرز كل 4 أسابيع والأمان الصحي', labelEn: '4-Wk Grading & Gill Biosecurity', tagAr: 'وقاية', tagEn: 'Biosecurity', learnAnythingTopic: 'pathology' },
+      { id: 'eel-4', labelAr: 'النقل الحي بالأكسجين 6–10°م وCITES', labelEn: '6–10°C O₂ Live Chain & CITES', tagAr: 'تصدير', tagEn: 'Compliance', learnAnythingTopic: 'coldchain' },
+    ],
+    modules: [
+      {
+        id: 'eel-m1',
+        titleAr: 'صيد البحيرات بالجزائر وتونس (الأوبيرة، الملاح، إشكل، بنزرت) وضوابط CITES/GFCM',
+        titleEn: 'Maghreb Lagoon Fyke Capture, Live Cold-Chain & GFCM/CITES Quotas',
+        durationMin: 18,
+        objectiveAr: 'تعظيم قيمة التصدير الحي مع حماية المخزون المهاجر وفق المعاهدات الدولية.',
+        objectiveEn: 'Protect migrating silver eel stocks while preserving export quality through clean purging and cold transport.',
+        keyPointsAr: [
+          'تستخدم شباك الكابيتشاد (Capetchade/Fyke) خلال الليالي المظلمة وبعد أمطار الخريف/الشتاء مع إطلاق الصغار الأقل من الحجم القانوني (>35 سم) حية.',
+          'قبل الشحن للتصدير، يُحفظ الأنقليس في ماء نقي متجدد 24–48 ساعة لتفريغ الأمعاء ثم يُبرد إلى 6–10°م مع أكسجين نقي.',
+          'حماية الأنقليس الأوروبي (Anguilla anguilla) تتطلب تتبعاً كاملاً للفواتير وحصص CNRDPA وINSTM وهيئة GFCM/CITES.'
+        ],
+        keyPointsEn: [
+          'Deploy capetchade/fyke gear on dark autumn-winter runoff nights and immediately release undersized catch alive.',
+          'Purge live eels 24–48h in clean flowing water prior to chilled 6–10°C oxygenated transport.',
+          'Document every catch batch strictly under GFCM & CITES quota traceability rules.'
+        ],
+        exerciseAr: 'بدّل الخيار إلى "خطة صيد البحيرات والتبريد الحي CITES" في حاسبة الأنقليس لحساب سعة حوض التبريد الحي باللترات.',
+        exerciseEn: 'Select Lagoon Fyke Capture in the Eel calculator to inspect live chilled tank capacity and minimum size rules.'
+      },
+      {
+        id: 'eel-m2',
+        titleAr: 'إدارة أحواض التسمين RAS: الفرز كل 4 أسابيع ومنع الهروب',
+        titleEn: 'RAS Intensive Tank Management: 4-Week Size Grading & Anti-Escape Screens',
+        durationMin: 18,
+        objectiveAr: 'تفادي الافتراس الداخلي والحفاظ على جودة ماء RAS (>6 ملغ/ل أكسجين و<0.02 أمونيا).',
+        objectiveEn: 'Prevent cannibalism losses via regular grading and keep biofiltration stable at 23–25°C.',
+        keyPointsAr: [
+          'الأنقليس يملك قدرة مدهشة على التسلق عبر الجدران المبللة وأنابيب الفائض ليلاً؛ استخدم شبكاً فولاذياً دقيقاً وحافة علوية 30 سم.',
+          'الفرز الحجمي كل 4 أسابيع ضروري لفصل سريعي النمو عن الصغار ومنع تآكل الذيل.',
+          'حافظ على حرارة الماء 22–25°م وثبات الأكسجين المذاب فوق 6.5 ملغ/ل والأمونيا السامة NH₃ دون 0.02 ملغ/ل.'
+        ],
+        keyPointsEn: [
+          'Fit fine stainless screens over every overflow pipe and build 30 cm dry overhang rims.',
+          'Size-grade batches strictly every 4 weeks so larger shooters never dominate smaller eels.',
+          'Hold RAS temperature cleanly at 22–25°C with DO >6.5 mg/L and NH₃ <0.02 mg/L.'
+        ],
+        exerciseAr: 'شغّل حاسبة الأنقليس بـ 500 سمكة (0.25 كجم) وحرارة 24°م لقياس حجم حوض RAS.',
+        exerciseEn: 'Run 500 eels (0.25 kg) at 24°C to check RAS volume and 4-week grading schedules.'
+      },
+      {
+        id: 'eel-m3',
+        titleAr: 'بروتوكول فطام الزريعة (Elvers) من العجينة البروتينية (52%) إلى الحبيبات الغارقة (46%)',
+        titleEn: 'Glass-Eel & Elver Weaning: 52% Cod-Roe Paste to 46% Sinking RAS Pellets',
+        durationMin: 17,
+        objectiveAr: 'تجنب نفوق الزريعة جوعاً في الأسبوعين الأولين وتعظيم التحول إلى العلف الجاف.',
+        objectiveEn: 'Achieve >85% successful weaning off natural roe/pastes onto high-energy dry pellets.',
+        keyPointsAr: [
+          'تبدأ الزريعة الشفافة على عجينة مبللة (50–52% بروتين من دقيق سمك/بيض قدّ منخفض الحرارة) تُوضع في صوانٍ غاطسة أو معلقات شبكية في الظلام الخافت.',
+          'يُدرّج خلط الحبيبات الناعمة (0.5–1.0 مم) في العجينة بين الأسبوع 3 و6 حتى تقبل 100% الحبيبات الغارقة الجافة.',
+          'غسل صواني العلف بعد 30 دقيقة وإزالة البقايا إلزامي لمنع تحلل الدهن وتسمم الخياشيم بالنيتريت.'
+        ],
+        keyPointsEn: [
+          'Start glass eels on fresh moist paste (50–52% CP fishmeal/fish-roe blend) served on submerged feeding trays under dim light.',
+          'Blend fine 0.5–1.0 mm dry starter pellets into the paste across weeks 3–6 until fully weaned onto dry sinking feed.',
+          'Siphon uneaten paste after 30 minutes to prevent lipid spoilage and RAS nitrite spikes.'
+        ],
+        exerciseAr: 'افتح خيار تغذية الزريعة في حاسبة الأنقليس وشاهد توزيع الوجبات الخمس اليومية.',
+        exerciseEn: 'Test glass-eel paste mode in the Eel calculator to structure 5 daily feeding checks.'
+      },
+      {
+        id: 'eel-m4',
+        titleAr: 'الأمن الحيوي (الوقاية من طفيل المثانة Anguillicoloides) واقتصاديات التصدير الحي',
+        titleEn: 'Parasite Control (Anguillicoloides), Live Export Packaging & Economics',
+        durationMin: 17,
+        objectiveAr: 'تصدير أنقليس خالٍ من الطفيليات والعلامات الجلدية بأسعار أوروبا وشرق آسيا.',
+        objectiveEn: 'Eliminate swim-bladder parasites and skin lesions to unlock premium live-export pricing.',
+        keyPointsAr: [
+          'حجر أي شحنة جديدة 21 يوماً مع فحص الخياشيم تحت المجهر لطفيليات الديدان الخيشومية (Pseudodactylogyrus) قبل إدخالها للفلتر الرئيسي.',
+          'التصدير الجوي/البري يتم في صناديق فوم معزولة بماء مبرّد 6–8°م مع كمادات ثلج معزولة وضغط أكسجين نقي أو شاحنات صهاريج حية.',
+          'عائد الأنقليس الفضي والأنقليس المسمّن (200–400 جم أو >700 جم) يعد الأعلى سعراً للكيلو بين أسماك البحر المتوسط.'
+        ],
+        keyPointsEn: [
+          'Quarantine incoming batches 21 days and microscopy-check gill lamellae for Pseudodactylogyrus flukes prior to RAS entry.',
+          'Ship export batches in insulated 6–8°C oxygenated boxes or aerated live-haul tanks after 48h gut purging.',
+          'Market yellow eels (200–400g) or silver export grades (>700g) with verified CITES origin documents for top ROI.'
+        ],
+        exerciseAr: 'أعدّ خطة الحجر الصحي ووثائق تتبع الصيد القانوني (CITES) قبل تسويق أول دفعة.',
+        exerciseEn: 'Assemble a 21-day quarantine and CITES batch-traceability log before shipping live eels.'
+      },
+    ],
+    quiz: [
+      {
+        questionAr: 'ما درجة حرارة الماء المثالية لنقل الأنقليس الحي المبرّد للتصدير بأقل إجهاد؟',
+        questionEn: 'What chilled water temperature range ensures lowest stress during live oxygenated European Eel transport?',
+        optionsAr: ['6 إلى 10 درجات مئوية مع أكسجين نقي', '35 درجة مئوية بدون هواء', 'تحت -5°م (تجميد صلب)'],
+        optionsEn: ['6–10°C with pure oxygenation', '35°C stagnant water', '-5°C solid freeze'],
+        correctIndex: 0,
+        explanationAr: 'التبريد الحي عند 6–10°م يخفض استقلاب الأنقليس ويحافظ على حيويته التصديرية بنسبة بقاء تفوق 98%.',
+        explanationEn: 'Chilling cleanly to 6–10°C lowers eel metabolism for high-survival live oxygenated export.',
+      },
+      {
+        questionAr: 'كم مرة يجب فرز الأنقليس حسب الحجم داخل أحواض التسمين RAS ولماذا؟',
+        questionEn: 'How frequently must eels be size-graded inside intensive RAS tanks, and why?',
+        optionsAr: ['كل 4 أسابيع لمنع سيطرة الأفراد الكبيرة وافتراس أو تآكل ذيول الصغار', 'مرة واحدة كل سنتين', 'لا يُفرز أبداً'],
+        optionsEn: ['Every 4 weeks to stop fast-growing shooters from outcompeting and biting smaller eels', 'Every 2 years', 'Never'],
+        correctIndex: 0,
+        explanationAr: 'التباين الشديد في نمو الأنقليس يؤدي لاختفاء الأحجام الصغيرة أو توقف نموها جراء الخوف والافتراس.',
+        explanationEn: 'Extreme growth divergence leads to tail biting and stunted subordinate fish unless graded monthly.',
+      },
+      {
+        questionAr: 'ما الشرط القانوني والبيئي الإلزامي لصيد وتسويق الأنقليس الأوروبي في الجزائر وتونس؟',
+        questionEn: 'What legal & ecological requirement applies to European Eel harvest and export in Algeria and Tunisia?',
+        optionsAr: ['احترام الحجم الأدنى القانوني (>35 سم)، فترات الراحة، وتتبع شهادات المنشأ CITES وGFCM', 'صيد كل الزريعة دون ترخيص', 'تجفيف البحيرة'],
+        optionsEn: ['Enforcing minimum legal size (>35 cm), closed windows, and CITES/GFCM traceability permits', 'Unlicensed juvenile capture', 'Draining lagoons'],
+        correctIndex: 0,
+        explanationAr: 'الأنقليس الأوروبي مصنف في الملحق الثاني لاتفاقية CITES، ويحظر تصديره بدون توثيق الحصة الوطنية والمصدر.',
+        explanationEn: 'Anguilla anguilla is CITES Appendix II protected; legal export strictly requires national quota origin papers.',
+      },
+    ],
+  },
+  {
+    iconId: 'catfish_clarias',
+    category: 'aquatic',
+    emoji: '🐋',
+    levelAr: 'مبتدئ ← تسمين مكثف 5 أشهر',
+    levelEn: 'Beginner → Intensive Clarias Farmer',
+    durationMinutes: 60,
+    learnAnythingSlug: 'clarias-catfish',
+    learnAnythingTitleEn: 'African Catfish Intensive Tank Farming',
+    titleAr: 'دورة تربية سمك السلور الأفريقي في المياه العذبة (1.2 كجم في 5 أشهر)',
+    titleEn: 'Intensive African Catfish (Clarias gariepinus): Fast Growth & Ammonia Control',
+    summaryAr: 'استثمر في أسرع سمك مياه عذبة نمواً (5–6 أشهر للدورة، FCR 1.2): تصميم الأحواض عالية الكثافة (80 كجم/م³)، تغذية البادئ 42% إلى 30%، التبديل المائي ضد الأمونيا، والفرز ضد الافتراس والتسويق.',
+    summaryEn: 'Master high-density Clarias gariepinus tank culture (1.2 kg in 5–6 months, FCR 1.2): ammonia flushing, 42%→30% protein staging, biweekly grading, disease checks & smoking value-add.',
+    prerequisitesAr: ['حرارة ماء دافئة 25–30°م وتغيير 20–30% يومياً', 'فرز كل 2–3 أسابيع في أول شهرين'],
+    prerequisitesEn: ['25–30°C warm water with 20–30% daily exchange', 'Biweekly size grading during first 60 days'],
+    conceptNodes: [
+      { id: 'cat-1', labelAr: 'كثافة 80 كجم/م³ وتنفس جوي', labelEn: '80 kg/m³ Air-Breathing Density', tagAr: 'كثافة', tagEn: 'Intensive', learnAnythingTopic: 'engineering' },
+      { id: 'cat-2', labelAr: 'تغذية 42% ← 32% ومصادر BSF/الأزولا', labelEn: '42%→32% CP & Local BSF/Azolla', tagAr: 'تغذية', tagEn: 'Nutrition', learnAnythingTopic: 'nutrition' },
+      { id: 'cat-3', labelAr: 'الفرز كل 14–21 يوماً وتبديل الماء', labelEn: '14–21d Grading & NH3 Flush', tagAr: 'إدارة', tagEn: 'Grading', learnAnythingTopic: 'management' },
+      { id: 'cat-4', labelAr: 'الحصاد والتدخين وتثمين مياه الصرف', labelEn: 'Harvest, Smoking & Effluent Crop Reuse', tagAr: 'تسويق', tagEn: 'Economics', learnAnythingTopic: 'economics' },
+    ],
+    modules: [
+      {
+        id: 'cat-m1',
+        titleAr: 'كثافة الحوض، السيطرة على الأمونيا السامة والفرز الحجمي المبكر',
+        titleEn: 'Tank Density (80 kg/m³), Ammonia Flushing & Preventing Early Cannibalism',
+        durationMin: 15,
+        objectiveAr: 'بلوغ وزن 1.0–1.5 كجم خلال 5 أشهر مع بقاء >90% وأقل تكلفة علف.',
+        objectiveEn: 'Reach 1.0–1.5 kg in 5–6 months with >90% survival and ~1.20 FCR.',
+        keyPointsAr: [
+          'يتنفس السلور الهواء من السطح لكنه يختنق ويمرض سريعاً إذا تراكمت الأمونيا؛ بدّل 25% من الماء يومياً واسحب الرواسب بالسيفون.',
+          'الإصبعيات تنمو بسرعات متفاوتة؛ افرزها بشباك التدريج كل أسبوعين بأول 60 يوماً لمنع التهام الكبيرة للصغيرة.',
+          'استغل مياه الصرف الغنية بفضلات السلور مباشرة لسقي الأشجار المثمرة والخضر أو الأكوابونيك.'
+        ],
+        keyPointsEn: [
+          'Clarias tolerates low O₂ via surface breathing, yet high ammonia still kills appetite — flush 25% water daily.',
+          'Grade juveniles every 14 days during the first two months to eliminate shooter cannibalism.',
+          'Reuse nutrient-rich catfish effluent as organic liquid fertilizer for orchards or hydroponics.'
+        ],
+        exerciseAr: 'أدخل 800 سمكة سلور بوزن 0.6 كجم في الحاسبة لتحديد حجم الحوض بالمتر المكعب ولتر تغيير الماء اليومي.',
+        exerciseEn: 'Test 800 catfish at 0.6 kg to inspect m³ tank size and daily ammonia-flush exchange liters.'
+      },
+      {
+        id: 'cat-m2',
+        titleAr: 'التغذية المرحلية للسلور (42% ← 34% ← 28%) وخفض التكلفة بالـ BSF',
+        titleEn: '3-Phase Protein Feeding (42% → 34% → 28%) & Black Soldier Fly Substitution',
+        durationMin: 15,
+        objectiveAr: 'تحقيق معامل تحويل غذائي 1.15–1.35 بأقل كلفة للبروتين المستورد.',
+        objectiveEn: 'Achieve 1.15–1.35 FCR while cutting imported fishmeal costs with farm-grown BSF meal.',
+        keyPointsAr: [
+          'الإصبعيات (5–50 جم) تحتاج 40–42% بروتين بحبيبات عائمة 1.5–2 مم؛ مرحلة التسمين (50–500 جم) 34% بروتين؛ التسمين النهائي 28–30% بروتين.',
+          'يمتلك السلور إنزيمات هاضمة قوية تسمح بإدماج مسحوق يرقات الذباب الأسود BSF بنسبة 20–30% أو الأزولا المفرومة بنسبة 10–15% بأمان.',
+          'أطعم في العاشرة صباحاً وقبل الغروب 3–4% من الكتلة الحية حتى تتوقف حركة الرضاعة.'
+        ],
+        keyPointsEn: [
+          'Step down floating extruded pellets cleanly: 42% CP starter (1.5–2mm) → 34% grower → 28–30% finisher.',
+          'Clarias digests farm-grown Black Soldier Fly (BSF) meal at 20–30% dietary inclusion cleanly.',
+          'Split rations morning and dusk; feed strictly to active satiation over 15 minutes.'
+        ],
+        exerciseAr: 'قارن تكلفة العلف في الحاسبة بين بادئ 42% وناهي 28% في مرحلة الوزن فوق 600 جم.',
+        exerciseEn: 'Compare 42% starter vs 28% finisher daily costs for >600 g grow-out stock.'
+      },
+      {
+        id: 'cat-m3',
+        titleAr: 'التشخيص والعلاج الوقائي: مرض تشقق الجمجمة وتقرحات البكتيريا',
+        titleEn: 'Water-Temperature Disease Defense: Cracked Head Syndrome & Aeromonas Ulcers',
+        durationMin: 15,
+        objectiveAr: 'تجنب الإجهاد البارد دون 20°م والحفاظ على صحة الجلد والزعانف الخالية من الفطريات.',
+        objectiveEn: 'Prevent winter immunosuppression below 20°C and treat bacterial tail rot fast.',
+        keyPointsAr: [
+          'تحت حرارة 20°م يضعف جهاز المناعة بشدة وتظهر بقع بيضاء أو تقرحات جلدية؛ لذا يجب تغطية الأحواض ببيت بلاستيكي شتاءً للحفاظ على 25–29°م.',
+          'مرض تشقق الرأس (Cracked Head) ناتج عن نقص فيتامين C أو سوء جودة المياه وسحب الكالسيوم؛ أضف فيتامين C مستقراً للعلف ونظف القاع.',
+          'حمام الملح الخشن غير المعالج باليود (3 جم/لتر لمدة 30 دقيقة) يعالج الطفيليات الخارجية وإجهاد الفرز بأمان.'
+        ],
+        keyPointsEn: [
+          'Below 20°C immunity drops sharply; cover outdoor concrete tanks with greenhouse poly-film in cool seasons to hold 25–29°C.',
+          'Cracked-head erosion stems from poor water quality or Vitamin C deficiency; flush water and supplement stable Vit-C.',
+          'Use non-iodized salt baths (3 g/L for 30 min) cleanly during fingerling grading to cut handling stress.'
+        ],
+        exerciseAr: 'افحص درجة حرارة الحوض صباحاً واضبط جدول الفرز مع حمام ملحي وقائي خفيف.',
+        exerciseEn: 'Log morning tank temps and pair biweekly grading with a gentle salt-bath dip.'
+      },
+      {
+        id: 'cat-m4',
+        titleAr: 'الحصاد بدون ألم وتقنيات التدخين والفيليه لتضاعف الربح',
+        titleEn: 'Harvest Purging, Filleting & Hot-Smoking for Urban Market Margins',
+        durationMin: 15,
+        objectiveAr: 'تجاوز عوائق تقبل الشكل التقليدي للسمكة عبر التقطيع والتدخين الحراري.',
+        objectiveEn: 'Expand urban consumer demand via clean fillet cuts and oven-dried smoked catfish.',
+        keyPointsAr: [
+          'صوّم السلور 24–36 ساعة في ماء نظيف قبل الذبح لتصريف الدهون والرائحة وضمان لحم أبيض متماسك.',
+          'التدخين الدافئ (70–80°م لمدة 6–8 ساعات على حطب الزيتون أو الحمضيات بعد التمليح 5%) يحول السلور لمنتج فاخر يحفظ أسابيع.',
+          'نسبة التصافي في فيليه السلور الخالي من الأشواك تتجاوز 48–52% مع سعر بيع ممتاز للمطاعم.'
+        ],
+        keyPointsEn: [
+          'Fast 24–36h in clean flushed water before harvest for crisp, odor-free white flesh.',
+          'Hot-smoking over olive or citrus wood at 70–80°C after a 5% brine cure yields gourmet shelf-stable fish.',
+          'Skinless boneless Clarias fillets yield 48–52% recovery with strong restaurant uptake.'
+        ],
+        exerciseAr: 'قدّر نسبة الفيليه أو الوزن المدخن من حصاد 1,000 كجم حي لحساب أرباح القيمة المضافة.',
+        exerciseEn: 'Model 50% fillet yield vs whole live weight to price value-added processing.'
+      },
+    ],
+    quiz: [
+      {
+        questionAr: 'ما الإجراء الأهم في أول شهرين من تربية صغار السلور الأفريقي لتفادي تناقص العدد المفاجئ؟',
+        questionEn: 'Which management practice during the first 60 days prevents sudden fingerling losses in African Catfish?',
+        optionsAr: ['الفرز الحجمي المنتظم كل 2–3 أسابيع لفصل الأحجام الكبيرة عن الصغيرة', 'إظلام المكان ومنع تغيير الماء لـ 6 أشهر', 'إطعام الخبز اليابس فقط'],
+        optionsEn: ['Grading fingerlings into uniform size classes every 2–3 weeks to stop cannibalism', 'No water changes for 6 months', 'Feeding dry bread only'],
+        correctIndex: 0,
+        explanationAr: 'إصبعيات السلور تتفاوت في النمو وتفترس بعضها إذا لم تُفرز كل أسبوعين إلى ثلاثة أسابيع.',
+        explanationEn: 'Frequent biweekly grading eliminates size gaps and cannibalism, securing >90% harvest survival.',
+      },
+      {
+        questionAr: 'على الرغم من قدرة السلور على استنشاق الهواء الجوي، لماذا يجب تبديل 20–30% من ماء الحوض أو سحبه يومياً في النظام المكثف؟',
+        questionEn: 'Even though Clarias breathes atmospheric air, why is daily 20–30% water exchange vital in high-density tanks?',
+        optionsAr: ['لإزالة الأمونيا السامة (NH₃) والرواسب التي تمنع الشهية وتقرح الجلد', 'لتبريد الماء إلى الصفر', 'لأن السمك يشرب كل الماء'],
+        optionsEn: ['To flush toxic ammonia (NH₃) and organic sludge that halt appetite and burn skin', 'To freeze water', 'Fish drink the tank dry'],
+        correctIndex: 0,
+        explanationAr: 'العضو الشجيري يعوّض نقص الأكسجين فقط، لكن تراكم الأمونيا والنيتريت يتلف الخياشيم ويوقف النمو تماماً.',
+        explanationEn: 'Air-breathing solves hypoxia, not ammonia/nitrite toxicity; daily flushing protects feed intake and FCR.',
+      },
+      {
+        questionAr: 'ما نسبة البروتين الخام الموصى بها لعلف السلور في مرحلة البادئ (الإصبعيات) مقابل مرحلة التسمين النهائي فوق 600 جم؟',
+        questionEn: 'What protein shift matches Clarias starter fingerlings versus >600 g finisher fish?',
+        optionsAr: ['40–42% للبادئ تتناقص تدريجياً إلى 28–30% في التسمين النهائي', '10% للبادئ و60% للناهي', '5% طوال الدورة'],
+        optionsEn: ['40–42% CP starter stepping down to 28–30% CP finisher', '10% starter to 60% finisher', '5% constant'],
+        correctIndex: 0,
+        explanationAr: 'الإصبعيات تبني الأنسجة العضلية بسرعة وتتطلب بروتيناً عالياً، بينما تتجه الأسماك الكبيرة لاستهلاك الطاقة بسعر علف أوفر.',
+        explanationEn: 'Fast fingerling protein accretion needs 40–42% CP, while larger fish achieve strong gain economically at 28–30% CP.',
+      },
+    ],
+  },
+  {
+    iconId: 'pikeperch_trout',
+    category: 'aquatic',
+    emoji: '🏔️',
+    levelAr: 'متوسط ← مستثمر مياه باردة',
+    levelEn: 'Intermediate → Coldwater / RAS Pro',
+    durationMinutes: 65,
+    learnAnythingSlug: 'trout-pikeperch',
+    learnAnythingTitleEn: 'Rainbow Trout & Pikeperch Coldwater Farming',
+    titleAr: 'دورة تربية التروتة القزحية والساندر في السدود الجبلية والمياه الباردة',
+    titleEn: 'Rainbow Trout & Pikeperch (Sandre): High-DO Coldwater & Reservoir Cages',
+    summaryAr: 'أسماك القيمة السوقية الرفيعة للمناطق الجبلية والعيون الباردة: الحفاظ على الأكسجين >7 ملغ/ل، سقف الحرارة الصارم (<20°م للتروتة)، هندسة الممرات المائية Raceways، وإضاءة الساندر واقتصاديات الفيليه.',
+    summaryEn: 'High-value cold & coolwater aquaculture for mountain dams & RAS: maintaining DO >7 mg/L, <20°C trout ceiling, raceway hydraulics, dim lighting for Pikeperch & 42–48% CP fillet economics.',
+    prerequisitesAr: ['مصدر مياه صافية باردة 10–18°م غنية بالأكسجين (>7 ملغ/ل)', 'علف غارق عالي البروتين (42–48%) ودهون السمك'],
+    prerequisitesEn: ['Clean cold spring or dam water 10–18°C with DO >7 mg/L', 'High-protein (42–48% CP) low-starch sinking diets'],
+    conceptNodes: [
+      { id: 'trt-1', labelAr: 'سقف الحرارة والأكسجين >7 ملغ/ل', labelEn: 'Strict <20°C Temp & DO >7 mg/L', tagAr: 'مياه باردة', tagEn: 'Oxygen', learnAnythingTopic: 'water' },
+      { id: 'trt-2', labelAr: 'هندسة الممرات الجارية والأقفاص السدية', labelEn: 'Flow-Through Raceways & Dam Cages', tagAr: 'هندسة', tagEn: 'Hydraulics', learnAnythingTopic: 'engineering' },
+      { id: 'trt-3', labelAr: 'إضاءة خافتة وشباك ناعمة للساندر', labelEn: 'Dim Light & Soft Nets (Sandre)', tagAr: 'تخفيف التوتر', tagEn: 'Stress-Free', learnAnythingTopic: 'management' },
+      { id: 'trt-4', labelAr: 'العلف الغارق 44–48% واقتصاديات الفاخر', labelEn: 'High-Lipid Sinking Feed & Luxury ROI', tagAr: 'اقتصاد', tagEn: 'Economics', learnAnythingTopic: 'economics' },
+    ],
+    modules: [
+      {
+        id: 'trt-m1',
+        titleAr: 'فروق الحرارة والأكسجين بين التروتة القزحية والساندر (Pikeperch)',
+        titleEn: 'Thermal Limits, Oxygen Saturation & Low-Starch Nutrition (Trout vs Sandre)',
+        durationMin: 16,
+        objectiveAr: 'تجنب النفوق الصيفي الحراري وتجهيز السدود الجبلية والأنظمة المغلقة بكفاءة عالية.',
+        objectiveEn: 'Prevent summer heat-kill in trout and raise stress-sensitive pikeperch smoothly in RAS or dams.',
+        keyPointsAr: [
+          'التروتة القزحية تزدهر عند 10–17°م وتتعرض لخطر قاتل فوق 21°م؛ أوقف التغذية فوراً عند 20°م وزد تدفق المياه الباردة.',
+          'الساندر (Sander lucioperca) يتحمل حتى 24°م لكنه حساس للإضاءة الساطعة واللمس، لذا يُربى في أحواض مظللة مع شباك بدون عقد.',
+          'يُستخدم علف غارق 42–48% بروتين وقليل الكربوهيدرات لحماية الكبد وتحقيق معامل تحويل مذهل (1.05–1.20).'
+        ],
+        keyPointsEn: [
+          'Rainbow Trout thrives at 10–17°C and suffers lethal oxygen crisis above 21°C — halt feeding at 20°C.',
+          'Pikeperch handles 18–24°C well in indoor RAS under dim <50 lux lighting and knotless fine handling nets.',
+          'Feed 42–48% protein sinking pellets with minimal starch for lean fillets and ~1.10 FCR.'
+        ],
+        exerciseAr: 'اختبر تغيير حرارة الماء إلى 15°م ثم 22°م في حاسبة التروتة والساندر لترى تعديل الحصة وإنذارات الأكسجين.',
+        exerciseEn: 'Compare 15°C vs 22°C water temp in the Trout & Pikeperch calculator to see thermal cutoffs.'
+      },
+      {
+        id: 'trt-m2',
+        titleAr: 'هندسة الممرات المائية (Raceways) وأقفاص السدود الجبلية العميقة',
+        titleEn: 'Flow-Through Raceway Design & Stratified Mountain Reservoir Cages',
+        durationMin: 16,
+        objectiveAr: 'تأمين تجدد مائي كامل كل 20–30 دقيقة وطرد الفضلات قبل تعفنها.',
+        objectiveEn: 'Achieve self-cleaning raceway velocities and site dam cages in clean oxygenated strata.',
+        keyPointsAr: [
+          'في أحواض الينابيع الجبلية (Raceways)، تتدفق المياه طولياً بمعدل استبدال كامل كل 25–35 دقيقة، مع ترك منطقة ترسيب هادئة في نهاية الممر لمنع تلويث النهر.',
+          'في أقفاص السدود الجبلية، انزل الأقفاص إلى عمق 4–6 أمتار حيث المياه أبرد من السطح الساخن صيفاً، مع تغيير الشباك دورياً لمنع انسدادها بالطحالب.',
+          'أضف شلالاً صغيراً أو مهويات قمعية LHO بين كل حوضين لإعادة شحن الأكسجين المذاب إلى 95–100% إشباع.'
+        ],
+        keyPointsEn: [
+          'Design concrete raceways for a complete 25–35 min water exchange and settle effluent solids in a quiescent zone.',
+          'In mountain reservoirs, suspend cages 4–6 m deep below warm summer surface layers and brush biofouling weekly.',
+          'Drop water across screened gravity cascades between raceway tiers to restore 95–100% O₂ saturation.'
+        ],
+        exerciseAr: 'احسب معدل التدفق المطلوب باللتر/ثانية لحوض تروتة بطول 10م وعرض 2م وعمق 1م.',
+        exerciseEn: 'Size flow-through L/sec rate for a 20 m³ trout raceway targeting 2 full exchanges per hour.'
+      },
+      {
+        id: 'trt-m3',
+        titleAr: 'إضاءة الساندر الخافتة (<50 لوكس) ومنع صدمة الفرز والتهاب المثانة',
+        titleEn: 'Dim-Light Pikeperch RAS Husbandry & Coldwater Gill Biosecurity',
+        durationMin: 16,
+        objectiveAr: 'منع نفوق الساندر بعد الفرز والوقاية من أمراض الجلد والخياشيم (Columnaris/IPN).',
+        objectiveEn: 'Eliminate handling shock mortalities in Pikeperch and control coldwater gill/bacterial threats.',
+        keyPointsAr: [
+          'الساندر سمك مفترس حساس جداً للضوء المباشر؛ إضاءة الغرفة الدائمة <50 لوكس مع جدران داكنة تخفض الكورتيزول والاصطدام بالجدران.',
+          'لا ترفع الساندر خارج الماء بشبكة عادية؛ انقله داخل دلو ماء مضاف له مخدر خفيف معتمد أو محلول ملحي لطيف عند الفرز.',
+          'النظافة الصارمة للأدوات والحفاظ على أمونيا NH₃ < 0.015 ملغ/ل تمنع تآكل الخياشيم البكتيري.'
+        ],
+        keyPointsEn: [
+          'Pikeperch thrive under dim <50 lux dark-walled tanks that curb stress hormones and wall-rubbing.',
+          'Transfer pikeperch submerged in water troughs with knotless socks rather than exposing them to air in harsh nets.',
+          'Strict equipment disinfection and <0.015 mg/L NH₃ safeguard delicate coldwater gill membranes.'
+        ],
+        exerciseAr: 'حدد مواصفات حوض الساندر الداخلي (الإضاءة، الشبك، معدل تدوير RAS) في خطة مشروعك.',
+        exerciseEn: 'Add <50 lux canopy shading and knotless net requirements to your Pikeperch hatchery checklist.'
+      },
+      {
+        id: 'trt-m4',
+        titleAr: 'العلف الغارق عالي الطاقة واقتصاديات التسويق الفاخر (Fresh & Smoked)',
+        titleEn: 'High-Energy Carnivore Nutrition, FCR 1.1 & Premium Fillet Economics',
+        durationMin: 17,
+        objectiveAr: 'تحقيق معامل تحويل 1.05–1.20 وبيع الساندر والتروتة للفنادق والمطاعم الراقية.',
+        objectiveEn: 'Optimize ~1.10 FCR and capture upscale restaurant pricing via chilled whole/smoked cuts.',
+        keyPointsAr: [
+          'التروتة والساندر لا يهضمان النشويات (>18% تسبب تضخم الكبد الدهني)؛ استثمر في علف ذي هضمية عالية بروتين 44–48% ودهن 16% غني بأوميغا-3.',
+          'وزن الحصاد القياسي للتروتة 300–450 جم (للوجبات) أو >1.2 كجم (للسالمون/التدخين)، وللساندر 800–1200 جم.',
+          'تبريد المصيد فور الرفع في ثلج قشري نظيف 0°م والتسويق المباشر للمطاعم يحقق هامش ربح يضاعف الأسماك الشائعة.'
+        ],
+        keyPointsEn: [
+          'Restrict dietary starch below 15–18% to avoid fatty liver; use 44–48% CP / 16% marine-oil sinking pellets.',
+          'Harvest trout at 350–450 g portion size (or >1.2 kg smoked) and pikeperch at 800–1200 g prime fillet weight.',
+          'Slurry-chill harvest to 0°C immediately for direct hotel and gourmet market contracts.'
+        ],
+        exerciseAr: 'احسب كلفة العلف للكيلو المنتج عند FCR = 1.15 وقارنها بسعر بيع الساندر أو التروتة.',
+        exerciseEn: 'Calculate feed cost per kg gain at 1.15 FCR against gourmet wholesale pikeperch/trout prices.'
+      },
+    ],
+    quiz: [
+      {
+        questionAr: 'ماذا يجب أن يفعل المربي فوراً إذا ارتفعت حرارة مياه حوض التروتة القزحية فوق 20–21°م؟',
+        questionEn: 'What immediate action is mandatory if Rainbow Trout water climbs past 20–21°C?',
+        optionsAr: ['إيقاف التغذية فوراً وزيادة ضخ الأكسجين النقي والماء البارد', 'مضاعفة كمية العلف ليأكل أكثر', 'إغلاق فتحات تدفق الماء'],
+        optionsEn: ['Stop feeding immediately and maximize oxygenation & cool spring inflow', 'Double feed rations', 'Shut water flow'],
+        correctIndex: 0,
+        explanationAr: 'الهضم يستهلك أكسجيناً كبيراً بينما يحمل الماء الدافئ أكسجيناً أقل؛ إيقاف العلف ينقذ التروتة من الاختناق.',
+        explanationEn: 'Digestion increases oxygen demand just as warm water holds less dissolved O₂; fasting prevents fatal hypoxia.',
+      },
+      {
+        questionAr: 'لماذا يجب ألا تتجاوز نسبة النشويات (الكربوهيدرات) 15–18% في علف التروتة والساندر؟',
+        questionEn: 'Why must dietary starch stay below 15–18% in Rainbow Trout and Pikeperch rations?',
+        optionsAr: ['لأنهما أسماك لاحمة لا تهضم النشا بكفاءة وارتفاعه يسبب تضخم الكبد الدهني وانخفاض المناعة', 'لأنه يطفو فوق الماء', 'لأنه يزرق لون اللحم'],
+        optionsEn: ['Carnivorous trout/pikeperch digest starch poorly; excess carbohydrate triggers fatty liver & weak immunity', 'Makes pellets float', 'Turns flesh blue'],
+        correctIndex: 0,
+        explanationAr: 'الأسماك اللاحمة تعتمد على البروتين والدهون كمصدر أساسي للطاقة، وزيادة الحبوب النشوية تتلف الكبد.',
+        explanationEn: 'Carnivorous salmonids & percids oxidize lipids/protein for energy; excess grain starch causes hepatic glycogen/fat overload.',
+      },
+      {
+        questionAr: 'ما شرط الإضاءة والتعامل الخاص المطلوب عند تربية سمك الساندر (Pikeperch) في الأحواض المغلقة؟',
+        questionEn: 'What specialized lighting and handling regime keeps Pikeperch stress-free in indoor RAS tanks?',
+        optionsAr: ['إضاءة خافتة جداً (<50 لوكس) ونقل السمك مغموراً بالماء بدون شباك ذات عقد', 'كشافات شمسية ساطعة 24 ساعة', 'تركه في السلة جافاً 10 دقائق'],
+        optionsEn: ['Dim lighting (<50 lux) and submerged water transfers using smooth knotless nets', 'Bright floodlights 24/7', 'Dry air exposure'],
+        correctIndex: 0,
+        explanationAr: 'الساندر يمتلك عيوناً حساسة للضوء ويصاب بصدمة حادة عند التعرض للضوء الساطع أو جرح جلده بالشباك الخشنة.',
+        explanationEn: 'Light-adapted tapetum eyes make pikeperch photophobic; dim light and wet handling prevent deadly cortisol shock.',
+      },
     ],
   },
 ];
+
 
 
 

@@ -18,7 +18,11 @@ export type InstituteSupportedSpeciesId =
   | 'protected_vegetables'
   | 'marine_fishing'
   | 'inland_fishing'
-  | 'aquaponics';
+  | 'aquaponics'
+  | 'mullet'
+  | 'eel'
+  | 'catfish_clarias'
+  | 'pikeperch_trout';
 
 const INSTITUTE_SUPPORTED_SET = new Set<string>([
   'tilapia',
@@ -39,6 +43,10 @@ const INSTITUTE_SUPPORTED_SET = new Set<string>([
   'marine_fishing',
   'inland_fishing',
   'aquaponics',
+  'mullet',
+  'eel',
+  'catfish_clarias',
+  'pikeperch_trout',
 ]);
 
 export function isInstituteSupportedSpecies(
@@ -434,6 +442,173 @@ export function computeInstituteTechnicalMetrics(params: {
           `🐟🌿 هندسة FAO 589 للأكوابونيك: حوض ${tankM3} م³ | مساحات زراعة ${leafyBedSqm} م² ورقيات (أو ${fruitingBedSqm} م² ثمرية) | فلتر حيوي ${biofilterK1Liters} لتر K1 | pH 6.8–7.0 | توفير ماء 90% (+${dailyMakeupWaterL} ل/يوم فقط)`,
           `🐟🌿 FAO 589 Aquaponics: ${tankM3} m³ fish tank | ${leafyBedSqm} m² leafy beds (${fruitingBedSqm} m² fruiting) | ${biofilterK1Liters} L K1 biofilter | pH 6.8–7.0 | 90% water saved (${dailyMakeupWaterL} L/d makeup)`
         ),
+      ],
+    };
+  }
+
+  if (speciesId === 'mullet') {
+    const pondSqm = Math.max(25, Math.round(safeCount / 2.0));
+    const tankM3 = Number(Math.max(1, totalKg / 18).toFixed(1));
+    const salinityRisk = temp < 14 || temp > 32;
+    return {
+      speciesId,
+      instituteSourceTitle: pick(lang, 'المركز الوطني CNRDPA ومنظمة FAO — دليل تربية بوري المياه العذبة والبحيرات', 'CNRDPA & FAO Freshwater Mullet & Polyculture Technical Guide'),
+      stageTitle: pick(lang, 'تأقلم الزريعة مع المياه العذبة، مساحة البرك المختلطة ومنع القفز', 'Freshwater Acclimation, Polyculture Pond Area & Jump Protection'),
+      kpi1Label: pick(lang, 'مساحة البركة المختلطة (2 سمكة/م²)', 'Polyculture Pond Area (2 fish/m²)'),
+      kpi1Value: `${pondSqm} m²`,
+      kpi1Sub: `${tankM3} m³ ${pick(lang, 'في حوض مكثف (18 كجم/م³)', 'if intensive tank')}`,
+      kpi2Label: pick(lang, 'الأكسجين المذاب الأدنى', 'Min Dissolved Oxygen'),
+      kpi2Value: '> 4.5 mg/L',
+      kpi2Sub: pick(lang, 'البوري نشط قرب السطح فجراً', 'Active near surface at dawn'),
+      kpi3Label: pick(lang, 'عتبة تأقلم الملوحة', 'Salinity Step-Down Target'),
+      kpi3Value: '0–5 ppt',
+      kpi3Sub: pick(lang, 'خفض ≤5 ppt/يوم من ماء المصب', 'Reduce ≤5 ppt/day smoothly'),
+      kpi4Label: pick(lang, 'حرارة المياه المثلى', 'Optimal Water Temp'),
+      kpi4Value: '20–28 °C',
+      kpi4Sub: pick(lang, 'يتحمل 14–31°م', 'Tolerates 14–31°C'),
+      alertTriggered: salinityRisk,
+      alertTitle: temp < 14 ? pick(lang, 'برودة الماء (<14°م): تباطؤ الهضم!', 'Cold Water (<14°C): Slow Digestion!') : pick(lang, 'حرارة ماء مرتفعة (>32°م): خطر تعكر ونقص أكسجين!', 'High Pond Heat (>32°C): DO Crash Alert!'),
+      alertBody: pick(lang, 'حافظ على تهوية سطحية ليلاً وشبك ارتفاع 40 سم حول الحوض لمنع قفز البوري قرب أنابيب الصب.', 'Keep night aeration active and install 40 cm jump barriers around pond banks near water inlets.'),
+      facilitySpecs: [
+        { label: pick(lang, 'الدور البيئي في البركة المختلطة', 'Polyculture ecological role'), value: pick(lang, 'يتغذى على الفتات والطحالب القاعية مع الكارب والبلطي', 'Detritus/periphyton grazer beside carp & tilapia') },
+        { label: pick(lang, 'التصميم المحيطي ضد القفز', 'Anti-jump perimeter net'), value: pick(lang, 'شبك ناعم بارتفاع 40–50 سم أعلى حافة الحوض', '40–50 cm net rim above tank/pond waterline') },
+      ],
+      protocolSpecs: [
+        { label: pick(lang, 'تأقلم الزريعة البحرية', 'Fry freshwater weaning'), value: pick(lang, 'تخفيض تدريجي على 3–5 أيام (≤5 ppt يومياً) مع تهوية مستمرة', 'Step down salinity over 3–5 days with steady aeration') },
+      ],
+      warnings: [
+        { signal: pick(lang, 'قفز الأسماك أو نفوق زريعة بعد النقل', 'Surface jumping or fry mortality post-stocking'), cause: pick(lang, 'صدمة أسموزية من خفض الملوحة السريع أو اضطراب عند صب الماء', 'Rapid salinity osmotic shock or inflow disturbance'), action: pick(lang, 'تأكد من التطابق الحراري والأسموزي تدريجياً وركّب شبك الحماية', 'Slow salinity transition & add 40 cm jump screen') },
+      ],
+      qualityRoadmap: [
+        { timing: pick(lang, 'الأسبوع الأول بعد التحضين', 'Week 1 post-stocking'), control: pick(lang, 'مراقبة الحيوية وتوزيع العلف الناعم 38% بروتين', 'Monitor schooling & feed 38% CP starter crumble'), details: pick(lang, 'الانتقال إلى 28–34% بروتين بعد بلوغ 30 جم', 'Switch to 28–34% CP grower above 30 g') },
+      ],
+      summaryNotes: [
+        pick(lang, `🐟 معيار البوري العذب CNRDPA/FAO: بركة ${pondSqm} م² | تأقلم ≤5 ppt/يوم | DO > 4.5 mg/L | شبك 40 سم`, `🐟 CNRDPA/FAO Mullet: ${pondSqm} m² pond | Step-down ≤5 ppt/d | DO > 4.5 mg/L`),
+      ],
+    };
+  }
+
+  if (speciesId === 'eel') {
+    const tankM3 = Number(Math.max(0.5, totalKg / 65).toFixed(1));
+    const chillTankL = Math.max(80, Math.round(totalKg * 2.5));
+    const bioAlert = temp < 14 || temp > 28;
+    return {
+      speciesId,
+      instituteSourceTitle: pick(lang, 'CNRDPA الجزائر / تونس وGFCM/CITES — صيد البحيرات وتربية الأنقليس الأوروبي', 'CNRDPA Algeria/Tunisia & GFCM/CITES — European Eel Fishery & RAS Standard'),
+      stageTitle: pick(lang, 'تسيير مصايد البحيرات (الأوبيرة، الملاح، إشكل، بنزرت)، سلسلة النقل الحي وحظائر RAS', 'Lagoon Capture Management, Live Cold-Chain (6–10°C) & RAS Tank Specs'),
+      kpi1Label: pick(lang, 'حجم حوض RAS (65 كجم/م³)', 'RAS Tank Volume (65 kg/m³)'),
+      kpi1Value: `${tankM3} m³`,
+      kpi1Sub: `${chillTankL} L ${pick(lang, 'حوض نقل حي 6–10°م', 'live transport @ 6–10°C')}`,
+      kpi2Label: pick(lang, 'الأكسجين المذاب الصارم', 'Strict Dissolved Oxygen'),
+      kpi2Value: '> 6.0 mg/L',
+      kpi2Sub: pick(lang, 'حساس لنقص الأكسجين والأمونيا NH₃ <0.02', 'NH₃ must remain <0.02 mg/L'),
+      kpi3Label: pick(lang, 'الحجم القانوني بالبحيرات (CITES)', 'Legal Capture Minimum (GFCM)'),
+      kpi3Value: '> 35 cm',
+      kpi3Sub: pick(lang, 'شباك كابيتشاد + تحرير الصغار حية', 'Release elvers/undersized alive'),
+      kpi4Label: pick(lang, 'حرارة التسمين مقابل النقل الحي', 'RAS Grow vs Live Transport'),
+      kpi4Value: '23–25 °C',
+      kpi4Sub: pick(lang, '6–10°م للنقل الحي بالثلج والأكسجين', '6–10°C for chilled live transport'),
+      alertTriggered: bioAlert,
+      alertTitle: temp > 28 ? pick(lang, 'إجهاد حراري للأنقليس (>28°م)!', 'Eel Heat Stress (>28°C)!') : pick(lang, 'انخفاض حرارة التربية (<14°م): خمول الهضم!', 'Cool Water (<14°C): Eel Feeding Dormancy!'),
+      alertBody: pick(lang, 'بالنسبة للنقل الحي من البحيرات تُبرد المياه إلى 6–10°م مع أكسجين؛ أما للتسمين في RAS فتُضبط الحرارة عند 23–25°م مع فرز كل 4 أسابيع.', 'Keep live transport chilled 6–10°C with pure O₂; maintain RAS farming at 23–25°C and size-grade every 4 weeks.'),
+      facilitySpecs: [
+        { label: pick(lang, 'البحيرات المرجعية (الجزائر وتونس)', 'Maghreb reference lagoons'), value: pick(lang, 'الأوبيرة، الملاح، تونغا (الطارف) | إشكل، بنزرت، غار الملح', 'Oubeira, Mellah, Tonga (DZ) | Ichkeul, Bizerte, Ghar El Melh (TN)') },
+        { label: pick(lang, 'الحماية ضد الهروب (RAS)', 'Anti-escape tank security'), value: pick(lang, 'شبك دقيق على الفائض + حافة مرتفعة 30 سم (يتسلق الأنابيب الرطبة)', 'Fine overflow screens + 30 cm lip (eels climb wet surfaces)') },
+      ],
+      protocolSpecs: [
+        { label: pick(lang, 'الامتثال لحصص CITES و GFCM', 'GFCM / CITES compliance'), value: pick(lang, 'احترام الراحة البيولوجية الموسمية، تسجيل التصدير، وفرز الأحجام شهرياً بالتربية', 'Honor seasonal lagoon closures, traceability & monthly grading in RAS') },
+      ],
+      warnings: [
+        { signal: pick(lang, 'تآكل الذيل أو تقرحات جلدية + تفاوت أحجام كبير', 'Tail bite / mucus lesions + wide size spread'), cause: pick(lang, 'تأخر الفرز الحجمي أو طفيلي Anguillicola / جودة ماء سيئة', 'Missed 4-week grading causing cannibalism or water stress'), action: pick(lang, 'افرز الحوض فوراً، عالج الملوحة الوقائية (1–2 ppt) واستشر بيطرياً مائياً', 'Grade sizes immediately, verify biofilter NH₃/NO₂ & consult aquatic vet') },
+      ],
+      qualityRoadmap: [
+        { timing: pick(lang, 'كل 4 أسابيع (RAS) / بعد كل صيد', 'Every 4 weeks (RAS) / Per haul'), control: pick(lang, 'فرز الأحجام (Grading) أو تطهير 24–48 س في ماء نظيف قبل الشحن', 'Size grading OR 24–48h clean-water purging pre-shipping'), details: pick(lang, 'يرفع السعر التصديري ويمنع الخسائر', 'Ensures top export quality & zero mortality') },
+      ],
+      summaryNotes: [
+        pick(lang, `🐍 مرجع الأنقليس الجزائر/تونس (CNRDPA/GFCM): حوض RAS ${tankM3} م³ (23–25°م) | نقل حي ${chillTankL} ل (6–10°م) | حجم صيد >35 سم`, `🐍 Maghreb Eel Standard: ${tankM3} m³ RAS (23–25°C) | ${chillTankL} L live cold-chain (6–10°C) | Catch >35 cm`),
+      ],
+    };
+  }
+
+  if (speciesId === 'catfish_clarias') {
+    const tankM3 = Number(Math.max(1, totalKg / 80).toFixed(1));
+    const dailyExchangeL = Math.round(tankM3 * 1000 * 0.25);
+    const tempAlert = temp < 20 || temp > 34;
+    return {
+      speciesId,
+      instituteSourceTitle: pick(lang, 'دليل الفاو FAO لتربية السلور الأفريقي المكثف (Clarias gariepinus)', 'FAO Intensive African Catfish (Clarias gariepinus) Farming Standard'),
+      stageTitle: pick(lang, 'سعة الأحواض عالية الكثافة (80 كجم/م³)، التبديل المائي ومنع الافتراس', 'High-Density Tank Sizing (80 kg/m³), Ammonia Flush & Grading'),
+      kpi1Label: pick(lang, 'حجم الحوض المكثف (80 كجم/م³)', 'Intensive Tank Vol (80 kg/m³)'),
+      kpi1Value: `${tankM3} m³`,
+      kpi1Sub: `${Math.round(totalKg)} kg ${pick(lang, 'كتلة حيوية', 'biomass')}`,
+      kpi2Label: pick(lang, 'تجديد الماء اليومي (ضد الأمونيا)', 'Daily Water Exchange'),
+      kpi2Value: `${dailyExchangeL.toLocaleString()} L`,
+      kpi2Sub: pick(lang, '25% يومياً (أو ربط بالأكوابونيك)', '25%/day flush or aquaponic reuse'),
+      kpi3Label: pick(lang, 'الحرارة المثلى للنمو الصاروخي', 'Peak Growth Temp'),
+      kpi3Value: '25–30 °C',
+      kpi3Sub: `FCR 1.15–1.35 · 5–6 mo`,
+      kpi4Label: pick(lang, 'دورية الفرز الإلزامية', 'Mandatory Grading Cycle'),
+      kpi4Value: '14–21 d',
+      kpi4Sub: pick(lang, 'ضروري أول 60 يوماً ضد الافتراس', 'Critical first 60d anti-cannibalism'),
+      alertTriggered: tempAlert,
+      alertTitle: temp < 20 ? pick(lang, 'ماء بارد للسلور (<20°م)!', 'Water Too Cool for Clarias (<20°C)!') : pick(lang, 'حرارة حرجة (>34°م)!', 'Extreme Heat (>34°C)!'),
+      alertBody: pick(lang, 'دون 20°م تنخفض مناعة السلور وشهيته وتظهر الفطريات؛ حافظ على 25–30°م مع سيفون قاعي للفضلات.', 'Below 20°C catfish immunity and feed conversion drop sharply; stabilize 25–30°C and siphon bottom sludge daily.'),
+      facilitySpecs: [
+        { label: pick(lang, 'ميزة التنفس الجوي للسلور', 'Air-breathing adaptation'), value: pick(lang, 'يتحمل نقص الأكسجين لكنه يختنق بتراكم الأمونيا >0.1 mg/L', 'Breathes air but still requires NH₃ <0.05 mg/L via flushing') },
+        { label: pick(lang, 'ربط ماء الصرف بالزراعة', 'Nutrient-rich effluent reuse'), value: pick(lang, 'ماء السلور الغني بالنترات ممتاز لسقي الخضر والأشجار', 'Ideal nitrogen-rich water for crops & date palms') },
+      ],
+      protocolSpecs: [
+        { label: pick(lang, 'توزيع الوجبات بالظلام والغسق', 'Evening/twilight ration bias'), value: pick(lang, 'تقديم 60% من الحصة بعد العصر وأول الليل لشهية قصوى', 'Feed 60% of daily ration late afternoon/dusk for peak FCR') },
+      ],
+      warnings: [
+        { signal: pick(lang, 'تآكل الشوارب أو تشقق الرأس (Crack-head / Broken skull)', 'Worn barbels or "broken-skull" necrotic syndrome'), cause: pick(lang, 'نقص فيتامين C أو مياه ملوثة عالية الأمونيا', 'Vitamin C deficiency or chronic high ammonia/nitrite'), action: pick(lang, 'تبديل ماء فوري 40% + تدعيم العلف بفيتامين C 200 ملغ/كجم علف', 'Flush 40% water immediately & supplement 200 mg Vitamin C/kg feed') },
+      ],
+      qualityRoadmap: [
+        { timing: pick(lang, 'كل أسبوعين في الشهر الأول', 'Biweekly first 2 months'), control: pick(lang, 'فرز الإصبعيات لغربال موحد الحجم', 'Grade fingerlings into uniform size classes'), details: pick(lang, 'يحقق بقاءً >90% إلى الوزن التسويقي', 'Boosts harvest survival past 90%') },
+      ],
+      summaryNotes: [
+        pick(lang, `🐟 معيار FAO للسلور: حوض ${tankM3} م³ (80 كجم/م³) | تجديد ${dailyExchangeL} ل/يوم | 25–30°م | فرز كل 14–21 يوماً`, `🐟 FAO Clarias Standard: ${tankM3} m³ tank (80 kg/m³) | ${dailyExchangeL} L/d exchange | 25–30°C`),
+      ],
+    };
+  }
+
+  if (speciesId === 'pikeperch_trout') {
+    const tankM3 = Number(Math.max(1, totalKg / 28).toFixed(1));
+    const tempDanger = temp > 21;
+    return {
+      speciesId,
+      instituteSourceTitle: pick(lang, 'معايير FAO / CNRDPA لمياه السدود الجبلية الباردة (التروتة القزحية والساندر)', 'FAO / CNRDPA Coldwater Trout & Pikeperch Engineering Standard'),
+      stageTitle: pick(lang, 'حساب حجم المجاري والأقفاص، سقف الأكسجين العالي (>7 ملغ/ل) والوقاية الحرارية', 'Raceway/Cage Volume, High Dissolved Oxygen (>7 mg/L) & Thermal Cutoff'),
+      kpi1Label: pick(lang, 'حجم المجرى / القفص (28 كجم/م³)', 'Raceway / Cage Vol (28 kg/m³)'),
+      kpi1Value: `${tankM3} m³`,
+      kpi1Sub: `${Math.round(totalKg)} kg ${pick(lang, 'كتلة حيوية', 'biomass')}`,
+      kpi2Label: pick(lang, 'الأكسجين الإلزامي الحرج', 'Strict Dissolved Oxygen'),
+      kpi2Value: '> 7.0 mg/L',
+      kpi2Sub: pick(lang, 'خطر اختناق التروتة دون 5.5 ملغ/ل', 'Trout hypoxia below 5.5 mg/L'),
+      kpi3Label: pick(lang, 'حرارة الماء المثلى', 'Optimal Temp Window'),
+      kpi3Value: '10–18 °C',
+      kpi3Sub: pick(lang, 'التروتة 10–17°م · الساندر 18–24°م', 'Trout 10–17°C · Sandre 18–24°C'),
+      kpi4Label: pick(lang, 'كفاءة التحويل عالية البروتين', 'High-Protein Feed Spec'),
+      kpi4Value: '42–48% CP',
+      kpi4Sub: `FCR 1.05–1.22 · ${pick(lang, 'علف غارق', 'sinking')}`,
+      alertTriggered: tempDanger,
+      alertTitle: pick(lang, `خطر حرارة المياه (>21°م): تهديد فوري للتروتة القزحية!`, `Water Overheat Alert (>21°C): Immediate Trout Mortality Risk!`),
+      alertBody: pick(lang, 'فوق 20°م أوقف التغذية كلياً للتروتة، ضخ أكسجين نقي/شغّل الشلالات وزد ضخ مياه العيون الباردة (أو خصص الحوض للساندر الذي يتحمل حتى 24°م).', 'Above 20°C halt trout feeding completely, inject pure oxygen/cool spring water, or reserve warm periods strictly for Pikeperch (<25°C).'),
+      facilitySpecs: [
+        { label: pick(lang, 'إضاءة وهندسة الساندر (Pikeperch)', 'Pikeperch dim-light tank spec'), value: pick(lang, 'إضاءة خافتة <50 لوكس + جدران داكنة لتفادي صدمة التوتر', 'Low light (<50 lux) & dark walls to minimize handling stress') },
+        { label: pick(lang, 'تجديد المياه بالعيون/المجاري', 'Cold spring exchange rate'), value: pick(lang, 'تدفق ≥ 0.8–1.5 لتر/ثانية لكل 100 كجم تروتة', 'Flow ≥ 0.8–1.5 L/s per 100 kg trout biomass') },
+      ],
+      protocolSpecs: [
+        { label: pick(lang, 'سلامة المناولة والشباك', 'Stress-free knotless handling'), value: pick(lang, 'شباك ناعمة بدون عقد + منع الصدمات الحادة أثناء الفرز', 'Use fine knotless dip nets & handle gently in low light') },
+      ],
+      warnings: [
+        { signal: pick(lang, 'التفاف قرب فتحات التدفق أو بهتان الخياشيم', 'Crowding near fresh inlets or pale swollen gills'), cause: pick(lang, 'نقص DO أو ارتفاع المواد العالقة TSS أو حرارة >20°م', 'DO drop, high suspended silt/solids or >20°C water'), action: pick(lang, 'أوقف العلف فوراً، نظف الشبكة، وزد الأكسجين النقي', 'Stop feeding, clear intake screens & inject supplemental O₂') },
+      ],
+      qualityRoadmap: [
+        { timing: pick(lang, 'مراقبة مرتين يومياً صيفاً', 'Twice daily summer check'), control: pick(lang, 'فحص الحرارة القصوى عند 16:00 والأكسجين قبل الفجر', 'Log 16:00 peak temp & pre-dawn DO daily'), details: pick(lang, 'تأمين التروتة قبل حلول موجات الحر', 'Prevents sudden summer fish kills') },
+      ],
+      summaryNotes: [
+        pick(lang, `🐟 معيار التروتة والساندر: حجم ${tankM3} م³ (28 كجم/م³) | DO > 7.0 mg/L | علف 42–48% غارق | حرارة تروتة 10–17°م`, `🐟 Trout & Sandre Standard: ${tankM3} m³ (28 kg/m³) | DO > 7.0 mg/L | 42–48% CP sinking`),
       ],
     };
   }

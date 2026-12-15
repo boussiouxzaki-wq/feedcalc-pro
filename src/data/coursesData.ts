@@ -1,14 +1,26 @@
 import { COURSES_PART_1, IconCourse } from './coursesDataPart1';
 import { COURSES_PART_2 } from './coursesDataPart2';
+import { COURSES_KNOWLEDGE } from './coursesDataKnowledge';
 
 export type {
   IconCourse,
   CourseModule,
   CourseConceptNode,
   CourseQuizQuestion,
+  ScientificBenchmark,
+  ProjectPhaseChecklist,
+  RiskDiagnosticRow,
+  ProjectEconomicsProfile,
 } from './coursesDataPart1';
 
-export const ICON_COURSES: IconCourse[] = [...COURSES_PART_1, ...COURSES_PART_2];
+export { getCourseProjectBlueprint } from './coursesMasteryEnrichment';
+export type { CourseProjectBlueprint } from './coursesMasteryEnrichment';
+
+export const ICON_COURSES: IconCourse[] = [
+  ...COURSES_PART_1,
+  ...COURSES_PART_2,
+  ...COURSES_KNOWLEDGE,
+];
 
 export function getCourseByIconId(iconId: string): IconCourse | undefined {
   return ICON_COURSES.find((c) => c.iconId === iconId);

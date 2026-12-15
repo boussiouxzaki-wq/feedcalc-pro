@@ -549,6 +549,14 @@ ${devLine}`;
               <p className="text-xs text-slate-500">
                 {species.id === 'aquaponics'
                   ? (lang === 'ar' ? 'الأكوابونيك — المائيات المدمجة مع الفلاحة' : lang === 'fr' ? 'Aquaponie — Pisciculture & Plantes' : 'Integrated Aquaponics System')
+                  : species.id === 'mullet'
+                  ? (lang === 'ar' ? 'سمك بوري المياه العذبة — استزراع مختلط' : lang === 'fr' ? 'Mulet en Eau Douce — Polyculture' : 'Freshwater Mullet Polyculture')
+                  : species.id === 'eel'
+                  ? (lang === 'ar' ? 'صيد وتربية الأنقليس (الجزائر وتونس) — CITES/RAS' : lang === 'fr' ? 'Anguille Européenne (Algérie/Tunisie) — CITES/RAS' : 'European Eel Capture & RAS')
+                  : species.id === 'catfish_clarias'
+                  ? (lang === 'ar' ? 'السلور الأفريقي المياه العذبة (Clarias)' : lang === 'fr' ? 'Silure Africain (Clarias gariepinus)' : 'African Catfish (Clarias)')
+                  : species.id === 'pikeperch_trout'
+                  ? (lang === 'ar' ? 'المياه الباردة — الساندر والتروتة القزحية' : lang === 'fr' ? 'Eaux Fraîches — Sandre & Truite' : 'Coldwater Trout & Pikeperch')
                   : species.id === 'marine_fishing'
                   ? (lang === 'ar' ? 'الصيد البحري والمصايد الساحلية' : lang === 'fr' ? 'Pêche Maritime & Côtière' : 'Marine Capture Fishery')
                   : species.id === 'inland_fishing'

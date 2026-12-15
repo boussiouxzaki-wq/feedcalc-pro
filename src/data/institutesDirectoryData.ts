@@ -204,20 +204,24 @@ export function getInstitutesDirectory(lang: Language): InstituteDirectoryEntry[
         'Aquakultur-Forschungszentrum CNRDPA & FAO-Handbücher',
         '国家渔业与水产养殖研发中心 (CNRDPA) 与 FAO 水产规范'
       ),
-      regionScope: pick(lang, 'الأكوابونيك، الصيد البحري والقاري، الأسماك القارية والبحرية والسبيرولينا', 'Aquaponics, Marine & Inland Fisheries, Tilapia, Carp, Seabass, IMTA & Spirulina'),
+      regionScope: pick(lang, 'الأكوابونيك، بوري المياه العذبة، صيد وتربية الأنقليس (الجزائر/تونس)، السلور، التروتة/الساندر والمصايد', 'Aquaponics, Freshwater Mullet, Maghreb Eel, African Catfish, Trout/Pikeperch & Capture Fisheries'),
       domainGroup: 'livestock_aqua',
       publications: [
-        pick(lang, 'مدونة السلوك للصيد الرشيد FAO، دليل FAO 589 للأكوابونيك، ودلائل CNRDPA للمصايد بالسدود والبحار', 'FAO Code of Conduct, FAO Paper 589 Small-Scale Aquaponics & CNRDPA Marine/Reservoir Manuals'),
-        pick(lang, 'الدليل التقني للبلطي المدمج وسلسلة التبريد السمكية بالثلج المجروش (0–2°م)', 'CNRDPA Integrated Tilapia-Irrigation & Cold-Chain Flake Ice Handling Guides'),
+        pick(lang, 'مدونة السلوك للصيد الرشيد FAO، دليل FAO 589 للأكوابونيك، ودلائل CNRDPA للمصايد والأنقليس بالبحيرات', 'FAO Code of Conduct, FAO Paper 589 Aquaponics & CNRDPA Lagoon/Eel/Reservoir Manuals'),
+        pick(lang, 'الدليل التقني للبلطي وبوري المياه العذبة والسلور وسلسلة التبريد السمكية بالثلج المجروش (0–2°م)', 'CNRDPA Freshwater Mullet, Tilapia, Catfish & Cold-Chain Flake Ice Guides'),
       ],
       summary: pick(
         lang,
-        'يغطي موازنة الأكوابونيك المغلق (السمك ← الفلتر الحيوي ← الخضر المائية بمعدل 45–70 جم علف/م² وتوفير 90% من الماء)، معايير الصيد المستدام (الراحة البيولوجية، الشباك ≥40–60 ملم، الثلج 1.2–1.6:1)، وجودة المياه المائية.',
-        'Covers closed-loop Aquaponics sizing (fish -> biofilter -> hydroponic beds at 45–70 g feed/m² with 90% water savings), sustainable capture fisheries, and aquaculture DO/water-quality standards.'
+        'يغطي موازنة الأكوابونيك المغلق (45–70 جم علف/م²)، تأقلم بوري المياه العذبة، تسيير مصايد وتربية الأنقليس بالبحيرات (الأوبيرة، الملاح، إشكل، بنزرت) وفق CITES/GFCM، السلور المكثف، وأسماك المياه الباردة بالسدود.',
+        'Covers closed-loop Aquaponics sizing (45–70 g/m²), freshwater Mullet polyculture, Maghreb European Eel lagoon fishery & RAS (Oubeira, Mellah, Ichkeul, Bizerte) under CITES/GFCM, Clarias catfish, and reservoir coldwater Trout/Pikeperch.'
       ),
       officialNote: 'cnrdpa.dz · fao.org/fishery',
       modules: [
         { id: 'aquaponics', label: pick(lang, 'الأكوابونيك (المائيات المدمجة بالفلاحة)', 'Aquaponics (Integrated Fish + Crops)'), benchmark: 'pH 6.8–7.0 · 45–70 g/m² · FAO 589' },
+        { id: 'mullet', label: pick(lang, 'سمك بوري المياه العذبة', 'Freshwater Mullet Polyculture'), benchmark: '28–34% CP · 0–5 ppt acclimation' },
+        { id: 'eel', label: pick(lang, 'صيد وتربية الأنقليس (الجزائر/تونس)', 'Eel Fishing & RAS (Algeria/Tunisia)'), benchmark: 'CITES >35cm · 6–10°C live · RAS 24°C' },
+        { id: 'catfish_clarias', label: pick(lang, 'السلور الأفريقي المياه العذبة', 'African Catfish (Clarias)'), benchmark: '25–30°C · 80 kg/m³ · FCR 1.2' },
+        { id: 'pikeperch_trout', label: pick(lang, 'التروتة القزحية والساندر', 'Rainbow Trout & Pikeperch'), benchmark: '10–17°C Trout · DO >7 mg/L' },
         { id: 'marine_fishing', label: pick(lang, 'الصيد البحري والمصايد الساحلية', 'Marine & Coastal Capture Fishery'), benchmark: 'Ice 1.2–1.6:1 · Mesh ≥40mm · <2°C' },
         { id: 'inland_fishing', label: pick(lang, 'الصيد القاري والسدود والبحيرات', 'Inland / Reservoir Capture Fishery'), benchmark: 'Mesh ≥60mm · Spawning rest' },
         { id: 'tilapia', label: pick(lang, 'البلطي النيلي (مندمج بالسقي)', 'Tilapia (Agri-Integrated)'), benchmark: '26–30°C · DO >4.5 mg/L' },

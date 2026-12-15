@@ -101,14 +101,66 @@ export function getFeedingSchedule(species: Species, lang: Language = 'ar'): {
         feedingTimes: times[lang] || times.en,
       };
     }
-    if (species.id === 'seabass') {
+    if (species.id === 'eel') {
       const times: Record<Language, string[]> = {
-        ar: ['الصباح (7:00)', 'المساء (17:00)'],
-        en: ['Morning (7:00 AM)', 'Evening (5:00 PM)'],
-        fr: ['Matin (07:00)', 'Soir (17:00)'],
-        es: ['Mañana (07:00)', 'Tarde (17:00)'],
-        de: ['Morgens (07:00)', 'Abends (17:00)'],
-        zh: ['早晨 (07:00)', '傍晚 (17:00)'],
+        ar: [
+          'الفجر (05:30 — إضاءة خافتة): صيد الكابيتشاد أو توزيع عجينة/حبيبات الأنقليس بزاوية مظللة',
+          'الظهيرة (13:00 — RAS فقط): تغذية 35% من الحصة مع فحص الأكسجين (>6 ملغ/ل) والمصافي',
+          'الغروب والليل (19:30): الوجبة الرئيسية للأنقليس أو تبريد المصيد الحي فوراً عند 6–10°م',
+        ],
+        en: [
+          'Dawn (05:30 dim light): Harvest fyke nets OR offer morning eel paste/sinking ration in shaded corner',
+          'Midday (13:00 RAS): Feed 35% split ration while verifying DO (>6 mg/L) & fine overflow screens',
+          'Dusk / Night (19:30): Primary nocturnal eel feed OR chill live lagoon catch immediately to 6–10°C O₂',
+        ],
+        fr: [
+          'Aube (05:30 pénombre) : Relevage des capetchades OU ration matinale granulés/pâte à l\'ombre',
+          'Midi (13:00 RAS) : 35% de ration et contrôle O₂ (>6 mg/L) + grilles anti-évasion',
+          'Crépuscule (19:30) : Repas nocturne principal ou mise en vivier oxygéné à 6–10°C',
+        ],
+        es: [
+          'Alba (05:30 penumbra): Levante de nasas fyke O ración matutina sumergible bajo sombra',
+          'Mediodía (13:00 RAS): 35% de ración verificando O₂ (>6 mg/L) y mallas antifuga',
+          'Anochecer (19:30): Comida nocturna principal o enfriado vivo oxigenado a 6–10°C',
+        ],
+        de: [
+          'Morgengrauen (05:30): Reusen heben ODER gedimmte Morgenfütterung',
+          'Mittag (13:00 RAS): 35%-Teilration mit O₂-Kontrolle (>6 mg/L) & Ausbruchsschutz',
+          'Abenddämmerung (19:30): Hauptnachtfütterung oder 6–10°C Lebendkühlung',
+        ],
+        zh: [
+          '黎明 (05:30 弱光)：起收鳗笼或遮光区投喂开口糊料/沉性料',
+          '午后 (13:00 RAS)：补喂35%日粮并核查溶氧(>6 mg/L)及溢流防逃网',
+          '黄昏夜间 (19:30)：夜行主餐投喂或野生鳗6–10°C纯氧活运降温',
+        ],
+      };
+      return {
+        feedingFrequency: 3,
+        feedingTimes: times[lang] || times.en,
+      };
+    }
+    if (species.id === 'catfish_clarias') {
+      const times: Record<Language, string[]> = {
+        ar: ['الصباح الباكر (06:30)', 'العصر (16:00)', 'أول الليل (20:30 — قمة نشاط السلور)'],
+        en: ['Early Morning (06:30 AM)', 'Late Afternoon (4:00 PM)', 'Evening Dusk (8:30 PM — peak Clarias activity)'],
+        fr: ['Tôt le matin (06:30)', 'Fin d\'après-midi (16:00)', 'Début de nuit (20:30 — pic d\'activité)'],
+        es: ['Madrugada (06:30)', 'Tarde (16:00)', 'Noche temprana (20:30 — pico de actividad)'],
+        de: ['Frühmorgens (06:30)', 'Nachmittags (16:00)', 'Abends (20:30 — Clarias-Aktivitätsgipfel)'],
+        zh: ['清晨 (06:30)', '傍晚 (16:00)', '入夜 (20:30 — 鲶鱼摄食高峰)'],
+      };
+      return {
+        feedingFrequency: 3,
+        feedingTimes: times[lang] || times.en,
+      };
+    }
+    if (species.id === 'seabass' || species.id === 'pikeperch_trout') {
+      const times: Record<Language, string[]> = {
+        ar: ['الصباح (07:30 — بعد فحص DO >7 ملغ/ل للتروتة)', 'المساء (17:00 — خافت الإضاءة للساندر)'],
+        en: ['Morning (07:30 AM — verify DO >7 mg/L)', 'Evening (5:00 PM — dim light for Pikeperch)'],
+        fr: ['Matin (07:30 — contrôle O₂ >7 mg/L)', 'Soir (17:00 — lumière tamisée pour sandre)'],
+        es: ['Mañana (07:30 — verificar O₂ >7 mg/L)', 'Tarde (17:00 — luz tenue para lucioperca)'],
+        de: ['Morgens (07:30 — O₂ >7 mg/L prüfen)', 'Abends (17:00 — gedimmt für Zander)'],
+        zh: ['早晨 (07:30 — 核查溶氧>7 mg/L)', '傍晚 (17:00 — 梭鲈需遮光投喂)'],
       };
       return {
         feedingFrequency: 2,
@@ -1587,7 +1639,19 @@ export function calculateFeed(
   let waterTempMultiplier = 1.0;
 
   if (!isNaN(tempC)) {
-    if (
+    if (species.id === 'pikeperch_trout') {
+      const isPikeperch = feedType.id === 'pikeperch_ras_48';
+      if (tempC < 8) {
+        tempFactor = 0.55;
+        notes.push(getLocalizedNote(lang, `❄️ ماء بارد جداً (${tempC}°م): خفض تغذية التروتة/الساندر إلى 55%`, `❄️ Very cold water (${tempC}°C): trim trout/pikeperch feed to 55%`));
+      } else if (tempC <= (isPikeperch ? 24 : 18)) {
+        tempFactor = 1.0;
+        notes.push(getLocalizedNote(lang, `✅ حرارة المياه الباردة/المعتدلة مثالية (${tempC}°م): أقصى كفاءة تحويل (${isPikeperch ? '18–24°م للساندر' : '10–17°م للتروتة'})`, `✅ Optimal coolwater zone (${tempC}°C): peak growth conversion (${isPikeperch ? '18–24°C Pikeperch' : '10–17°C Trout'})`));
+      } else {
+        tempFactor = tempC > 25 ? 0.35 : 0.7;
+        notes.push(getLocalizedNote(lang, `🔥 تنبيه حراري قاتل (${tempC}°م): المياه الدافئة تسبب نقص الأكسجين الحاد للتروتة (>20°م) والساندر (>25°م) — خفّض/أوقف العلف وزد التهوية فوراً!`, `🔥 Critical heat stress (${tempC}°C): reduce/halt feeding above 20°C (trout) or 25°C (pikeperch) & boost oxygen!`));
+      }
+    } else if (
       species.category === 'aquatic' &&
       species.id !== 'marine_fishing' &&
       species.id !== 'inland_fishing'
@@ -2641,6 +2705,55 @@ export function calculateFeed(
         lang,
         `🌿 ربط الأكوابونيك الفعلي (${ratioGPerSqm} جم علف/م²/يوم): علف الأسماك اليومي (${dailyFeedTotalKg.toFixed(2)} كجم) يغذّي ${coupledPlantSqm} م² خضر مائية، ينتج ~${estMonthlyVegKg} كجم خضر/شهر، ويحتاج فلتر K1 حيوي ${biofilterK1L} لتر وحوض ${recommendedTankM3} م³ عند pH 6.8–7.0.`,
         `🌿 Coupled Aquaponics Balance (${ratioGPerSqm} g/m²/day): ${dailyFeedTotalKg.toFixed(2)} kg daily fish pellets sustain ${coupledPlantSqm} m² hydroponic crops (~${estMonthlyVegKg} kg veg/mo) with ${biofilterK1L} L K1 biofilter & ${recommendedTankM3} m³ tank @ pH 6.8–7.0.`
+      )
+    );
+  } else if (species.id === 'mullet') {
+    const totalBiomassKg = weightKg * count;
+    const pondSqm = Math.max(20, Math.round(count / 2.0));
+    const polycultureCarpTilapia = Math.round(count * 1.5);
+    notes.push(
+      getLocalizedNote(
+        lang,
+        `🐟 بوري المياه العذبة (استزراع مختلط FAO): لكتلة ${Math.round(totalBiomassKg)} كجم يُنصح ببركة ترابية ${pondSqm} م² (2 سمكة/م²) مع إمكانية دمج ~${polycultureCarpTilapia} كارب/بلطي؛ ضع شبك منع القفز بارتفاع 40 سم وخفّض ملوحة الزريعة تدريجياً (≤5 ppt/يوم).`,
+        `🐟 Freshwater Mullet Polyculture: ${Math.round(totalBiomassKg)} kg biomass fits a ${pondSqm} m² pond (~2 fish/m²) alongside ~${polycultureCarpTilapia} carp/tilapia; install 40 cm jump nets & acclimate estuary fry ≤5 ppt/day.`
+      )
+    );
+  } else if (species.id === 'eel') {
+    const totalBiomassKg = weightKg * count;
+    const isCapture = feedType.id === 'eel_lagoon_capture_live';
+    const tankM3 = Math.max(0.5, Number((totalBiomassKg / 65).toFixed(1)));
+    const iceOrLiveTankL = Math.max(80, Math.round(totalBiomassKg * 2.5));
+    notes.push(
+      isCapture
+        ? getLocalizedNote(
+            lang,
+            `🐍 صيد أنقليس البحيرات (الأوبيرة/الملاح/إشكل/بنزرت): لكمية ${Math.round(totalBiomassKg)} كجم جهّز حوض نقل حي مبرد 6–10°م بسعة ~${iceOrLiveTankL} لتر وأكسجين نقي، مع الالتزام بالحجم القانوني >30–35 سم وحصص GFCM/CITES.`,
+            `🐍 Lagoon Eel Capture (Algeria/Tunisia): For ${Math.round(totalBiomassKg)} kg catch prepare ~${iceOrLiveTankL} L chilled oxygenated transport (6–10°C), honor >30–35 cm minimum size & GFCM/CITES quotas.`
+          )
+        : getLocalizedNote(
+            lang,
+            `🐍 تربية الأنقليس RAS: لكتلة ${Math.round(totalBiomassKg)} كجم يلزم حوض RAS معتم نسبياً بحجم ${tankM3} م³ (~65 كجم/م³)، أكسجين >6 ملغ/ل، مصافي فائض محكمة ضد التسلق، وفرز حجمي كل 4 أسابيع.`,
+            `🐍 Eel RAS Farming: ${Math.round(totalBiomassKg)} kg biomass requires ~${tankM3} m³ shaded RAS tank (~65 kg/m³), DO >6 mg/L, anti-escape overflow mesh & 4-week size grading.`
+          )
+    );
+  } else if (species.id === 'catfish_clarias') {
+    const totalBiomassKg = weightKg * count;
+    const tankM3 = Math.max(1, Number((totalBiomassKg / 80).toFixed(1)));
+    notes.push(
+      getLocalizedNote(
+        lang,
+        `🐟 السلور الأفريقي (Clarias): لكتلة ${Math.round(totalBiomassKg)} كجم يكفي حوض إسمنتي/RAS بحجم ${tankM3} م³ (كثافة ~80 كجم/م³) مع تغيير ماء 25%/يوم لخفض الأمونيا وفرز الصغار كل 2–3 أسابيع.`,
+        `🐟 African Catfish (Clarias): ${Math.round(totalBiomassKg)} kg biomass requires ~${tankM3} m³ tank (~80 kg/m³); flush 25% water daily for ammonia control & size-grade juveniles every 2–3 weeks.`
+      )
+    );
+  } else if (species.id === 'pikeperch_trout') {
+    const totalBiomassKg = weightKg * count;
+    const tankM3 = Math.max(1, Number((totalBiomassKg / 28).toFixed(1)));
+    notes.push(
+      getLocalizedNote(
+        lang,
+        `🐟 المياه الباردة (تروتة/ساندر): لكتلة ${Math.round(totalBiomassKg)} كجم يلزم مجرى/قفص بحجم ${tankM3} م³ بأكسجين عالٍ >7 ملغ/ل وإضاءة خافتة للساندر مع مراقبة صارمة لعدم تجاوز الحرارة 20°م للتروتة.`,
+        `🐟 Coldwater Trout / Pikeperch: ${Math.round(totalBiomassKg)} kg biomass needs ~${tankM3} m³ raceway/cage with DO >7 mg/L; keep water <20°C for trout and dim lighting for sandre.`
       )
     );
   }
