@@ -60,9 +60,67 @@ class RootErrorBoundary extends React.Component<{ children: React.ReactNode }, E
 }
 
 if (import.meta.env.PROD) {
-  // Automatically register service worker in production builds for 100% offline operation
-  registerSW({
+  // Automatically register & aggressively keep the Service Worker updated in production PWA/TWA builds
+  const RELOAD_GUARD_KEY = 'feedcalc_sw_reloaded_at';
+  let isReloadingForUpdate = false;
+  const hadControllerInitially =
+    typeof navigator !== 'undefined' &&
+    'serviceWorker' in navigator &&
+    Boolean(navigator.serviceWorker.controller);
+
+  const safelyReloadOnce = () => {
+    if (isReloadingForUpdate) return;
+    try {
+      const last = Number(sessionStorage.getItem(RELOAD_GUARD_KEY) || '0');
+      if (Date.now() - last < 15000) return;
+      sessionStorage.setItem(RELOAD_GUARD_KEY, String(Date.now()));
+    } catch {
+      // Ignore storage access errors
+    }
+    isReloadingForUpdate = true;
+    window.location.reload();
+  };
+
+  if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      // Only auto-reload when upgrading an existing installed controller (not first-time install)
+      if (hadControllerInitially) {
+        safelyReloadOnce();
+      }
+    });
+  }
+
+  const updateSW = registerSW({
     immediate: true,
+    onNeedRefresh() {
+      updateSW(true);
+    },
+    onRegisteredSW(swUrl, registration) {
+      if (!registration) return;
+
+      const checkForUpdate = () => {
+        if (!navigator.onLine) return;
+        fetch(swUrl, { cache: 'no-store' })
+          .then((res) => {
+            if (res.status === 200) {
+              return registration.update();
+            }
+          })
+          .catch(() => {
+            // Silently ignore offline/network errors
+          });
+      };
+
+      // Check shortly after launch, on foreground focus, on reconnect, and every 15 minutes
+      setTimeout(checkForUpdate, 3000);
+      setInterval(checkForUpdate, 15 * 60 * 1000);
+      window.addEventListener('online', checkForUpdate);
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') {
+          checkForUpdate();
+        }
+      });
+    },
     onOfflineReady() {
       console.log('Smart Feed Calculator is ready for 100% offline usage.');
     },
