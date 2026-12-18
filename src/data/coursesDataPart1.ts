@@ -702,13 +702,13 @@ export const COURSES_PART_1: IconCourse[] = [
     emoji: '🐑',
     levelAr: 'مبتدئ ← محترف',
     levelEn: 'Beginner → Pro',
-    durationMinutes: 60,
+    durationMinutes: 105,
     learnAnythingSlug: 'agriculture',
     learnAnythingTitleEn: 'Ruminant & Sheep Nutrition',
     titleAr: 'دورة تغذية وتسمين الأغنام والحملان',
     titleEn: 'Sheep & Lamb Fattening, Rumen Balance & Flushes',
-    summaryAr: 'تعلم التوازن الحرج بين العلف المركز والمالئ (الخشنة) لتفادي الحموضة والتخمة، التدرج الصحيح، وبرامج التسمين السريع للحملان.',
-    summaryEn: 'Master concentrate-to-forage ratios, acidosis prevention, creep feeding, and high-gain lamb finishing.',
+    summaryAr: 'تعلم التوازن الحرج بين العلف المركز والمالئ لتفادي الحموضة، برامج التسمين السريع للحملان، العناصر المعدنية الكبرى والصغرى، خطر تسمم النحاس، والمقارنة بين قوالب اللّحس والخلطات السائبة.',
+    summaryEn: 'Master concentrate-to-forage ratios, acidosis prevention, creep feeding, essential macro/trace minerals, sheep copper toxicity limits, and loose minerals vs lick blocks.',
     prerequisitesAr: ['تشريح الكرش الأربعة لدى المجترات', 'الفرق بين المادة الجافة (DM) والوزن الرطب'],
     prerequisitesEn: ['Ruminant 4-chamber digestion', 'Dry Matter (DM) vs As-Fed intake'],
     conceptNodes: [
@@ -716,6 +716,8 @@ export const COURSES_PART_1: IconCourse[] = [
       { id: 'sh-2', labelAr: 'الوقاية من الحماض الكرشي', labelEn: 'Acidosis & Enterotoxemia', tagAr: 'وقاية', tagEn: 'Health', learnAnythingTopic: 'veterinary-medicine' },
       { id: 'sh-3', labelAr: 'الدفع الغذائي للتلقيح (Flushing)', labelEn: 'Ewe Flushing Nutrition', tagAr: 'تكاثر', tagEn: 'Breeding', learnAnythingTopic: 'reproduction' },
       { id: 'sh-4', labelAr: 'الأملاح والوقاية من حصوات البول', labelEn: 'Ca:P Ratio & Urinary Calculi', tagAr: 'معادن', tagEn: 'Minerals', learnAnythingTopic: 'chemistry' },
+      { id: 'sh-5', labelAr: 'سمية النحاس ونسبة Cu:Mo:S', labelEn: 'Copper Toxicity & Cu:Mo:S', tagAr: 'سمية', tagEn: 'Toxicology', learnAnythingTopic: 'veterinary-medicine' },
+      { id: 'sh-6', labelAr: 'الخلطات السائبة مقابل قوالب اللّحس', labelEn: 'Loose Minerals vs Blocks', tagAr: 'مكملات', tagEn: 'Supplements', learnAnythingTopic: 'nutrition' },
     ],
     modules: [
       {
@@ -788,12 +790,12 @@ export const COURSES_PART_1: IconCourse[] = [
         keyPointsAr: [
           'التحصين ضد التسمم المعوي (الكولستريديا) قبل تغييرات العلف المكثفة بأسبوعين.',
           'نقص الماء ولو لنصف يوم يقلل أكل العلف فوراً ويزيد خطر الحصوات.',
-          'توفير قوالب الأملاح المعدنية (خالية من النحاس) بشكل حر في الحظيرة.'
+          'توفير مكمل معدني سائب (أو قالب عند الضرورة) خالٍ من النحاس المضاف وبشكل حر في مكان جاف ومظلل.'
         ],
         keyPointsEn: [
           'Vaccinate against enterotoxemia (CD&T) 2 weeks before intensive grain feeding.',
           'Clean, unrestricted water prevents feed refusal and concentrates dilution.',
-          'Provide copper-free free-choice mineral blocks continuously.'
+          'Provide copper-free free-choice loose mineral supplements in a dry shaded feeder.'
         ],
         exerciseAr: 'استخدم زر تصدير PDF من نتائج الحاسبة لطباعة جدول الحصص للعمال.',
         exerciseEn: 'Export a PDF ration schedule from ResultsView for daily barn feeding staff.'
@@ -817,6 +819,78 @@ export const COURSES_PART_1: IconCourse[] = [
         ],
         exerciseAr: 'افحص بطاقة ITELV للأغنام في صفحة النتائج لمعرفة طول المعلف وبروتوكول التدفيق حسب عدد رؤوسك.',
         exerciseEn: 'Check the ITELV Sheep panel in ResultsView for trough length and flushing supplement by herd size.'
+      },
+      {
+        id: 'sheep-m6',
+        titleAr: 'أهم العناصر المعدنية الكبرى والصغرى وعلامات النقص وكيفية ملاحظتها',
+        titleEn: 'Essential Macro & Trace Minerals and Deficiency Observation Guide',
+        durationMin: 15,
+        objectiveAr: 'التمييز بين المعادن الأساسية للقطيع واكتشاف علامات النقص الميدانية مبكراً قبل تدهور الإنتاج والخصوبة.',
+        objectiveEn: 'Identify core macro/trace mineral requirements and catch clinical deficiency signs early in the barn.',
+        keyPointsAr: [
+          'المعادن الكبرى (تُقاس بالنسبة المئوية): الكالسيوم والفوسفور (نسبة Ca:P لا تقل عن 2:1 لمنع الحصوات البولية في الذكور)، المغنيسيوم (نقصه يسبب كزاز المراعي وتشنجات مفاجئة في النعاج المرضعة)، الملح/الصوديوم (ينظم الشهية والماء)، والكبريت والبوتاسيوم.',
+          'السيلينيوم (0.10–0.20 ppm DM) مع فيتامين E: نقصه يظهر فوراً بـ"مرض العضلة البيضاء" في الحملان (تيبس الأرجل الخلفية، تقوس الظهر، عدم القدرة على الوقوف، أو نفوق قلبي مفاجئ)، وضعف الخصوبة واحتباس المشيمة في النعاج.',
+          'الكوبالت (0.10–0.20 ppm DM): تحتاجه بكتيريا الكرش لصنع فيتامين B12؛ نقصه يسبب هزالاً شديداً، فقدان الشهية، صوفاً خشناً جافاً، وفقر دم رغم وفرة العلف.',
+          'الزنك (20–33 ppm DM) واليود (0.50 ppm DM): نقص الزنك يظهر بتقشر الجلد حول الخطم والأظلاف وضعف تماسك الصوف وتراجع خصوبة الكباش؛ بينما يسبب نقص اليود تضخم الغدة الدرقية (الجويتر) في الرقبة وولادة حملان ضعيفة أو قليلة الصوف.',
+          'كيف تلاحظ النقص مبكراً؟ راقب القطيع يومياً عند المعلف بحثاً عن: "الوحم/البيكا" (أكل الصوف والتراب والبلاستيك = نقص فوسفور أو ملح أو كوبالت)، بطء نهوض الحملان، جفاف ولمعان الصوف، وحالات احتباس المشيمة وتأخر الشبق.'
+        ],
+        keyPointsEn: [
+          'Macro minerals: Calcium & Phosphorus (keep Ca:P ≥ 2:1 to prevent ram urinary calculi), Magnesium (deficiency triggers grass tetany tremors in lactating ewes), Salt/Sodium (intake drive), Sulfur & Potassium.',
+          'Selenium (0.10–0.20 ppm DM) + Vitamin E: deficiency causes White Muscle Disease (stiff rear legs, arched back, inability to stand, sudden cardiac death in lambs) plus retained placentas.',
+          'Cobalt (0.10–0.20 ppm DM): required by rumen microbes to synthesize Vitamin B12; deficiency causes wasting, poor appetite, rough wool, and anemia even on good forage.',
+          'Zinc (20–33 ppm DM) & Iodine (0.50 ppm DM): low Zn causes scaly skin (parakeratosis), hoof cracks, brittle wool, and poor ram fertility; low I causes thyroid goiter swelling and weak newborn lambs.',
+          'How to observe early: watch for pica (wool/dirt/plastic chewing), stiff lambs rising slowly, faded brittle fleece, low appetite, and retained placentas.'
+        ],
+        exerciseAr: 'افحص 10 نعاج و5 حملان أسبوعياً: تحسس منطقة الرقبة (الغدة الدرقية)، راقب الجلد حول الأنف والأظلاف، وتأكد من عدم وجود ظاهرة أكل الصوف أو لعق الجدران.',
+        exerciseEn: 'Run a weekly walk-through checking neck throat area (goiter), muzzle/hoof skin (Zn), lamb gait (Se), and any wool-chewing behavior (P/Co/salt).'
+      },
+      {
+        id: 'sheep-m7',
+        titleAr: 'خطر النحاس على الأغنام مقارنة بالماعز والأبقار ونسبة Cu:Mo:S',
+        titleEn: 'Copper Toxicity in Sheep vs Goats/Cattle & Cu:Mo:S Balance',
+        durationMin: 15,
+        objectiveAr: 'حماية القطيع من التسمم النحاسي المزمن والحاد وضبط التوازن الدقيق مع الموليبدينوم والكبريت.',
+        objectiveEn: 'Prevent lethal hepatic copper accumulation in sheep by managing Cu limits and Mo/S antagonists.',
+        keyPointsAr: [
+          'الأغنام هي الأكثر حساسية للنحاس بين المجترات: احتياجها الضيق جداً هو 7–10 ppm فقط من المادة الجافة (DM)، وقد يبدأ التسمم المزمن فوق 10–25 ppm، بينما تتحمل الأبقار والماعز مستويات أعلى بكثير (تُصمّم لها خلطات تحتوي 25–100+ ppm نحاس تكون قاتلة للأغنام).',
+          'كيف يحدث التسمم؟ يتراكم النحاس بصمت في الكبد لأسابيع أو أشهر دون أعراض واضحة، ثم عند أي إجهاد مفاجئ (نقل، جز صوف، طقس قاسٍ، تغيير علف) ينفجر الكبد ويطلق كمية هائلة من النحاس بالدم (أزمة انحلال دم حادة).',
+          'العلامات الحقلية والخطر القاتل: اصفرار بياض العينين واللثة (يرقان)، بول داكن بلون القهوة أو الشوكولاتة، خمول وانهيار سريع ثم نفوق مفاجئ خلال 24–48 ساعة (وبالتشريح تظهر كلى سوداء/رمادية معدنية).',
+          'تفاعل الموليبدينوم (Mo) والكبريت (S): يُفترض إبقاء نسبة النحاس إلى الموليبدينوم بين 5:1 و10:1 مع كبريت 0.15%–0.26% DM. ارتفاع النسبة عن 10:1 يضاعف خطر التسمم، بينما زيادتهما المفرطة تربط النحاس وتسبب نقصاً ثانوياً.',
+          'قاعدة ذهبية: يُمنع منعاً باتاً تقديم أملاح أو أعلاف الأبقار أو الماعز أو الدواجن أو الخنازير للأغنام، ويُمنع شرب الأغنام من أحواض غطس الأظلاف المحتوية على كبريتات النحاس، كما تزداد الحساسية في بعض السلالات المستوردة (مثل تيكسيل وسافولك).'
+        ],
+        keyPointsEn: [
+          'Sheep have the narrowest copper safety margin of all ruminants: NRC (2007) requirement is ~7–10 ppm DM, with chronic toxicity starting at >10–25 ppm DM. Cattle/goat/horse mixes (25–100+ ppm Cu) can kill sheep.',
+          'Silent mechanism: excess copper stores quietly in the liver for weeks/months until stress (transport, shearing, handling, diet shift) triggers sudden massive liver release and fatal hemolytic crisis.',
+          'Clinical warning signs: yellow eyes/gums (jaundice), dark coffee/chocolate-colored urine, sudden weakness and death within 24–48 hours (post-mortem gunmetal-dark kidneys).',
+          'Antagonist balance: keep dietary Cu:Mo ratio strictly between 5:1 and 10:1 with sulfur around 0.15%–0.26% DM. Ratios above 10:1 drive toxicity; excess Mo/S binds copper in the rumen.',
+          'Strict rule: NEVER feed cattle, goat, poultry, or swine minerals to sheep, and never allow drinking from copper-sulfate footbaths.'
+        ],
+        exerciseAr: 'اقرأ بطاقة المكونات على كيس العلف أو المكمل المعدني في مزرعتك وتأكد من عبارة "مخصّص للأغنام / بدون نحاس مضاف" وأن النحاس لا يتجاوز 10 ppm.',
+        exerciseEn: 'Audit every mineral bag and concentrate label in your barn to confirm sheep-specific formulation with zero added excess copper.'
+      },
+      {
+        id: 'sheep-m8',
+        titleAr: 'المقارنة والاختيار بين قوالب اللّحس والخلطات المعدنية السائبة',
+        titleEn: 'Mineral Lick Blocks vs Loose Mineral Mixes: Which Fits Your Flock?',
+        durationMin: 15,
+        objectiveAr: 'اختيار شكل المكمل المعدني الأضمن لصحة القطيع وميزانية المربي حسب نظام التربية.',
+        objectiveEn: 'Select between loose mineral mixes and salt/lick blocks based on sheep oral anatomy and target intake.',
+        keyPointsAr: [
+          'المأكول الفعلي (الفارق الحاسم): نظراً لبنية فم ولسان الأغنام الناعمين، غالباً لا تستطيع لعق سوى أقل من 5 جم/رأس/يوم من القالب الصلب (ما يسبب نقصاً خفياً في السيلينيوم والزنك والكوبالت)، بينما تستهلك الخلطة المعدنية السائبة بسهولة وبانتظام بمعدل 10–25 جم/رأس/يوم.',
+          'تجانس الجرعة داخل القطيع: في الخلطة السائبة يحصل كل رأس تقريباً على حصته الكاملة دون تدافع طويل أو تآكل الأسنان الأمامية؛ أما القوالب الصلبة فيحتكرها الحيوان القوي بينما تبقى النعاج الضعيفة والحملان بلا مكملات.',
+          'حماية الجو والهدر: تتفوق قوالب اللّحس فقط في سهولة التخزين ومقاومة الرطوبة بالهواء الطلق؛ أما الخلطة السائبة فتحتاج معلفاً معلقاً مظللاً ومقاوماً للمطر والغبار (ويُفضل تغطيته لحماية الفيتامينات).',
+          'الاستخدام الأمثل والتكلفة الحقيقية: لا تعتمد على القالب الصلب وحده لتغطية العناصر النادرة في النعاج العشار والمرضعة أو حملان التسمين. اختر **خلطة معدنية سائبة خاصة بالأغنام** (خالِية من النحاس المضاف) كمصدر أساسي، ويمكن الإبقاء على قالب ملح بسيط فقط كعنصر تكميلي أو في المراعي الجافة البعيدة.',
+          'نصيحة عملية للمربي: اوزن كمية الخلطة السائبة الموضوعة أسبوعياً واقسمها على عدد الرؤوس لتتأكد من أن الاستهلاك اليومي فعلاً داخل نطاق 10–25 جم/رأس/يوم (إن زاد عن ذلك فامزجها بنسبة ملح أعلى قليلاً للتحكم بالشهية، وإن قلّ فتأكد من نظافة المعلف وجفافه وتوفر الماء).'
+        ],
+        keyPointsEn: [
+          'Actual intake advantage: due to sheep soft tongues/mouths, hard lick blocks typically yield <5 g/head/day (risking hidden Se/Zn/Co deficiency), whereas loose mineral mixes reliably deliver the target 10–25 g/head/day.',
+          'Uniform intake & teeth health: loose mixes let weaker ewes and lambs meet requirements quickly without incisor wear; dominant sheep monopolize single hard blocks.',
+          'Weather & storage trade-off: blocks tolerate outdoor rain better; loose mixes require a covered, elevated, wind-shielded mineral feeder to prevent clumping and vitamin degradation.',
+          'Best-practice choice: always prefer **sheep-specific copper-free loose mineral mixes** as the primary program for breeding ewes and fattening lambs. Use plain salt/mineral blocks only as a backup on distant dry pastures.',
+          'Weekly intake check: weigh loose mineral placed minus leftover each week divided by headcount to verify consumption sits cleanly near 10–25 g/head/day.'
+        ],
+        exerciseAr: 'احسب الكمية الأسبوعية المطلوبة لقطيعك: (عدد الرؤوس × 15 جم × 7 أيام) بالكيلوجرام، وقارنها بما يستهلكه القطيع فعلياً من القالب أو الخلطة السائبة.',
+        exerciseEn: 'Calculate target weekly loose mineral weight for your flock (headcount × 15 g × 7 days) and audit real consumption.'
       },
     ],
     quiz: [
@@ -846,6 +920,32 @@ export const COURSES_PART_1: IconCourse[] = [
         correctIndex: 0,
         explanationAr: 'الدفعة الطاقية بالشعير أو المركز (+20–30%) قبل الطلوقة وبعدها بـ 3 أسابيع ترفع معدل التبويض وإنتاجية القطيع.',
         explanationEn: 'A 20–30% energy/barley boost around mating elevates ovulation rate and twin lambing.',
+      },
+      {
+        questionAr: 'لماذا تُفضَّل الخلطات المعدنية السائبة الخاصة بالأغنام على قوالب اللّحس الصلبة كبرنامج أساسي؟',
+        questionEn: 'Why are sheep-specific loose mineral mixes preferred over hard lick blocks?',
+        optionsAr: [
+          'لأن الأغنام تستهلك منها الكمية الكافية (10–25 جم/يوم) بانتظام مقارنة بأقل من 5 جم/يوم من القالب الصلب',
+          'لأن قوالب اللّحس تحتوي دائماً على بروتين خام أعلى من العلف',
+          'لأن الأغنام لا تحتاج لأي أملاح معدنية في المراعي',
+        ],
+        optionsEn: [
+          'Sheep reliably consume target 10–25 g/day from loose mixes vs often <5 g/day from hard blocks',
+          'Lick blocks contain more crude protein than forage',
+          'Sheep need zero trace minerals on pasture',
+        ],
+        correctIndex: 0,
+        explanationAr: 'بنية فم ولسان الأغنام تحدّ من كمية المعادن المستخلصة من القالب الصلب، مما يعرض النعاج والحملان لنقص خفي في السيلينيوم والزنك والكوبالت.',
+        explanationEn: 'Sheep mouth anatomy limits scraping from hard blocks, risking chronic trace mineral under-supplementation.',
+      },
+      {
+        questionAr: 'ما هو النطاق الآمن لنسبة النحاس إلى الموليبدينوم (Cu:Mo) لتقليل خطر التسمم النحاسي في الأغنام؟',
+        questionEn: 'What dietary Cu:Mo ratio keeps sheep protected from both copper toxicity and secondary deficiency?',
+        optionsAr: ['بين 5:1 و 10:1 (مع نحاس 7–10 ppm DM فقط)', 'أعلى من 30:1', 'خلط أملاح الأبقار مع أغنام التسمين'],
+        optionsEn: ['Between 5:1 and 10:1 (with 7–10 ppm Cu DM)', 'Above 30:1', 'Feeding cattle minerals to fattening lambs'],
+        correctIndex: 0,
+        explanationAr: 'الموليبدينوم والكبريت يربطان النحاس الزائد في الكرش؛ وتجاوز نسبة Cu:Mo حاجز 10:1 يرفع خطر تراكم النحاس القاتل في الكبد.',
+        explanationEn: 'Molybdenum and sulfur form thiomolybdates that bind excess copper; ratios above 10:1 elevate hemolytic toxicity risk.',
       },
     ],
   },

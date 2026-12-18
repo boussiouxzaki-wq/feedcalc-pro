@@ -221,16 +221,17 @@ export const BLUEPRINTS_LAND_AND_SPECIALTY: Record<string, CourseProjectBlueprin
       b('sh-fl', 'التدفيع الغذائي قبل التزاوج (Flushing)', 'Pre-Mating Flushing Gain', '+15% – 20% طاقة (21 يوماً)', 'نقص الطاقة وقت التلقيح', 'معدل توائم +25%', 'يرفع خصوبة النعاج من ~1.15 إلى 1.40 حمل/نعجة.', 'Stepping up energy 3 wks pre-tupping lifts prolificacy 20–30%.'),
       b('sh-et', 'الوقاية من التسمم المعوي (Enterotoxemia)', 'Clostridial Vaccination', 'تطعيم قبل رفع الشعير بـ 15 يوماً', 'رفع المركزات فجأة بلا تحصين', 'جرعة + تنشيط', 'أكبر سبب للنفوق المفاجئ في خراف التسمين المكثف.', 'Leading cause of sudden death in intensive lamb feedlots.'),
       b('sh-fcr', 'معامل التحويل الغذائي للحملان', 'Lamb Finishing FCR', '4.0 – 5.2', '> 6.0', 'كجم علف/كجم نمو', 'النمو اليومي المستهدف 250–350 جم/يوم في التسمين.', 'Target 250–350 g/day ADG in intensive lamb finishing.'),
+      b('sh-cu', 'حد النحاس ونسبة Cu:Mo', 'Copper Limit & Cu:Mo Ratio', '7–10 ppm DM | Cu:Mo 5:1–10:1', '> 15–25 ppm (سمية كبدية قاتلة)', 'ppm DM', 'يُمنع تقديم أملاح الأبقار/الماعز للأغنام وتُفضَّل الخلطات السائبة (10–25 جم/يوم).', 'Never feed cattle/goat minerals; prefer copper-free loose mixes (10–25 g/day).'),
     ],
     checklist: [
       p('sh-1', 'المرحلة 1: الحظائر والتهوية وتقسيم القطيع', 'Phase 1: Sheds, Shading & Group Pens', [
         'تخصيص 1.5–2 م² للنعجة و0.8–1 م² للحمل مع أرضية جافة غير موحلة.',
         'فصل الفحول عن النعاج والحملان المفطومة، وإنشاء حظيرة ولادة هادئة ومعزولة.',
-        'توفير ماء نظيف متجدد (4–8 لتر/يوم للنعجة المرضعة) وأملاح معدنية للّعق.',
+        'توفير ماء نظيف متجدد (4–8 لتر/يوم للنعجة المرضعة) وخلطة معدنية سائبة خالية من النحاس المضاف في معلف جاف ومظلل.',
       ], [
         'Allocate 1.5–2 m²/ewe and 0.8–1 m²/lamb on dry well-drained bedding.',
         'Separate rams, ewes, and weaned lambs; build clean lambing cubicles.',
-        'Supply fresh water (4–8 L/ewe/day) and mineral salt licks.',
+        'Supply fresh water (4–8 L/ewe/day) and copper-free loose mineral mix in a covered feeder.',
       ]),
       p('sh-2', 'المرحلة 2: التغذية التناسلية والتدرج العلفي', 'Phase 2: Flushing & Safe Ration Transition', [
         'تطبيق التدفيع الغذائي قبل موسم التزاوج بـ 3 أسابيع لتحسين نسبة التوائم.',
@@ -263,7 +264,10 @@ export const BLUEPRINTS_LAND_AND_SPECIALTY: Record<string, CourseProjectBlueprin
     diagnostics: [
       d('نفوق مفاجئ لأكبر الحملان صحةً بعد زيادة الشعير', 'Sudden death of healthiest fast-growing lambs after grain increase', 'التسمم المعوي (Clostridium perfringens) أو حماض كرشي حاد.', 'Enterotoxemia (pulpy kidney) or acute ruminal acidosis.', 'التحصين المسبق إلزامياً، خفض المركزات فوراً، وإضافة بيكربونات الصوديوم (1%) والدريس.', 'Vaccinate proactively, cut grain immediately, add 1% NaHCO₃ buffer and coarse hay.'),
       d('فقدان وزن وشحوب جفن العين وإسهال مع رغبة ضعيفة بالأكل', 'Weight loss, pale inner eyelids (FAMACHA), and scours', 'طفيليات معوية (Haemonchus) أو ديدان كبدية منتشرة بالمراعي الرطبة.', 'Internal barber-pole worms or liver flukes from damp pastures.', 'فحص عينات الروث، إعطاء مضاد طفيليات مناسب للوزن، وتدوير المراعي.', 'Run fecal egg count, drench accurately by body weight, and rotate pastures.'),
-      d('عرج في أكثر من رأس مع رائحة كريهة بين الأظلاف', 'Multi-animal lameness with foul interdigital odor', 'تعفن الأظلاف البكتيري (Footrot) بسبب الأرضيات المبللة والروث.', 'Bacterial footrot driven by muddy, manure-soaked flooring.', 'تقليم الأظلاف المصابة، حمام كبريتات النحاس/الزنك، وتجفيف الفرشة فوراً.', 'Trim hooves, pass through zinc/copper sulfate footbath, and dry pens.'),
+      d('عرج في أكثر من رأس مع رائحة كريهة بين الأظلاف', 'Multi-animal lameness with foul interdigital odor', 'تعفن الأظلاف البكتيري (Footrot) بسبب الأرضيات المبللة والروث.', 'Bacterial footrot driven by muddy, manure-soaked flooring.', 'تقليم الأظلاف المصابة، حمام كبريتات الزنك (أو النحاس مع منع شرب الأغنام للمحلول تماماً)، وتجفيف الفرشة فوراً.', 'Trim hooves, pass through zinc sulfate footbath (never let sheep drink copper bath), and dry pens.'),
+      d('اصفرار العينين واللثة، بول بني داكن كالقهوة ونفوق مفاجئ بعد إجهاد', 'Jaundice (yellow eyes), chocolate-dark urine & sudden death after stress', 'تسمم مزمن بالنحاس تحوّل لأزمة انحلال دم (بسبب أملاح أبقار/ماعز أو علف غني بالنحاس).', 'Copper toxicity hemolytic crisis (from cattle/goat minerals or high-Cu feeds).', 'أوقف كل الخلطات المشتبه فيها فوراً، واستدعِ الطبيب البيطري لعلاج طارئ بموليبدات الأمونيوم وكبريتات الصوديوم.', 'Stop suspect feed/mineral immediately; call vet for emergency ammonium molybdate/sulfate therapy.'),
+      d('تيبس الأرجل الخلفية وتقوس الظهر وعجز الحملان عن الوقوف', 'Stiff hind legs, arched back & lambs unable to stand', 'مرض العضلة البيضاء نتيجة نقص السيلينيوم وفيتامين E.', 'White Muscle Disease from Selenium / Vitamin E deficiency.', 'تدخل بيطري بالحقن (سيلينيوم + فيتامين E) وتوفير خلطة معدنية سائبة متوازنة للنعاج قبل الولادة.', 'Vet-dosed Se/Vit-E injection and balanced copper-free loose mineral for pregnant ewes.'),
+      d('أكل الصوف والتراب وهزال وضعف الشهية وتقشر الجلد حول الفم', 'Wool/dirt chewing (pica), poor appetite & scaly muzzle/cracked hooves', 'نقص معادن نادرة (كوبالت، فوسفور، ملح أو زنك) وغالباً لاعتماد القطيع على قالب لحس صلب وحده.', 'Trace mineral deficit (Co, P, salt, Zn), often from relying solely on hard lick blocks (<5 g/d).', 'استبدل القالب الصلب بخلطة معدنية سائبة مخصصة للأغنام (10–25 جم/رأس/يوم) داخل معلف مغطى.', 'Switch from hard block to sheep-specific loose mineral mix (10–25 g/head/day) in covered feeder.'),
     ],
     economics: {
       cycleAr: '5 – 7 أشهر لتسمين الحملان (ومواسم ولادة 1–1.5/سنة)',
