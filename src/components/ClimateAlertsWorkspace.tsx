@@ -502,7 +502,7 @@ export const ClimateAlertsWorkspace: React.FC<ClimateAlertsWorkspaceProps> = ({
                   : 'border-slate-200 bg-slate-50 text-slate-600'
               }`}
             >
-              {prefs.alertsEnabled ? <Bell className="size-4 text-emerald-600" /> : <BellOff className="size-4 text-slate-400" />}
+              {prefs.alertsEnabled ? <Bell className="size-4 text-emerald-600" /> : <BellOff className="size-4 text-slate-600" />}
               <span>
                 {prefs.alertsEnabled
                   ? pick(lang, 'التنبيهات مفعّلة', 'Alerts On')
@@ -525,7 +525,7 @@ export const ClimateAlertsWorkspace: React.FC<ClimateAlertsWorkspaceProps> = ({
               }`}
               title={pick(lang, 'صوت إنذار عند الخطر المناخي', 'Audio alarm on severe climate hazards')}
             >
-              {prefs.soundEnabled ? <Volume2 className="size-4 text-amber-600" /> : <VolumeX className="size-4 text-slate-400" />}
+              {prefs.soundEnabled ? <Volume2 className="size-4 text-amber-600" /> : <VolumeX className="size-4 text-slate-600" />}
               <span>{pick(lang, 'صوت الإنذار', 'Audio')}</span>
             </button>
 
@@ -548,14 +548,14 @@ export const ClimateAlertsWorkspace: React.FC<ClimateAlertsWorkspaceProps> = ({
           <form onSubmit={handleSearchCity} className="lg:col-span-5 relative">
             <div className="flex gap-2">
               <div className="relative flex-1">
-                <Search className="size-4 text-slate-400 absolute top-1/2 -translate-y-1/2 start-3 pointer-events-none" />
+                <Search className="size-4 text-slate-600 absolute top-1/2 -translate-y-1/2 start-3 pointer-events-none" />
                 <input
                   type="text"
                   id="input-climate-city-search"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder={pick(lang, 'ابحث عن ولايتك أو مدينتك (مثلاً: قالمة، سطيف، بسكرة)...', 'Search your city or province (e.g. Guelma, Algiers)...')}
-                  className="w-full min-h-[44px] rounded-xl border border-slate-200 bg-slate-50 ps-9 pe-3 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:border-sky-500 focus:bg-white focus:outline-none"
+                  className="w-full min-h-[44px] rounded-xl border border-slate-200 bg-slate-50 ps-9 pe-3 text-xs font-medium text-slate-900 placeholder:text-slate-600 focus:border-sky-500 focus:bg-white focus:outline-none"
                 />
               </div>
               <button
@@ -579,7 +579,7 @@ export const ClimateAlertsWorkspace: React.FC<ClimateAlertsWorkspaceProps> = ({
                     <span className="truncate">
                       {[city.name, city.admin1, city.country].filter(Boolean).join(' · ')}
                     </span>
-                    <span className="font-mono text-[11px] text-slate-400 shrink-0 tabular-nums">
+                    <span className="font-mono text-[11px] text-slate-600 shrink-0 tabular-nums">
                       {city.latitude.toFixed(2)}, {city.longitude.toFixed(2)}
                     </span>
                   </button>

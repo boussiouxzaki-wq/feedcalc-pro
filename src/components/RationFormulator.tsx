@@ -353,7 +353,7 @@ export const RationFormulator: React.FC<RationFormulatorProps> = ({
                           ? 'bg-amber-100 text-amber-800'
                           : isEnabled
                           ? 'bg-emerald-600 text-white'
-                          : 'bg-slate-100 text-slate-400 border border-slate-200'
+                          : 'bg-slate-100 text-slate-600 border border-slate-200'
                       }`}
                     >
                       {isLocked ? <Lock className="size-3.5" /> : isEnabled ? <Check className="size-3.5" /> : null}
@@ -378,7 +378,7 @@ export const RationFormulator: React.FC<RationFormulatorProps> = ({
                       onChange={(e) => updatePrice(ing.id, e.target.value)}
                       className="w-16 rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs font-extrabold text-slate-900 text-center tabular-nums focus:border-emerald-500 focus:outline-none disabled:bg-slate-100"
                     />
-                    <span className="text-[10px] text-slate-400">/kg</span>
+                    <span className="text-[10px] text-slate-600">/kg</span>
                   </div>
                 </div>
               );

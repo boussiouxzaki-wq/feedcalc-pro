@@ -328,7 +328,7 @@ Engineered by: ZAKARYA Bessioud (+213655870392) | boussiouxzaki@gmail.com`;
   };
 
   return (
-    <div className="min-h-screen bg-slate-100 text-slate-800 font-sans p-3 sm:p-6 pb-20">
+    <div className="min-h-screen bg-slate-200/70 text-slate-800 font-sans p-3 sm:p-6 pb-20">
       {/* Top Floating Action Bar (Hidden during Print) */}
       <header className="no-print max-w-4xl mx-auto mb-6 bg-white rounded-2xl shadow-lg border border-emerald-100 p-4 sm:p-5 sticky top-3 z-50">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -363,7 +363,7 @@ Engineered by: ZAKARYA Bessioud (+213655870392) | boussiouxzaki@gmail.com`;
             id="btn-standalone-download-pdf"
             onClick={handleDownloadPdfFile}
             disabled={isDownloading}
-            className="flex-1 min-w-[200px] inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-700 hover:to-emerald-800 text-white px-4 py-3 text-xs sm:text-sm font-extrabold shadow-md hover:shadow-lg transition cursor-pointer disabled:opacity-60"
+            className="flex-1 min-w-[200px] inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-700 to-emerald-800 hover:from-emerald-800 hover:to-emerald-900 text-white px-4 py-3 text-xs sm:text-sm font-extrabold shadow-md hover:shadow-lg transition cursor-pointer disabled:opacity-60"
           >
             {isDownloading ? (
               <>
@@ -465,7 +465,7 @@ Engineered by: ZAKARYA Bessioud (+213655870392) | boussiouxzaki@gmail.com`;
       </header>
 
       {/* Main Printable Engineering Report Sheet */}
-      <main className="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl border border-slate-200 p-6 sm:p-10">
+      <main className="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl border border-slate-300 p-6 sm:p-10">
         {/* Report Official Header */}
         <div className="border-b-2 border-emerald-800 pb-4 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>

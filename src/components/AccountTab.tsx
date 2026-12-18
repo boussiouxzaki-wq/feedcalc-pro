@@ -279,7 +279,7 @@ export const AccountTab: React.FC<AccountTabProps> = ({
           </a>
         </div>
 
-        <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
+        <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-600">
           <span>Smart Feed Calculator © 2026</span>
           <button
             type="button"

@@ -394,18 +394,17 @@ export const BeekeeperCalendarWorkspace: React.FC<BeekeeperCalendarWorkspaceProp
               type="button"
               id="btn-back-from-beekeeper-almanac"
               onClick={onBack}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 px-3 py-2 text-xs font-bold text-slate-700 transition cursor-pointer shrink-0"
+              className="min-h-[40px] inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white px-3.5 py-2 text-xs font-extrabold shadow-xs transition cursor-pointer shrink-0"
             >
-              <BackChevron className="size-3.5 text-amber-600" />
-              <Grid2x2 className="size-3.5 text-slate-500" />
-              <span>{pick(lang, 'كل الأيقونات', 'All Icons')}</span>
+              <BackChevron className="size-4 shrink-0" />
+              <span>{pick(lang, 'رجوع للرئيسية', 'Back to Home')}</span>
             </button>
 
             <div className="min-w-0">
               <h1 className="text-base sm:text-lg font-bold text-slate-900 truncate">
                 {credit.title}
               </h1>
-              <p className="text-xs text-slate-500 truncate mt-0.5">{credit.author}</p>
+              <p className="text-xs text-slate-600 truncate mt-0.5">{credit.author}</p>
             </div>
           </div>
 
@@ -630,13 +629,13 @@ export const BeekeeperCalendarWorkspace: React.FC<BeekeeperCalendarWorkspaceProp
           </div>
 
           <div className="relative w-full lg:w-72 shrink-0">
-            <Search className="size-4 text-slate-400 absolute top-1/2 -translate-y-1/2 start-3 pointer-events-none" />
+            <Search className="size-4 text-slate-600 absolute top-1/2 -translate-y-1/2 start-3 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={pick(lang, 'ابحث في الرزنامة (فاروا، كاندي، عاسلة، ورور)...', 'Search almanac (Varroa, candy, super)...')}
-              className="w-full min-h-[42px] rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:border-amber-500 focus:outline-none py-2 ps-9 pe-3 text-xs text-slate-800 placeholder:text-slate-400"
+              className="w-full min-h-[42px] rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:border-amber-500 focus:outline-none py-2 ps-9 pe-3 text-xs text-slate-800 placeholder:text-slate-600"
             />
           </div>
         </div>
@@ -755,7 +754,7 @@ export const BeekeeperCalendarWorkspace: React.FC<BeekeeperCalendarWorkspaceProp
                             {done ? (
                               <CheckSquare className="size-4 text-emerald-600 mt-0.5 shrink-0" />
                             ) : (
-                              <Square className="size-4 text-slate-400 mt-0.5 shrink-0" />
+                              <Square className="size-4 text-slate-600 mt-0.5 shrink-0" />
                             )}
                             <div className="space-y-1">
                               <div
@@ -862,7 +861,7 @@ export const BeekeeperCalendarWorkspace: React.FC<BeekeeperCalendarWorkspaceProp
                 <button
                   type="button"
                   onClick={() => handleDeleteReminder(rem.id)}
-                  className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer shrink-0"
+                  className="p-1.5 rounded-lg text-slate-600 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer shrink-0"
                   title={pick(lang, 'حذف', 'Delete')}
                 >
                   <Trash2 className="size-3.5" />

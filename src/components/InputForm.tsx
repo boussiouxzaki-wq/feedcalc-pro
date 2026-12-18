@@ -225,7 +225,7 @@ export const InputForm: React.FC<InputFormProps> = ({
 
             {/* Metric / Imperial Unit Switcher */}
             <div className="flex items-center gap-1.5">
-              <span className="text-[11px] text-slate-400 font-normal hidden sm:inline">
+              <span className="text-[11px] text-slate-600 font-normal hidden sm:inline">
                 {species.category === 'offgrid' || species.id === 'vinegar_probiotic_em' ? speciesUnit : t.weightSub(speciesUnit)}
               </span>
               {species.category !== 'offgrid' && species.id !== 'vinegar_probiotic_em' && (
@@ -267,7 +267,7 @@ export const InputForm: React.FC<InputFormProps> = ({
               placeholder={species.id === 'hydraulic_ram_pump' ? '2.5' : species.id === 'trompe_air_compressor' ? '40' : species.id === 'fog_dew_harvester' ? '20' : species.id === 'thermal_egg_incubator' ? '200' : species.id === 'vortex_hybrid_plant' ? '6.0' : species.id === 'vortex_cold_room' ? '4.0' : species.id === 'evaporative_cooler' ? '2.0' : species.id === 'olla_coil_irrigation' ? '100' : species.id === 'protected_vegetables' ? '400' : species.id === 'circular_farm_hub' ? '250' : species.id === 'marine_fishing' ? '350' : species.id === 'inland_fishing' ? '120' : (species.id === 'aquaponics' || species.id === 'mullet') ? '0.4' : species.id === 'eel' ? '0.25' : species.id === 'catfish_clarias' ? '0.6' : species.id === 'pikeperch_trout' ? '0.35' : (species.id === 'olive_oil' || species.id === 'feed_pelleting' || species.id === 'botanical_perfumery' || species.id === 'animal_manure_fertilizer') ? '1000' : (species.id === 'date_palm_processing' || species.id === 'cold_oil_seeds' || species.id === 'biogas_biofertilizer' || species.id === 'charcoal_all_methods') ? '500' : (species.id === 'vinegar_probiotic_em' || species.id === 'wool_yarn_mill') ? '200' : species.id === 'fish_amino_acid' ? '100' : (species.id === 'bee_products' || species.id === 'natural_soap_cosmetics') ? '10' : species.id === 'poultry_hatchery' ? '0.06' : (species.category === 'agro' || species.id === 'solar_chimney_dryer') ? '100' : species.id === 'fruit_trees' ? '50.0' : species.id === 'bsf_insects' ? '5.0' : species.id === 'hydroponics' ? '4.0' : species.id === 'mariculture' ? '2.0' : species.id === 'snail' ? '1.5' : (species.id === 'spirulina' || species.id === 'vermicompost') ? '1.0' : species.category === 'aquatic' ? '0.35' : species.category === 'crops' ? '1.0' : '2.0'}
               value={input.weight}
               onChange={(e) => onChange('weight', normalizeDigits(e.target.value))}
-              className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-3 focus:ring-emerald-500/15 transition-all"
+              className="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3.5 py-2.5 text-sm font-medium text-slate-900 placeholder:text-slate-500 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-3 focus:ring-emerald-500/15 transition-all"
             />
             <span className="pointer-events-none absolute inset-y-0 ltr:right-3.5 rtl:left-3.5 flex items-center text-xs font-bold text-slate-500">
               {species.id === 'hydraulic_ram_pump' || species.id === 'trompe_air_compressor'
@@ -325,7 +325,7 @@ export const InputForm: React.FC<InputFormProps> = ({
             placeholder={species.id === 'vortex_cold_room' || species.id === 'vortex_hybrid_plant' || species.id === 'fog_dew_harvester' ? '2' : species.id === 'poultry_hatchery' ? '1000' : '1'}
             value={input.count}
             onChange={(e) => onChange('count', normalizeDigits(e.target.value))}
-            className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-3 focus:ring-emerald-500/15 transition-all"
+            className="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3.5 py-2 text-sm font-medium text-slate-900 placeholder:text-slate-500 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-3 focus:ring-emerald-500/15 transition-all"
           />
         </div>
 
@@ -371,7 +371,7 @@ export const InputForm: React.FC<InputFormProps> = ({
                 ? lang === 'ar' ? 'مدة رحلة الصيد (أيام)' : 'Fishing Trip Duration (Days)'
                 : t.ageLabel}
             </span>
-            <span className="text-[10px] text-slate-400">
+            <span className="text-[10px] text-slate-600">
               {species.id === 'hydraulic_ram_pump'
                 ? '1 - 10 m'
                 : species.id === 'trompe_air_compressor'
@@ -414,7 +414,7 @@ export const InputForm: React.FC<InputFormProps> = ({
             placeholder={species.id === 'hydraulic_ram_pump' ? '3' : species.id === 'trompe_air_compressor' ? '8' : species.id === 'vortex_hybrid_plant' ? '7' : species.id === 'vortex_cold_room' ? '6' : species.id === 'evaporative_cooler' ? '25' : species.id === 'solar_chimney_dryer' ? '75' : species.id === 'fog_dew_harvester' ? '14' : species.id === 'thermal_egg_incubator' ? '18' : species.id === 'charcoal_all_methods' ? '18' : species.id === 'vinegar_probiotic_em' ? '10' : species.id === 'fish_amino_acid' ? '60' : species.id === 'wool_yarn_mill' ? '2' : species.id === 'protected_vegetables' ? '60' : species.id === 'circular_farm_hub' ? '3' : species.id === 'marine_fishing' ? '2' : species.id === 'inland_fishing' ? '1' : species.id === 'olla_coil_irrigation' ? '8' : species.id === 'animal_manure_fertilizer' ? '21' : '30'}
             value={input.age}
             onChange={(e) => onChange('age', normalizeDigits(e.target.value))}
-            className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-3 focus:ring-emerald-500/15 transition-all"
+            className="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3.5 py-2 text-sm font-medium text-slate-900 placeholder:text-slate-500 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-3 focus:ring-emerald-500/15 transition-all"
           />
         </div>
 
@@ -533,7 +533,7 @@ export const InputForm: React.FC<InputFormProps> = ({
                 ? 'حرارة الجو/الحظيرة (°م)'
                 : 'Ambient Temp (°C)'}
             </span>
-            <span className="text-[10px] text-slate-400">{t.optional}</span>
+            <span className="text-[10px] text-slate-600">{t.optional}</span>
           </label>
           <div className="relative">
             <input
@@ -543,9 +543,9 @@ export const InputForm: React.FC<InputFormProps> = ({
               placeholder={species.id === 'hydraulic_ram_pump' ? '25' : species.id === 'trompe_air_compressor' ? '18' : species.id === 'fog_dew_harvester' ? '16' : species.id === 'thermal_egg_incubator' ? '22' : species.id === 'vortex_cold_room' || species.id === 'vortex_hybrid_plant' ? '32' : species.id === 'evaporative_cooler' ? '38' : species.id === 'solar_chimney_dryer' ? '36' : species.id === 'olla_coil_irrigation' ? '32' : species.id === 'animal_manure_fertilizer' || species.id === 'wool_yarn_mill' ? '60' : species.id === 'charcoal_all_methods' ? '480' : species.id === 'vinegar_probiotic_em' ? '32' : species.id === 'fish_amino_acid' ? '24' : species.id === 'feed_pelleting' ? '80' : species.id === 'natural_soap_cosmetics' ? '40' : species.id === 'cold_oil_seeds' ? '38' : species.id === 'poultry_hatchery' ? '37.7' : species.id === 'biogas_biofertilizer' ? '37' : species.id === 'cheese_making' ? '35' : species.id === 'olive_oil' ? '25' : species.id === 'botanical_perfumery' ? '14' : species.id === 'protected_vegetables' || species.id === 'circular_farm_hub' || species.id === 'marine_fishing' ? '24' : species.id === 'inland_fishing' ? '22' : species.category === 'agro' ? '20' : species.category === 'aquatic' ? '26' : '24'}
               value={input.ambientTemp || ''}
               onChange={(e) => onChange('ambientTemp', normalizeDigits(e.target.value))}
-              className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-3 focus:ring-emerald-500/15 transition-all"
+              className="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3.5 py-2 text-sm font-medium text-slate-900 placeholder:text-slate-500 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-3 focus:ring-emerald-500/15 transition-all"
             />
-            <span className="pointer-events-none absolute inset-y-0 ltr:right-3 rtl:left-3 flex items-center text-xs font-bold text-slate-400">
+            <span className="pointer-events-none absolute inset-y-0 ltr:right-3 rtl:left-3 flex items-center text-xs font-bold text-slate-600">
               {species.id === 'hydraulic_ram_pump' ? 'm' : '°C'}
             </span>
           </div>
@@ -578,7 +578,7 @@ export const InputForm: React.FC<InputFormProps> = ({
               placeholder={species.id === 'layer' ? '88' : species.id === 'dairy_cow' ? '25' : '3.5'}
               value={input.productionYield || ''}
               onChange={(e) => onChange('productionYield', normalizeDigits(e.target.value))}
-              className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-3 focus:ring-emerald-500/15 transition-all"
+              className="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3.5 py-2 text-sm font-medium text-slate-900 placeholder:text-slate-500 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-3 focus:ring-emerald-500/15 transition-all"
             />
           </div>
         )}
@@ -590,7 +590,7 @@ export const InputForm: React.FC<InputFormProps> = ({
               <FlaskConical className="size-3.5 text-emerald-600" />
               {domainUi.methodSelectorLabel}
             </label>
-            <span className="text-[10px] text-slate-400 font-medium">
+            <span className="text-[10px] text-slate-600 font-medium">
               {availableFeeds.length} {domainUi.methodCountSuffix}
             </span>
           </div>
@@ -624,7 +624,7 @@ export const InputForm: React.FC<InputFormProps> = ({
                     {getFeedDesc(feed)}
                   </span>
                   {isFeedDomain && (
-                    <div className="mt-2 flex w-full items-center justify-between text-[10px] text-slate-400 border-t border-slate-100 pt-1">
+                    <div className="mt-2 flex w-full items-center justify-between text-[10px] text-slate-600 border-t border-slate-100 pt-1">
                       <span>{feed.energy} kcal</span>
                       <span>{feed.fiber}% F</span>
                     </div>
@@ -712,7 +712,7 @@ export const InputForm: React.FC<InputFormProps> = ({
                     }
                     value={input.customFeedName}
                     onChange={(e) => onChange('customFeedName', e.target.value)}
-                    className="w-full rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-1.5 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/15"
+                    className="w-full rounded-lg border border-slate-300 bg-slate-50/70 px-3 py-1.5 text-xs font-medium text-slate-900 placeholder:text-slate-500 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/15"
                   />
                 </div>
 
@@ -732,9 +732,9 @@ export const InputForm: React.FC<InputFormProps> = ({
                         max="70"
                         value={input.customProtein}
                         onChange={(e) => onChange('customProtein', normalizeDigits(e.target.value))}
-                        className="w-full rounded-lg border border-slate-200 bg-slate-50/70 px-2.5 py-1.5 text-xs font-bold text-slate-900 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/15"
+                        className="w-full rounded-lg border border-slate-300 bg-slate-50/70 px-2.5 py-1.5 text-xs font-bold text-slate-900 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/15"
                       />
-                      <span className="absolute end-2 top-1.5 text-[10px] text-slate-400 font-bold">%</span>
+                      <span className="absolute end-2 top-1.5 text-[10px] text-slate-600 font-bold">%</span>
                     </div>
                   </div>
 
@@ -751,9 +751,9 @@ export const InputForm: React.FC<InputFormProps> = ({
                         placeholder="3000"
                         value={input.customEnergy}
                         onChange={(e) => onChange('customEnergy', normalizeDigits(e.target.value))}
-                        className="w-full rounded-lg border border-slate-200 bg-slate-50/70 px-2.5 py-1.5 text-xs font-bold text-slate-900 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/15"
+                        className="w-full rounded-lg border border-slate-300 bg-slate-50/70 px-2.5 py-1.5 text-xs font-bold text-slate-900 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/15"
                       />
-                      <span className="absolute end-2 top-1.5 text-[10px] text-slate-400 font-bold">kcal</span>
+                      <span className="absolute end-2 top-1.5 text-[10px] text-slate-600 font-bold">kcal</span>
                     </div>
                   </div>
 
@@ -770,9 +770,9 @@ export const InputForm: React.FC<InputFormProps> = ({
                         placeholder="4.5"
                         value={input.customFat}
                         onChange={(e) => onChange('customFat', normalizeDigits(e.target.value))}
-                        className="w-full rounded-lg border border-slate-200 bg-slate-50/70 px-2.5 py-1.5 text-xs font-bold text-slate-900 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/15"
+                        className="w-full rounded-lg border border-slate-300 bg-slate-50/70 px-2.5 py-1.5 text-xs font-bold text-slate-900 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/15"
                       />
-                      <span className="absolute end-2 top-1.5 text-[10px] text-slate-400 font-bold">%</span>
+                      <span className="absolute end-2 top-1.5 text-[10px] text-slate-600 font-bold">%</span>
                     </div>
                   </div>
 
@@ -789,9 +789,9 @@ export const InputForm: React.FC<InputFormProps> = ({
                         placeholder="4.0"
                         value={input.customFiber}
                         onChange={(e) => onChange('customFiber', normalizeDigits(e.target.value))}
-                        className="w-full rounded-lg border border-slate-200 bg-slate-50/70 px-2.5 py-1.5 text-xs font-bold text-slate-900 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/15"
+                        className="w-full rounded-lg border border-slate-300 bg-slate-50/70 px-2.5 py-1.5 text-xs font-bold text-slate-900 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/15"
                       />
-                      <span className="absolute end-2 top-1.5 text-[10px] text-slate-400 font-bold">%</span>
+                      <span className="absolute end-2 top-1.5 text-[10px] text-slate-600 font-bold">%</span>
                     </div>
                   </div>
 
@@ -808,9 +808,9 @@ export const InputForm: React.FC<InputFormProps> = ({
                         placeholder="12.0"
                         value={input.customMoisture}
                         onChange={(e) => onChange('customMoisture', normalizeDigits(e.target.value))}
-                        className="w-full rounded-lg border border-slate-200 bg-slate-50/70 px-2.5 py-1.5 text-xs font-bold text-slate-900 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/15"
+                        className="w-full rounded-lg border border-slate-300 bg-slate-50/70 px-2.5 py-1.5 text-xs font-bold text-slate-900 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/15"
                       />
-                      <span className="absolute end-2 top-1.5 text-[10px] text-slate-400 font-bold">%</span>
+                      <span className="absolute end-2 top-1.5 text-[10px] text-slate-600 font-bold">%</span>
                     </div>
                   </div>
 
@@ -827,9 +827,9 @@ export const InputForm: React.FC<InputFormProps> = ({
                         placeholder="6.0"
                         value={input.customAsh}
                         onChange={(e) => onChange('customAsh', normalizeDigits(e.target.value))}
-                        className="w-full rounded-lg border border-slate-200 bg-slate-50/70 px-2.5 py-1.5 text-xs font-bold text-slate-900 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/15"
+                        className="w-full rounded-lg border border-slate-300 bg-slate-50/70 px-2.5 py-1.5 text-xs font-bold text-slate-900 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/15"
                       />
-                      <span className="absolute end-2 top-1.5 text-[10px] text-slate-400 font-bold">%</span>
+                      <span className="absolute end-2 top-1.5 text-[10px] text-slate-600 font-bold">%</span>
                     </div>
                   </div>
                 </div>
@@ -888,7 +888,7 @@ export const InputForm: React.FC<InputFormProps> = ({
                   <Coins className="size-3 text-slate-500" />
                   <span>{domainUi.costLabel}</span>
                 </label>
-                <span className="text-[10px] text-slate-400 font-bold">
+                <span className="text-[10px] text-slate-600 font-bold">
                   {t.currencyLabel}
                 </span>
               </div>
@@ -919,7 +919,7 @@ export const InputForm: React.FC<InputFormProps> = ({
                     className="w-full rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
                   />
                   {species.category !== 'offgrid' && species.id !== 'vinegar_probiotic_em' && (
-                    <span className="pointer-events-none absolute inset-y-0 ltr:right-3 rtl:left-3 flex items-center text-[10px] font-bold text-slate-400">
+                    <span className="pointer-events-none absolute inset-y-0 ltr:right-3 rtl:left-3 flex items-center text-[10px] font-bold text-slate-600">
                       /{input.weightUnit === 'lb' ? 'lb' : 'kg'}
                     </span>
                   )}

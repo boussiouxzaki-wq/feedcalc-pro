@@ -564,7 +564,7 @@ export const BatchTracker: React.FC<BatchTrackerProps> = ({
                       <button
                         type="button"
                         onClick={() => handleDeleteLog(l.id)}
-                        className="p-1 text-slate-400 hover:text-rose-600 cursor-pointer"
+                        className="p-1 text-slate-600 hover:text-rose-600 cursor-pointer"
                         aria-label="Delete log"
                       >
                         <Trash2 className="size-3.5" />

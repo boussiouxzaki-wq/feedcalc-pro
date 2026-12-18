@@ -97,7 +97,7 @@ export const Header: React.FC<HeaderProps> = ({
   const currentLangObj = LANGUAGES.find((l) => l.code === lang) || LANGUAGES[0];
 
   return (
-    <header className="relative overflow-hidden border-b border-emerald-900/10 bg-gradient-to-b from-emerald-50/80 via-slate-50 to-slate-50 dark:from-slate-900 dark:to-slate-950">
+    <header className="relative overflow-hidden border-b border-emerald-900/10 bg-gradient-to-b from-emerald-50/80 via-slate-50 to-slate-50">
       {/* Subtle radial pattern */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_center,rgba(16,185,129,0.12)_0%,transparent_70%)] pointer-events-none" />
 

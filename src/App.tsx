@@ -1,5 +1,5 @@
-import { useState, useMemo, useEffect } from 'react';
-import { Lock, KeyRound, Sun, Zap, ArrowRight, ArrowLeft, Calculator, BarChart3, GraduationCap, Grid2x2, FlaskConical, ClipboardList } from 'lucide-react';
+import { useState, useMemo, useEffect, useRef } from 'react';
+import { Lock, KeyRound, Sun, Zap, ArrowRight, ArrowLeft, Calculator, BarChart3, GraduationCap, Grid2x2, FlaskConical, ClipboardList, Search } from 'lucide-react';
 import { CalculationInput, EyeComfortMode, Language, FeedType } from './types';
 import { SPECIES_LIST, FEEDS_BY_SPECIES, QuickPreset } from './data/speciesData';
 import { calculateFeed } from './utils/calculator';
@@ -78,6 +78,9 @@ export default function App() {
   );
   const [isIconWorkspaceOpen, setIsIconWorkspaceOpen] = useState(false);
   const [iconSubTab, setIconSubTab] = useState<'inputs' | 'results' | 'ration' | 'batch' | 'course'>('inputs');
+  const [searchFocusToken, setSearchFocusToken] = useState(0);
+  const isPoppingHistoryRef = useRef(false);
+  const prevNavDepthRef = useRef(0);
   const [eyeMode, setEyeMode] = useState<EyeComfortMode>(() => {
     try {
       const saved = localStorage.getItem('feedcalc_eye_comfort') as EyeComfortMode;
@@ -758,6 +761,22 @@ export default function App() {
     }
   };
 
+  const handleBackToIconsHome = () => {
+    setIsSolarModalOpen(false);
+    setIsIconWorkspaceOpen(false);
+    setIconSubTab('inputs');
+    setActiveTab('calculator');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleGoToSearch = () => {
+    setIsSolarModalOpen(false);
+    setIsIconWorkspaceOpen(false);
+    setIconSubTab('inputs');
+    setActiveTab('calculator');
+    setSearchFocusToken((prev) => prev + 1);
+  };
+
   const handleSwitchBottomTab = (nextTab: AppTab) => {
     if (nextTab === 'calculator' && activeTab === 'calculator' && isIconWorkspaceOpen) {
       setIsIconWorkspaceOpen(false);
@@ -765,6 +784,55 @@ export default function App() {
     setActiveTab(nextTab);
     window.scrollTo(0, 0);
   };
+
+  // Sync mobile/browser hardware Back button with in-app navigation stack
+  const navDepth =
+    (isSolarModalOpen ? 10 : 0) +
+    (activeTab !== 'calculator' ? 1 : 0) +
+    (isIconWorkspaceOpen ? 1 : 0) +
+    (isIconWorkspaceOpen && iconSubTab !== 'inputs' ? 1 : 0);
+
+  useEffect(() => {
+    if (isPoppingHistoryRef.current) {
+      isPoppingHistoryRef.current = false;
+      prevNavDepthRef.current = navDepth;
+      return;
+    }
+    if (navDepth > prevNavDepthRef.current) {
+      try {
+        window.history.pushState({ appDepth: navDepth }, '');
+      } catch {}
+    }
+    prevNavDepthRef.current = navDepth;
+  }, [navDepth]);
+
+  useEffect(() => {
+    const onPopState = () => {
+      isPoppingHistoryRef.current = true;
+      if (isSolarModalOpen) {
+        setIsSolarModalOpen(false);
+        return;
+      }
+      if (isIconWorkspaceOpen && iconSubTab !== 'inputs') {
+        setIconSubTab('inputs');
+        window.scrollTo(0, 0);
+        return;
+      }
+      if (isIconWorkspaceOpen) {
+        setIsIconWorkspaceOpen(false);
+        window.scrollTo(0, 0);
+        return;
+      }
+      if (activeTab !== 'calculator') {
+        setActiveTab('calculator');
+        window.scrollTo(0, 0);
+        return;
+      }
+      isPoppingHistoryRef.current = false;
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, [isSolarModalOpen, isIconWorkspaceOpen, iconSubTab, activeTab]);
 
   const handleCycleEyeMode = () => {
     const next: EyeComfortMode =
@@ -812,7 +880,7 @@ export default function App() {
   return (
     <div
       dir={lang === 'ar' ? 'rtl' : 'ltr'}
-      className="w-full max-w-full min-h-screen bg-slate-50/70 text-slate-900 font-sans selection:bg-emerald-500 selection:text-white"
+      className="w-full max-w-full min-h-screen bg-slate-100/80 text-slate-900 font-sans selection:bg-emerald-500 selection:text-white"
     >
       {eyeMode === 'warm' && (
         <div
@@ -842,6 +910,16 @@ export default function App() {
               activeTab={activeTab}
               eyeMode={eyeMode}
               onCycleEyeMode={handleCycleEyeMode}
+              showBackButton={activeTab !== 'calculator' || isIconWorkspaceOpen}
+              onBack={() => {
+                if (isIconWorkspaceOpen && iconSubTab !== 'inputs') {
+                  setIconSubTab('inputs');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else {
+                  handleBackToIconsHome();
+                }
+              }}
+              onOpenSearch={handleGoToSearch}
             />
           </div>
 
@@ -903,7 +981,10 @@ export default function App() {
           ) : activeTab === 'solar' ? (
             <SolarPumpCalculator
               lang={lang}
+              currency={input.currency}
               isModal={false}
+              onClose={handleBackToIconsHome}
+              onOpenSearch={handleGoToSearch}
               onToast={showToast}
               courseProgress={courseProgress}
               onToggleCourseModule={handleToggleCourseModule}
@@ -961,19 +1042,25 @@ export default function App() {
               {/* Top Sticky Workspace Bar with Instant Sub-Tabs */}
               <div className="rounded-2xl border border-emerald-200 bg-white p-3.5 sm:p-4 shadow-sm space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2.5">
-                  <div className="flex items-center gap-2.5 min-w-0">
+                  <div className="flex flex-wrap items-center gap-2 min-w-0">
                     <button
                       type="button"
                       id="btn-back-to-icons"
-                      onClick={() => {
-                        setIsIconWorkspaceOpen(false);
-                        window.scrollTo(0, 0);
-                      }}
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 px-3 py-2 text-xs font-extrabold text-slate-700 transition cursor-pointer shrink-0"
+                      onClick={handleBackToIconsHome}
+                      className="min-h-[40px] inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white px-3.5 py-2 text-xs font-extrabold shadow-xs transition cursor-pointer shrink-0"
                     >
-                      <BackChevron className="size-3.5 text-emerald-600" />
-                      <Grid2x2 className="size-3.5 text-slate-500" />
-                      <span>{lang === 'ar' ? 'كل الأيقونات' : 'All Icons'}</span>
+                      <BackChevron className="size-4 shrink-0" />
+                      <span>{lang === 'ar' ? 'رجوع للرئيسية' : 'Back to Home'}</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      id="btn-workspace-quick-search"
+                      onClick={handleGoToSearch}
+                      className="min-h-[40px] inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 px-3 py-2 text-xs font-bold text-slate-800 transition cursor-pointer shrink-0"
+                    >
+                      <Search className="size-3.5 text-emerald-700 shrink-0" />
+                      <span>{lang === 'ar' ? 'بحث' : 'Search'}</span>
                     </button>
 
                     <div className="min-w-0">
@@ -1058,9 +1145,7 @@ export default function App() {
                             : 'text-violet-800 hover:bg-violet-50'
                         }`}
                       >
-                        <span className={`inline-flex items-center justify-center rounded-md p-0.5 ${iconSubTab === 'course' ? 'bg-white' : ''}`}>
-                          <GraduationCap className="size-4.5 text-slate-950 fill-slate-900" />
-                        </span>
+                        <GraduationCap className="size-4.5 text-current fill-current shrink-0" />
                         <span>{lang === 'ar' ? 'الكورس' : 'Course'}</span>
                         {currentCoursePct > 0 && (
                           <span
@@ -1167,9 +1252,7 @@ export default function App() {
                           : 'text-violet-800 hover:bg-violet-50'
                       }`}
                     >
-                      <span className={`inline-flex items-center justify-center rounded p-0.5 shrink-0 ${iconSubTab === 'course' ? 'bg-white' : ''}`}>
-                        <GraduationCap className="size-4 text-slate-950 fill-slate-900" />
-                      </span>
+                      <GraduationCap className="size-4 text-current fill-current shrink-0" />
                       <span className="truncate">
                         {lang === 'ar' ? 'الكورس' : 'Course'}
                       </span>
@@ -1324,16 +1407,16 @@ export default function App() {
               )}
 
               {/* بطاقة حاسبة الطاقة الشمسية للآبار الفلاحية */}
-              <div className="mb-6 rounded-2xl border border-amber-200/90 bg-gradient-to-r from-amber-50/90 via-white to-emerald-50/70 p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 no-print">
+              <div className="mb-6 rounded-2xl border border-amber-300/80 bg-gradient-to-r from-amber-50/90 via-white to-emerald-50/70 p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 no-print">
                 <div className="flex items-start sm:items-center gap-3.5">
-                  <div className="size-11 rounded-xl bg-gradient-to-br from-amber-400 to-amber-500 text-white flex items-center justify-center shadow-xs shrink-0">
+                  <div className="size-11 rounded-xl bg-gradient-to-br from-amber-600 to-orange-600 text-white flex items-center justify-center shadow-xs shrink-0">
                     <Sun className="size-6 text-white" />
                   </div>
                   <div>
                     <div className="text-sm sm:text-base font-extrabold text-slate-900 flex flex-wrap items-center gap-2">
                       <span>{lang === 'ar' ? 'حاسبة الطاقة الشمسية للآبار الفلاحية' : 'Solar Pump Calculator for Wells'}</span>
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 border border-amber-300 text-slate-900 text-[11px] px-2.5 py-0.5 font-extrabold shadow-2xs">
-                        <GraduationCap className="size-4.5 text-slate-950 fill-slate-900 shrink-0" />
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 border border-amber-300 text-amber-950 text-[11px] px-2.5 py-0.5 font-extrabold shadow-2xs">
+                        <GraduationCap className="size-4.5 text-current fill-current shrink-0" />
                         <span>{lang === 'ar' ? 'مع كورس الضخ الشمسي المدمج ☀️' : 'Includes Embedded Solar Course ☀️'}</span>
                       </span>
                     </div>
@@ -1370,6 +1453,7 @@ export default function App() {
                 onRequireActivation={(speciesId) => openCheckoutForSpecies(speciesId)}
                 onOpenCourse={handleOpenIconCourse}
                 courseProgress={courseProgress}
+                focusSearchToken={searchFocusToken}
               />
 
               <InstitutesReferenceSection
@@ -1476,8 +1560,10 @@ export default function App() {
       {isSolarModalOpen && (
         <SolarPumpCalculator
           lang={lang}
+          currency={input.currency}
           isModal={true}
           onClose={() => setIsSolarModalOpen(false)}
+          onOpenSearch={handleGoToSearch}
           onToast={showToast}
           courseProgress={courseProgress}
           onToggleCourseModule={handleToggleCourseModule}

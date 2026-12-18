@@ -435,11 +435,10 @@ export const AgriKnowledgeHubWorkspace: React.FC<AgriKnowledgeHubWorkspaceProps>
             type="button"
             id="btn-back-to-icons"
             onClick={onBack}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 px-3 py-2 text-xs font-extrabold text-slate-700 transition cursor-pointer shrink-0 min-h-[40px]"
+            className="min-h-[40px] inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white px-3.5 py-2 text-xs font-extrabold shadow-xs transition cursor-pointer shrink-0"
           >
-            <BackChevron className="size-3.5 text-emerald-600" />
-            <Grid2x2 className="size-3.5 text-slate-500" />
-            <span>{pick(lang, 'كل الأيقونات', 'All Icons', 'Toutes les icônes')}</span>
+            <BackChevron className="size-4 shrink-0" />
+            <span>{pick(lang, 'رجوع للرئيسية', 'Back to Home', 'Retour à l’accueil')}</span>
           </button>
 
           <button
@@ -551,7 +550,7 @@ export const AgriKnowledgeHubWorkspace: React.FC<AgriKnowledgeHubWorkspaceProps>
               </div>
 
               <div className="relative w-full sm:w-64">
-                <Search className="size-4 text-slate-400 absolute top-1/2 -translate-y-1/2 start-3 pointer-events-none" />
+                <Search className="size-4 text-slate-600 absolute top-1/2 -translate-y-1/2 start-3 pointer-events-none" />
                 <input
                   type="text"
                   value={searchQuery}
@@ -642,15 +641,15 @@ export const AgriKnowledgeHubWorkspace: React.FC<AgriKnowledgeHubWorkspaceProps>
 
                   <div className="grid grid-cols-3 gap-2 text-[11px]">
                     <div className="rounded-xl bg-slate-50 border border-slate-100 p-2">
-                      <div className="text-slate-400 font-semibold">{pick(lang, 'المسافة', 'Spacing')}</div>
+                      <div className="text-slate-600 font-semibold">{pick(lang, 'المسافة', 'Spacing')}</div>
                       <div className="font-bold text-slate-800 mt-0.5">{crop.spacingCm}</div>
                     </div>
                     <div className="rounded-xl bg-slate-50 border border-slate-100 p-2">
-                      <div className="text-slate-400 font-semibold">{pick(lang, 'حتى الحصاد', 'Maturity')}</div>
+                      <div className="text-slate-600 font-semibold">{pick(lang, 'حتى الحصاد', 'Maturity')}</div>
                       <div className="font-bold text-slate-800 mt-0.5">{crop.daysToHarvest}</div>
                     </div>
                     <div className="rounded-xl bg-slate-50 border border-slate-100 p-2">
-                      <div className="text-slate-400 font-semibold">{pick(lang, 'الحرارة المثلى', 'Opt. Temp')}</div>
+                      <div className="text-slate-600 font-semibold">{pick(lang, 'الحرارة المثلى', 'Opt. Temp')}</div>
                       <div className="font-bold text-slate-800 mt-0.5">{crop.tempRange}</div>
                     </div>
                   </div>
@@ -839,7 +838,7 @@ export const AgriKnowledgeHubWorkspace: React.FC<AgriKnowledgeHubWorkspaceProps>
         <div className="space-y-4">
           <div className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm">
             <div className="relative">
-              <Search className="size-4 text-slate-400 absolute top-1/2 -translate-y-1/2 start-3 pointer-events-none" />
+              <Search className="size-4 text-slate-600 absolute top-1/2 -translate-y-1/2 start-3 pointer-events-none" />
               <input
                 type="text"
                 value={searchQuery}
@@ -863,7 +862,7 @@ export const AgriKnowledgeHubWorkspace: React.FC<AgriKnowledgeHubWorkspaceProps>
 
                   <div className="grid grid-cols-2 gap-2 text-[11px]">
                     <div className="rounded-xl bg-slate-50 border border-slate-100 p-2">
-                      <span className="text-slate-400">{pick(lang, 'مدة التجهيز:', 'Prep Time:')} </span>
+                      <span className="text-slate-600">{pick(lang, 'مدة التجهيز:', 'Prep Time:')} </span>
                       <strong className="text-slate-800">{recipe.prepTime}</strong>
                     </div>
                     <div className="rounded-xl bg-emerald-50/70 border border-emerald-100 p-2">
@@ -1030,7 +1029,7 @@ export const AgriKnowledgeHubWorkspace: React.FC<AgriKnowledgeHubWorkspaceProps>
             </div>
 
             <div className="relative">
-              <Search className="size-4 text-slate-400 absolute top-1/2 -translate-y-1/2 start-3 pointer-events-none" />
+              <Search className="size-4 text-slate-600 absolute top-1/2 -translate-y-1/2 start-3 pointer-events-none" />
               <input
                 type="text"
                 value={searchQuery}
@@ -1064,7 +1063,7 @@ export const AgriKnowledgeHubWorkspace: React.FC<AgriKnowledgeHubWorkspaceProps>
                           : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
                       }`}
                     >
-                      {isDone ? <CheckSquare className="size-4 text-emerald-600 shrink-0" /> : <Square className="size-4 text-slate-400 shrink-0" />}
+                      {isDone ? <CheckSquare className="size-4 text-emerald-600 shrink-0" /> : <Square className="size-4 text-slate-600 shrink-0" />}
                       <span className="flex-1">{eq.maintenanceTask}</span>
                     </button>
 
@@ -1262,7 +1261,7 @@ export const AgriKnowledgeHubWorkspace: React.FC<AgriKnowledgeHubWorkspaceProps>
               ))}
             </div>
             <div className="relative">
-              <Search className="size-4 text-slate-400 absolute top-1/2 -translate-y-1/2 start-3 pointer-events-none" />
+              <Search className="size-4 text-slate-600 absolute top-1/2 -translate-y-1/2 start-3 pointer-events-none" />
               <input
                 type="text"
                 value={searchQuery}

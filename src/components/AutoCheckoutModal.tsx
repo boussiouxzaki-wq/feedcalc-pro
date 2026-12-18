@@ -634,7 +634,7 @@ Please verify payment and provide my activation key.`;
                   <span>{isBundle ? 'تفعيل معتمد وصالح لسنة كاملة (365 يوماً)' : 'تفعيل معتمد وصالح لمدة 3 أشهر (90 يوماً)'}</span>
                 </span>
                 <span className="flex items-center gap-1">
-                  <Lock className="size-3.5 text-slate-400" />
+                  <Lock className="size-3.5 text-slate-600" />
                   <span>أمان كامل وخالٍ من أي بطاقات بنكية</span>
                 </span>
               </div>

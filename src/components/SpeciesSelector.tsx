@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useState, useRef, useEffect } from 'react';
 import { Bird, Egg, Wheat, Milestone, TrendingUp, Fish, PiggyBank, Hexagon, Sparkles, Sun, Milk, Lock, Sprout, Leaf, Flower2, Snail, Waves, Trees, Dna, Droplets, Bug, Worm, GraduationCap, Check, CookingPot, Citrus, GlassWater, FlaskConical, Apple, Factory, Gem, Palmtree, SprayCan, Bath, Nut, Flame, Thermometer, Gauge, Snowflake, Wind, SunMedium, Cog, Orbit, Recycle, CloudRain, ThermometerSun, Spool, Tent, RefreshCw, CalendarDays, Search, X, Ship, Compass, Calendar, Droplet, HeartPulse, Wrench, Trophy, Stethoscope, BookOpen } from 'lucide-react';
 import { Species, Language } from '../types';
 import { SPECIES_LIST } from '../data/speciesData';
@@ -17,6 +17,7 @@ interface SpeciesSelectorProps {
   onRequireActivation?: (speciesId?: string) => void;
   onOpenCourse?: (iconId: string) => void;
   courseProgress?: CourseProgressMap;
+  focusSearchToken?: number;
 }
 
 export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
@@ -28,11 +29,26 @@ export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
   onRequireActivation,
   onOpenCourse,
   courseProgress = {},
+  focusSearchToken = 0,
 }) => {
   const [filter, setFilter] = useState<'all' | 'land' | 'aquatic' | 'specialty' | 'crops' | 'agro' | 'offgrid' | 'knowledge'>('all');
   const [searchQuery, setSearchQuery] = useState('');
+  const searchInputRef = useRef<HTMLInputElement>(null);
   const t = TRANSLATIONS[lang];
   const planPricing = getLocalizedPlanPricing(lang, undefined, currency);
+
+  useEffect(() => {
+    if (focusSearchToken > 0) {
+      const timer = setTimeout(() => {
+        const el = searchInputRef.current;
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          el.focus();
+        }
+      }, 120);
+      return () => clearTimeout(timer);
+    }
+  }, [focusSearchToken]);
 
   const filteredSpecies = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -460,7 +476,7 @@ export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
           {getSpeciesDesc(species)}
         </div>
 
-        <div className={`mt-2.5 flex w-full min-w-0 items-center justify-between gap-1.5 border-t pt-1.5 text-[10px] ${isFlagship && isLocked ? 'border-slate-700 text-amber-200/80' : 'border-slate-100/80 text-slate-400'}`}>
+        <div className={`mt-2.5 flex w-full min-w-0 items-center justify-between gap-1.5 border-t pt-1.5 text-[10px] ${isFlagship && isLocked ? 'border-slate-700 text-amber-200/90' : 'border-slate-200/80 text-slate-600'}`}>
           {isFlagship && isLocked ? (
             <>
               <span className="truncate">{lang === 'ar' ? 'حصري سري' : 'EXCLUSIVE'}</span>
@@ -535,7 +551,7 @@ export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
                 : 'border-amber-300/90 bg-amber-50/90 text-amber-950'
             }`}>
               <span className="inline-flex min-w-0 flex-1 items-center gap-1">
-                <GraduationCap className={`size-4 sm:size-5 shrink-0 ${isFlagship ? 'text-amber-300' : 'text-slate-950 fill-slate-900'}`} />
+                <GraduationCap className={`size-4 sm:size-5 shrink-0 ${isFlagship ? 'text-amber-300' : 'text-amber-950 fill-current'}`} />
                 <span className="truncate">
                   {isFlagship
                     ? (lang === 'ar' ? 'المخطط السري الحصري' : lang === 'zh' ? '绝密旗舰工程方案' : 'Exclusive Secret Blueprint')
@@ -558,7 +574,7 @@ export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
               }`}
             >
               <span className="inline-flex min-w-0 flex-1 items-center gap-1">
-                <GraduationCap className="size-4 sm:size-5 text-slate-950 fill-slate-900 shrink-0" />
+                <GraduationCap className="size-4 sm:size-5 text-current fill-current shrink-0" />
                 <span className="truncate">
                   {lang === 'ar' ? 'الكورس المدمج' : lang === 'zh' ? '内置专业课程' : 'Icon Course'}
                 </span>
@@ -587,39 +603,40 @@ export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
             <h2 className="flex items-center gap-2 text-base font-bold text-slate-900">
               <Wheat className="size-4 text-emerald-600 shrink-0" />
               <span>{t.step1Title}</span>
-              <span className="text-xs font-mono font-semibold text-slate-400 tabular-nums">
+              <span className="text-xs font-mono font-semibold text-slate-600 tabular-nums">
                 ({filteredSpecies.length})
               </span>
             </h2>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-slate-600 mt-0.5">
               {t.step1Desc}
             </p>
           </div>
 
-          <div className="relative w-full md:w-72 shrink-0">
-            <Search className="size-4 text-slate-400 absolute top-1/2 -translate-y-1/2 start-3 pointer-events-none" />
+          <div className="relative w-full md:w-80 shrink-0">
+            <Search className="size-4 text-emerald-700 absolute top-1/2 -translate-y-1/2 start-3 pointer-events-none" />
             <input
+              ref={searchInputRef}
               type="text"
               id="input-species-search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={
                 lang === 'ar'
-                  ? 'ابحث عن أي مشروع (أكوابونيك، صيد، نحل، دجاج...)'
+                  ? 'ابحث عن أي مشروع (شمسية، أكوابونيك، صيد، نحل، دجاج...)'
                   : lang === 'fr'
                   ? 'Rechercher un module (aquaponie, pêche, abeilles, poulet...)'
                   : 'Search any module (aquaponics, fishing, poultry, bees...)'
               }
-              className="w-full min-h-[42px] rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-emerald-500 focus:outline-none ps-9 pe-8 text-xs font-medium text-slate-900 placeholder:text-slate-400"
+              className="w-full min-h-[44px] rounded-xl border-2 border-slate-300 bg-slate-50 focus:bg-white focus:border-emerald-600 focus:outline-none ps-9 pe-9 text-xs font-semibold text-slate-900 placeholder:text-slate-500 shadow-2xs"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
                 aria-label="Clear search"
-                className="absolute top-1/2 -translate-y-1/2 end-2 p-1 rounded-md text-slate-400 hover:text-slate-700 cursor-pointer"
+                className="absolute top-1/2 -translate-y-1/2 end-2 p-1.5 rounded-md text-slate-600 hover:text-slate-900 cursor-pointer"
               >
-                <X className="size-3.5" />
+                <X className="size-4" />
               </button>
             )}
           </div>

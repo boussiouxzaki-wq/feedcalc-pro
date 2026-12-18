@@ -32,6 +32,12 @@ import {
   Loader2,
   FileCheck,
   GraduationCap,
+  ArrowRight,
+  ArrowLeft,
+  Search,
+  TrendingUp,
+  Fuel,
+  PlugZap,
 } from 'lucide-react';
 import { EyeComfortMode, Language } from '../types';
 import { formatNum, normalizeDigits } from '../utils/translations';
@@ -40,11 +46,14 @@ import { generateSolarOfflineHtmlReport } from '../utils/offlineReportGenerator'
 import { universalDownloadText, detectDevice } from '../utils/universalDownloader';
 import { CoursesAcademy } from './CoursesAcademy';
 import { CourseProgressMap, getCourseByIconId, getCourseCompletionPercent } from '../data/coursesData';
+import { convertUsdToLocalApprox, getCurrencySymbol, getDefaultCurrencyForLang } from '../data/currencies';
 
 interface SolarPumpCalculatorProps {
   lang: Language;
+  currency?: string;
   isModal?: boolean;
   onClose?: () => void;
+  onOpenSearch?: () => void;
   onToast?: (message: string, type?: 'success' | 'error' | 'info') => void;
   courseProgress?: CourseProgressMap;
   onToggleCourseModule?: (iconId: string, moduleId: string) => void;
@@ -86,8 +95,10 @@ export interface SolarPumpCalculationResult {
 
 export const SolarPumpCalculator: React.FC<SolarPumpCalculatorProps> = ({
   lang,
+  currency,
   isModal = false,
   onClose,
+  onOpenSearch,
   onToast,
   courseProgress = {},
   onToggleCourseModule,
@@ -95,6 +106,10 @@ export const SolarPumpCalculator: React.FC<SolarPumpCalculatorProps> = ({
   eyeMode = 'off',
   onCycleEyeMode,
 }) => {
+  const activeCurrency = currency || getDefaultCurrencyForLang(lang);
+  const currencySymbol = getCurrencySymbol(activeCurrency, lang);
+  const BackIcon = lang === 'ar' ? ArrowRight : ArrowLeft;
+
   // Three core guided questions state
   const [gridStatus, setGridStatus] = useState<GridStatus>('no');
   const [qualityTier, setQualityTier] = useState<QualityTier>('premium');
@@ -107,6 +122,64 @@ export const SolarPumpCalculator: React.FC<SolarPumpCalculatorProps> = ({
   const [inverterType, setInverterType] = useState<InverterType>('solar_vfd');
   const [panelWatt, setPanelWatt] = useState('550');
   const [peakSunHours, setPeakSunHours] = useState('5');
+
+  // ROI / Payback comparison state (localized editable estimates)
+  const [roiBaseline, setRoiBaseline] = useState<'diesel' | 'grid'>('diesel');
+  const [solarCostPerKwp, setSolarCostPerKwp] = useState<string>(() =>
+    String(Math.round(convertUsdToLocalApprox(activeCurrency === 'DZD' ? 780 : 900, activeCurrency)))
+  );
+  const [dieselPricePerLiter, setDieselPricePerLiter] = useState<string>(() => {
+    const defaults: Record<string, string> = {
+      DZD: '30',
+      SAR: '1.15',
+      AED: '2.9',
+      EGP: '13.5',
+      EUR: '1.65',
+      USD: '1.05',
+      CNY: '7.5',
+    };
+    return defaults[activeCurrency] || String(convertUsdToLocalApprox(1.1, activeCurrency));
+  });
+  const [gridPricePerKwh, setGridPricePerKwh] = useState<string>(() => {
+    const defaults: Record<string, string> = {
+      DZD: '5.5',
+      SAR: '0.18',
+      AED: '0.29',
+      EGP: '1.6',
+      EUR: '0.24',
+      USD: '0.16',
+      CNY: '0.62',
+    };
+    return defaults[activeCurrency] || String(convertUsdToLocalApprox(0.16, activeCurrency));
+  });
+  const [operatingDaysPerYear, setOperatingDaysPerYear] = useState<string>('280');
+  const [operatingHoursPerDay, setOperatingHoursPerDay] = useState<string>('5');
+
+  // Keep default ROI unit prices synced when currency changes
+  useEffect(() => {
+    const dzdSolar = convertUsdToLocalApprox(activeCurrency === 'DZD' ? 780 : 900, activeCurrency);
+    setSolarCostPerKwp(String(Math.round(dzdSolar)));
+    const dieselDefaults: Record<string, string> = {
+      DZD: '30',
+      SAR: '1.15',
+      AED: '2.9',
+      EGP: '13.5',
+      EUR: '1.65',
+      USD: '1.05',
+      CNY: '7.5',
+    };
+    const gridDefaults: Record<string, string> = {
+      DZD: '5.5',
+      SAR: '0.18',
+      AED: '0.29',
+      EGP: '1.6',
+      EUR: '0.24',
+      USD: '0.16',
+      CNY: '0.62',
+    };
+    setDieselPricePerLiter(dieselDefaults[activeCurrency] || String(convertUsdToLocalApprox(1.1, activeCurrency)));
+    setGridPricePerKwh(gridDefaults[activeCurrency] || String(convertUsdToLocalApprox(0.16, activeCurrency)));
+  }, [activeCurrency]);
 
   // UI state
   const [solarSection, setSolarSection] = useState<'calculator' | 'course'>('calculator');
@@ -639,17 +712,101 @@ Email: boussiouxzaki@gmail.com`;
     }
   };
 
+  // ROI / Payback live calculation derived from current solar sizing
+  const roiMetrics = result ? (() => {
+    const costPerKwp = Math.max(0, parseFloat(normalizeDigits(solarCostPerKwp)) || 0);
+    const fuelPrice = Math.max(0, parseFloat(normalizeDigits(dieselPricePerLiter)) || 0);
+    const gridPrice = Math.max(0, parseFloat(normalizeDigits(gridPricePerKwh)) || 0);
+    const days = Math.max(1, parseFloat(normalizeDigits(operatingDaysPerYear)) || 280);
+    const hours = Math.max(0.5, parseFloat(normalizeDigits(operatingHoursPerDay)) || result.peakSunHours);
+
+    const installedSolarKw = (result.panelCount * result.panelWatt) / 1000;
+    const solarTotalCost = installedSolarKw * costPerKwp;
+    const annualSolarMaint = solarTotalCost * 0.015; // ~1.5%/yr cleaning & inspection
+
+    const annualKwhPumped = result.pumpPowerKw * hours * days;
+    // Diesel generator typical specific consumption: ~0.34 L/kWh electrical + ~12% oil/filters/overhaul
+    const annualDieselLiters = annualKwhPumped * 0.34;
+    const annualDieselCost = annualDieselLiters * fuelPrice * 1.12;
+    const annualGridCost = annualKwhPumped * gridPrice;
+
+    const annualTraditionalCost = roiBaseline === 'diesel' ? annualDieselCost : annualGridCost;
+    const annualNetSavings = annualTraditionalCost - annualSolarMaint;
+
+    const paybackYears = annualNetSavings > 0 ? solarTotalCost / annualNetSavings : null;
+    const paybackWholeYears = paybackYears !== null ? Math.floor(paybackYears) : 0;
+    const paybackMonths = paybackYears !== null ? Math.round((paybackYears - paybackWholeYears) * 12) : 0;
+
+    const solar5Y = solarTotalCost + annualSolarMaint * 5;
+    const trad5Y = annualTraditionalCost * 5;
+    const solar10Y = solarTotalCost + annualSolarMaint * 10;
+    const trad10Y = annualTraditionalCost * 10;
+    const net10YSavings = trad10Y - solar10Y;
+    const barMax = Math.max(solar10Y, trad10Y, 1);
+
+    return {
+      installedSolarKw,
+      solarTotalCost,
+      annualSolarMaint,
+      annualDieselLiters,
+      annualKwhPumped,
+      annualTraditionalCost,
+      annualNetSavings,
+      paybackYears,
+      paybackWholeYears,
+      paybackMonths,
+      solar5Y,
+      trad5Y,
+      solar10Y,
+      trad10Y,
+      net10YSavings,
+      barMax,
+    };
+  })() : null;
+
+  const formatMoney = (val: number) =>
+    `${Math.round(val).toLocaleString(lang === 'ar' ? 'ar-DZ' : 'en-US')} ${currencySymbol}`;
+
   const cardContent = (
-    <div className="bg-white p-5 sm:p-7 rounded-2xl shadow-xl max-w-2xl mx-auto my-4 border border-emerald-100 text-slate-800">
+    <div className="bg-slate-50 p-4 sm:p-7 rounded-2xl shadow-xl max-w-2xl mx-auto my-3 sm:my-4 border border-emerald-200/80 text-slate-800">
+      {/* Unmistakable Back & Quick Search Bar */}
+      {(onClose || onOpenSearch) && (
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-200">
+          {onClose ? (
+            <button
+              type="button"
+              id="btn-solar-back-home"
+              onClick={onClose}
+              className="min-h-[40px] inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white px-3.5 py-2 text-xs font-extrabold shadow-xs transition cursor-pointer"
+            >
+              <BackIcon className="size-4 shrink-0" />
+              <span>{lang === 'ar' ? 'رجوع للرئيسية' : 'Back to Home'}</span>
+            </button>
+          ) : <span />}
+
+          {onOpenSearch && (
+            <button
+              type="button"
+              id="btn-solar-quick-search"
+              onClick={onOpenSearch}
+              className="min-h-[40px] inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 px-3 py-2 text-xs font-bold transition cursor-pointer"
+            >
+              <Search className="size-3.5 text-emerald-700 shrink-0" />
+              <span>{lang === 'ar' ? 'بحث في المشاريع' : 'Search Modules'}</span>
+            </button>
+          )}
+        </div>
+      )}
+
       {/* Header */}
-      <div className="flex items-center justify-between pb-4 mb-4 border-b border-emerald-950/5">
-        <div className="flex items-center gap-3">
-          <div className="p-3 bg-gradient-to-br from-amber-500 to-emerald-600 text-white rounded-xl shadow-xs">
+      <div className="flex items-center justify-between pb-4 mb-4 border-b border-emerald-950/10">
+        <div className="flex items-center gap-3 min-w-0">
+          <div className="p-3 bg-gradient-to-br from-amber-600 to-emerald-700 text-white rounded-xl shadow-xs shrink-0">
             <Sun className="h-6 w-6" />
           </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <h3 className="text-lg sm:text-xl font-extrabold text-gray-900 leading-tight">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <h3 className="text-base sm:text-xl font-extrabold text-gray-900 leading-tight">
                 {lang === 'ar' ? 'حاسبة الطاقة الشمسية للآبار الفلاحية' : 'Solar Well Pumping Engineering Calculator'}
               </h3>
               <span className="hidden sm:inline-flex items-center gap-1 rounded-md bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700 border border-emerald-200">
@@ -657,7 +814,7 @@ Email: boussiouxzaki@gmail.com`;
                 {lang === 'ar' ? 'معايير كامبردج و FAO' : 'Cambridge & FAO'}
               </span>
             </div>
-            <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5">
+            <p className="text-[11px] sm:text-xs text-slate-600 mt-0.5">
               {lang === 'ar'
                 ? 'تصميم منظومة الضخ بالأسئلة الذكية الثلاثة وتبيين كافة المميزات الهندسية'
                 : '3-Question Smart Pumping Design & Comprehensive Feature Comparison'}
@@ -671,7 +828,7 @@ Email: boussiouxzaki@gmail.com`;
               type="button"
               onClick={onClose}
               aria-label="Close"
-              className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition cursor-pointer"
+              className="min-w-[42px] min-h-[42px] inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 hover:text-slate-900 hover:bg-slate-100 transition cursor-pointer"
             >
               <X className="size-5" />
             </button>
@@ -680,7 +837,7 @@ Email: boussiouxzaki@gmail.com`;
       </div>
 
       {/* Embedded Section Switcher: Calculator vs Course INSIDE Solar Icon */}
-      <div className="grid grid-cols-2 gap-2 mb-4 p-1 bg-slate-100 rounded-xl text-xs font-extrabold">
+      <div className="grid grid-cols-2 gap-2 mb-4 p-1 bg-slate-200/80 rounded-xl text-xs font-extrabold">
         <button
           type="button"
           onClick={() => {
@@ -689,8 +846,8 @@ Email: boussiouxzaki@gmail.com`;
           }}
           className={`py-2.5 px-3 rounded-lg flex items-center justify-center gap-1.5 transition cursor-pointer ${
             solarSection === 'calculator'
-              ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-sm'
-              : 'text-slate-600 hover:text-slate-900'
+              ? 'bg-gradient-to-r from-amber-600 to-orange-600 text-white shadow-sm'
+              : 'text-slate-700 hover:text-slate-900'
           }`}
         >
           <Sun className="size-4" />
@@ -709,9 +866,7 @@ Email: boussiouxzaki@gmail.com`;
               : 'text-violet-800 hover:bg-violet-50'
           }`}
         >
-          <span className={`inline-flex items-center justify-center rounded-md p-0.5 ${solarSection === 'course' ? 'bg-white' : ''}`}>
-            <GraduationCap className="size-5 text-slate-950 fill-slate-900" />
-          </span>
+          <GraduationCap className="size-5 text-current fill-current shrink-0" />
           <span>{lang === 'ar' ? 'الكورس التدريبي المدمج' : 'Embedded Course'}</span>
           {solarCoursePct > 0 && (
             <span className={`rounded-full px-1.5 py-0.5 text-[10px] ${
@@ -740,14 +895,14 @@ Email: boussiouxzaki@gmail.com`;
       ) : (
       <>
       {/* Mode Switcher Tabs */}
-      <div className="flex items-center gap-2 mb-4 p-1 bg-slate-100 rounded-xl text-xs font-bold">
+      <div className="flex items-center gap-2 mb-4 p-1 bg-slate-200/80 rounded-xl text-xs font-bold">
         <button
           type="button"
           onClick={() => setActiveTab('wizard')}
           className={`flex-1 py-2 px-3 rounded-lg flex items-center justify-center gap-1.5 transition cursor-pointer ${
             activeTab === 'wizard'
-              ? 'bg-white text-emerald-800 shadow-2xs font-extrabold'
-              : 'text-slate-600 hover:text-slate-900'
+              ? 'bg-white border border-emerald-200 text-emerald-800 shadow-2xs font-extrabold'
+              : 'text-slate-700 hover:text-slate-900'
           }`}
         >
           <HelpCircle className="size-4 text-emerald-600" />
@@ -759,8 +914,8 @@ Email: boussiouxzaki@gmail.com`;
           onClick={() => setActiveTab('custom')}
           className={`flex-1 py-2 px-3 rounded-lg flex items-center justify-center gap-1.5 transition cursor-pointer ${
             activeTab === 'custom'
-              ? 'bg-white text-emerald-800 shadow-2xs font-extrabold'
-              : 'text-slate-600 hover:text-slate-900'
+              ? 'bg-white border border-emerald-200 text-emerald-800 shadow-2xs font-extrabold'
+              : 'text-slate-700 hover:text-slate-900'
           }`}
         >
           <Sliders className="size-4 text-emerald-600" />
@@ -780,7 +935,7 @@ Email: boussiouxzaki@gmail.com`;
         {activeTab === 'wizard' ? (
           <div className="space-y-4">
             {/* Question 1: Grid Connection */}
-            <div className="p-3.5 sm:p-4 rounded-xl border border-slate-200 bg-gradient-to-br from-slate-50 to-white shadow-2xs space-y-2.5">
+            <div className="p-3.5 sm:p-4 rounded-xl border border-slate-300/80 bg-white shadow-2xs space-y-2.5">
               <div className="flex items-center justify-between">
                 <span className="inline-flex items-center gap-1.5 text-xs font-bold px-2 py-0.5 rounded-md bg-amber-100 text-amber-900">
                   <Power className="size-3.5" />
@@ -855,7 +1010,7 @@ Email: boussiouxzaki@gmail.com`;
             </div>
 
             {/* Question 2: Economic vs Premium Tier */}
-            <div className="p-3.5 sm:p-4 rounded-xl border border-slate-200 bg-gradient-to-br from-slate-50 to-white shadow-2xs space-y-2.5">
+            <div className="p-3.5 sm:p-4 rounded-xl border border-slate-300/80 bg-white shadow-2xs space-y-2.5">
               <div className="flex items-center justify-between">
                 <span className="inline-flex items-center gap-1.5 text-xs font-bold px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-900">
                   <DollarSign className="size-3.5" />
@@ -908,7 +1063,7 @@ Email: boussiouxzaki@gmail.com`;
                   onClick={() => handleTierChange('premium')}
                   className={`p-3 rounded-xl border text-start transition cursor-pointer flex flex-col justify-between ${
                     qualityTier === 'premium'
-                      ? 'border-slate-900 bg-slate-900 text-white ring-2 ring-slate-900/20 shadow-2xs'
+                      ? 'border-amber-400/70 bg-slate-900 text-white ring-2 ring-amber-400/25 shadow-2xs'
                       : 'border-slate-200 bg-white hover:border-slate-300'
                   }`}
                 >
@@ -932,7 +1087,7 @@ Email: boussiouxzaki@gmail.com`;
             </div>
 
             {/* Question 3: Well Depth & Water Requirements */}
-            <div className="p-3.5 sm:p-4 rounded-xl border border-slate-200 bg-gradient-to-br from-slate-50 to-white shadow-2xs space-y-2.5">
+            <div className="p-3.5 sm:p-4 rounded-xl border border-slate-300/80 bg-white shadow-2xs space-y-2.5">
               <div className="flex items-center justify-between">
                 <span className="inline-flex items-center gap-1.5 text-xs font-bold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-900">
                   <Droplets className="size-3.5" />
@@ -958,7 +1113,7 @@ Email: boussiouxzaki@gmail.com`;
                       <Droplets className="size-3.5 text-emerald-600" />
                       <span>{lang === 'ar' ? 'كمية المياه المطلوبة يومياً (m³):' : 'Daily Water Flow (m³):'}</span>
                     </span>
-                    <span className="text-[11px] text-slate-400 font-normal">
+                    <span className="text-[11px] text-slate-600 font-medium">
                       {lang === 'ar' ? 'متر مكعب / يوم' : 'm³/day'}
                     </span>
                   </label>
@@ -968,7 +1123,7 @@ Email: boussiouxzaki@gmail.com`;
                     id="waterQ"
                     value={waterQ}
                     onChange={(e) => setWaterQ(normalizeDigits(e.target.value))}
-                    className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none text-slate-900 font-bold tabular-nums text-base bg-white shadow-2xs"
+                    className="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none text-slate-900 font-bold tabular-nums text-base bg-white shadow-2xs"
                     placeholder={lang === 'ar' ? 'مثال: 50' : 'e.g. 50'}
                   />
                 </div>
@@ -979,7 +1134,7 @@ Email: boussiouxzaki@gmail.com`;
                       <Gauge className="size-3.5 text-emerald-600" />
                       <span>{lang === 'ar' ? 'الارتفاع الهيدروليكي الكلي (TDH متر):' : 'Total Dynamic Head (TDH m):'}</span>
                     </span>
-                    <span className="text-[11px] text-slate-400 font-normal">
+                    <span className="text-[11px] text-slate-600 font-medium">
                       {lang === 'ar' ? 'العمق + فواقد الاحتكاك' : 'Depth + Friction'}
                     </span>
                   </label>
@@ -989,7 +1144,7 @@ Email: boussiouxzaki@gmail.com`;
                     id="totalHead"
                     value={totalHead}
                     onChange={(e) => setTotalHead(normalizeDigits(e.target.value))}
-                    className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none text-slate-900 font-bold tabular-nums text-base bg-white shadow-2xs"
+                    className="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none text-slate-900 font-bold tabular-nums text-base bg-white shadow-2xs"
                     placeholder={lang === 'ar' ? 'مثال: 70' : 'e.g. 70'}
                   />
                 </div>
@@ -1035,7 +1190,7 @@ Email: boussiouxzaki@gmail.com`;
                     <Droplets className="size-4 text-emerald-600" />
                     <span>{lang === 'ar' ? 'كمية المياه اليومية (m³):' : 'Daily Water Flow (m³):'}</span>
                   </span>
-                  <span className="text-[11px] text-slate-400 font-normal">
+                  <span className="text-[11px] text-slate-600 font-medium">
                     {lang === 'ar' ? 'متر مكعب / يوم' : 'm³/day'}
                   </span>
                 </label>
@@ -1044,7 +1199,7 @@ Email: boussiouxzaki@gmail.com`;
                   inputMode="decimal"
                   value={waterQ}
                   onChange={(e) => setWaterQ(normalizeDigits(e.target.value))}
-                  className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none text-slate-900 font-bold tabular-nums text-base bg-white shadow-2xs"
+                  className="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none text-slate-900 font-bold tabular-nums text-base bg-white shadow-2xs"
                   placeholder={lang === 'ar' ? 'مثال: 50' : 'e.g. 50'}
                 />
               </div>
@@ -1055,7 +1210,7 @@ Email: boussiouxzaki@gmail.com`;
                     <Gauge className="size-4 text-emerald-600" />
                     <span>{lang === 'ar' ? 'الارتفاع الهيدروليكي الكلي (TDH متر):' : 'Total Dynamic Head (TDH m):'}</span>
                   </span>
-                  <span className="text-[11px] text-slate-400 font-normal">
+                  <span className="text-[11px] text-slate-600 font-medium">
                     {lang === 'ar' ? 'العمق + فواقد الاحتكاك' : 'Depth + Friction'}
                   </span>
                 </label>
@@ -1064,7 +1219,7 @@ Email: boussiouxzaki@gmail.com`;
                   inputMode="decimal"
                   value={totalHead}
                   onChange={(e) => setTotalHead(normalizeDigits(e.target.value))}
-                  className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none text-slate-900 font-bold tabular-nums text-base bg-white shadow-2xs"
+                  className="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none text-slate-900 font-bold tabular-nums text-base bg-white shadow-2xs"
                   placeholder={lang === 'ar' ? 'مثال: 70' : 'e.g. 70'}
                 />
               </div>
@@ -1128,7 +1283,7 @@ Email: boussiouxzaki@gmail.com`;
                   onClick={() => setPanelType('mono_black')}
                   className={`p-2.5 rounded-xl border text-start transition cursor-pointer ${
                     panelType === 'mono_black'
-                      ? 'border-slate-900 bg-slate-900 text-white ring-2 ring-slate-900/20 shadow-xs'
+                      ? 'border-amber-400/70 bg-slate-900 text-white ring-2 ring-amber-400/25 shadow-xs'
                       : 'border-slate-200 bg-white hover:border-slate-300 text-slate-800'
                   }`}
                 >
@@ -1359,7 +1514,7 @@ Email: boussiouxzaki@gmail.com`;
           type="button"
           id="btn-calculate-solar"
           onClick={calculateSolarPump}
-          className="w-full bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-700 hover:to-emerald-800 text-white font-extrabold py-3.5 rounded-xl transition duration-200 shadow-md hover:shadow-lg cursor-pointer flex items-center justify-center gap-2"
+          className="w-full bg-gradient-to-r from-emerald-700 to-emerald-800 hover:from-emerald-800 hover:to-emerald-900 text-white font-extrabold py-3.5 rounded-xl transition duration-200 shadow-md hover:shadow-lg cursor-pointer flex items-center justify-center gap-2"
         >
           <Sun className="size-5 text-amber-300" />
           <span>{lang === 'ar' ? 'احسب المنظومة المتكاملة واعرض المميزات' : 'Calculate Sizing & Display Features'}</span>
@@ -1371,7 +1526,7 @@ Email: boussiouxzaki@gmail.com`;
         <div
           id="solarResult"
           ref={resultSectionRef}
-          className="mt-6 scroll-mt-20 p-4 sm:p-6 bg-gradient-to-br from-slate-50 via-emerald-50/20 to-white rounded-2xl border border-emerald-200 shadow-sm space-y-4"
+          className="mt-6 scroll-mt-20 p-4 sm:p-6 bg-emerald-50/40 rounded-2xl border border-emerald-300/80 shadow-sm space-y-4"
         >
           <div className="flex items-center justify-between pb-3 border-b border-emerald-100">
             <div className="flex items-center gap-2">
@@ -1560,6 +1715,225 @@ Email: boussiouxzaki@gmail.com`;
                 </div>
               </div>
             </div>
+
+            {/* 5. ROI & Payback Period Comparison Table (Local Currency) */}
+            {roiMetrics && (
+              <div className="p-3.5 sm:p-4 rounded-2xl bg-white border border-amber-300/80 shadow-xs space-y-3.5">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-200">
+                  <div className="flex items-center gap-2">
+                    <span className="size-8 rounded-lg bg-amber-100 border border-amber-300 text-amber-800 flex items-center justify-center shrink-0">
+                      <TrendingUp className="size-4" />
+                    </span>
+                    <div>
+                      <h5 className="text-xs sm:text-sm font-extrabold text-slate-900">
+                        {lang === 'ar'
+                          ? `دراسة العائد ومدة استرداد رأس المال (${activeCurrency})`
+                          : `ROI & Payback Comparison (${activeCurrency})`}
+                      </h5>
+                      <p className="text-[11px] text-slate-600">
+                        {lang === 'ar'
+                          ? 'عدّل الأسعار أدناه لتطابق السوق المحلي في منطقتك'
+                          : 'Adjust unit costs below to match your local market'}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Baseline Toggle: Diesel vs Grid */}
+                  <div className="inline-flex rounded-xl bg-slate-200/80 p-1 text-[11px] font-bold">
+                    <button
+                      type="button"
+                      onClick={() => setRoiBaseline('diesel')}
+                      className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 transition cursor-pointer ${
+                        roiBaseline === 'diesel'
+                          ? 'bg-white text-amber-900 shadow-2xs border border-amber-300'
+                          : 'text-slate-700 hover:text-slate-900'
+                      }`}
+                    >
+                      <Fuel className="size-3.5" />
+                      <span>{lang === 'ar' ? 'مقابل الديزل' : 'vs Diesel'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setRoiBaseline('grid')}
+                      className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 transition cursor-pointer ${
+                        roiBaseline === 'grid'
+                          ? 'bg-white text-sky-900 shadow-2xs border border-sky-300'
+                          : 'text-slate-700 hover:text-slate-900'
+                      }`}
+                    >
+                      <PlugZap className="size-3.5" />
+                      <span>{lang === 'ar' ? 'مقابل الكهرباء' : 'vs Grid'}</span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* Editable Local Cost Inputs */}
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+                  <div>
+                    <label className="block text-[10.5px] font-bold text-slate-700 mb-1">
+                      {lang === 'ar' ? `تكلفة kWp (${currencySymbol})` : `Solar / kWp (${currencySymbol})`}
+                    </label>
+                    <input
+                      type="text"
+                      inputMode="decimal"
+                      value={solarCostPerKwp}
+                      onChange={(e) => setSolarCostPerKwp(normalizeDigits(e.target.value))}
+                      className="w-full px-2.5 py-2 rounded-lg border border-slate-300 bg-slate-50 text-slate-900 font-bold tabular-nums text-xs outline-none focus:ring-2 focus:ring-emerald-500"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[10.5px] font-bold text-slate-700 mb-1">
+                      {roiBaseline === 'diesel'
+                        ? (lang === 'ar' ? `سعر لتر المازوت (${currencySymbol})` : `Diesel / L (${currencySymbol})`)
+                        : (lang === 'ar' ? `سعر kWh كهرباء (${currencySymbol})` : `Grid / kWh (${currencySymbol})`)}
+                    </label>
+                    <input
+                      type="text"
+                      inputMode="decimal"
+                      value={roiBaseline === 'diesel' ? dieselPricePerLiter : gridPricePerKwh}
+                      onChange={(e) =>
+                        roiBaseline === 'diesel'
+                          ? setDieselPricePerLiter(normalizeDigits(e.target.value))
+                          : setGridPricePerKwh(normalizeDigits(e.target.value))
+                      }
+                      className="w-full px-2.5 py-2 rounded-lg border border-slate-300 bg-slate-50 text-slate-900 font-bold tabular-nums text-xs outline-none focus:ring-2 focus:ring-emerald-500"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[10.5px] font-bold text-slate-700 mb-1">
+                      {lang === 'ar' ? 'أيام التشغيل/سنة' : 'Days / Year'}
+                    </label>
+                    <input
+                      type="text"
+                      inputMode="numeric"
+                      value={operatingDaysPerYear}
+                      onChange={(e) => setOperatingDaysPerYear(normalizeDigits(e.target.value))}
+                      className="w-full px-2.5 py-2 rounded-lg border border-slate-300 bg-slate-50 text-slate-900 font-bold tabular-nums text-xs outline-none focus:ring-2 focus:ring-emerald-500"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[10.5px] font-bold text-slate-700 mb-1">
+                      {lang === 'ar' ? 'ساعات الضخ/يوم' : 'Hours / Day'}
+                    </label>
+                    <input
+                      type="text"
+                      inputMode="decimal"
+                      value={operatingHoursPerDay}
+                      onChange={(e) => setOperatingHoursPerDay(normalizeDigits(e.target.value))}
+                      className="w-full px-2.5 py-2 rounded-lg border border-slate-300 bg-slate-50 text-slate-900 font-bold tabular-nums text-xs outline-none focus:ring-2 focus:ring-emerald-500"
+                    />
+                  </div>
+                </div>
+
+                {/* Key Payback KPI Summary */}
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-2.5">
+                    <div className="text-[10.5px] font-bold text-emerald-800">
+                      {lang === 'ar' ? 'مدة استرداد رأس المال' : 'Payback Period'}
+                    </div>
+                    <div className="text-base font-black text-emerald-950 tabular-nums mt-0.5">
+                      {roiMetrics.paybackYears !== null && roiMetrics.paybackYears <= 25
+                        ? lang === 'ar'
+                          ? `${roiMetrics.paybackWholeYears} سنة${roiMetrics.paybackMonths > 0 ? ` و ${roiMetrics.paybackMonths} شهر` : ''}`
+                          : `${roiMetrics.paybackWholeYears}y ${roiMetrics.paybackMonths}m`
+                        : lang === 'ar'
+                        ? 'أكثر من 25 سنة'
+                        : '> 25 years'}
+                    </div>
+                  </div>
+                  <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-2.5">
+                    <div className="text-[10.5px] font-bold text-amber-800">
+                      {lang === 'ar' ? 'التوفير السنوي الصافي' : 'Annual Net Savings'}
+                    </div>
+                    <div className="text-base font-black text-amber-950 tabular-nums mt-0.5">
+                      {formatMoney(Math.max(0, roiMetrics.annualNetSavings))}
+                    </div>
+                  </div>
+                  <div className="rounded-xl border border-sky-200 bg-sky-50/70 p-2.5">
+                    <div className="text-[10.5px] font-bold text-sky-800">
+                      {lang === 'ar' ? 'صافي الوفر خلال 10 سنوات' : '10-Year Net Savings'}
+                    </div>
+                    <div className="text-base font-black text-sky-950 tabular-nums mt-0.5">
+                      {roiMetrics.net10YSavings >= 0 ? '+' : ''}
+                      {formatMoney(roiMetrics.net10YSavings)}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Comparison Table */}
+                <div className="overflow-x-auto rounded-xl border border-slate-200">
+                  <table className="w-full text-start text-[11.5px] border-collapse">
+                    <thead>
+                      <tr className="bg-slate-100 text-slate-800 border-b border-slate-200">
+                        <th className="p-2 text-start font-extrabold">{lang === 'ar' ? 'البند المالي' : 'Cost Item'}</th>
+                        <th className="p-2 text-start font-extrabold text-emerald-800">{lang === 'ar' ? 'الطاقة الشمسية' : 'Solar System'}</th>
+                        <th className="p-2 text-start font-extrabold text-rose-800">
+                          {roiBaseline === 'diesel'
+                            ? (lang === 'ar' ? 'مولد الديزل' : 'Diesel Gen')
+                            : (lang === 'ar' ? 'كهرباء الشبكة' : 'Grid Power')}
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-200">
+                      <tr>
+                        <td className="p-2 font-semibold text-slate-700">{lang === 'ar' ? 'التكلفة الأولية التقديرية' : 'Initial Investment'}</td>
+                        <td className="p-2 font-bold text-slate-900 tabular-nums">{formatMoney(roiMetrics.solarTotalCost)}</td>
+                        <td className="p-2 text-slate-600 tabular-nums">{lang === 'ar' ? '— (موجود مسبقاً)' : '— (Existing)'}</td>
+                      </tr>
+                      <tr>
+                        <td className="p-2 font-semibold text-slate-700">{lang === 'ar' ? 'المصروف السنوي (وقود / صيانة)' : 'Annual Running Cost'}</td>
+                        <td className="p-2 font-bold text-emerald-800 tabular-nums">{formatMoney(roiMetrics.annualSolarMaint)}</td>
+                        <td className="p-2 font-bold text-rose-700 tabular-nums">{formatMoney(roiMetrics.annualTraditionalCost)}</td>
+                      </tr>
+                      <tr>
+                        <td className="p-2 font-semibold text-slate-700">{lang === 'ar' ? 'إجمالي التكلفة خلال 5 سنوات' : '5-Year Total Cost'}</td>
+                        <td className="p-2 font-bold text-emerald-800 tabular-nums">{formatMoney(roiMetrics.solar5Y)}</td>
+                        <td className="p-2 font-bold text-rose-700 tabular-nums">{formatMoney(roiMetrics.trad5Y)}</td>
+                      </tr>
+                      <tr className="bg-slate-50">
+                        <td className="p-2 font-extrabold text-slate-900">{lang === 'ar' ? 'إجمالي التكلفة خلال 10 سنوات' : '10-Year Total Cost'}</td>
+                        <td className="p-2 font-black text-emerald-800 tabular-nums">{formatMoney(roiMetrics.solar10Y)}</td>
+                        <td className="p-2 font-black text-rose-700 tabular-nums">{formatMoney(roiMetrics.trad10Y)}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                {/* 10-Year Visual Comparison Bars */}
+                <div className="space-y-1.5 text-[11px]">
+                  <div className="flex items-center justify-between font-bold text-slate-700">
+                    <span>{lang === 'ar' ? 'مقارنة 10 سنوات — الطاقة الشمسية' : '10-Year Solar Total'}</span>
+                    <span className="tabular-nums text-emerald-800">{formatMoney(roiMetrics.solar10Y)}</span>
+                  </div>
+                  <div className="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden">
+                    <div
+                      className="h-full rounded-full bg-emerald-600 transition-all duration-300"
+                      style={{ width: `${Math.max(4, Math.min(100, (roiMetrics.solar10Y / roiMetrics.barMax) * 100))}%` }}
+                    />
+                  </div>
+                  <div className="flex items-center justify-between font-bold text-slate-700 pt-1">
+                    <span>
+                      {roiBaseline === 'diesel'
+                        ? (lang === 'ar' ? 'مقارنة 10 سنوات — وقود وصيانة الديزل' : '10-Year Diesel Fuel & Maint.')
+                        : (lang === 'ar' ? 'مقارنة 10 سنوات — فواتير الكهرباء' : '10-Year Grid Bills')}
+                    </span>
+                    <span className="tabular-nums text-rose-700">{formatMoney(roiMetrics.trad10Y)}</span>
+                  </div>
+                  <div className="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden">
+                    <div
+                      className="h-full rounded-full bg-rose-600 transition-all duration-300"
+                      style={{ width: `${Math.max(4, Math.min(100, (roiMetrics.trad10Y / roiMetrics.barMax) * 100))}%` }}
+                    />
+                  </div>
+                </div>
+
+                <p className="text-[10.5px] text-slate-600 leading-relaxed">
+                  {lang === 'ar'
+                    ? `تقدير إرشادي لـ ${formatNum(roiMetrics.installedSolarKw, 2)} kWp (~${Math.round(roiMetrics.annualKwhPumped).toLocaleString('en-US')} kWh/سنة${roiBaseline === 'diesel' ? ` ≈ ${Math.round(roiMetrics.annualDieselLiters).toLocaleString('en-US')} لتر مازوت/سنة` : ''}). تختلف التكاليف الفعلية حسب المورد والهياكل والكوابل.`
+                    : `Indicative estimate for ${formatNum(roiMetrics.installedSolarKw, 2)} kWp (~${Math.round(roiMetrics.annualKwhPumped).toLocaleString('en-US')} kWh/yr). Adjust unit rates for your supplier.`}
+                </p>
+              </div>
+            )}
           </div>
 
           {/* Action Toolbar */}

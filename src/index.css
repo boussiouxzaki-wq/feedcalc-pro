@@ -25,6 +25,8 @@
   body {
     font-family: var(--font-sans);
     min-height: 100dvh;
+    background-color: #eef2f0;
+    color: #0f172a;
   }
 }
 
@@ -72,41 +74,126 @@
   .eye-comfort-shield {
     display: none !important;
   }
+  #solar-printable-report,
+  #solar-printable-report * {
+    background-color: transparent !important;
+    color: #111827 !important;
+    border-color: #cbd5e1 !important;
+  }
+  #solar-printable-report {
+    background-color: #ffffff !important;
+  }
 }
 
-/* Eye Protection Mode 1: Warm Anti-Blue-Light Paper Reading */
+/* =====================================================================
+ * Eye Protection Mode 1: Warm Anti-Blue-Light Paper Reading
+ * Eliminates pure stark white across solid cards AND Tailwind gradients
+ * ===================================================================== */
 html.eye-warm body {
-  background-color: #f4ebd6 !important;
+  background-color: #efe4cb !important;
   color: #1f1b13 !important;
 }
 
 html.eye-warm .bg-white,
 html.eye-warm .bg-white\/95,
 html.eye-warm .bg-white\/90,
-html.eye-warm .bg-white\/60 {
-  background-color: #fbf5e6 !important;
+html.eye-warm .bg-white\/80,
+html.eye-warm .bg-white\/70,
+html.eye-warm .bg-white\/60,
+html.eye-warm .hover\:bg-white:hover {
+  background-color: #f8f0dc !important;
 }
 
 html.eye-warm .bg-slate-50,
+html.eye-warm .bg-slate-50\/80,
 html.eye-warm .bg-slate-50\/70,
 html.eye-warm .bg-slate-50\/60,
 html.eye-warm .bg-slate-50\/50,
 html.eye-warm .bg-slate-50\/40,
-html.eye-warm .bg-slate-50\/90,
-html.eye-warm .bg-slate-50\/80 {
-  background-color: #f3ead4 !important;
+html.eye-warm .hover\:bg-slate-50:hover,
+html.eye-warm .hover\:bg-slate-50\/70:hover,
+html.eye-warm .hover\:bg-slate-50\/60:hover {
+  background-color: #efe5cc !important;
 }
 
-html.eye-warm .bg-slate-100 {
-  background-color: #ebe0c7 !important;
+html.eye-warm .bg-slate-100,
+html.eye-warm .bg-slate-100\/90,
+html.eye-warm .bg-slate-100\/80,
+html.eye-warm .hover\:bg-slate-100:hover {
+  background-color: #e6d8b9 !important;
 }
+
+html.eye-warm .bg-slate-200,
+html.eye-warm .bg-slate-200\/80,
+html.eye-warm .bg-slate-200\/70 {
+  background-color: #dccaa4 !important;
+}
+
+/* Warm Mode Gradient Stops (eliminates glaring #ffffff gradients) */
+html.eye-warm .from-white { --tw-gradient-from: #f8f0dc !important; }
+html.eye-warm .via-white { --tw-gradient-via: #f8f0dc !important; }
+html.eye-warm .to-white { --tw-gradient-to: #f8f0dc !important; }
+html.eye-warm .from-slate-50 { --tw-gradient-from: #efe5cc !important; }
+html.eye-warm .via-slate-50 { --tw-gradient-via: #efe5cc !important; }
+html.eye-warm .to-slate-50 { --tw-gradient-to: #efe5cc !important; }
+html.eye-warm .from-emerald-50,
+html.eye-warm .from-emerald-50\/80,
+html.eye-warm .from-emerald-50\/70,
+html.eye-warm .from-emerald-50\/60,
+html.eye-warm .from-emerald-50\/50 { --tw-gradient-from: #e6ecdb !important; }
+html.eye-warm .via-emerald-50\/30,
+html.eye-warm .via-emerald-50\/20 { --tw-gradient-via: #ecf0e2 !important; }
+html.eye-warm .to-emerald-50,
+html.eye-warm .to-emerald-50\/80,
+html.eye-warm .to-emerald-50\/70 { --tw-gradient-to: #e6ecdb !important; }
+html.eye-warm .from-teal-50 { --tw-gradient-from: #e3ece5 !important; }
+html.eye-warm .via-teal-50,
+html.eye-warm .via-teal-50\/70,
+html.eye-warm .via-teal-50\/50 { --tw-gradient-via: #e7efe6 !important; }
+html.eye-warm .to-teal-50 { --tw-gradient-to: #e3ece5 !important; }
+html.eye-warm .from-sky-50 { --tw-gradient-from: #e4ebf0 !important; }
+html.eye-warm .to-sky-50\/60,
+html.eye-warm .to-sky-50\/50 { --tw-gradient-to: #e4ebf0 !important; }
+html.eye-warm .from-amber-50\/90,
+html.eye-warm .from-amber-50\/60 { --tw-gradient-from: #f5e6c4 !important; }
+html.eye-warm .to-orange-50\/40 { --tw-gradient-to: #f4e2c2 !important; }
+html.eye-warm .from-violet-50 { --tw-gradient-from: #ece4ee !important; }
+html.eye-warm .to-indigo-50\/40 { --tw-gradient-to: #e7e5ee !important; }
 
 html.eye-warm .border-slate-200,
-html.eye-warm .border-slate-100 {
-  border-color: #ded0b0 !important;
+html.eye-warm .border-slate-200\/80,
+html.eye-warm .border-slate-200\/70,
+html.eye-warm .border-slate-200\/50,
+html.eye-warm .border-slate-100,
+html.eye-warm .border-slate-100\/80 {
+  border-color: #d6c59f !important;
 }
 
-/* Eye Protection Mode 2: Soft Night Reading */
+html.eye-warm .border-emerald-100,
+html.eye-warm .border-indigo-100 {
+  border-color: #c8be9d !important;
+}
+
+html.eye-warm .text-slate-400 {
+  color: #5c5345 !important;
+}
+
+html.eye-warm .text-slate-500 {
+  color: #494135 !important;
+}
+
+html.eye-warm input,
+html.eye-warm select,
+html.eye-warm textarea {
+  background-color: #fcf7eb !important;
+  color: #1f1b13 !important;
+  border-color: #cdb98e !important;
+}
+
+/* =====================================================================
+ * Eye Protection Mode 2: Soft Night Reading
+ * Fixes white-on-white unreadable cards across ALL backgrounds & gradients
+ * ===================================================================== */
 html.eye-night body {
   background-color: #0b1322 !important;
   color: #e2e8f0 !important;
@@ -122,26 +209,74 @@ html.eye-night footer {
 html.eye-night .bg-white,
 html.eye-night .bg-white\/95,
 html.eye-night .bg-white\/90,
+html.eye-night .bg-white\/80,
 html.eye-night .bg-white\/70,
 html.eye-night .bg-white\/60 {
   background-color: #131e33 !important;
   color: #e2e8f0;
 }
 
+html.eye-night .hover\:bg-white:hover {
+  background-color: #1b2a46 !important;
+}
+
 html.eye-night .bg-slate-50,
+html.eye-night .bg-slate-50\/80,
 html.eye-night .bg-slate-50\/70,
 html.eye-night .bg-slate-50\/60,
 html.eye-night .bg-slate-50\/50,
-html.eye-night .bg-slate-50\/40,
-html.eye-night .bg-slate-50\/80,
-html.eye-night .bg-slate-50\/90 {
+html.eye-night .bg-slate-50\/40 {
   background-color: #17233a !important;
 }
 
+html.eye-night .hover\:bg-slate-50:hover,
+html.eye-night .hover\:bg-slate-50\/70:hover,
+html.eye-night .hover\:bg-slate-50\/60:hover {
+  background-color: #1e2d4a !important;
+}
+
 html.eye-night .bg-slate-100,
-html.eye-night .bg-slate-200\/80 {
+html.eye-night .bg-slate-100\/90,
+html.eye-night .bg-slate-100\/80,
+html.eye-night .bg-slate-200,
+html.eye-night .bg-slate-200\/80,
+html.eye-night .bg-slate-200\/70,
+html.eye-night .hover\:bg-slate-100:hover,
+html.eye-night .hover\:bg-slate-200:hover,
+html.eye-night .hover\:bg-slate-300:hover {
   background-color: #1e2c46 !important;
 }
+
+/* Night Mode Gradient Stops — CRITICAL fix for unreadable white-on-white cards */
+html.eye-night .from-white { --tw-gradient-from: #131e33 !important; }
+html.eye-night .via-white { --tw-gradient-via: #152138 !important; }
+html.eye-night .to-white { --tw-gradient-to: #131e33 !important; }
+html.eye-night .from-slate-50 { --tw-gradient-from: #17243d !important; }
+html.eye-night .via-slate-50 { --tw-gradient-via: #17243d !important; }
+html.eye-night .to-slate-50 { --tw-gradient-to: #141f35 !important; }
+html.eye-night .from-emerald-50,
+html.eye-night .from-emerald-50\/80,
+html.eye-night .from-emerald-50\/70,
+html.eye-night .from-emerald-50\/60,
+html.eye-night .from-emerald-50\/50 { --tw-gradient-from: #0d2b25 !important; }
+html.eye-night .via-emerald-50\/30,
+html.eye-night .via-emerald-50\/20 { --tw-gradient-via: #122830 !important; }
+html.eye-night .to-emerald-50,
+html.eye-night .to-emerald-50\/80,
+html.eye-night .to-emerald-50\/70 { --tw-gradient-to: #0d2b25 !important; }
+html.eye-night .from-teal-50 { --tw-gradient-from: #0c292b !important; }
+html.eye-night .via-teal-50,
+html.eye-night .via-teal-50\/70,
+html.eye-night .via-teal-50\/50 { --tw-gradient-via: #0f2a2d !important; }
+html.eye-night .to-teal-50 { --tw-gradient-to: #0c292b !important; }
+html.eye-night .from-sky-50 { --tw-gradient-from: #0c253a !important; }
+html.eye-night .to-sky-50\/60,
+html.eye-night .to-sky-50\/50 { --tw-gradient-to: #0f273d !important; }
+html.eye-night .from-amber-50\/90,
+html.eye-night .from-amber-50\/60 { --tw-gradient-from: #2b210d !important; }
+html.eye-night .to-orange-50\/40 { --tw-gradient-to: #2d1e0e !important; }
+html.eye-night .from-violet-50 { --tw-gradient-from: #1d183b !important; }
+html.eye-night .to-indigo-50\/40 { --tw-gradient-to: #1b1e40 !important; }
 
 html.eye-night .bg-emerald-50,
 html.eye-night .bg-emerald-50\/90,
@@ -151,49 +286,94 @@ html.eye-night .bg-emerald-50\/60,
 html.eye-night .bg-emerald-50\/50,
 html.eye-night .bg-emerald-50\/40,
 html.eye-night .bg-emerald-50\/30,
-html.eye-night .bg-emerald-50\/25 {
+html.eye-night .bg-emerald-50\/25,
+html.eye-night .hover\:bg-emerald-50:hover,
+html.eye-night .hover\:bg-emerald-50\/60:hover,
+html.eye-night .hover\:bg-emerald-50\/40:hover {
   background-color: #0c2b24 !important;
+}
+
+html.eye-night .bg-teal-50,
+html.eye-night .bg-teal-50\/70,
+html.eye-night .hover\:bg-teal-50:hover {
+  background-color: #0d2b2e !important;
 }
 
 html.eye-night .bg-sky-50,
 html.eye-night .bg-sky-50\/80,
 html.eye-night .bg-sky-50\/70,
-html.eye-night .bg-sky-50\/60 {
+html.eye-night .bg-sky-50\/50,
+html.eye-night .hover\:bg-sky-50:hover {
   background-color: #0c263b !important;
 }
 
+html.eye-night .bg-blue-50\/70 {
+  background-color: #112446 !important;
+}
+
 html.eye-night .bg-rose-50,
+html.eye-night .bg-rose-50\/70,
 html.eye-night .bg-rose-50\/60,
 html.eye-night .bg-rose-50\/50,
-html.eye-night .bg-rose-50\/40 {
+html.eye-night .bg-rose-50\/40,
+html.eye-night .hover\:bg-rose-50:hover,
+html.eye-night .bg-red-50,
+html.eye-night .bg-red-50\/80 {
   background-color: #361321 !important;
 }
 
 html.eye-night .bg-violet-50,
 html.eye-night .bg-violet-50\/90,
-html.eye-night .bg-violet-50\/80,
-html.eye-night .bg-violet-50\/40 {
+html.eye-night .bg-violet-50\/40,
+html.eye-night .hover\:bg-violet-50:hover {
   background-color: #1d183b !important;
 }
 
-html.eye-night .bg-emerald-100 {
-  background-color: #0f362c !important;
+html.eye-night .bg-lime-50 {
+  background-color: #1b2c12 !important;
 }
 
-html.eye-night .bg-sky-100 {
+html.eye-night .bg-emerald-100,
+html.eye-night .bg-emerald-100\/80,
+html.eye-night .bg-emerald-100\/70,
+html.eye-night .bg-emerald-200,
+html.eye-night .hover\:bg-emerald-100:hover,
+html.eye-night .hover\:bg-emerald-200:hover {
+  background-color: #0f3a2f !important;
+}
+
+html.eye-night .bg-teal-100 {
+  background-color: #10373b !important;
+}
+
+html.eye-night .bg-sky-100,
+html.eye-night .hover\:bg-sky-100:hover {
   background-color: #0e344f !important;
 }
 
-html.eye-night .bg-rose-100 {
+html.eye-night .bg-rose-100,
+html.eye-night .bg-red-100,
+html.eye-night .bg-red-200,
+html.eye-night .hover\:bg-rose-100:hover,
+html.eye-night .hover\:bg-red-200:hover {
   background-color: #4c1425 !important;
 }
 
 html.eye-night .bg-violet-100,
-html.eye-night .bg-indigo-100 {
+html.eye-night .bg-violet-100\/70,
+html.eye-night .bg-indigo-100,
+html.eye-night .hover\:bg-violet-100:hover {
   background-color: #261f4d !important;
 }
 
-html.eye-night .bg-amber-100 {
+html.eye-night .bg-lime-100,
+html.eye-night .hover\:bg-lime-100:hover {
+  background-color: #243b16 !important;
+}
+
+html.eye-night .bg-amber-100,
+html.eye-night .bg-amber-100\/90,
+html.eye-night .hover\:bg-amber-100:hover {
   background-color: #3a2c10 !important;
 }
 
@@ -202,12 +382,17 @@ html.eye-night .bg-amber-50\/95,
 html.eye-night .bg-amber-50\/90,
 html.eye-night .bg-amber-50\/80,
 html.eye-night .bg-amber-50\/70,
+html.eye-night .bg-amber-50\/60,
 html.eye-night .bg-amber-50\/50,
 html.eye-night .bg-amber-50\/40,
-html.eye-night .bg-amber-50\/30 {
+html.eye-night .bg-amber-50\/30,
+html.eye-night .bg-amber-50\/20,
+html.eye-night .hover\:bg-amber-50:hover,
+html.eye-night .hover\:bg-amber-50\/20:hover {
   background-color: #2b210d !important;
 }
 
+/* Readable High-Contrast Typography in Night Mode */
 html.eye-night .text-slate-900,
 html.eye-night .text-slate-950,
 html.eye-night .text-gray-900,
@@ -227,37 +412,84 @@ html.eye-night .text-slate-400 {
   color: #94a3b8 !important;
 }
 
+html.eye-night .fill-slate-900 {
+  fill: currentColor !important;
+}
+
 html.eye-night .text-emerald-950,
 html.eye-night .text-emerald-900,
-html.eye-night .text-emerald-800 {
+html.eye-night .text-emerald-900\/90,
+html.eye-night .text-emerald-900\/85,
+html.eye-night .text-emerald-900\/80,
+html.eye-night .text-emerald-800,
+html.eye-night .text-emerald-800\/80,
+html.eye-night .text-emerald-700,
+html.eye-night .text-emerald-600 {
   color: #6ee7b7 !important;
 }
 
+html.eye-night .text-teal-950,
+html.eye-night .text-teal-900,
+html.eye-night .text-teal-800,
+html.eye-night .text-teal-700,
+html.eye-night .text-teal-600 {
+  color: #5eead4 !important;
+}
+
+html.eye-night .text-lime-900,
+html.eye-night .text-lime-800,
+html.eye-night .text-lime-700 {
+  color: #bef264 !important;
+}
+
+html.eye-night .text-sky-950,
 html.eye-night .text-sky-900,
 html.eye-night .text-sky-800,
-html.eye-night .text-sky-700 {
+html.eye-night .text-sky-700,
+html.eye-night .text-sky-600 {
   color: #7dd3fc !important;
+}
+
+html.eye-night .text-blue-900\/80,
+html.eye-night .text-blue-600 {
+  color: #93c5fd !important;
 }
 
 html.eye-night .text-rose-950,
 html.eye-night .text-rose-900,
-html.eye-night .text-rose-800 {
+html.eye-night .text-rose-900\/90,
+html.eye-night .text-rose-800,
+html.eye-night .text-rose-700,
+html.eye-night .text-rose-600,
+html.eye-night .text-red-950,
+html.eye-night .text-red-700,
+html.eye-night .text-red-600 {
   color: #fda4af !important;
 }
 
 html.eye-night .text-violet-900,
 html.eye-night .text-violet-800,
 html.eye-night .text-violet-700,
-html.eye-night .text-indigo-900 {
+html.eye-night .text-violet-600,
+html.eye-night .text-indigo-900,
+html.eye-night .text-indigo-700,
+html.eye-night .text-indigo-600 {
   color: #c4b5fd !important;
 }
 
 html.eye-night .text-amber-950,
-html.eye-night .text-amber-900,
-html.eye-night .text-amber-800,
 html.eye-night .text-amber-950\/90,
-html.eye-night .text-amber-800\/85 {
+html.eye-night .text-amber-900,
+html.eye-night .text-amber-900\/90,
+html.eye-night .text-amber-900\/80,
+html.eye-night .text-amber-800,
+html.eye-night .text-amber-800\/85,
+html.eye-night .text-amber-700 {
   color: #fde68a !important;
+}
+
+html.eye-night .text-amber-600 {
+  color: #fbbf24 !important;
 }
 
 /* Preserve dark high-contrast text on bright solid amber action buttons/badges in Night Mode */
@@ -271,36 +503,73 @@ html.eye-night .bg-amber-500 span {
   color: #0f172a !important;
 }
 
+/* Borders in Night Mode */
+html.eye-night .border-slate-300,
 html.eye-night .border-slate-200,
-html.eye-night .border-slate-200\/90,
 html.eye-night .border-slate-200\/80,
-html.eye-night .border-slate-100 {
-  border-color: #26344d !important;
+html.eye-night .border-slate-200\/70,
+html.eye-night .border-slate-200\/50,
+html.eye-night .border-slate-100,
+html.eye-night .border-slate-100\/80,
+html.eye-night .border-white {
+  border-color: #293852 !important;
 }
 
+html.eye-night .border-slate-900 {
+  border-color: #64748b !important;
+}
+
+html.eye-night .border-emerald-100,
 html.eye-night .border-emerald-200,
-html.eye-night .border-emerald-300 {
-  border-color: #145341 !important;
+html.eye-night .border-emerald-200\/90,
+html.eye-night .border-emerald-200\/80,
+html.eye-night .border-emerald-200\/70,
+html.eye-night .border-emerald-200\/60,
+html.eye-night .border-emerald-300,
+html.eye-night .border-emerald-300\/80 {
+  border-color: #16604b !important;
 }
 
+html.eye-night .border-teal-200,
+html.eye-night .border-teal-300 {
+  border-color: #155e63 !important;
+}
+
+html.eye-night .border-lime-200,
+html.eye-night .border-lime-300 {
+  border-color: #3f6212 !important;
+}
+
+html.eye-night .border-sky-100,
 html.eye-night .border-sky-200,
-html.eye-night .border-sky-300 {
-  border-color: #164e63 !important;
+html.eye-night .border-sky-300,
+html.eye-night .border-sky-300\/80 {
+  border-color: #16556e !important;
 }
 
 html.eye-night .border-rose-200,
-html.eye-night .border-rose-300 {
-  border-color: #7f1d1d !important;
+html.eye-night .border-rose-300,
+html.eye-night .border-red-200,
+html.eye-night .border-red-300 {
+  border-color: #881337 !important;
 }
 
 html.eye-night .border-violet-200,
-html.eye-night .border-violet-300 {
-  border-color: #3b2d70 !important;
+html.eye-night .border-violet-200\/80,
+html.eye-night .border-violet-300,
+html.eye-night .border-indigo-100 {
+  border-color: #4338ca !important;
 }
 
+html.eye-night .border-amber-100,
 html.eye-night .border-amber-200,
-html.eye-night .border-amber-300 {
-  border-color: #5c4314 !important;
+html.eye-night .border-amber-200\/90,
+html.eye-night .border-amber-200\/80,
+html.eye-night .border-amber-200\/60,
+html.eye-night .border-amber-300,
+html.eye-night .border-amber-300\/90,
+html.eye-night .border-amber-300\/80 {
+  border-color: #6b4e16 !important;
 }
 
 html.eye-night input,
@@ -311,3 +580,7 @@ html.eye-night textarea {
   border-color: #334155 !important;
 }
 
+html.eye-night input::placeholder,
+html.eye-night textarea::placeholder {
+  color: #64748b !important;
+}
