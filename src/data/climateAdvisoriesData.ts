@@ -140,6 +140,7 @@ export function mapSpeciesIdToActivity(speciesId?: string): FarmActivityId {
     case 'planting_calendar':
     case 'plant_pathology':
     case 'agri_extension':
+    case 'agri_nursery':
       return 'greenhouse_veg';
     case 'fruit_trees':
     case 'olive_oil':

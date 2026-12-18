@@ -1143,4 +1143,72 @@ export const BLUEPRINTS_OFFGRID_AND_KNOWLEDGE: Record<string, CourseProjectBluep
     },
     references: ['FAO Agricultural Extension & Advisory Services Manuals', 'AOAD Arab Extension Guides & National Technical Institutes (ITELV/ITCMI/ITGC/ITDAS/CNRDPA)'],
   },
+
+  agri_nursery: {
+    benchmarks: [
+      b('ns-loss', 'نسبة الفاقد والفرز (Loss Rate)', 'Nursery Culling & Loss Rate', '≤ 5–8% (خضروات) | ≤ 12–15% (أشجار مطعمة)', '> 15–20% (تآكل سريع للربحية)', '% فاقد', 'التحكم في التعقيم والري وحرارة الإنبات يضاعف صافي ربح كل دفعة.', 'Controlling sanitation and germination temp keeps margins intact.'),
+      b('ns-ec', 'ملوحة وحموضة الوسط (EC / pH)', 'Substrate EC & pH Target', 'pH 5.5–5.8 | EC < 1.0 (إنبات) → 1.3–1.7 (نمو)', 'EC > 2.2 (حرق الجذير الأولي)', 'mS/cm & pH', 'تعديل حموضة البيتموس بالجير الدولوميتي يمنع احتجاز العناصر الصغرى.', 'Liming acidic peat stops micronutrient lockout early.'),
+      b('ns-mesh', 'الحماية الحشرية والأمن الحيوي', 'Insect-Proof Screen Mesh', '40–50 Mesh + باب مزدوج (Airlock)', 'فتحات مكشوفة لدخول الفيروسات', 'كثافة الشبك', 'منع الذبابة البيضاء والتربس يحمي الشتلات من فيروسات قاتلة قبل خروجها للحقل.', 'Blocking vectors keeps stock virus-free prior to farm dispatch.'),
+    ],
+    checklist: [
+      p('ns-1', 'المرحلة 1: اختيار الموقع وبناء مناطق الأمن الحيوي', 'Phase 1: Site Selection & Biosecurity Zones', [
+        'توفير مصدر ماء عذب منخفض الملوحة (EC < 0.8–1.0 mS/cm) مع شبكة صرف بميل 1–2%.',
+        'الفصل بين منطقة الحجر الصحي والاستقبال، ومنطقة الإكثار، والتربية المحمية، وساحة التقسية.',
+        'تركيب طاولات مرتفعة (75–85 سم) وشبك حشري 40–50 Mesh ومصدات رياح خارجية.',
+      ], [
+        'Secure low-EC water (<0.8–1.0 mS/cm) and 1–2% floor drainage slope.',
+        'Separate Quarantine, Propagation, Protected Growing, and Hardening zones.',
+        'Install raised mesh benches (75–85 cm), 40–50 mesh screens, and windbreaks.',
+      ]),
+      p('ns-2', 'المرحلة 2: تجهيز الوسائط ومصدر الأمهات والبذور', 'Phase 2: Media Prep & Certified Genetics', [
+        'تأمين بذور معتمدة (إنبات ≥85%) وأخشاب تطعيم وأصول خالية من الفيروسات.',
+        'خلط البيتموس أو الكوكوبيت المغسول مع البيرليت والفيرميكوليت بنسب تتوافق مع نوع النبات.',
+        'تعقيم الصواني والمقصات والأدوات بمحلول كلور مخفف أو كحول 70% قبل كل دفعة.',
+      ], [
+        'Source certified seed (≥85% germ) and virus-free budwood/rootstocks.',
+        'Blend peat/coir with perlite and vermiculite matched to crop aeration needs.',
+        'Disinfect trays, blades, and potting tables prior to every batch.',
+      ]),
+      p('ns-3', 'المرحلة 3: برنامج الري والتسميد والوقاية الأسبوعي', 'Phase 3: Stage Fertigation & IPM Routine', [
+        'استعمال خزانين منفصلين (A لنترات الكالسيوم وB للفوسفور والكبريتات) وقياس EC/pH أسبوعياً.',
+        'تعليق مصائد صفراء وزرقاء (1–2 لكل 100 م²) والبدء بالوقاية الحيوية (Trichoderma / Encarsia).',
+        'الامتناع عن الري المسائي وتفعيل التهوية الصباحية لتفادي العفن الرمادي وذبول البادرات.',
+      ], [
+        'Run separate Stock A (Ca) and B (P/S) tanks; verify EC/pH weekly.',
+        'Hang 1–2 yellow/blue sticky cards per 100 m² and drench preventive Trichoderma.',
+        'Skip late-afternoon watering and ventilate at dawn to halt Botrytis/Pythium.',
+      ]),
+      p('ns-4', 'المرحلة 4: التقسية والفرز والتتبع المالي', 'Phase 4: Hardening, Grading & Batch Economics', [
+        'تنفيذ تقسية متدرجة لآخر 7–10 أيام (خفض النيتروجين، رفع البوتاسيوم، تقليل الري وزيادة الشمس).',
+        'فرز وإبعاد الشتلات الضعيفة قبل التسليم وإرفاق بطاقة تتبع الصنف والأصل والتاريخ.',
+        'تسجيل التكلفة الفعلية للشتلة الصالحة للبيع (لا المزروعة) لحماية هامش الربح الدفعي.',
+      ], [
+        'Harden off 7–10 days (cut N, boost K, stretch watering, step up sun).',
+        'Grade out weak seedlings and attach cultivar/rootstock/date traceability tags.',
+        'Audit exact unit cost per SALABLE seedling to safeguard profitability.',
+      ]),
+    ],
+    diagnostics: [
+      d('سقوط البادرات وهي خضراء مع تعفن وانخناق عند سطح الوسط', 'Seedlings collapsing green with pinched wet collars', 'ذبول البادرات (Pythium/Rhizoctonia) بسبب الإفراط في الري أو الري المسائي أو تلوث الصواني.', 'Damping-off caused by overwatering, sunset irrigation, or unsterilized trays.', 'أوقف الري المسائي، هوِّ المكان، اعزل الصواني المصابة، وطبّق سقي وقائي بالتريكوديرما.', 'Stop evening watering, boost airflow, isolate trays, drench Trichoderma harzianum.'),
+      d('فشل تجذير العقل وتسوُّد قواعدها خلال أسبوعين', 'Cuttings turning black at the base without rooting', 'ضعف تهوية الوسط (نسبة بيرليت منخفضة) أو تشبع ماء يخنق الأكسجين.', 'Low substrate air-filled porosity or soggy media causing hypoxia.', 'ارفع نسبة البيرليت إلى 40% واضبط الرذاذ لترطيب الورقة فقط دون إغراق الوسط.', 'Raise coarse perlite to 40% and dial back misting intervals.'),
+      d('موت الطُعم وجفافه بعد التطعيم رغم التئام جزئي', 'Scion drying out weeks after grafting', 'عدم تطابق طبقة الكامبيوم أو جفاف الجرح أو خروج سرطانات من الأصل تسحب العصارة.', 'Poor cambium alignment, unsealed wound, or unremoved rootstock suckers.', 'طابق الكامبيوم جيداً، شمّع القمة، وأزل سرطانات الأصل فور ظهورها أسبوعياً.', 'Align green cambium cleanly, wax cuts, and rub off rootstock suckers weekly.'),
+      d('احتراق حواف الأوراق وتقزم شتلات صواني البذور', 'Scorched leaf margins and stunted plug growth', 'ارتفاع ملوحة الوسط (EC > 1.8) أو خلط سماد بادئ ثقيل في مرحلة الإنبات.', 'Excess soluble salts (EC >1.8) or heavy starter fertilizer burning roots.', 'اغسل الصواني بماء عذب منخفض الملوحة وأعد التدرج في التسميد من EC 0.7 mS/cm.', 'Leach plugs with low-EC water and restart fertigation at 0.7 mS/cm.'),
+    ],
+    economics: {
+      cycleAr: '28–45 يوماً (شتلات خضروات) | 6–12 شهراً (شتلات أشجار مثمرة مطعمة)',
+      cycleEn: '28–45 days (veg plugs) | 6–12 months (grafted fruit saplings)',
+      mainCostDriverAr: 'البذور الهجينة/الأصول، الوسائط والصواني، اليد العاملة، ونسبة الفاقد',
+      mainCostDriverEn: 'Hybrid seed/rootstock, media & trays, labor, and culling loss %',
+      yieldTargetAr: 'معدل بقاء ≥92% للخضروات و≥85% للأشجار المطعمة (أعلى سعر للشتلة الموثقة)',
+      yieldTargetEn: '≥92% survival (veg plugs) and ≥85% (grafted saplings)',
+      marginTipAr: 'التعاقد المسبق مع المزارع (الزراعة بالطلب) يقلص المخزون الراكد ويحسّن التدفق النقدي.',
+      marginTipEn: 'Pre-booked contract orders slash unsold waste and stabilize cashflow.',
+    },
+    references: [
+      'FAO — Good Agricultural Practices for Greenhouse Vegetable Production & Nursery Management',
+      'Hartmann & Kester’s Plant Propagation: Principles and Practices',
+      'ITCMI / ITAFV Technical Guides — Protected Seedlings & Fruit Tree Nursery Certification',
+      'EPPO Nursery Phytosanitary & Quarantine Standards',
+    ],
+  },
 };

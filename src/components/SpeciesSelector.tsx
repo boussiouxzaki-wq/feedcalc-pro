@@ -280,6 +280,8 @@ export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
         return <Stethoscope className={className} />;
       case 'agri_extension':
         return <BookOpen className={className} />;
+      case 'agri_nursery':
+        return <Sprout className={className} />;
       default:
         return <Wheat className={className} />;
     }
@@ -344,7 +346,7 @@ export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
         title: pickLabel('الموسوعات الزراعية، تشخيص الأمراض، الإرشاد والمسابقات', 'Agri Encyclopedias, Plant Pathology, Extension & Quizzes', 'Encyclopédies, Maladies des Plantes, Conseil & Quiz', 'Enciclopedias, Sanidad Vegetal, Extensión y Concursos', 'Agrarlexika, Pflanzenschutz, Beratung & Quiz', '农技百科、病虫害诊断、农技推广与竞赛'),
         subtitle: pickLabel('مواعيد الزراعة، الري الحديث، الأسمدة الطبيعية، دليل الإنتاج الحيواني، المعدات، الأخبار والمسابقات، أمراض النباتات والإرشاد الفلاحي', 'Planting calendar, modern irrigation, natural fertilizers, livestock hub, equipment, news & quiz, plant pathology & rapid extension', 'Calendrier de semis, irrigation, engrais bio, guide élevage, matériel, actus & quiz, maladies des plantes et conseil rapide', 'Siembra, riego moderno, bioinsumos, guía animal, maquinaria, noticias/quiz, sanidad vegetal y extensión', 'Aussaatkalender, Bewässerung, Naturdünger, Vieh-Guide, Geräte, News/Quiz, Pflanzenschutz & Beratung', '种植历、现代灌溉、天然肥料、畜牧蜂业指南、农机具、资讯竞赛、病害诊断与推广指导'),
         icon: <BookOpen className="size-4 text-teal-700" />,
-        ids: ['planting_calendar', 'modern_irrigation', 'natural_fertilizers', 'livestock_beekeeping_hub', 'farm_equipment', 'agri_news_quiz', 'plant_pathology', 'agri_extension'],
+        ids: ['agri_nursery', 'planting_calendar', 'modern_irrigation', 'natural_fertilizers', 'livestock_beekeeping_hub', 'farm_equipment', 'agri_news_quiz', 'plant_pathology', 'agri_extension'],
       },
     ];
   }, [lang]);
@@ -531,6 +533,8 @@ export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
                   ? (lang === 'ar' ? 'أخبار ومسابقات' : lang === 'fr' ? 'Actus & Quiz' : 'News & Quiz')
                   : species.id === 'agri_extension'
                   ? (lang === 'ar' ? 'توجيه وإرشاد' : lang === 'fr' ? 'Conseil Rapide' : 'Extension Hub')
+                  : species.id === 'agri_nursery'
+                  ? (lang === 'ar' ? 'مشتلة وإكثار' : lang === 'fr' ? 'Pépinière' : 'Nursery Hub')
                   : (lang === 'ar' ? 'موسوعة تفاعلية' : lang === 'fr' ? 'Guide Interactif' : 'Interactive Hub')}
               </span>
               <span className="truncate">{getSpeciesUnit(species)}</span>

@@ -1769,6 +1769,32 @@ export const SPECIES_LIST: Species[] = [
     feedingRate: 0.0,
     proteinRange: [0, 0],
   },
+  {
+    id: 'agri_nursery',
+    name: 'المشتلة الزراعية وإكثار النباتات',
+    nameEn: 'Agricultural Nursery & Plant Propagation',
+    nameFr: 'Pépinière Agricole & Multiplication',
+    nameEs: 'Vivero Agrícola y Propagación',
+    nameZh: '农业育苗场与植物繁殖',
+    nameDe: 'Baumschule & Pflanzenvermehrung',
+    iconName: 'agri_nursery',
+    unit: 'مشتلة وإكثار',
+    unitEn: 'nursery',
+    unitFr: 'pépinière',
+    unitEs: 'vivero',
+    unitZh: '育苗',
+    unitDe: 'Anzucht',
+    category: 'knowledge',
+    description: 'إنشاء وتهيئة المشتلة، الإكثار (عقل وتطعيم وبذور)، الوسائط والتربة، الري والتسميد، الوقاية والتسيير الاقتصادي',
+    descriptionEn: 'Complete nursery hub: biosecurity layout, cuttings/grafting/seeds, substrate calculator, EC/pH fertigation, IPM & seedling unit cost',
+    descriptionFr: 'Pépinière complète : aménagement, bouturage/greffage/semis, substrats, fertigation EC/pH, protection et gestion économique',
+    descriptionEs: 'Vivero integral: diseño, esquejes/injerto/semilla, sustratos, fertirriego, sanidad y rentabilidad',
+    descriptionZh: '育苗场全流程：规划分区、扦插/嫁接/播种、基质配比、水肥EC/pH、病虫害防控与成本核算',
+    descriptionDe: 'Komplette Jungpflanzen- & Baumschulführung: Zonen, Vermehrung, Substrate, Düngung, IPM & Wirtschaftlichkeit',
+    defaultFcr: 1.0,
+    feedingRate: 0.0,
+    proteinRange: [0, 0],
+  },
 ];
 
 export const FEEDS_BY_SPECIES: Record<string, FeedType[]> = {
@@ -5426,6 +5452,7 @@ export const FEEDS_BY_SPECIES: Record<string, FeedType[]> = {
   agri_news_quiz: [],
   plant_pathology: [],
   agri_extension: [],
+  agri_nursery: [],
   marine_fishing: [
     {
       id: 'marine_purse_seine',

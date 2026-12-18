@@ -366,6 +366,7 @@ export const FREE_KNOWLEDGE_HUB_IDS = [
   'agri_news_quiz',
   'plant_pathology',
   'agri_extension',
+  'agri_nursery',
 ];
 export const EXCLUSIVE_FLAGSHIP_SERVICE_IDS = ['vortex_hybrid_plant'];
 

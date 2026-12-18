@@ -28,6 +28,7 @@ import { SolarPumpCalculator } from './components/SolarPumpCalculator';
 import { SolarReportPage } from './components/SolarReportPage';
 import { BeekeeperCalendarWorkspace } from './components/BeekeeperCalendarWorkspace';
 import { AgriKnowledgeHubWorkspace } from './components/AgriKnowledgeHubWorkspace';
+import { NurseryWorkspace } from './components/NurseryWorkspace';
 import { isKnowledgeHubId } from './data/agriKnowledgeHubData';
 import { ClimateAlertsWorkspace } from './components/ClimateAlertsWorkspace';
 import { getLicenseStatus, resetToVisitorMode, isSpeciesUnlocked, FREE_CORE_SPECIES_IDS, SPECIALTY_PAID_COUNT } from './utils/license';
@@ -1034,6 +1035,14 @@ export default function App() {
                 }
               }}
               onOpenClimateAlerts={() => handleSwitchBottomTab('climate')}
+              onToast={showToast}
+            />
+          ) : isIconWorkspaceOpen && selectedSpecies && selectedSpecies.id === 'agri_nursery' && iconSubTab !== 'course' ? (
+            <NurseryWorkspace
+              lang={lang}
+              currency={input.currency || getDefaultCurrencyForLang(lang)}
+              onBack={handleBackToIconsHome}
+              onOpenCourse={() => setIconSubTab('course')}
               onToast={showToast}
             />
           ) : isIconWorkspaceOpen && selectedSpecies ? (
