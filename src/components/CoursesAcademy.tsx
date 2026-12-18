@@ -25,6 +25,12 @@ import {
   Wrench,
   ArrowRight,
   ArrowLeft,
+  Lock,
+  Unlock,
+  KeyRound,
+  Mail,
+  MessageCircle,
+  ShieldCheck,
 } from 'lucide-react';
 import { EyeComfortMode, Language } from '../types';
 import {
@@ -33,6 +39,14 @@ import {
   getCourseCompletionPercent,
   getCourseProjectBlueprint,
 } from '../data/coursesData';
+import {
+  REFERENCES_ACCESS_EVENT,
+  ReferencesAccessInfo,
+  getReferencesAccessInfo,
+  getReferencesPermissionLinks,
+  lockReferences,
+  unlockReferencesWithCode,
+} from '../utils/referencesAccess';
 
 interface CoursesAcademyProps {
   lang: Language;
@@ -448,14 +462,28 @@ export const CoursesAcademy: React.FC<CoursesAcademyProps> = ({
   const [allChecklists, setAllChecklists] = useState<Record<string, Record<string, boolean>>>(() =>
     loadChecklistsFromStorage()
   );
+  const [refsAccess, setRefsAccess] = useState<ReferencesAccessInfo>(() => getReferencesAccessInfo());
+  const [refCodeInput, setRefCodeInput] = useState('');
+  const [refFeedback, setRefFeedback] = useState<{ type: 'error' | 'success'; text: string } | null>(null);
 
   const moduleRefs = useRef<Record<string, HTMLDivElement | null>>({});
+
+  useEffect(() => {
+    const syncRefs = () => setRefsAccess(getReferencesAccessInfo());
+    window.addEventListener(REFERENCES_ACCESS_EVENT, syncRefs);
+    window.addEventListener('storage', syncRefs);
+    return () => {
+      window.removeEventListener(REFERENCES_ACCESS_EVENT, syncRefs);
+      window.removeEventListener('storage', syncRefs);
+    };
+  }, []);
 
   useEffect(() => {
     setQuizAnswers({});
     setQuizSubmitted(false);
     setActiveTab('curriculum');
     setExpandedModuleId(activeCourse?.modules[0]?.id || null);
+    setRefFeedback(null);
   }, [activeCourse?.iconId]);
 
   useEffect(() => {
@@ -466,6 +494,24 @@ export const CoursesAcademy: React.FC<CoursesAcademyProps> = ({
       // Ignore storage quota errors gracefully
     }
   }, [allChecklists]);
+
+  const handleUnlockRefs = (e: React.FormEvent) => {
+    e.preventDefault();
+    const res = unlockReferencesWithCode(refCodeInput);
+    if (res.success) {
+      setRefFeedback({ type: 'success', text: isAr ? res.messageAr : res.messageEn });
+      setRefCodeInput('');
+      setRefsAccess(getReferencesAccessInfo());
+    } else {
+      setRefFeedback({ type: 'error', text: isAr ? res.messageAr : res.messageEn });
+    }
+  };
+
+  const handleLockRefs = () => {
+    lockReferences();
+    setRefFeedback(null);
+    setRefsAccess(getReferencesAccessInfo());
+  };
 
   if (!activeCourse || !blueprint) {
     return null;
@@ -989,29 +1035,141 @@ export const CoursesAcademy: React.FC<CoursesAcademyProps> = ({
             </div>
           </div>
 
-          {/* Authoritative References — Strictly Horizontal Grid Layout */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-xs space-y-3">
-            <div>
-              <h3 className="text-sm font-extrabold text-slate-900 flex items-center gap-2">
-                <BookMarked className="size-4 text-violet-600" />
-                <span>{copy.referencesTitle}</span>
-              </h3>
-              <p className="text-[11px] text-slate-500 mt-0.5">{copy.referencesSub}</p>
+          {/* Authoritative References — Permission-Gated */}
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-xs space-y-3.5">
+            <div className="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <h3 className="text-sm font-extrabold text-slate-900 flex items-center gap-2">
+                  {refsAccess.unlocked ? (
+                    <BookMarked className="size-4 text-emerald-700 shrink-0" />
+                  ) : (
+                    <Lock className="size-4 text-amber-700 shrink-0" />
+                  )}
+                  <span>{copy.referencesTitle}</span>
+                </h3>
+                <p className="text-[11px] text-slate-600 mt-0.5">
+                  {refsAccess.unlocked
+                    ? copy.referencesSub
+                    : isAr
+                    ? 'قائمة المراجع العلمية لهذا المسار محمية — يُرجى الاستئذان من صاحب التطبيق أولاً قبل الإطلاع عليها.'
+                    : lang === 'fr'
+                    ? 'La liste des références de ce cours est protégée — veuillez demander la permission au propriétaire.'
+                    : 'This course references list is protected — please request permission from the app owner first.'}
+                </p>
+              </div>
+
+              {refsAccess.unlocked && (
+                <div className="flex items-center gap-2 shrink-0">
+                  <span className="inline-flex items-center gap-1 rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-800">
+                    <ShieldCheck className="size-3 shrink-0" />
+                    <span>
+                      {refsAccess.viaMaster
+                        ? isAr ? 'وصول المالك' : 'Owner'
+                        : refsAccess.isPermanent
+                        ? isAr ? 'إذن دائم' : 'Permanent'
+                        : isAr ? `${refsAccess.daysRemaining} يوم` : `${refsAccess.daysRemaining}d`}
+                    </span>
+                  </span>
+                  {!refsAccess.viaMaster && (
+                    <button
+                      type="button"
+                      onClick={handleLockRefs}
+                      className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-700 transition-colors cursor-pointer"
+                    >
+                      <Lock className="size-3 shrink-0" />
+                      <span>{isAr ? 'قفل' : 'Lock'}</span>
+                    </button>
+                  )}
+                </div>
+              )}
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-              {blueprint.references.map((ref, idx) => (
-                <div
-                  key={idx}
-                  className="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-slate-50/80 px-3 py-2.5"
-                >
-                  <span className="inline-flex items-center justify-center size-5 rounded-md bg-violet-100 text-violet-800 text-[10px] font-black shrink-0 mt-0.5">
-                    {idx + 1}
-                  </span>
-                  <span className="text-xs font-semibold text-slate-800 leading-snug">{ref}</span>
-                </div>
-              ))}
-            </div>
+            {!refsAccess.unlocked ? (
+              (() => {
+                const courseTitle = isAr
+                  ? activeCourse.titleAr
+                  : activeCourse.titleEn;
+                const { whatsappUrl, mailtoUrl } = getReferencesPermissionLinks(lang, courseTitle);
+                return (
+                  <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-3">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <a
+                        href={whatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="min-h-[38px] inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-1.5 text-xs font-bold transition-colors"
+                      >
+                        <MessageCircle className="size-3.5 shrink-0" />
+                        <span>{isAr ? 'استئذان عبر واتساب' : lang === 'fr' ? 'Demander sur WhatsApp' : 'Ask on WhatsApp'}</span>
+                      </a>
+                      <a
+                        href={mailtoUrl}
+                        className="min-h-[38px] inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 px-3.5 py-1.5 text-xs font-bold transition-colors"
+                      >
+                        <Mail className="size-3.5 text-slate-600 shrink-0" />
+                        <span>{isAr ? 'استئذان عبر الإيميل' : lang === 'fr' ? 'Demander par e-mail' : 'Ask via Email'}</span>
+                      </a>
+                    </div>
+
+                    <form onSubmit={handleUnlockRefs} className="space-y-2">
+                      <label className="flex items-center gap-1.5 text-[11px] font-bold text-slate-700">
+                        <KeyRound className="size-3.5 text-emerald-700 shrink-0" />
+                        <span>
+                          {isAr
+                            ? 'أدخل كود الإذن الذي حصلت عليه من صاحب التطبيق:'
+                            : lang === 'fr'
+                            ? "Entrez le code d'autorisation reçu du propriétaire :"
+                            : 'Enter the permission code received from the owner:'}
+                        </span>
+                      </label>
+                      <div className="flex flex-col sm:flex-row gap-2">
+                        <input
+                          type="text"
+                          value={refCodeInput}
+                          onChange={(e) => {
+                            setRefCodeInput(e.target.value);
+                            if (refFeedback) setRefFeedback(null);
+                          }}
+                          placeholder="REF-..."
+                          dir="ltr"
+                          className="flex-1 min-h-[38px] rounded-lg border border-slate-300 bg-white focus:border-emerald-600 focus:outline-none px-3 py-1.5 text-xs font-mono text-slate-900 placeholder:text-slate-500"
+                        />
+                        <button
+                          type="submit"
+                          className="min-h-[38px] inline-flex items-center justify-center gap-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white px-4 py-1.5 text-xs font-bold transition-colors cursor-pointer shrink-0"
+                        >
+                          <Unlock className="size-3.5 shrink-0" />
+                          <span>{isAr ? 'فتح المراجع' : lang === 'fr' ? 'Déverrouiller' : 'Unlock'}</span>
+                        </button>
+                      </div>
+                      {refFeedback && (
+                        <p
+                          className={`text-xs font-semibold ${
+                            refFeedback.type === 'error' ? 'text-rose-700' : 'text-emerald-700'
+                          }`}
+                        >
+                          {refFeedback.text}
+                        </p>
+                      )}
+                    </form>
+                  </div>
+                );
+              })()
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                {blueprint.references.map((ref, idx) => (
+                  <div
+                    key={idx}
+                    className="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-slate-50/80 px-3 py-2.5"
+                  >
+                    <span className="inline-flex items-center justify-center size-5 rounded-md bg-emerald-100 text-emerald-800 text-[10px] font-black shrink-0 mt-0.5">
+                      {idx + 1}
+                    </span>
+                    <span className="text-xs font-semibold text-slate-800 leading-snug">{ref}</span>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       )}

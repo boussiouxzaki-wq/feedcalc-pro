@@ -21,7 +21,8 @@ import {
   Building2,
   Save,
   Download,
-  FileText
+  FileText,
+  BookMarked
 } from 'lucide-react';
 import { 
   generateClientKey, 
@@ -44,6 +45,11 @@ import {
   hasConfiguredPayment,
   hasBankOrCcp
 } from '../utils/paymentSettings';
+import {
+  generateReferencesAccessCode,
+  dispatchReferencesAccessChanged,
+  lockReferences,
+} from '../utils/referencesAccess';
 
 interface GeneratedKeyRecord {
   id: string;
@@ -107,6 +113,39 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToApp, onS
   const [bulkDurationMonths, setBulkDurationMonths] = useState<number>(12);
   const [bulkBatchTag, setBulkBatchTag] = useState<string>('Batch-1');
   const [bulkResult, setBulkResult] = useState<{ keys: string[]; csvContent: string; formattedList: string } | null>(null);
+
+  // References Permission Code Generator State
+  const [refPermDurationDays, setRefPermDurationDays] = useState<number | null>(30);
+  const [generatedRefPerm, setGeneratedRefPerm] = useState<{
+    code: string;
+    expiryLabelAr: string;
+    whatsappMessageAr: string;
+  } | null>(null);
+  const [copiedRefCode, setCopiedRefCode] = useState(false);
+  const [copiedRefMsg, setCopiedRefMsg] = useState(false);
+
+  const handleGenerateRefPerm = () => {
+    const res = generateReferencesAccessCode(refPermDurationDays);
+    setGeneratedRefPerm(res);
+    setCopiedRefCode(false);
+    setCopiedRefMsg(false);
+  };
+
+  const handleCopyRefCode = () => {
+    if (!generatedRefPerm) return;
+    navigator.clipboard.writeText(generatedRefPerm.code).then(() => {
+      setCopiedRefCode(true);
+      setTimeout(() => setCopiedRefCode(false), 2000);
+    });
+  };
+
+  const handleCopyRefWhatsApp = () => {
+    if (!generatedRefPerm) return;
+    navigator.clipboard.writeText(generatedRefPerm.whatsappMessageAr).then(() => {
+      setCopiedRefMsg(true);
+      setTimeout(() => setCopiedRefMsg(false), 2500);
+    });
+  };
 
   const handleGenerateBulk = (e: React.FormEvent) => {
     e.preventDefault();
@@ -263,6 +302,7 @@ ${currentUrl}
 
   const handleActivateThisDevice = () => {
     activateMasterAdmin();
+    dispatchReferencesAccessChanged();
     setVisitorMsg('تم تفعيل جهازك بنجاح بترخيص المطور الدائم (VIP Master) ✨');
     setTimeout(() => setVisitorMsg(''), 4000);
   };
@@ -274,6 +314,7 @@ ${currentUrl}
       return;
     }
     setConfirmVisitor(false);
+    lockReferences();
     resetToVisitorMode();
     if (onSwitchToVisitor) {
       onSwitchToVisitor();
@@ -965,6 +1006,85 @@ ${currentUrl}
                   </span>
                 </button>
               </div>
+            </div>
+
+            {/* References Permission Code Generator Card */}
+            <div className="rounded-2xl bg-slate-900 border border-emerald-500/30 p-5 shadow-xl space-y-3.5">
+              <div className="space-y-1">
+                <h3 className="text-sm font-bold text-emerald-300 flex items-center gap-2">
+                  <BookMarked className="size-4 text-emerald-400 shrink-0" />
+                  <span>إدارة إذن الإطلاع على المراجع</span>
+                </h3>
+                <p className="text-xs text-slate-300 leading-relaxed">
+                  قائمة المراجع مخفية عن الزوار والمشتركين العاديين. ولّد كود إذن خاص هنا لإرساله لمن يستأذن منك فقط (يفتح المراجع وحدها دون الخدمات المدفوعة).
+                </p>
+              </div>
+
+              <div className="grid grid-cols-3 gap-1.5">
+                {[
+                  { label: '7 أيام', value: 7 },
+                  { label: '30 يوماً', value: 30 },
+                  { label: 'دائم', value: null },
+                ].map((opt) => {
+                  const active = refPermDurationDays === opt.value;
+                  return (
+                    <button
+                      key={opt.label}
+                      type="button"
+                      onClick={() => setRefPermDurationDays(opt.value)}
+                      className={`rounded-lg py-2 px-2 text-xs font-bold border transition cursor-pointer ${
+                        active
+                          ? 'bg-emerald-600 text-white border-emerald-500'
+                          : 'bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700'
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <button
+                type="button"
+                onClick={handleGenerateRefPerm}
+                className="w-full flex items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 px-3 text-xs transition cursor-pointer"
+              >
+                <Key className="size-4 shrink-0" />
+                <span>توليد كود إذن المراجع</span>
+              </button>
+
+              {generatedRefPerm && (
+                <div className="rounded-xl bg-slate-950 border border-slate-700 p-3 space-y-2.5">
+                  <div className="flex items-center justify-between gap-2 text-[11px] text-slate-400">
+                    <span>الصلاحية:</span>
+                    <span className="font-bold text-emerald-300">{generatedRefPerm.expiryLabelAr}</span>
+                  </div>
+                  <div
+                    dir="ltr"
+                    className="rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-center font-mono text-xs font-bold text-amber-300 select-all break-all"
+                  >
+                    {generatedRefPerm.code}
+                  </div>
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={handleCopyRefCode}
+                      className="flex items-center justify-center gap-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white py-2 px-2 text-[11px] font-bold transition cursor-pointer"
+                    >
+                      {copiedRefCode ? <Check className="size-3.5 text-emerald-400" /> : <Copy className="size-3.5" />}
+                      <span>{copiedRefCode ? 'تم النسخ' : 'نسخ الكود'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleCopyRefWhatsApp}
+                      className="flex items-center justify-center gap-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white py-2 px-2 text-[11px] font-bold transition cursor-pointer"
+                    >
+                      {copiedRefMsg ? <Check className="size-3.5 text-amber-300" /> : <Share2 className="size-3.5" />}
+                      <span>{copiedRefMsg ? 'تم النسخ' : 'نسخ رسالة واتساب'}</span>
+                    </button>
+                  </div>
+                </div>
+              )}
             </div>
 
             <div className="rounded-2xl bg-slate-900 border border-slate-800 p-5 shadow-xl space-y-3 text-xs text-slate-400 leading-relaxed">
