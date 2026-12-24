@@ -80,14 +80,14 @@ export function getInstitutesDirectory(lang: Language): InstituteDirectoryEntry[
       acronym: 'CDER / IEA',
       name: pick(
         lang,
-        'مركز تنمية الطاقات المتجددة (CDER) ومعايير الهندسة الريفية 0 كهرباء والفورتكس',
+        'مركز تنمية الطاقات المتجددة (CDER) ومعايير المنظومة 0 كهرباء والمنظومة Z',
         'Renewable Energy Center (CDER) & Off-Grid Rural Engineering Benchmarks',
         'Centre de Développement des Énergies Renouvelables (CDER)',
         'Centro de Energías Renovables (CDER) e Ingeniería 0 Electricidad',
         'Zentrum für Erneuerbare Energien CDER & Netzunabhängige Technik',
         '可再生能源发展中心 (CDER) 与零电力农村工程规范'
       ),
-      regionScope: pick(lang, 'الضخ الشمسي، البيوغاز، التبريد التبخيري، الفورتكس والحصاد المائي', 'Solar Pumping, Biogas, Evaporative Cooling & Hydro-Air Tech'),
+      regionScope: pick(lang, 'الضخ الشمسي، البيوغاز، التبريد التبخيري، المنظومة Z والحصاد المائي', 'Solar Pumping, Biogas, Evaporative Cooling & Hydro-Air Tech'),
       domainGroup: 'forestry_energy',
       publications: [
         pick(lang, 'الأطلس الشمسي وطاقة الضخ والبيوغاز المنزلي والمزرعي (CDER)', 'CDER Solar Radiation Atlas & Rural Anaerobic Digester Handbook'),
@@ -96,7 +96,7 @@ export function getInstitutesDirectory(lang: Language): InstituteDirectoryEntry[
       summary: pick(
         lang,
         'يوفر جداول الإشعاع الشمسي ومقاسات مضخات الآبار، نسب الهضم اللاهوائي لإنتاج غاز الميثان والسماد السائل، وحسابات التهوية الحرارية للمجففات الشمسية ومكثفات الضباب ومضخة الكبس.',
-        'Supplies solar irradiation & pump sizing tables, anaerobic biogas digestion ratios, natural-draft solar dryers, hydraulic ram lifts, fog mesh collectors & vortex cooling loops.'
+        'Supplies solar irradiation & pump sizing tables, anaerobic biogas digestion ratios, natural-draft solar dryers, hydraulic ram lifts, fog mesh collectors & System Z cooling loops.'
       ),
       officialNote: 'cder.dz · iea.org · fao.org',
       modules: [
@@ -104,8 +104,8 @@ export function getInstitutesDirectory(lang: Language): InstituteDirectoryEntry[
         { id: 'biogas_biofertilizer', label: pick(lang, 'الغاز الحيوي والسماد السائل', 'Farm Biogas Digester'), benchmark: '32–39°C · 0.04 m³/kg' },
         { id: 'solar_chimney_dryer', label: pick(lang, 'المجفف الشمسي بمدخنة 0 مراوح', 'Solar Chimney Dryer'), benchmark: '45–60°C · 10–12% moisture' },
         { id: 'evaporative_cooler', label: pick(lang, 'البراد التبخيري الصحراوي', 'Evaporative Cooler'), benchmark: 'ΔT -10 to -16°C · 85% RH' },
-        { id: 'vortex_cold_room', label: pick(lang, 'غرفة تبريد أنابيب الفورتكس', 'Vortex Tube Cold Room'), benchmark: '6–7 Bar · Dry -20°C dew' },
-        { id: 'vortex_hybrid_plant', label: pick(lang, 'منظومة الفورتكس الهجينة PCM', 'Hybrid Vortex + PCM'), benchmark: '24h hold · Dual dry/cool' },
+        { id: 'vortex_cold_room', label: pick(lang, 'غرفة تبريد المنظومة Z', 'System Z Cold Room'), benchmark: '6–7 Bar · Dry -20°C dew' },
+        { id: 'vortex_hybrid_plant', label: pick(lang, 'المنظومة Z', 'System Z'), benchmark: '🔒 Exclusive' },
         { id: 'hydraulic_ram_pump', label: pick(lang, 'مضخة الكبس المائي Ram', 'Hydraulic Ram Pump'), benchmark: 'Water hammer · 0 kW' },
         { id: 'trompe_air_compressor', label: pick(lang, 'كمبريسور شلال المياه Trompe', 'Water Trompe Compressor'), benchmark: '0.92× Head Bar · Oil-free' },
         { id: 'thermal_egg_incubator', label: pick(lang, 'المفرّخة الحرارية الهجينة', 'Thermal Egg Incubator'), benchmark: '37.7°C · 24–48h outage hold' },

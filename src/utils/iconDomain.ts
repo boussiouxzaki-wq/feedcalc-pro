@@ -342,7 +342,7 @@ export function getDomainUiCopy(
       isAnimal,
       workspaceSubtitle: pick(
         lang,
-        'الحاسبة الهندسية (0 كهرباء والفورتكس) والنتائج والكورس التدريبي',
+        'الحاسبة الهندسية (المنظومة 0 كهرباء والمنظومة Z) والنتائج والكورس التدريبي',
         'Zero-electricity engineering calculator, outputs & training course',
         'Calculateur ingénierie 0 électricité, résultats & cours',
         'Calculadora de ingeniería 0 electricidad, resultados y curso',
@@ -480,12 +480,12 @@ export function getDomainUiCopy(
       ),
       safetyText: pick(
         lang,
-        'الحسابات المعروضة استرشادية للتصميم الأولي لمنظومات 0 كهرباء والفورتكس. احرص دائماً على التحقق الميداني من ضغط الهواء وتجفيف الرطوبة وصمامات الأمان وتثبيت الأنابيب والمحابس وفق معايير السلامة المهنية.',
-        'All calculated values serve as technical sizing guidance for off-grid and Vortex equipment. Always verify field water flow, pipe pressure ratings, compressed-air moisture traps, and safety relief valves during installation.',
+        'الحسابات المعروضة استرشادية للتصميم الأولي للمنظومة 0 كهرباء والمنظومة Z. احرص دائماً على التحقق الميداني من ضغط الهواء وتجفيف الرطوبة وصمامات الأمان وتثبيت الأنابيب والمحابس وفق معايير السلامة المهنية.',
+        'All calculated values serve as technical sizing guidance for off-grid and System Z equipment. Always verify field water flow, pipe pressure ratings, compressed-air moisture traps, and safety relief valves during installation.',
         'Ces calculs servent de base technique. Vérifiez toujours sur site le débit d\'eau, la tenue en pression des conduites, le séchage de l\'air comprimé et les soupapes de sécurité.',
         'Estos cálculos son una guía técnica de dimensionamiento. Verifique siempre en campo el caudal, la presión de tuberías, el secado de aire y las válvulas de seguridad.',
         'Alle Werte dienen als technische Auslegungsrichtlinie. Prüfen Sie vor Ort stets Wasserdurchfluss, Rohrdrücke, Drucklufttrocknung und Sicherheitsventile.',
-        '以上数值仅供零电力与涡流设备设计参考。现场安装请务必核实水流、管道耐压等级、压缩空气干燥过滤及安全泄压阀配置。'
+        '以上数值仅供零电力与Z 系统设备设计参考。现场安装请务必核实水流、管道耐压等级、压缩空气干燥过滤及安全泄压阀配置。'
       ),
       batchTabDesktop: pick(lang, 'دفتر التشغيل والأرباح', 'Operations Log', 'Suivi & Profits', 'Registro Técnico', 'Betriebslogbuch', '运行与收益账本'),
       batchTabMobile: pick(lang, 'التشغيل', 'Ops Log', 'Suivi', 'Registro', 'Log', '运行账'),

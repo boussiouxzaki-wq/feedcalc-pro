@@ -3329,28 +3329,28 @@ export const COURSES_PART_2: IconCourse[] = [
     iconId: 'vortex_cold_room',
     category: 'offgrid',
     emoji: '❄️',
-    levelAr: 'مبتدئ ← مهندس تبريد فورتكس',
-    levelEn: 'Beginner → Vortex Cold Room Engineer',
+    levelAr: 'مبتدئ ← مهندس تبريد المنظومة Z',
+    levelEn: 'Beginner → System Z Cold Room Engineer',
     durationMinutes: 60,
     learnAnythingSlug: 'thermodynamics',
-    learnAnythingTitleEn: 'Ranque-Hilsch Vortex Tube Cooling & Insulation',
-    titleAr: 'دورة صناعة ثلاجة وغرفة تبريد بأنابيب الفورتكس (Ranque-Hilsch Vortex Tube)',
-    titleEn: 'Vortex Tube Refrigeration: Air Drying, 10cm PIR Insulation & Heat Recovery',
-    summaryAr: 'تصميم متكامل لغرف التبريد بالفورتكس دون فريون: فيزياء مولد الدوامة وضبط نسبة البرد 65%، تجفيف الهواء (-20°م ندى) لمنع الجليد، بناء غرفة PIR 10 سم مانعة للتسرب، وتقييم كفاءة COP مع استغلال الطرف الحار +70°م.',
-    summaryEn: 'Full Ranque-Hilsch cold storage project: vortex swirl internals & 65% cold mass tuning, 5µm moisture-trap drying, airtight 10cm PIR box design, +70°C hot-side drying recovery & honest COP economics.',
-    prerequisitesAr: ['فهم حاجة أنبوب الفورتكس إلى هواء مضغوط جاف (5–8 بار) وتجفيف الرطوبة لمنع تجمد الفوهة', 'عزل حراري سميك 10 سم PIR لتقليل الفاقد الحراري لأدنى حد'],
+    learnAnythingTitleEn: ' System Z Cooling & Insulation',
+    titleAr: 'دورة صناعة ثلاجة وغرفة تبريد بالمنظومة Z ( System Z)',
+    titleEn: 'System Z Refrigeration: Air Drying, 10cm PIR Insulation & Heat Recovery',
+    summaryAr: 'تصميم متكامل لغرف التبريد بالمنظومة Z دون فريون: فيزياء مولد الدوامة وضبط نسبة البرد 65%، تجفيف الهواء (-20°م ندى) لمنع الجليد، بناء غرفة PIR 10 سم مانعة للتسرب، وتقييم كفاءة COP مع استغلال الطرف الحار +70°م.',
+    summaryEn: 'Full cold storage project: System Z swirl internals & 65% cold mass tuning, 5µm moisture-trap drying, airtight 10cm PIR box design, +70°C hot-side drying recovery & honest COP economics.',
+    prerequisitesAr: ['فهم حاجة المنظومة Z إلى هواء مضغوط جاف (5–8 بار) وتجفيف الرطوبة لمنع تجمد الفوهة', 'عزل حراري سميك 10 سم PIR لتقليل الفاقد الحراري لأدنى حد'],
     prerequisitesEn: ['Clean dry compressed air supply (5–8 Bar) with coalescing moisture trap', 'High-R-value 10cm polyurethane/PIR insulation to retain cooling inside cabinet'],
     conceptNodes: [
-      { id: 'vx-1', labelAr: 'فصل الدوامة البارد 65% ومولد السويرل', labelEn: 'Swirl Generator & 65% Cold Split', tagAr: 'فيزياء', tagEn: 'Vortex', learnAnythingTopic: 'physics' },
+      { id: 'vx-1', labelAr: 'فصل الدوامة البارد 65% ومولد السويرل', labelEn: 'Swirl Generator & 65% Cold Split', tagAr: 'فيزياء', tagEn: 'System Z', learnAnythingTopic: 'physics' },
       { id: 'vx-2', labelAr: 'تجفيف الهواء 5µm (منع انسداد الجليد)', labelEn: '5µm Air Dryer (Freeze Prevention)', tagAr: 'هواء جاف', tagEn: 'Filtration', learnAnythingTopic: 'engineering' },
       { id: 'vx-3', labelAr: 'غرفة عزل PIR 10 سم والأختام المغناطيسية', labelEn: '10cm PIR Panel & Magnetic Seals', tagAr: 'بناء الغرفة', tagEn: 'Cold Box', learnAnythingTopic: 'thermodynamics' },
       { id: 'vx-4', labelAr: 'أمانة COP واسترداد الطرف الساخن للتجفيف', labelEn: 'Honest COP & +70°C Dryer Loop', tagAr: 'كفاءة وجدوى', tagEn: 'Dual Heat', learnAnythingTopic: 'energy' },
     ],
     modules: [
       {
-        id: 'vortex-m1',
+        id: 'System Z-m1',
         titleAr: 'فيزياء أنبوب الدوامة ومولد السويرل وضبط صمام المخروط على 65% تدفق بارد',
-        titleEn: 'Vortex Internals: Swirl Generator, Counter-Vortex Mixing & Peak BTU 65% Cold Fraction',
+        titleEn: 'System Z Internals: Swirl Generator, Counter-System Z Mixing & Peak BTU 65% Cold Fraction',
         durationMin: 15,
         objectiveAr: 'توليد أقصى قدرة تبريد فعلية (واط/BTU) بدلاً من التبريد الوهمي منخفض التدفق.',
         objectiveEn: 'Tune hot-side cone valve to 65–70% cold mass fraction for peak refrigeration wattage.',
@@ -3362,94 +3362,94 @@ export const COURSES_PART_2: IconCourse[] = [
         keyPointsEn: [
           'Compressed air (5–7 Bar) enters tangentially past a 4–6 slot swirl generator above 500,000 RPM—outer gas heats to +70°C while core air expands below -20°C.',
           'Common mistake: pinching the cone valve down for extreme -35°C cold air leaves only 20% mass flow! Target 65–70% cold fraction for maximum total refrigeration watts.',
-          'Match vortex barrel length at 25–30× bore diameter and attach acoustic mufflers to both outlets to keep shop noise <72 dBA.'
+          'Match System Z barrel length at 25–30× bore diameter and attach acoustic mufflers to both outlets to keep shop noise <72 dBA.'
         ],
-        exerciseAr: 'أدخل حجم غرفة 4 م³ وأنبوبين عند ضغط 6 بار في حاسبة الفورتكس لقراءة كمية الهواء (لتر/دقيقة) وحرارة النفث البارد.',
-        exerciseEn: 'Enter 4 m³ chamber, 2 active tubes, and 6 Bar pressure in the Vortex Cold Room calculator to review airflow & BTU/h output.'
+        exerciseAr: 'أدخل حجم غرفة 4 م³ وأنبوبين عند ضغط 6 بار في حاسبة المنظومة Z لقراءة كمية الهواء (لتر/دقيقة) وحرارة النفث البارد.',
+        exerciseEn: 'Enter 4 m³ chamber, 2 active tubes, and 6 Bar pressure in the System Z Cold Room calculator to review airflow & BTU/h output.'
       },
       {
-        id: 'vortex-m2',
+        id: 'System Z-m2',
         titleAr: 'حماية الفوهة من التجمّد: مصفاة الماء 5µm وخط الأنابيب النظيف الخالي من الزيت',
         titleEn: 'Preventing Freeze Blockages: 5µm Coalescing Water/Oil Trap & Pneumatic Piping',
         durationMin: 14,
-        objectiveAr: 'ضمان استقرار حرارة الفورتكس ساعات طويلة بدون توقف فجائي بسبب تشكل الثلج.',
+        objectiveAr: 'ضمان استقرار حرارة المنظومة Z ساعات طويلة بدون توقف فجائي بسبب تشكل الثلج.',
         objectiveEn: 'Strip compressor oil mist and water condensate completely before the supersonic swirl nozzle.',
         keyPointsAr: [
           'الخطر رقم 1 في الورش الفلاحية: الهواء القادم من الكمبريسور أو الترومب الرطب يحتوي بخار ماء يتجمد فوراً على حافة الفوهة (-15°م) ويسد الأنبوب!',
-          'الحل الإلزامي: ركّب وحدة FRL عالية التدفق تتكون من فاصل طرد مركزي للماء + فلتر 5 ميكرون (Coalescing Filter) + مصرف أوتوماتيكي قبل أنبوب الفورتكس مباشرة (دون مزيتة طبعاً!).',
+          'الحل الإلزامي: ركّب وحدة FRL عالية التدفق تتكون من فاصل طرد مركزي للماء + فلتر 5 ميكرون (Coalescing Filter) + مصرف أوتوماتيكي قبل المنظومة Z مباشرة (دون مزيتة طبعاً!).',
           'استخدم خراطيم هواء بقطر لا يقل عن 12–16 مم (½ بوصة) لتفادي هبوط الضغط، لأن هبوط الضغط من 7 إلى 4 بار يخفض قدرة التبريد للنصف.'
         ],
         keyPointsEn: [
           '#1 field failure: damp compressor air freezes solid inside tiny swirl slots at -15°C!',
-          'Mandatory hardware: fit an oversized 5-micron coalescing water/oil separator with auto-drain right at the vortex inlet (NEVER install an inline oil lubricator!).',
+          'Mandatory hardware: fit an oversized 5-micron coalescing water/oil separator with auto-drain right at the System Z inlet (NEVER install an inline oil lubricator!).',
           'Pipe ≥12–16 mm (1/2-inch) supply lines close to the chamber so line pressure drop never steals precious cooling ΔT.'
         ],
-        exerciseAr: 'تأكد في نتائج الفورتكس من متطلب التدفق (L/min) واختر ضاغطاً أو ترومب يغطي الضغط بوفرة.',
-        exerciseEn: 'Inspect L/min compressed-air flow in Vortex results to verify pipe diameter and dryer capacity.'
+        exerciseAr: 'تأكد في نتائج المنظومة Z من متطلب التدفق (L/min) واختر ضاغطاً أو ترومب يغطي الضغط بوفرة.',
+        exerciseEn: 'Inspect L/min compressed-air flow in System Z results to verify pipe diameter and dryer capacity.'
       },
       {
-        id: 'vortex-m3',
+        id: 'System Z-m3',
         titleAr: 'هندسة غرفة التبريد المعزولة (PIR 10 سم)، تهوية الضغط الزائد وتوزيع البرودة',
         titleEn: '10cm PIR Cold Box Construction, Overpressure Exhaust Venting & Uniform Air Circulation',
         durationMin: 15,
-        objectiveAr: 'منع تسرب البرودة عبر الأبواب وتفادي اختناق تدفق الفورتكس بضغط راجع داخل الغرفة.',
+        objectiveAr: 'منع تسرب البرودة عبر الأبواب وتفادي اختناق تدفق المنظومة Z بضغط راجع داخل الغرفة.',
         objectiveEn: 'Seal high-R polyurethane walls cleanly while providing a controlled warm air return bleed port.',
         keyPointsAr: [
           'ابنِ جدران وسقف وأرضية الغرفة بألواح الساندوتش المعزولة بولي يوريثان PIR سماكة 10 سم (قيمة R-30 تقريباً) مع غلق كل الفواصل بسيليكون البولي يوريثان وباب بأختام مطاطية مغناطيسية.',
-          'ملاحظة فيزيائية دقيقة: أنبوب الفورتكس يضخ هواءً متجدداً إلى داخل الغرفة! لو كانت الغرفة محكمة 100% بلا ثقب عادم، سيرتفع الضغط الداخلي وتنخفض كفاءة الفورتكس؛ الحل: أنبوب عادم خلفي بقطر صغير أعلى نقطة سحب دافئة مزود بصمام رفرف خفيف يطرد الهواء الدافئ فقط.',
+          'ملاحظة فيزيائية دقيقة: المنظومة Z يضخ هواءً متجدداً إلى داخل الغرفة! لو كانت الغرفة محكمة 100% بلا ثقب عادم، سيرتفع الضغط الداخلي وتنخفض كفاءة المنظومة Z؛ الحل: أنبوب عادم خلفي بقطر صغير أعلى نقطة سحب دافئة مزود بصمام رفرف خفيف يطرد الهواء الدافئ فقط.',
           'وزّع النفث البارد عبر قناة أفقية مثقبة في سقف الغرفة لتسقط البرودة بانتظام فوق الصناديق دون تجميد المحصول الملاصق للفوهة.'
         ],
         keyPointsEn: [
           'Build walls, roof, and floor with tongue-and-groove 10 cm PIR polyurethane panels (~R-30), sealing joints tightly with closed-cell foam and magnetic door gaskets.',
-          'Critical detail: unlike sealed Freon coils, a Vortex tube pushes fresh air into the box! Add a small weighted flapper bleed port at the warm floor/door return so positive pressure never chokes nozzle velocity.',
+          'Critical detail: unlike sealed Freon coils, a System Z pushes fresh air into the box! Add a small weighted flapper bleed port at the warm floor/door return so positive pressure never chokes nozzle velocity.',
           'Diffuse the cold jet along a perforated overhead PVC plenum so produce chills evenly without localized frostbite.'
         ],
         exerciseAr: 'قارن ساعات التشغيل اليومي لغرفة 4 م³ بعزل 10 سم PIR مقابل عزل رقيق 3 سم في حساب الأحمال.',
         exerciseEn: 'Compare daily runtime requirements for a 4 m³ chamber built with 10 cm PIR vs thin 3 cm foam.'
       },
       {
-        id: 'vortex-m4',
-        titleAr: 'أمانة تقييم الطاقة (COP) ومتى يكون الفورتكس مجدياً vs التبريد التقليدي + استرداد +70°م',
+        id: 'System Z-m4',
+        titleAr: 'أمانة تقييم الطاقة (COP) ومتى يكون المنظومة Z مجدياً vs التبريد التقليدي + استرداد +70°م',
         titleEn: 'Honest COP Physics (~0.15), Ideal Use Cases & +70°C Hot-Side Heat Recovery',
         durationMin: 16,
         objectiveAr: 'اتخاذ القرار الهندسي والمالي الصائب قبل شراء المعدات وتوظيف الطرف الحار للربح.',
-        objectiveEn: 'Deploy Vortex tubes where free hydro/wind air or dual cooling+drying offsets grid electrical cost.',
+        objectiveEn: 'Deploy System Z where free hydro/wind air or dual cooling+drying offsets grid electrical cost.',
         keyPointsAr: [
-          'التقييم العلمي الأمين: تشغيل أنبوب فورتكس عبر ضاغط كهربائي يستهلك طاقة أكبر بـ 6–10 مرات لكل وحدة تبريد من ضاغط الفريون العادي (COP ~0.12–0.18 مقابل ~2.5 للفريون) — لذا لا ينصح به للتشغيل المستمر 24/7 على كهرباء الشبكة!',
-          'متى يتفوق الفورتكس مالياً وفنياً؟ 1) عند توفر ضغط هواء مجاني 24/7 من الترومب المائي أو طواحين الهواء 2) للتبريد الصدمي السريع لبضائع قصيرة المدى أو في ورش بلا فنيي فريون (صيانة = صفر قطع متحركة) 3) للاستفادة المزدوجة.',
+          'التقييم العلمي الأمين: تشغيل المنظومة Z عبر ضاغط كهربائي يستهلك طاقة أكبر بـ 6–10 مرات لكل وحدة تبريد من ضاغط الفريون العادي (COP ~0.12–0.18 مقابل ~2.5 للفريون) — لذا لا ينصح به للتشغيل المستمر 24/7 على كهرباء الشبكة!',
+          'متى يتفوق المنظومة Z مالياً وفنياً؟ 1) عند توفر ضغط هواء مجاني 24/7 من الترومب المائي أو طواحين الهواء 2) للتبريد الصدمي السريع لبضائع قصيرة المدى أو في ورش بلا فنيي فريون (صيانة = صفر قطع متحركة) 3) للاستفادة المزدوجة.',
           'الاستغلال المزدوج: وجّه الهواء الحار الجاف (+65–75°م، 35% من الإمداد) مباشرة إلى نفق تجفيف للأعشاب والتمور والطماطم فتغطي قيمة المجففات كلفة التشغيل بالكامل!'
         ],
         keyPointsEn: [
-          'Engineering honesty: driving a Vortex tube with a grid electric piston compressor has COP ~0.12–0.18 vs ~2.5 for standard vapor chillers—never run electric compressors 24/7 for bulk cold storage.',
-          'Where Vortex wins decisively: 1) paired with zero-watt Water Trompe or wind-driven air banks, 2) zero-maintenance spot shock chilling in harsh dust, and 3) co-generation.',
+          'Engineering honesty: driving a System Z with a grid electric piston compressor has COP ~0.12–0.18 vs ~2.5 for standard vapor chillers—never run electric compressors 24/7 for bulk cold storage.',
+          'Where System Z wins decisively: 1) paired with zero-watt Water Trompe or wind-driven air banks, 2) zero-maintenance spot shock chilling in harsh dust, and 3) co-generation.',
           'Dual monetization: duct the bone-dry +65–75°C hot exhaust directly through herb, date, or tomato drying trays so dried crop sales pay off the air supply!'
         ],
         exerciseAr: 'غيّر الضغط من 4 إلى 8 بار في الحاسبة لملاحظة قفزة ΔT وتزايد استهلاك الهواء (لتر/دقيقة).',
-        exerciseEn: 'Test 4 Bar vs 8 Bar in Vortex Cold Room to inspect temperature drop ΔT against compressed-air L/min demand.'
+        exerciseEn: 'Test 4 Bar vs 8 Bar in System Z Cold Room to inspect temperature drop ΔT against compressed-air L/min demand.'
       },
     ],
     quiz: [
       {
-        questionAr: 'ما القطعة الإلزامية التي يجب تركيبها قبل دخول الهواء المضغوط إلى أنبوب الفورتكس لمنع انسداده المفاجئ؟',
-        questionEn: 'Which component MUST be installed directly upstream of a Vortex Tube inlet to prevent sudden freeze blockage?',
+        questionAr: 'ما القطعة الإلزامية التي يجب تركيبها قبل دخول الهواء المضغوط إلى المنظومة Z لمنع انسداده المفاجئ؟',
+        questionEn: 'Which component MUST be installed directly upstream of a System Z inlet to prevent sudden freeze blockage?',
         optionsAr: ['فلتر مجفف فاصل للماء والزيت (5 ميكرون) لمنع تجمد بخار الماء داخل الفوهة', 'وضع ماء ساخن داخل أنبوب الهواء', 'دهن الفوهة بالشحم الثقيل'],
         optionsEn: ['A 5-micron coalescing water/oil separator & air dryer so moisture does not ice-plug the nozzle', 'Pouring hot water into air hose', 'Heavy axle grease'],
         correctIndex: 0,
         explanationAr: 'الهبوط المفاجئ تحت الصفر يجمد قطرات الماء والضباب داخل مولد الدوامة فوراً، لذا يشترط هواء مضغوط جاف ونظيف.',
-        explanationEn: 'Instant sub-zero expansion freezes humid compressor droplets right inside tiny vortex swirl slots unless filtered dry first.',
+        explanationEn: 'Instant sub-zero expansion freezes humid compressor droplets right inside tiny System Z swirl slots unless filtered dry first.',
       },
       {
-        questionAr: 'كيف تجعل أنبوب الفورتكس في المزرعة أكثر كفاءة واقتصادية رغم استهلاكه العالي للهواء المضغوط؟',
-        questionEn: 'How can a farm maximize value from a Vortex Tube despite its high compressed-air demand?',
+        questionAr: 'كيف تجعل المنظومة Z في المزرعة أكثر كفاءة واقتصادية رغم استهلاكه العالي للهواء المضغوط؟',
+        questionEn: 'How can a farm maximize value from a System Z despite its high compressed-air demand?',
         optionsAr: ['عزل الغرفة بـ 10 سم PIR وتوجيه تيار الطرف الساخن (+70°م) لتجفيف الأعشاب/البذور بينما البارد يبرد الثلاجة', 'ترك باب الغرفة مفتوحاً طوال النهار', 'ضغط 1 بار فقط'],
         optionsEn: ['Use 10cm PIR insulation & pipe the +70°C hot exhaust into a crop dryer while cold blast cools the chamber', 'Leave door propped open', 'Run at only 1 Bar'],
         correctIndex: 0,
         explanationAr: 'الاستفادة المزدوجة من الطرف الساخن (تجفيف مجاني) مع العزل الجيد والتشغيل للتبريد السريع تحسن العائد الاقتصادي بشكل ملموس.',
-        explanationEn: 'Combining airtight 10cm PIR insulation with simultaneous heat recovery (+70°C dryer exhaust) extracts value from both vortex outlets.',
+        explanationEn: 'Combining airtight 10cm PIR insulation with simultaneous heat recovery (+70°C dryer exhaust) extracts value from both System Z outlets.',
       },
       {
-        questionAr: 'عند ضبط صمام أنبوب الفورتكس لغرفة تبريد، لماذا نختار نسبة تدفق بارد ~65–70% بدلاً من 20% رغم أن 20% يعطي درجة برودة أدنى في المخرج؟',
-        questionEn: 'When cooling an insulated chamber with a Vortex tube, why adjust the cone valve to ~65–70% cold fraction instead of 20% even though 20% yields a lower thermometer reading?',
+        questionAr: 'عند ضبط صمام المنظومة Z لغرفة تبريد، لماذا نختار نسبة تدفق بارد ~65–70% بدلاً من 20% رغم أن 20% يعطي درجة برودة أدنى في المخرج؟',
+        questionEn: 'When cooling an insulated chamber with a System Z, why adjust the cone valve to ~65–70% cold fraction instead of 20% even though 20% yields a lower thermometer reading?',
         optionsAr: ['لأن كمية الهواء الكبيرة عند 65% تمنح أقصى قدرة تبريد إجمالية بالواط (BTU/h) مقارنة بهواء شحيح جداً عند 20%', 'لأن 20% يحرق المحاصيل', 'لإخراج الماء السائل من الفوهة'],
         optionsEn: ['Higher cold air mass flow at 65% extracts maximum total refrigeration watts (BTU/h) compared to tiny airflow at 20%', 'Because 20% burns produce', 'To pump liquid water'],
         correctIndex: 0,
@@ -3865,13 +3865,13 @@ export const COURSES_PART_2: IconCourse[] = [
     levelEn: 'Exclusive Secret 🔒 — Flagship Engineering',
     durationMinutes: 65,
     learnAnythingSlug: 'thermodynamics',
-    learnAnythingTitleEn: 'Hybrid Vortex Cold Storage & Exhaust Recovery',
-    titleAr: 'منظومة الفورتكس الهجينة المستقلة: السر الهندسي لبنك الثلج PCM وتجفيف +75°م 🔒',
-    titleEn: 'Exclusive Flagship Blueprint: Hybrid Vortex + Eutectic PCM Bank + +75°C Dryer 🔒',
-    summaryAr: 'المخطط الحصري المتكامل لكسر استهلاك الكمبريسور بنسبة 80%: شحن خزان الهواء ميكانيكياً (ترومب/رياح) + عمود السيليكا (-20°م ندى)، هندسة ألواح الثلج الملحي 23% NaCl PCM للثبات 24س، نفق التجفيف المضاد للتيار +75°م، وإدارة النبض والجدوى.',
-    summaryEn: 'Proprietary flagship multi-stage cold-chain & crop-dryer system: mechanical air receiver charging, -20°C dew-point silica dryer, sealed 23% NaCl eutectic PCM bank (24h hold from 4h pulsed run), counter-flow +75°C crop dryer & dual-revenue ROI.',
-    prerequisitesAr: ['أنابيب الفورتكس الأساسية', 'عزل PIR 12 سم', 'تحضير ألواح المحلول الملحي 23% NaCl PCM محكمة اللحام'],
-    prerequisitesEn: ['Basic Ranque-Hilsch Vortex Tubes', '12 cm PIR insulation', 'Hermetically sealed 23% NaCl eutectic brine PCM plates'],
+    learnAnythingTitleEn: 'System Z — Confidential Engineering',
+    titleAr: 'المنظومة Z: الدليل الهندسي الحصري 🔒',
+    titleEn: 'System Z: Exclusive Flagship Blueprint 🔒',
+    summaryAr: 'الدليل الهندسي الحصري والخاص بالمنظومة Z — كافة التفاصيل والمواصفات السرية محمية ومتاحة فقط بعد التفعيل المعتمد.',
+    summaryEn: 'Exclusive confidential engineering guide for System Z — all proprietary specifications remain locked for authorized licensees only.',
+    prerequisitesAr: ['تفعيل ترخيص المنظومة Z المعتمد فقط'],
+    prerequisitesEn: ['Authorized System Z license activation required'],
     conceptNodes: [
       { id: 'vhp-1', labelAr: 'شحن خزان الهواء (12 بار) وعمود -20°م ندى', labelEn: '12 Bar Receiver & -20°C Silica Dryer', tagAr: 'تغذية هوائية', tagEn: 'Air & Dew', learnAnythingTopic: 'mechanics' },
       { id: 'vhp-2', labelAr: 'بنك الثلج الملحي 23% NaCl PCM (ثبات 24س)', labelEn: '23% NaCl Eutectic PCM Cold Bank', tagAr: 'تخزين 24س', tagEn: 'PCM Bank', learnAnythingTopic: 'refrigeration' },
@@ -3887,14 +3887,14 @@ export const COURSES_PART_2: IconCourse[] = [
         objectiveAr: 'القضاء نهائياً على تجمد الفوهة وتخزين الطاقة الهوائية من الرياح أو الماء أو PTO الجرار.',
         objectiveEn: 'Eliminate nozzle icing 100% and buffer off-grid wind/hydro air into high-pressure steel receivers.',
         keyPointsAr: [
-          'سر الحماية الأول: الهواء المضغوط الرطب يتجمد داخل فوهة الفورتكس عند وصوله لما دون الصفر! بعد فاصل الماء والطرد المركزي 5 ميكرون، يمر الهواء عبر عمودين توأميين مملوءين بحبيبات السيليكا جل الزرقاء لخفض نقطة الندى إلى -20°م قبل الفورتكس.',
-          'لأعلى استقلالية عن الكهرباء: اشحن خزانات استقبال فولاذية تتحمل 10–12 بار عبر ترومب مائي أو مكبس يديره طاحونة رياح أو تشغيل سريع نصف ساعة لـ PTO الجرار مع صمام تخفيض ضغط (Regulator) يثبت الإمداد للفورتكس عند 6.8 بار.',
-          'سر الصيانة الذكي: استغل عادم الفورتكس الحار (+75°م) مرة أسبوعياً لمدة 20 دقيقة لإعادة تنشيط وتجفيف عمود السيليكا المشبع بالرطوبة مجاناً!'
+          'سر الحماية الأول: الهواء المضغوط الرطب يتجمد داخل فوهة المنظومة Z عند وصوله لما دون الصفر! بعد فاصل الماء والطرد المركزي 5 ميكرون، يمر الهواء عبر عمودين توأميين مملوءين بحبيبات السيليكا جل الزرقاء لخفض نقطة الندى إلى -20°م قبل المنظومة Z.',
+          'لأعلى استقلالية عن الكهرباء: اشحن خزانات استقبال فولاذية تتحمل 10–12 بار عبر ترومب مائي أو مكبس يديره طاحونة رياح أو تشغيل سريع نصف ساعة لـ PTO الجرار مع صمام تخفيض ضغط (Regulator) يثبت الإمداد للمنظومة Z عند 6.8 بار.',
+          'سر الصيانة الذكي: استغل عادم المنظومة Z الحار (+75°م) مرة أسبوعياً لمدة 20 دقيقة لإعادة تنشيط وتجفيف عمود السيليكا المشبع بالرطوبة مجاناً!'
         ],
         keyPointsEn: [
           'Protection #1: after the 5µm coalescing trap, route supply air through twin packed silica-gel desiccant towers dropping dew point strictly below -20°C so internal swirl slots never frost shut.',
-          'Buffer mechanical wind/hydro/PTO energy inside 10–12 Bar steel receiver tanks behind a precision regulator feeding steady 6.8 Bar to the vortex manifold.',
-          'Zero-waste regeneration: pipe a 20-minute weekly bypass of the +75°C hot vortex exhaust back through the saturated desiccant column to bone-dry and reactivate silica beads for free!'
+          'Buffer mechanical wind/hydro/PTO energy inside 10–12 Bar steel receiver tanks behind a precision regulator feeding steady 6.8 Bar to the System Z manifold.',
+          'Zero-waste regeneration: pipe a 20-minute weekly bypass of the +75°C hot System Z exhaust back through the saturated desiccant column to bone-dry and reactivate silica beads for free!'
         ],
         exerciseAr: 'راجع حجم خزان الاستقبال والضغط التشغيلي اللازمين لتشغيل نبضي لمدة ساعة في الحاسبة.',
         exerciseEn: 'Calculate air receiver liter capacity and pressure drop margin for pulsed off-grid runs.'
@@ -3907,12 +3907,12 @@ export const COURSES_PART_2: IconCourse[] = [
         objectiveAr: 'تخزين البرودة الكامنة داخل ألواح معدنية لتحويل 4–5 ساعات تشغيل نبضي إلى تبريد مستمر 24س.',
         objectiveEn: 'Store massive -21°C latent cold in sealed HDPE/stainless brine plates so cold rooms hold steady 24/7.',
         keyPointsAr: [
-          'بدلاً من تبريد هواء فارغ يتبدد بمجرد فتح الباب، وجّه نفث الفورتكس المتجمد (-22°م) مباشرة عبر صفوف ألواح رقيقة مسطحة (سمك 3 سم) مصنوعة من ستانلس 316 أو HDPE محكم مملوءة بمحلول ملحي أيوتكتيكي مشبع (23.3% ملح نقي NaCl + 76.7% ماء مع ترك 10% فراغ للتمدد!).',
+          'بدلاً من تبريد هواء فارغ يتبدد بمجرد فتح الباب، وجّه نفث المنظومة Z المتجمد (-22°م) مباشرة عبر صفوف ألواح رقيقة مسطحة (سمك 3 سم) مصنوعة من ستانلس 316 أو HDPE محكم مملوءة بمحلول ملحي أيوتكتيكي مشبع (23.3% ملح نقي NaCl + 76.7% ماء مع ترك 10% فراغ للتمدد!).',
           'هذا الخليط يتجمد بالكامل عند -21.1°م ويمتص حرارة كامنة هائلة (~230 ك.جول/كجم)؛ وبإضافة عزل PIR سمك 12 سم حول الغرفة، يكفي شحن الألواح 4–5 ساعات فقط نهاراً لتبقى الغرفة باردة 24 ساعة بدون ضجيج!',
           'تستطيع تعديل التركيز الملحِي لـ 10% NaCl إذا أردت درجة حفظ خضر وألبان هادئة عند -6°م إلى +2°م بدلاً من التجميد.'
         ],
         keyPointsEn: [
-          'Instead of chilling empty air that escapes on every door opening, blast the -22°C vortex jet across slim 3 cm sealed 316 stainless or HDPE plates filled with 23.3% NaCl eutectic brine (leaving 10% expansion headspace!).',
+          'Instead of chilling empty air that escapes on every door opening, blast the -22°C System Z jet across slim 3 cm sealed 316 stainless or HDPE plates filled with 23.3% NaCl eutectic brine (leaving 10% expansion headspace!).',
           'Eutectic 23.3% brine freezes crisp at -21.1°C (~230 kJ/kg latent enthalpy); inside a 12 cm PIR chamber, charging plates for just 4–5 hours holds steady storage temperatures for a full 24h silent cycle!',
           'Swap salt mix down to 10% NaCl for -6°C chilled dairy/produce plate buffers without deep-freezing fresh greens.'
         ],
@@ -3927,9 +3927,9 @@ export const COURSES_PART_2: IconCourse[] = [
         objectiveAr: 'تحويل العادم الحار الجاف من طاقة مهدرة إلى خط تجفيف عالي القيمة للأعشاب والتين والطماطم.',
         objectiveEn: 'Monetize bone-dry +65–85°C hot exhaust through insulated multi-tray herb and fruit drying ducts.',
         keyPointsAr: [
-          'الربح المزدوج: كل أنبوب فورتكس يضخ 35% من الهواء جافاً تماماً (رطوبة نسبية <2%) وساخناً (+65 إلى +85°م). مرر هذا الهواء داخل قناة معزولة تمر عبر صواني الأعشاب والطماطم أو الفحم المضغوط فتجف بسرعة فائقة!',
+          'الربح المزدوج: كل المنظومة Z يضخ 35% من الهواء جافاً تماماً (رطوبة نسبية <2%) وساخناً (+65 إلى +85°م). مرر هذا الهواء داخل قناة معزولة تمر عبر صواني الأعشاب والطماطم أو الفحم المضغوط فتجف بسرعة فائقة!',
           'اضبط صمام المخروط الحار بحيث يحقق 65% تدفق بارد لـ PCM و35% هواء تجفيف حار، وإذا احتجت تجفيف أعشاب عطرية لا تتحمل >42°م، افتح صمام خلط هواء محيط بارد تلقائياً ليعدل حرارة مدخل الصواني.',
-          'معدل الاسترداد: كل 1,000 لتر/دقيقة هواء فورتكس يخرج ~350 لتر/دقيقة هواء تجفيف خالٍ من البخار يجفف دفعات مستمرة بالتوازي مع حفظ المنتجات بالثلاجة.'
+          'معدل الاسترداد: كل 1,000 لتر/دقيقة هواء المنظومة Z يخرج ~350 لتر/دقيقة هواء تجفيف خالٍ من البخار يجفف دفعات مستمرة بالتوازي مع حفظ المنتجات بالثلاجة.'
         ],
         keyPointsEn: [
           'Dual revenue: 35% of supply exits completely moisture-stripped (<2% RH) at +65–85°C—duct it counter-flow across insulated produce or briquette drying trays.',
@@ -3947,33 +3947,33 @@ export const COURSES_PART_2: IconCourse[] = [
         objectiveAr: 'أتمتة إيقاف وتزويد النظام حسب درجة ذوبان PCM وحساب العائد الشامل للمزرعة.',
         objectiveEn: 'Use simple thermostatic valves on PCM core temperature to slash air demand 80% and compute full payback.',
         keyPointsAr: [
-          'اربط حساس حرارة مغروساً في وسط أحد ألواح الـ PCM بصمام سولينويد كهربائي صغير (12 فولت شمسية) أو صمام تمدد ميكانيكي: يفتح تدفق الفورتكس فقط عندما تصعد حرارة اللوح فوق -14°م ويغلق تلقائياً عند بلوغ -20°م، مما يكسر الاستهلاك 75–80%!',
+          'اربط حساس حرارة مغروساً في وسط أحد ألواح الـ PCM بصمام سولينويد كهربائي صغير (12 فولت شمسية) أو صمام تمدد ميكانيكي: يفتح تدفق المنظومة Z فقط عندما تصعد حرارة اللوح فوق -14°م ويغلق تلقائياً عند بلوغ -20°م، مما يكسر الاستهلاك 75–80%!',
           'في فترات الذروة الزراعية (حصاد التين، التمر، التوت، الأسماك أو الأعشاب): تبيع المزرعة الأعشاب المجففة ناصعة الخضرة بالتوازي مع تأمين تبريد صدمي يحفظ الفواكه والألبان دون كهرباء شبكة.',
-          'عمر المنظومة يتجاوز 15 عاماً لأن أنبوب الفورتكس الستانلس وألواح HDPE لا تحتوي أي ضاغط فريون يحترق أو غاز تبريد ينضب.'
+          'عمر المنظومة يتجاوز 15 عاماً لأن المنظومة Z الستانلس وألواح HDPE لا تحتوي أي ضاغط فريون يحترق أو غاز تبريد ينضب.'
         ],
         keyPointsEn: [
           'Control pulsed operation via a single thermal switch bolted to the core PCM plate (opening 12V air valve above -14°C and shutting off at -20°C), cutting daily air demand by 75–80%!',
           'During peak seasonal harvest (figs, berries, fish, milk, herbs), the dual plant earns high-margin dried botanical sales directly off the cold room’s waste heat.',
           'With zero refrigerant leaks and zero moving parts inside the chamber, hardware lasts >15 years reliably in off-grid zones.'
         ],
-        exerciseAr: 'قارن اقتصاديات غرفة الفورتكس الهجينة PCM لمدة 5 سنوات مع تكلفة تشغيل مولد ديزل ومبرد تقليدي.',
+        exerciseAr: 'قارن اقتصاديات المنظومة Z لمدة 5 سنوات مع تكلفة تشغيل مولد ديزل ومبرد تقليدي.',
         exerciseEn: 'Review 5-year net farm payback when co-monetizing dried produce alongside zero-Freon cold storage.'
       },
     ],
     quiz: [
       {
-        questionAr: 'ما وظيفة ألواح المحلول الملحي المشبع 23% NaCl (بنك PCM) داخل غرفة الفورتكس الهجينة؟',
-        questionEn: 'What secret engineering role do sealed 23% NaCl brine eutectic PCM plates play inside the Hybrid Vortex Chamber?',
+        questionAr: 'ما وظيفة ألواح المحلول الملحي المشبع 23% NaCl (بنك PCM) داخل المنظومة Z؟',
+        questionEn: 'What secret engineering role do sealed 23% NaCl brine eutectic PCM plates play inside System Z?',
         optionsAr: ['تخزين البرودة الشديدة لتبقى الغرفة باردة 24 ساعة مقابل 4–5 ساعات تشغيل نبضي فقط للأنابيب', 'تسخين الغرفة لأكثر من 70 درجة مئوية', 'زيادة استهلاك الكهرباء'],
-        optionsEn: ['Store latent deep cold so the insulated chamber holds temperature 24h from only 4–5h of pulsed Vortex runtime', 'Heat the chamber to 70°C', 'Waste compressed air'],
+        optionsEn: ['Store latent deep cold so the insulated chamber holds temperature 24h from only 4–5h of pulsed System Z runtime', 'Heat the chamber to 70°C', 'Waste compressed air'],
         correctIndex: 0,
-        explanationAr: 'الجمع بين عزل PIR السميك وألواح PCM الملحية يحول النبضات القوية القصيرة للفورتكس إلى تبريد مستقر طوال اليوم والليل.',
+        explanationAr: 'الجمع بين عزل PIR السميك وألواح PCM الملحية يحول النبضات القوية القصيرة للمنظومة Z إلى تبريد مستقر طوال اليوم والليل.',
         explanationEn: 'Combining 12cm PIR insulation with eutectic 23% NaCl thermal plates converts short high-efficiency bursts into 24/7 steady storage.',
       },
       {
-        questionAr: 'كيف نمنع انسداد فوهة الفورتكس بالجليد ونستفيد من الطرف الآخر للأنبوب؟',
-        questionEn: 'How do we prevent internal nozzle icing while capturing maximum economic return from the Vortex tube?',
-        optionsAr: ['بتركيب مجفف هواء 5 ميكرون بسيليكا جل (-20°م ندى) وتمرير العادم الساخن +75°م لتجفيف المحاصيل', 'برش الماء داخل فوهة الفورتكس', 'بإغلاق الطرف الساخن تماماً باللحام'],
+        questionAr: 'كيف نمنع انسداد فوهة المنظومة Z بالجليد ونستفيد من الطرف الآخر للأنبوب؟',
+        questionEn: 'How do we prevent internal nozzle icing while capturing maximum economic return from the System Z?',
+        optionsAr: ['بتركيب مجفف هواء 5 ميكرون بسيليكا جل (-20°م ندى) وتمرير العادم الساخن +75°م لتجفيف المحاصيل', 'برش الماء داخل فوهة المنظومة Z', 'بإغلاق الطرف الساخن تماماً باللحام'],
         optionsEn: ['Install a 5µm silica air dryer (-20°C dew point) and route the bone-dry +75°C exhaust straight into a crop dryer', 'Spray water into nozzle', 'Weld hot end shut'],
         correctIndex: 0,
         explanationAr: 'الهواء الجاف يمنع التجمد الداخلي والطرف الحار الجاف يوفر طاقة تجفيف مجانية ترفع العائد الاقتصادي للنظام.',
@@ -3982,10 +3982,10 @@ export const COURSES_PART_2: IconCourse[] = [
       {
         questionAr: 'لماذا يجب ترك 10% فراغاً هوائياً داخل ألواح المحلول الملحي 23% NaCl PCM قبل إغلاقها، وكيف يُعاد تنشيط السيليكا جل مجاناً؟',
         questionEn: 'Why leave 10% headspace inside sealed 23% NaCl PCM plates, and how can saturated silica-gel towers be regenerated at zero cost?',
-        optionsAr: ['لمنع انفجار الألواح عند تمدد التجمّد عند -21°م، وتجفيف السيليكا أسبوعياً بتمرير عادم الفورتكس الحار +75°م', 'لمنع خروج الملح للطبخ فقط وتبريد السيليكا بالماء', 'لرفع درجة الانجماد إلى +40°م'],
-        optionsEn: ['To prevent burst rupture during -21°C ice expansion, while regenerating silica gel weekly using hot +75°C vortex exhaust air', 'Only to pour cooking salt later', 'To raise freeze point to +40°C'],
+        optionsAr: ['لمنع انفجار الألواح عند تمدد التجمّد عند -21°م، وتجفيف السيليكا أسبوعياً بتمرير عادم المنظومة Z الحار +75°م', 'لمنع خروج الملح للطبخ فقط وتبريد السيليكا بالماء', 'لرفع درجة الانجماد إلى +40°م'],
+        optionsEn: ['To prevent burst rupture during -21°C ice expansion, while regenerating silica gel weekly using hot +75°C System Z exhaust air', 'Only to pour cooking salt later', 'To raise freeze point to +40°C'],
         correctIndex: 0,
-        explanationAr: 'يتمدد الماء المتجمد ~9% حجماً داخل اللوح، كما أن عادم الفورتكس الجاف +75°م يعيد للسيليكا جل قدرتها على الامتصاص بسهولة.',
+        explanationAr: 'يتمدد الماء المتجمد ~9% حجماً داخل اللوح، كما أن عادم المنظومة Z الجاف +75°م يعيد للسيليكا جل قدرتها على الامتصاص بسهولة.',
         explanationEn: 'Brine freezing expands ~9% in volume inside rigid containers, and bone-dry +75°C exhaust reactivates desiccant beads cleanly.',
       },
     ],
@@ -4134,15 +4134,15 @@ export const COURSES_PART_2: IconCourse[] = [
     learnAnythingTitleEn: 'Water Trompe Hydraulic Air Compression',
     titleAr: 'دورة كمبريسور شلال المياه (Trompe — ضغط 3 إلى 8 بار بلا كهرباء)',
     titleEn: 'Hydraulic Trompe Air Compressor: 3–8 Bar Compressed Air With Zero Moving Parts',
-    summaryAr: 'بناء أقدم وأذكى كمبريسور في التاريخ يعمل بجاذبية الماء فقط: فيزياء الشفط الفنتوري وتوازن العمود الهيدروستاتيكي (10م/بار)، تصميم البئر وغرفة الفصل تحت الأرض، والربط مع الفورتكس وتهوية الأسماك.',
-    summaryEn: 'End-to-end zero-moving-part Trompe blueprint: Venturi air entrainment sizing, 10m-per-bar isothermal shaft & chamber construction, H2O mist separation, Vortex/Airlift coupling & seasonal flow stabilization.',
+    summaryAr: 'بناء أقدم وأذكى كمبريسور في التاريخ يعمل بجاذبية الماء فقط: فيزياء الشفط الفنتوري وتوازن العمود الهيدروستاتيكي (10م/بار)، تصميم البئر وغرفة الفصل تحت الأرض، والربط مع المنظومة Z وتهوية الأسماك.',
+    summaryEn: 'End-to-end zero-moving-part Trompe blueprint: Venturi air entrainment sizing, 10m-per-bar isothermal shaft & chamber construction, H2O mist separation, System Z/Airlift coupling & seasonal flow stabilization.',
     prerequisitesAr: ['ساقية أو قناة جارية بفرق ارتفاع 3–10 أمتار', 'خزان فصل غاز/ماء محكم الغلق يتحمل الضغط'],
     prerequisitesEn: ['Flowing stream with 3–10m elevation head', 'Pressure-rated underground air/water separation vessel'],
     conceptNodes: [
       { id: 'trp-1', labelAr: 'رأس السحب الفنتوري وشبك التصفية', labelEn: 'Intake Screens & Venturi Head', tagAr: 'شفط الهواء', tagEn: 'Venturi', learnAnythingTopic: 'physics' },
       { id: 'trp-2', labelAr: 'عمود الضغط الإيزوثيرمي 10م/بار', labelEn: 'Isothermal Column (10m/Bar)', tagAr: 'فيزياء الضغط', tagEn: 'Hydrostatics', learnAnythingTopic: 'thermodynamics' },
       { id: 'trp-3', labelAr: 'خزان الفصل السفلي ومصيدة التكثيف', labelEn: 'Underground Separator & Drain', tagAr: 'تصميم الخزان', tagEn: 'Separator', learnAnythingTopic: 'engineering' },
-      { id: 'trp-4', labelAr: 'الربط مع الفورتكس والآبار والمزارع السمكية', labelEn: 'Vortex, Airlift & Pond Aeration', tagAr: 'تطبيقات 24/7', tagEn: 'Coupling', learnAnythingTopic: 'aquaculture' },
+      { id: 'trp-4', labelAr: 'الربط مع المنظومة Z والآبار والمزارع السمكية', labelEn: 'System Z, Airlift & Pond Aeration', tagAr: 'تطبيقات 24/7', tagEn: 'Coupling', learnAnythingTopic: 'aquaculture' },
     ],
     modules: [
       {
@@ -4171,7 +4171,7 @@ export const COURSES_PART_2: IconCourse[] = [
         titleEn: 'Air-Entrainment Head Sizing, Shaft Velocity & Tailpipe Seal Engineering',
         durationMin: 14,
         objectiveAr: 'منع هروب فقاعات الهواء مع الماء العائد للنهر وضمان صبيب هواء مضغوط مستقر.',
-        objectiveEn: 'Prevent air blow-by out the discharge riser while avoiding intake vortex choking.',
+        objectiveEn: 'Prevent air blow-by out the discharge riser while avoiding intake System Z choking.',
         keyPointsAr: [
           'اجعل سرعة نزول الماء في الماسورة الهابطة بين 1.5 و2.5 م/ث (حجم الهواء المسحوب ≈ 0.4–0.6× حجم الماء تقريباً عند السقوط الحر المناسب).',
           'يجب أن يكون قطر حجرة الفصل واسعاً (≥4× قطر ماسورة السقوط) لتنخفض سرعة الماء داخلها إلى <0.3 م/ث فتتحرر كل الفقاعات للأعلى قبل خروج الماء.',
@@ -4194,12 +4194,12 @@ export const COURSES_PART_2: IconCourse[] = [
         objectiveEn: 'Guard Venturi tubes against leaves/silt, prevent oxygen depletion hazards, and dry output air.',
         keyPointsAr: [
           'ركّب شبكتي تصفية متتاليتين عند المأخذ (خشنة 20 مم ثم ناعمة 4 مم بمساحة مائلة كبيرة للتنظيف الذاتي) حتى لا تسد أوراق الأشجار أنابيب الشفط الرفيعة.',
-          'انتبه لظاهرة ذوبان بعض الأكسجين في الماء تحت الضغط العالي: الهواء الخارج من الترومب قد تنخفض نسبة الأكسجين فيه من 21% إلى ~16–18% (ممتاز للفورتكس والتجفيف لكن لا يُنصح بتنفسه مباشرة داخل غرف مغلقة!).',
+          'انتبه لظاهرة ذوبان بعض الأكسجين في الماء تحت الضغط العالي: الهواء الخارج من الترومب قد تنخفض نسبة الأكسجين فيه من 21% إلى ~16–18% (ممتاز للمنظومة Z والتجفيف لكن لا يُنصح بتنفسه مباشرة داخل غرف مغلقة!).',
           'أضف خزان استقبال سطحي مزود بصمام تفريغ تكثيف وصمام أمان ميكانيكي (PRV) قبل خط التشغيل.'
         ],
         keyPointsEn: [
           'Install angled dual trash racks (20 mm coarse bar screen + 4 mm fine mesh) at the canal intake so leaves never clog radial air intake tubes.',
-          'Note Henry’s Law oxygen stripping: dissolved O₂ transfers slightly into pressurized water, dropping exit air O₂ to ~16–18% (perfect for pneumatic tools & Vortex cooling, never for breathing air lines!).',
+          'Note Henry’s Law oxygen stripping: dissolved O₂ transfers slightly into pressurized water, dropping exit air O₂ to ~16–18% (perfect for pneumatic tools & System Z cooling, never for breathing air lines!).',
           'Fit an aboveground receiver buffer tank with a moisture drain trap and mechanical pressure relief valve (PRV).'
         ],
         exerciseAr: 'صمّم خط التصفية وصمام الأمان اللازمين لغرفة فصل بضغط تشغيلي 6 بار.',
@@ -4207,23 +4207,23 @@ export const COURSES_PART_2: IconCourse[] = [
       },
       {
         id: 'trp-m4',
-        titleAr: 'تشغيل أنابيب الفورتكس ومضخات Airlift وتهوية المزارع السمكية 24/24',
-        titleEn: 'Coupling With Vortex Cold Rooms, Well Airlifts & Aquaculture Ponds 24/7',
+        titleAr: 'تشغيل المنظومة Z ومضخات Airlift وتهوية المزارع السمكية 24/24',
+        titleEn: 'Coupling With System Z Cold Room, Well Airlifts & Aquaculture Ponds 24/7',
         durationMin: 14,
         objectiveAr: 'تحويل الهواء المجاني 24/7 إلى تبريد للمزرعة وضخ آبار وتهوية أحواض الأسماك.',
         objectiveEn: 'Monetize continuous compressed air into off-grid cold rooms, borehole airlifting & pond aeration.',
         keyPointsAr: [
-          'إذا توفر فرق ارتفاع 6.5–8.5 م (أو بئر عمود ماء 60 م في الوادي الجبلي)، يغذي الترومب أنابيب الفورتكس بضغط 6–7 بار على مدار الساعة لصفر فاتورة كهرباء!',
+          'إذا توفر فرق ارتفاع 6.5–8.5 م (أو بئر عمود ماء 60 م في الوادي الجبلي)، يغذي الترومب المنظومة Z بضغط 6–7 بار على مدار الساعة لصفر فاتورة كهرباء!',
           'في الآبار السطحية والترع (حتى ولو بضغط منخفض 1.5–2.5 بار من سقوط 15–25م عمود): تشغيل مضخة الفقاعات Airlift يرفع آلاف اللترات يومياً بدون أي غاطس كهربائي يحترق.',
           'للمزارع السمكية الكثيفة والبيوفلوك: التهوية المستمرة 24 ساعة بالترومب (2 بار تكفي لحوض عمقه 1.5–2 م) تحمي الأسماك من نفوق انقطاع الكهرباء نهائياً.'
         ],
         keyPointsEn: [
-          'When steep site head yields 6–7.5 Bar continuous air, feed Ranque-Hilsch Vortex cooling rooms 24/7 at zero electric cost.',
+          'When steep site head yields 6–7.5 Bar continuous air, feed System Z cooling rooms 24/7 at zero electric cost.',
           'Even at modest 1.5–2.5 Bar head, Trompe drives Airlift riser pumps in shallow wells cleanly with zero burnable submerged motors.',
           'In dense aquaculture or biofloc ponds, continuous 2 Bar Trompe air lines eliminate blackout DO crashes forever.'
         ],
-        exerciseAr: 'اختر وضع "ضخ الآبار Airlift" في الحاسبة وقارن تدفق الهواء مع وضع "مغذي الفورتكس".',
-        exerciseEn: 'Switch between Airlift Pump mode and Vortex Feeder mode inside the calculator to inspect pressure targets.'
+        exerciseAr: 'اختر وضع "ضخ الآبار Airlift" في الحاسبة وقارن تدفق الهواء مع وضع "مغذي المنظومة Z".',
+        exerciseEn: 'Switch between Airlift Pump mode and System Z Feeder mode inside the calculator to inspect pressure targets.'
       },
     ],
     quiz: [

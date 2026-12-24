@@ -1005,7 +1005,7 @@ export function getFarmEquipmentCatalog(lang: Language): EquipmentItem[] {
     },
     {
       id: 'solar_dryer_vortex',
-      name: pick(lang, 'المجففات الشمسية الطبيعية وغرف التبريد الفورتكس', 'Solar Chimney Dryers & Vortex Cold Rooms', 'Séchoirs Solaires & Chambres Vortex', 'Secadores Solares y Cámaras Vortex', 'Solartrockner & Vortex-Kühlung', '烟囱式太阳能烘干房与涡流冷库'),
+      name: pick(lang, 'المجففات الشمسية الطبيعية وغرف تبريد المنظومة Z', 'Solar Chimney Dryers & System Z Cold Room', 'Séchoirs Solaires & Chambres System Z', 'Secadores Solares y Cámaras System Z', 'Solartrockner & System Z Kühlung', '烟囱式太阳能烘干房与Z 系统冷库'),
       category: 'harvest',
       specs: pick(lang, 'تجفيف الأعشاب والفواكه عند 40–55°م أو تبريد فوري 2–4°م لإطالة العمر التسويقي 3×.', 'Dries herbs/fruits at 40–55°C or chills harvest to 2–4°C extending shelf life 3×.', 'Séchage 40–55°C ou ressuyage froid 2–4°C triplant la conservation.'),
       calibrationTip: pick(lang, 'انشر الثمار في طبقة مفردة على شباك ستانلس غذائي مع ترك فراغ تهوية 25%.', 'Spread produce in single layer on food-grade trays leaving 25% airflow clearance.', 'Étalement en couche simple avec 25% de passage d’air.'),

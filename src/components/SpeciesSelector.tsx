@@ -336,8 +336,8 @@ export const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
       },
       {
         id: 'offgrid_engineering',
-        title: pickLabel('الهندسة بدون كهرباء وأنظمة الفورتكس', 'Zero-Electricity & Vortex Engineering', 'Ingénierie 0 Électricité & Vortex', 'Ingeniería Sin Electricidad y Vórtice', 'Stromlose Technik & Vortex', '无电农业工程与涡流制冷'),
-        subtitle: pickLabel('مضخة الكبس، ضاغط الترومب، تبريد الفورتكس، البراد التبخيري، التجفيف الشمسي وحصاد الضباب', 'Ram pump, water trompe, vortex cooling, desert cooler, solar dryer, olla & fog mesh', 'Bélier hydraulique, trompe, vortex, frigo désert, séchoir solaire et filet brouillard', 'Ariete hidráulico, trompa, vórtice, nevera desierto y secador solar', 'Widderpumpe, Wassertrompe, Vortex-Kühlung, Verdunstungskühler & Solartrockner', '水锤泵、水力空压、涡流冷库、蒸发冷箱与集雾系统'),
+        title: pickLabel('المنظومة 0 كهرباء والمنظومة Z', 'Zero-Electricity System & System Z', 'Système 0 Électricité & Système Z', 'Sistema 0 Electricidad & Sistema Z', '0-Strom-System & System Z', '零电系统与 Z 系统'),
+        subtitle: pickLabel('مضخة الكبس، ضاغط الترومب، تبريد المنظومة Z، البراد التبخيري، التجفيف الشمسي وحصاد الضباب', 'Ram pump, water trompe, System Z cooling, desert cooler, solar dryer, olla & fog mesh', 'Bélier hydraulique, trompe, System Z, frigo désert, séchoir solaire et filet brouillard', 'Ariete hidráulico, trompa, Sistema Z, nevera desierto y secador solar', 'Widderpumpe, Wassertrompe, System Z Kühlung, Verdunstungskühler & Solartrockner', '水锤泵、水力空压、Z 系统冷库、蒸发冷箱与集雾系统'),
         icon: <Cog className="size-4 text-sky-700" />,
         ids: ['hydraulic_ram_pump', 'trompe_air_compressor', 'vortex_cold_room', 'vortex_hybrid_plant', 'evaporative_cooler', 'solar_chimney_dryer', 'olla_coil_irrigation', 'fog_dew_harvester'],
       },

@@ -151,7 +151,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
       aria-label="Primary Bottom Navigation"
       className="fixed bottom-0 left-0 right-0 w-full z-40 border-t border-slate-200 bg-white/95 backdrop-blur-md pb-[env(safe-area-inset-bottom)] no-print"
     >
-      <div className="mx-auto w-full max-w-2xl grid grid-cols-4 min-h-[64px] py-1.5 px-1.5 sm:px-3 gap-1 items-stretch">
+      <div className="mx-auto w-full max-w-2xl grid grid-cols-4 min-h-[64px] py-1.5 px-1 sm:px-3 gap-0.5 sm:gap-1 items-stretch">
         {items.map((item) => {
           const Icon = item.icon;
           const isActive = activeTab === item.id;

@@ -95,7 +95,7 @@ export const BLUEPRINTS_OFFGRID_AND_KNOWLEDGE: Record<string, CourseProjectBluep
     benchmarks: [
       b('vcr-temp', 'حرارة التخزين المستهدفة للخضار والحليب', 'Target Cold-Room Temperature', '2 – 6°م (أو 8–12°م للموز/الطماطم)', '> 14°م (نمو سريع للبكتيريا)', '°C', 'عزل الجدران والباب بسمك ≥ 10 سم يمنع تسرب الحرارة صيفاً.', '≥ 10 cm continuous insulation cuts thermal heat gain dramatically.'),
       b('vcr-rh', 'الرطوبة النسبية لحفظ المحاصيل', 'Storage Chamber Humidity', '85% – 95% (ورقيات) | 75% (بصل/تمر)', '< 65% (ذبول وانكماش)', '% RH', 'منع جفاف الهواء يضاعف وزن المبيعات الطازجة 8–12%.', 'High chamber RH protects fresh produce weight from shriveling.'),
-      b('vcr-dt', 'فرق التبريد الفعلي (ΔT)', 'Sustained Thermal Drop (ΔT)', '18 – 28°م تحت حرارة الظهيرة', '< 10°م (تسرب عزل/ضعف مبادل)', '°C', 'إغلاق الباب بشريط مطاطي محكم يضاعف كفاءة الدوامة التبريدية.', 'Airtight vapor gaskets multiply passive/vortex retention 3×.'),
+      b('vcr-dt', 'فرق التبريد الفعلي (ΔT)', 'Sustained Thermal Drop (ΔT)', '18 – 28°م تحت حرارة الظهيرة', '< 10°م (تسرب عزل/ضعف مبادل)', '°C', 'إغلاق الباب بشريط مطاطي محكم يضاعف كفاءة الدوامة التبريدية.', 'Airtight vapor gaskets multiply passive/System Z retention 3×.'),
     ],
     checklist: [
       p('vcr-1', 'المرحلة 1: العزل الحراري الفائق ومنع الجسور الحرارية', 'Phase 1: Vapor-Sealed Insulation & Siting', [
@@ -107,12 +107,12 @@ export const BLUEPRINTS_OFFGRID_AND_KNOWLEDGE: Record<string, CourseProjectBluep
         'Insulate floor, walls, and ceiling ≥ 10 cm continuous barrier.',
         'Fit gasketed cold door plus clear PVC strip curtain.',
       ]),
-      p('vcr-2', 'المرحلة 2: المبادل الدوامي ومسارات تدوير الهواء', 'Phase 2: Vortex Heat Exchanger & Airflow', [
+      p('vcr-2', 'المرحلة 2: المبادل الدوامي ومسارات تدوير الهواء', 'Phase 2: System Z Heat Exchanger & Airflow', [
         'توجيه مسار الهواء البارد في قنوات نظيفة وتفادي اصطدامه مباشرة بالخضار.',
         'تجهيز مصفاة تكثف وتصريف سليم للماء المتكثف خارج الغرفة.',
         'وضع ترمومتر وهيدرومتر رقمي مع إنذار حرارة مرتفعة.',
       ], [
-        'Duct vortex-cooled air uniformly without freezing direct jets.',
+        'Duct System Z-cooled air uniformly without freezing direct jets.',
         'Slope floor drain for clean condensate removal.',
         'Mount digital temp/RH data logger with high-temp alert.',
       ]),
@@ -341,7 +341,7 @@ export const BLUEPRINTS_OFFGRID_AND_KNOWLEDGE: Record<string, CourseProjectBluep
 
   vortex_hybrid_plant: {
     benchmarks: [
-      b('vhp-rec', 'نسبة استرداد المياه والطاقة في المحطة الهجينة', 'Integrated Recovery Efficiency', '≥ 70% تبريد + حرارة + ري متكامل', '< 35% (فقدان حراري/تسرب)', '%', 'تجمع بين الدوامة التبريدية، الهواء/الماء، والكتلة الحيوية في دورة واحدة.', 'Unifies vortex cooling, waste heat, water, and biogas seamlessly.'),
+      b('vhp-rec', 'نسبة استرداد المياه والطاقة في المحطة الهجينة', 'Integrated Recovery Efficiency', '≥ 70% تبريد + حرارة + ري متكامل', '< 35% (فقدان حراري/تسرب)', '%', 'تجمع بين الدوامة التبريدية، الهواء/الماء، والكتلة الحيوية في دورة واحدة.', 'Unifies System Z cooling, waste heat, water, and biogas seamlessly.'),
       b('vhp-dt', 'فرق التبريد والتسخين عبر المبادل', 'Thermal Cascade ΔT', 'حفظ 2–6°م + ماء دافئ 45–60°م', 'عدم فصل الخطوط الحرارية', '°C', 'الاستفادة من حرارة طرد المبرد لتسخين الماء أو التجفيف الشمسي.', 'Heat rejected by cooling side feeds drying or digester warmth.'),
       b('vhp-pow', 'نسبة الاعتماد على الطاقة المتجددة', 'Renewable Off-Grid Autonomy', '80% – 100% شمسي/بيوغاز/جاذبية', 'اعتماد > 50% على مولد ديزل', '%', 'توزيع الأحمال الحرارية يقلل حجم البطاريات المطلوبة بنسبة كبيرة.', 'Thermal storage reduces expensive battery bank needs sharply.'),
     ],

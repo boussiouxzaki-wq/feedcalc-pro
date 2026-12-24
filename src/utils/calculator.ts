@@ -977,7 +977,7 @@ export function getFeedingSchedule(species: Species, lang: Language = 'ar'): {
         'Phase 3 (Abwärme): +65°C Heißluft sauber abführen oder direkt zur Kräuter-/Saatguttrocknung nutzen',
       ],
       zh: [
-        '阶段1（除水干燥）：5–7 Bar压缩空气务必经精密油水干燥过滤器，防止涡流喷嘴结冰堵塞',
+        '阶段1（除水干燥）：5–7 Bar压缩空气务必经精密油水干燥过滤器，防止Z 系统喷嘴结冰堵塞',
         '阶段2（旋流冷吹）：调整热端调节阀使冷气比约65%，冷气流直吹10cm聚氨酯全密封库体',
         '阶段3（余热利用）：将+65°C热端废气严密导至冷库外，并可直接接入农产品烘干架二次创收',
       ],
@@ -1097,27 +1097,27 @@ export function getFeedingSchedule(species: Species, lang: Language = 'ar'): {
     const times: Record<Language, string[]> = {
       ar: [
         'المرحلة 1 (شحن الخزان والمجفف 5µm): ضغط خزان الهواء ميكانيكياً (ماء/رياح) وتجفيف الهواء لنقطة ندى -20°م (07:00)',
-        'المرحلة 2 (النبضة الفائقة وتجميد PCM): تشغيل أنابيب الفورتكس 4–5 ساعات لتجميد ألواح الملح NaCl 23% داخل عزل PIR 12سم (11:00)',
+        'المرحلة 2 (النبضة الفائقة وتجميد PCM): تشغيل المنظومة Z 4–5 ساعات لتجميد ألواح الملح NaCl 23% داخل عزل PIR 12سم (11:00)',
         'المرحلة 3 (استرداد الحرارة + الحفظ 24س): توجيه العادم الساخن +75°م لخزانة تجفيف الأعشاب مع ثبات تبريد الغرفة ليلاً ونهاراً (16:00)',
       ],
       en: [
         'Phase 1 (Air Charge & 5µm Dry): Fill pressure receiver via hydro/wind pump & dry air to -20°C dew point (7:00 AM)',
-        'Phase 2 (Burst Chill & PCM Freeze): Pulse Vortex bank 4–5h to freeze 23% NaCl brine plates inside 12cm PIR chamber (11:00 AM)',
+        'Phase 2 (Burst Chill & PCM Freeze): Pulse System Z bank 4–5h to freeze 23% NaCl brine plates inside 12cm PIR chamber (11:00 AM)',
         'Phase 3 (Dual Exhaust Harvest): Duct +75°C hot exhaust cleanly into herb/fruit dryer while PCM holds cold 24h (4:00 PM)',
       ],
       fr: [
         'Phase 1 (Charge Air & 5µm) : Remplir la cuve par pompe vent/eau et déshydrater l\'air à -20°C point de rosée (07:00)',
-        'Phase 2 (Impulsion PCM) : Activer le Vortex 4–5h pour geler les plaques eutectiques NaCl 23% sous PIR 12cm (11:00)',
+        'Phase 2 (Impulsion PCM) : Activer le System Z 4–5h pour geler les plaques eutectiques NaCl 23% sous PIR 12cm (11:00)',
         'Phase 3 (Double Récolte) : Orienter l\'échappement chaud +75°C au séchoir pendant que le PCM tient le froid 24h (16:00)',
       ],
       es: [
         'Fase 1 (Carga y Secado 5µm): Presurizar tanque por bomba eólica/hidráulica y secar aire a -20°C rocío (07:00)',
-        'Fase 2 (Pulso PCM): Operar Vórtice 4–5h para congelar placas salinas NaCl 23% en cámara PIR 12cm (11:00)',
+        'Fase 2 (Pulso PCM): Operar Sistema Z 4–5h para congelar placas salinas NaCl 23% en cámara PIR 12cm (11:00)',
         'Fase 3 (Cosecha Dual 24h): Enviar escape +75°C al secador de hierbas mientras el banco PCM mantiene el frío 24h (16:00)',
       ],
       de: [
         'Phase 1 (Druckspeicher & 5µm): Kessel per Wind/Wasser laden und Druckluft auf -20°C Taupunkt entfeuchten (07:00)',
-        'Phase 2 (PCM-Kältepuls): Wirbelrohre 4–5h takten, um 23%-NaCl-Eisplatten in 12cm PIR-Kammer einzufrieren (11:00)',
+        'Phase 2 (PCM-Kältepuls): System Z 4–5h takten, um 23%-NaCl-Eisplatten in 12cm PIR-Kammer einzufrieren (11:00)',
         'Phase 3 (Doppelertrag 24h): +75°C-Abluft in den Trocknerschrank leiten während PCM 24h Kälte hält (16:00)',
       ],
       zh: [
@@ -1170,32 +1170,32 @@ export function getFeedingSchedule(species: Species, lang: Language = 'ar'): {
       ar: [
         'المرحلة 1 (مدخل الساقية والتهوية Venturi): تنقية الماء بالشبكة ودخول الهواء مع التدفق الساقط عبر فتحات الشفط',
         'المرحلة 2 (غرفة الفصل السفلية): انضغاط الفقاعات عند عمق H وهروب الهواء النظيف لأعلى القبة بضغط ثابت 24/24',
-        'المرحلة 3 (التوزيع المباشر): ربط صمام الهواء العلوي بأنابيب الفورتكس للتبريد أو بمضخات Airlift أو بأحواض الأسماك',
+        'المرحلة 3 (التوزيع المباشر): ربط صمام الهواء العلوي بالمنظومة Z للتبريد أو بمضخات Airlift أو بأحواض الأسماك',
       ],
       en: [
         'Stage 1 (Intake & Venturi Entrainment): Screen stream debris and draw atmospheric air bubbles down vertical fall shaft',
         'Stage 2 (Subsurface Separation Dome): Hydrostatic pressure compresses air isothermally at depth while clean degassed water exits',
-        'Stage 3 (24/7 Pneumatic Dispatch): Pipe cool oil-free air directly to Vortex Cold Rooms, Airlift well risers, or fish ponds',
+        'Stage 3 (24/7 Pneumatic Dispatch): Pipe cool oil-free air directly to System Z Cold Room, Airlift well risers, or fish ponds',
       ],
       fr: [
         'Étape 1 (Prise d\'eau & Venturi) : Filtrer feuilles et aspirer les bulles d\'air dans la colonne de chute',
         'Étape 2 (Cloche de séparation) : La colonne d\'eau comprime l\'air froid sans huile sous la cloche pendant le rejet d\'eau',
-        'Étape 3 (Distribution 24/24) : Raccorder l\'air sec aux tubes Vortex, élévateurs Airlift ou bassins piscicoles',
+        'Étape 3 (Distribution 24/24) : Raccorder l\'air sec aux Système Z, élévateurs Airlift ou bassins piscicoles',
       ],
       es: [
         'Fase 1 (Bocatoma y Venturi): Filtrar hojas y succionar burbujas de aire por la tubería vertical de caída',
         'Fase 2 (Cámara Separadora): La presión hidrostática comprime aire frío sin aceite en la campana superior',
-        'Fase 3 (Suministro 24h): Conectar aire comprimido directo a tubos Vórtice, bombeo Airlift o estanques acuícolas',
+        'Fase 3 (Suministro 24h): Conectar aire comprimido directo a tubos Sistema Z, bombeo Airlift o estanques acuícolas',
       ],
       de: [
         'Phase 1 (Einlauf & Venturi): Laub sieben und Luftblasen in das vertikale Fallrohr mitreißen',
         'Phase 2 (Trennkammer): Wasserdruck verdichtet Luft isotherm unter der Haube; entgastes Wasser steigt ruhig ab',
-        'Phase 3 (Dauerversorgung 24h): Kühle Druckluft direkt in Wirbelrohre, Airlift-Brunnen oder Fischteiche einspeisen',
+        'Phase 3 (Dauerversorgung 24h): Kühle Druckluft direkt in System Z, Airlift-Brunnen oder Fischteiche einspeisen',
       ],
       zh: [
         '阶段1（进水拦截与文丘里吸气）：过滤上游枯叶杂物，水流下落同时负压吸入大量空气泡',
         '阶段2（深水气水分离钟罩）：静水压力等温压缩气泡并在顶罩聚集成洁净冷干高压气',
-        '阶段3（24小时供气）：直供涡流冷库管、气举提水灌溉或高密度鱼塘增氧',
+        '阶段3（24小时供气）：直供Z 系统冷库管、气举提水灌溉或高密度鱼塘增氧',
       ],
     };
     return { feedingFrequency: 3, feedingTimes: times[lang] || times.en };
@@ -2355,14 +2355,14 @@ export function calculateFeed(
       productionMultiplier = (coolingWatts / 1000) / Math.max(0.01, roomVolM3 * tubesCount * species.feedingRate);
       stageLabel = getLocalizedNote(
         lang,
-        `ضغط ${barPressure} بار | ${tubesCount} أنبوب فورتكس | نفث بارد ${coldJetC}°م`,
-        `${barPressure} Bar | ${tubesCount} Vortex Tube(s) | Cold Jet ${coldJetC}°C`
+        `ضغط ${barPressure} بار | ${tubesCount} المنظومة Z | نفث بارد ${coldJetC}°م`,
+        `${barPressure} Bar | ${tubesCount} System Z(s) | Cold Jet ${coldJetC}°C`
       );
       notes.push(
         getLocalizedNote(
           lang,
-          `❄️ أداء الفورتكس (65% بارد): نفث الهواء البارد ≈ ${coldJetC}°م (انخفاض ΔT = ${deltaTCold}°م عن الجو ${ambC}°م) | قدرة التبريد: ~${coolingWatts} وات (${Math.round(coolingWatts * 3.41)} BTU/h) لغرفة ${roomVolM3} م³`,
-          `❄️ Vortex Blast (65% Cold Fraction): Outlet Temp ≈ ${coldJetC}°C (ΔT ${deltaTCold}°C drop from ${ambC}°C) | Cooling Power: ~${coolingWatts} W (${Math.round(coolingWatts * 3.41)} BTU/h) for ${roomVolM3} m³`
+          `❄️ أداء المنظومة Z (65% بارد): نفث الهواء البارد ≈ ${coldJetC}°م (انخفاض ΔT = ${deltaTCold}°م عن الجو ${ambC}°م) | قدرة التبريد: ~${coolingWatts} وات (${Math.round(coolingWatts * 3.41)} BTU/h) لغرفة ${roomVolM3} م³`,
+          `❄️ System Z Blast (65% Cold Fraction): Outlet Temp ≈ ${coldJetC}°C (ΔT ${deltaTCold}°C drop from ${ambC}°C) | Cooling Power: ~${coolingWatts} W (${Math.round(coolingWatts * 3.41)} BTU/h) for ${roomVolM3} m³`
         ),
         getLocalizedNote(
           lang,
@@ -2371,8 +2371,8 @@ export function calculateFeed(
         ),
         getLocalizedNote(
           lang,
-          `🛡️ شرط أساسي قبل الفوهة: تركيب فلتر مجفف للرطوبة والزيت + عزل الغرفة بـ 10 سم بولي يوريثان PIR؛ وملاحظة أمانة هندسية: استهلاك ضاغط الفورتكس أعلى من ثلاجة الفريون للعمل المستمر 24س، لذا يُنصح به للتبريد السريع أو مع هواء مضغوط مجاني (تربين مائي/رياح).`,
-          `🛡️ Critical Engineering Note: Fit an air-drying water trap before nozzle + 10cm PIR insulation. Note: Continuous compressor power exceeds a normal fridge, so Vortex excels best for shock-chilling, free mechanical/wind air storage, or dual hot+cold recovery.`
+          `🛡️ شرط أساسي قبل الفوهة: تركيب فلتر مجفف للرطوبة والزيت + عزل الغرفة بـ 10 سم بولي يوريثان PIR؛ وملاحظة أمانة هندسية: استهلاك ضاغط المنظومة Z أعلى من ثلاجة الفريون للعمل المستمر 24س، لذا يُنصح به للتبريد السريع أو مع هواء مضغوط مجاني (تربين مائي/رياح).`,
+          `🛡️ Critical Engineering Note: Fit an air-drying water trap before nozzle + 10cm PIR insulation. Note: Continuous compressor power exceeds a normal fridge, so System Z excels best for shock-chilling, free mechanical/wind air storage, or dual hot+cold recovery.`
         )
       );
     } else if (species.id === 'evaporative_cooler') {
@@ -2510,8 +2510,8 @@ export function calculateFeed(
         ),
         getLocalizedNote(
           lang,
-          `⚡ طاقة مجانية صافية: تكافئ ضاغطاً كهربائياً بقدرة ${freePowerKw} كيلووات يعمل 24 ساعة (~${dailyKwhSaved} ك.و.س/يوم مجاناً) — ${outputBar >= 5.5 ? 'الضغط ممتاز لتغذية أنابيب الفورتكس مباشرة!' : 'مثالي لتهوية أحواض الأسماك ورفع الماء بالهواء Airlift!'}`,
-          `⚡ Free Pneumatic Power: Replaces a ${freePowerKw} kW compressor running 24/7 (~${dailyKwhSaved} kWh/day saved) — ${outputBar >= 5.5 ? 'Strong enough to drive Vortex cooling directly!' : 'Ideal for high-DO aquaculture & Airlift water pumping!'}`
+          `⚡ طاقة مجانية صافية: تكافئ ضاغطاً كهربائياً بقدرة ${freePowerKw} كيلووات يعمل 24 ساعة (~${dailyKwhSaved} ك.و.س/يوم مجاناً) — ${outputBar >= 5.5 ? 'الضغط ممتاز لتغذية المنظومة Z مباشرة!' : 'مثالي لتهوية أحواض الأسماك ورفع الماء بالهواء Airlift!'}`,
+          `⚡ Free Pneumatic Power: Replaces a ${freePowerKw} kW compressor running 24/7 (~${dailyKwhSaved} kWh/day saved) — ${outputBar >= 5.5 ? 'Strong enough to drive System Z cooling directly!' : 'Ideal for high-DO aquaculture & Airlift water pumping!'}`
         )
       );
     } else if (species.id === 'fog_dew_harvester') {

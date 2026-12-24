@@ -297,7 +297,7 @@ export const InputForm: React.FC<InputFormProps> = ({
           >
             <Ruler className="size-3.5 text-emerald-600" />
             {species.id === 'vortex_cold_room' || species.id === 'vortex_hybrid_plant'
-              ? lang === 'ar' ? 'عدد أنابيب الفورتكس الموازية' : 'Number of Vortex Tubes'
+              ? lang === 'ar' ? 'عدد المنظومة Z الموازية' : 'Number of System Z'
               : species.id === 'hydraulic_ram_pump'
               ? lang === 'ar' ? 'عدد مضخات الكبس على التوازي' : 'Parallel Ram Units'
               : species.id === 'trompe_air_compressor'

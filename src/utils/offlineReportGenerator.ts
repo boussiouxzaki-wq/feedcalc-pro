@@ -385,7 +385,7 @@ export function generateSolarOfflineHtmlReport(
           ${isAr ? 'هاتف / واتساب: +213655870392 | البريد: boussiouxzaki@gmail.com' : 'Tel: +213655870392 | Email: boussiouxzaki@gmail.com'}
         </div>
         <div class="seal-box">
-          ZAKARYA BESSIOUD<br>
+         ZAKARYA BESSIOUD<br>
           <span style="font-size: 8.5px; font-weight: normal;">${isAr ? 'مطور تطبيقات وبرامج حر' : 'Freelance App Developer'}</span><br>
           <span style="font-size: 9px; font-weight: normal;">★ CERTIFIED AGRICULTURAL DESIGN ★</span>
         </div>
