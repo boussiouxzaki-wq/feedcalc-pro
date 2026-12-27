@@ -1720,7 +1720,7 @@ export const COURSES_PART_1: IconCourse[] = [
     emoji: '🐟',
     levelAr: 'مبتدئ ← محترف',
     levelEn: 'Beginner → Pro',
-    durationMinutes: 65,
+    durationMinutes: 95,
     learnAnythingSlug: 'biology',
     learnAnythingTitleEn: 'Aquaculture & Tilapia Bioenergetics',
     titleAr: 'كورس استزراع وتغذية سمك البلطي (النظام المكثف)',
@@ -1836,6 +1836,48 @@ export const COURSES_PART_1: IconCourse[] = [
         exerciseAr: 'افتح لوحة المركز الوطني CNRDPA / FAO أسفل نتائج البلطي لمراجعة حجم الحوض المكثف وحوض السقي.',
         exerciseEn: 'Review the CNRDPA/FAO Telemetry Panel in ResultsView for tank volume and water-chemistry guardrails.'
       },
+      {
+        id: 'tilapia-m6',
+        titleAr: 'ديناميكية الأمونيا السامة (NH₃ مقابل NH₄⁺) ومفاجآت المساء وتصحيح أخطاء العلاج',
+        titleEn: 'Ammonia Dynamics (NH₃ vs NH₄⁺), Afternoon pH Spikes & Treatment Myths',
+        durationMin: 15,
+        objectiveAr: 'التمييز العملي بين الأمونيا السامة وغير السامة وتجنب التدخلات الخاطئة التي تفاقم النفوق في الأحواض.',
+        objectiveEn: 'Distinguish toxic NH₃ from NH₄⁺ across afternoon pH/temp swings and avoid harmful pond fixes.',
+        keyPointsAr: [
+          'الأمونيا الكلية (TAN) تنقسم إلى طورين: أمونيا غير متأينة سامة (NH₃) تسبب خمول الأسماك وحروق الخياشيم والنفوق، وأيون أمونيوم (NH₄⁺) غير سام نسبياً.',
+          'ذروة السمية تكون عصراً وأوائل المساء: نشاط التمثيل الضوئي للطحالب يرفع الـ pH فوق 8.0–8.5، ومع دفء الماء يتضاعف تحوّل الأمونيوم إلى غاز NH₃ السام فجأة!',
+          'تصحيح 3 أخطاء شائعة في الميدان: (1) التهوية العنيفة وحدها لا تزيل الأمونيا من حجم حوض كبير وقد تزيدها إذا قلّبت رواسب الطين، (2) إضافة الجير أثناء الأزمة ترفع الـ pH فتضاعف السمية، (3) إيقاف العلف إجراء وقائي للمدى المتوسط لا يعالج التسمم الحاد لحظياً.',
+          'استخدم «حاسبة سمية الأمونيا (NH₃)» في تبويب المعايير لقياس الخطر الفعلي قبل أي تدخل.'
+        ],
+        keyPointsEn: [
+          'Total Ammonia Nitrogen (TAN) splits into toxic un-ionized NH₃ (causes lethargy, gill burn, death) and much less toxic NH₄⁺.',
+          'Toxicity peaks in late afternoon / early evening when intense phytoplankton photosynthesis pushes pH above 8.0–8.5 in warm water.',
+          'Avoid 3 common pond myths: (1) heavy bottom aeration alone rarely clears gas-phase ammonia and can worsen it by stirring sludge, (2) adding lime during a spike raises pH and worsens NH₃ toxicity, (3) pausing feed helps long-term control rather than curing an acute crisis instantly.',
+          'Use the built-in Ammonia Risk Calculator in the Benchmarks tab before treating any pond.'
+        ],
+        exerciseAr: 'افتح حاسبة سمية الأمونيا في تبويب المعايير وأدخل TAN = 2.0 مع حرارة 29°م، ثم قارن النتيجة بين pH = 7.2 وpH = 8.6.',
+        exerciseEn: 'Test TAN = 2.0 mg/L at 29°C inside the Ammonia Risk Calculator comparing pH 7.2 vs pH 8.6.'
+      },
+      {
+        id: 'tilapia-m7',
+        titleAr: 'خصوبة تربة الأحواض، الغذاء الطبيعي (الهائمات)، التسميد بالمخلفات الزراعية ومصادر المياه البديلة',
+        titleEn: 'Pond Soil Fertility, Plankton Management, Agricultural-Waste Fertilization & Water Sources',
+        durationMin: 15,
+        objectiveAr: 'إدارة القاع الترابي والهائمات النباتية/الحيوانية وتوظيف المخلفات الزراعية بأمان دون اختناق ليلي أو إجهاد كيميائي.',
+        objectiveEn: 'Manage earthen pond fertility, natural plankton blooms, balanced agricultural-waste fertilization, and alternative water inputs.',
+        keyPointsAr: [
+          'تربة قاع الحوض الخصبة والهائمات النباتية والحيوانية (Phytoplankton & Zooplankton) تشكل غذاءً طبيعياً غنياً يخفض تكلفة العلف التجاري في الاستزراع شبه المكثف والمختلط (بلطي + بوري + كارب).',
+          'التسميد المتوازن بالمخلفات الزراعية والأسمدة العضوية/المعدنية يجب أن يكون مضبوطاً على شفافية قرص سيكي (30–40 سم): الإفراط يؤدي لازدهار مفرط للطحالب ينهار فجراً ويستهلك الأكسجين ويخلّ بالقلوية والكربونات/البيكربونات.',
+          'عند الاعتماد على مصادر مياه بديلة (قنوات الري أو مياه الصرف الزراعي المعالجة): افحص بانتظام الملوحة، الأمونيا، القلوية الكلية، العناصر الصغرى، وأي مؤشرات إجهاد على الأسماك قبل تعميم استخدامها.'
+        ],
+        keyPointsEn: [
+          'Fertile pond soil and natural phytoplankton/zooplankton cut commercial feed bills markedly in semi-intensive polyculture (tilapia + mullet + carp).',
+          'Dose agricultural-waste, organic, or inorganic fertilization conservatively to hold Secchi visibility at 30–40 cm—over-fertilization triggers algae crashes, pre-dawn hypoxia, and carbonate/alkalinity swings.',
+          'When using alternative water sources (irrigation canals or treated agricultural drainage), routinely monitor salinity, total alkalinity, NH₃, micro-elements, and fish stress indicators.'
+        ],
+        exerciseAr: 'افتح كورس الكارب والبوري وقارن دور التسميد الأخضر والاستزراع المختلط في خفض تكلفة الكيلو.',
+        exerciseEn: 'Compare carp and mullet blueprints to evaluate how natural plankton polyculture cuts feed cost/kg.'
+      },
     ],
     quiz: [
       {
@@ -1864,6 +1906,24 @@ export const COURSES_PART_1: IconCourse[] = [
         correctIndex: 1,
         explanationAr: 'تجاوز الأمونيا 0.05 mg/L يتلف خياشيم الأسماك ويوقف الأكل ويرفع النفوق خاصة مع ارتفاع pH والحرارة.',
         explanationEn: 'Un-ionized NH₃ above 0.05 mg/L burns gill filaments, suppresses intake, and invites bacterial mortality.',
+      },
+      {
+        questionAr: 'في أي وقت من اليوم تبلغ سمية الأمونيا (NH₃) ذروتها غالباً في الأحواض الترابية الغنية بالطحالب؟',
+        questionEn: 'When does toxic unionized ammonia (NH₃) typically peak in green-water earthen ponds?',
+        optionsAr: ['بعد العصر وأوائل المساء عند ارتفاع pH مع التمثيل الضوئي', 'عند الفجر عندما ينخفض pH', 'لا يتغير تركيزها أبداً طوال اليوم'],
+        optionsEn: ['Late afternoon / early evening as photosynthesis raises pH', 'At pre-dawn when pH is lowest', 'It never changes during the day'],
+        correctIndex: 0,
+        explanationAr: 'التمثيل الضوئي نهاراً يسحب CO₂ فيرفع الـ pH فوق 8.0 عصراً، ومع دفء الماء تتحول نسبة أكبر من الأمونيوم إلى طور NH₃ السام.',
+        explanationEn: 'Daytime photosynthesis consumes CO₂, pushing pH above 8.0 by late afternoon and shifting ammonium toward toxic NH₃.',
+      },
+      {
+        questionAr: 'لماذا يُحذَّر من إضافة الجير عشوائياً لعلاج أزمة ارتفاع أمونيا في حوض أسماك دافئ؟',
+        questionEn: 'Why should farmers avoid dumping lime blindly during an acute high-ammonia event?',
+        optionsAr: ['لأن الجير يخفض حرارة الماء بشدة', 'لأن الجير يرفع الـ pH فيزيد نسبة الأمونيا السامة NH₃ فوراً', 'لأن الجير يقتل الطحالب المفيدة فقط دون أي أثر كيميائي'],
+        optionsEn: ['Because lime freezes the water', 'Because lime raises pH and sharply converts more ammonium into toxic NH₃', 'Because lime has no chemical effect on pH'],
+        correctIndex: 1,
+        explanationAr: 'كل ارتفاع في الـ pH (خاصة فوق 8.0) يضاعف حصة الأمونيا الغازية السامة (NH₃) حتى لو بقي رقم الأمونيا الكلية (TAN) ثابتاً.',
+        explanationEn: 'Raising pH—especially above 8.0—exponentially increases toxic unionized NH₃ even when total ammonia remains unchanged.',
       },
     ],
   },

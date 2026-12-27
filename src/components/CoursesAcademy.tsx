@@ -47,6 +47,7 @@ import {
   lockReferences,
   unlockReferencesWithCode,
 } from '../utils/referencesAccess';
+import { AmmoniaRiskCalculator } from './AmmoniaRiskCalculator';
 
 interface CoursesAcademyProps {
   lang: Language;
@@ -1034,6 +1035,10 @@ export const CoursesAcademy: React.FC<CoursesAcademyProps> = ({
               ))}
             </div>
           </div>
+
+          {['tilapia', 'carp', 'mullet', 'catfish_clarias', 'pikeperch_trout', 'aquaponics'].includes(activeCourse.iconId) && (
+            <AmmoniaRiskCalculator lang={lang} />
+          )}
 
           {/* Authoritative References — Permission-Gated */}
           <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-xs space-y-3.5">

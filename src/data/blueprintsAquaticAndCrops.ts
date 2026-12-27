@@ -34,6 +34,8 @@ export const BLUEPRINTS_AQUATIC_AND_CROPS: Record<string, CourseProjectBlueprint
       b('ti-do', 'الأكسجين المذاب للبلطي (DO)', 'Tilapia Dissolved Oxygen', '5.0 – 8.0', '< 3.0 (توقف التغذية)', 'mg/L', 'أدنى قراءة فجراً؛ التهوية المستمرة تضمن أفضل معامل تحويل.', 'Lowest pre-dawn; steady aeration secures optimal eFCR.'),
       b('ti-temp', 'الحرارة المثلى للنمو (Tilapia)', 'Thermal Growth Optimum', '25 – 29°م', '< 14°م (نفوق بارد)', '°C', 'تحت 18°م تقل الشهية بحدة ويجب خفض الوجبة 50–70%.', 'Below 18°C appetite collapses; cut ration 50–70%.'),
       b('ti-cp', 'تدرج البروتين الغذائي', 'Starter to Grower Protein', '36% ← 28%', '< 24% CP', '% CP', 'علف عائم مقذوف يخفض الفاقد ويثبت FCR بين 1.3 و1.6.', 'Extruded floating pellets keep eFCR between 1.3 and 1.6.'),
+      b('ti-nh3', 'الأمونيا السامة غير المتأينة (NH₃)', 'Toxic Un-ionized Ammonia (NH₃)', '< 0.02 – 0.05', '> 0.05 (حروق خياشيم)', 'mg/L', 'تبلغ ذروتها عصراً مع ارتفاع pH > 8.0 والماء الدافئ — قسها عبر حاسبة الأمونيا بالأسفل.', 'Peaks late afternoon as pH climbs above 8.0 in warm water — verify below.'),
+      b('ti-alk', 'القلوية الكلية وشفافية سيكي', 'Total Alkalinity & Secchi Depth', '80–180 mg/L | 30–40 cm', '< 50 mg/L أو < 20 cm', 'mg CaCO₃/L · cm', 'توازن القلوية والكربونات يحد من تأرجح pH النهاري والاختناق الليلي.', 'Balanced alkalinity buffers daily pH swings and algae crashes.'),
     ],
     checklist: [
       p('ti-1', 'المرحلة 1: تحضير الأحواض والتهوية وجودة الماء', 'Phase 1: Pond/Tank Prep & Aeration', [
@@ -77,6 +79,8 @@ export const BLUEPRINTS_AQUATIC_AND_CROPS: Record<string, CourseProjectBlueprint
       d('لهث البلطي على السطح فجراً ورفض العلف', 'Tilapia gasping at water surface pre-dawn', 'هبوط الأكسجين المذاب (< 3 mg/L) نتيجة كثافة عالية أو توقف التهوية.', 'DO crash (< 3 mg/L) from high biomass or aerator failure.', 'إيقاف التغذية فوراً، تشغيل التهوية القصوى، وتجديد 25% بماء مهوّى.', 'Halt feed, maximize aeration, and flush 25% oxygenated water.'),
       d('بقع سوداء/بيضاء بالخياشيم مع سباحة بطيئة', 'Swollen gills or sluggish dark fish in high-pH pond', 'ارتفاع الأمونيا غير المتأينة (NH₃ > 0.05) أو النيتريت.', 'Un-ionized ammonia toxicity (> 0.05 mg/L) or nitrite spike.', 'تبديل جزئي للماء، خفض العلف 50%، وإضافة ملح طعام 1–2 كجم/م³ لمواجهة النيتريت.', 'Partial water exchange, halve feed, add 1–2 g/L salt if nitrite high.'),
       d('دوران حلزوني، جحوظ عينين واحمرار الزعانف', 'Spiraling swimming, exophthalmia, fin hemorrhage', 'عدوى بكتيرية (Streptococcus) محفزة بإجهاد حرارة > 31°م أو تداول عنيف.', 'Streptococcosis triggered by heat (> 31°C) or handling stress.', 'خفض الكثافة، تحسين الأكسجين، عزل النافق، واستشارة بيطري مائي.', 'Reduce density, boost DO, remove mortalities, consult aquatic vet.'),
+      d('تفاقم النفوق عصراً بعد إضافة الجير أو تشغيل تهوية قاعية عنيفة', 'Mortality surge after afternoon liming or vigorous bottom aeration', 'رفع الجير للـ pH ضاعف الأمونيا السامة NH₃، أو قلّبت التهوية رواسب القاع الملوثة.', 'Lime raised pH amplifying toxic NH₃, or aeration stirred up anoxic sludge.', 'إيقاف الجير فوراً، الاكتفاء بتهوية سطحية هادئة وتبديل جزئي للماء وفحص TAN/pH.', 'Stop liming, use gentle surface aeration only, perform partial water exchange, test TAN/pH.'),
+      d('تذبذب حاد بالـ pH مع ماء أخضر داكن وموت أسماك فجراً بعد التسميد', 'Wide pH swings, dark green bloom & dawn deaths after fertilization', 'إفراط في التسميد العضوي/المخلفات الزراعية أدى لانفجار طحالب وتهاوي الأكسجين ليلاً.', 'Over-fertilization with manure/agri-waste caused dense bloom crash & dawn hypoxia.', 'إيقاف التسميد والعلف، سحب/تجديد 20–30% من الماء وإعادة ضبط شفافية سيكي عند 30–40 سم.', 'Halt fertilizer/feed, flush 20–30% water, stabilize Secchi depth at 30–40 cm.'),
     ],
     economics: {
       cycleAr: '5 – 7 أشهر للوصول لوزن تسويقي 350 – 550 جم',
@@ -88,7 +92,13 @@ export const BLUEPRINTS_AQUATIC_AND_CROPS: Record<string, CourseProjectBlueprint
       marginTipAr: 'استغلال مياه الأحواض الغنية بالنترات في الأكوابونيك أو الري يضيف محصولاً مجانياً.',
       marginTipEn: 'Routing nitrate-rich effluent to crops/aquaponics generates bonus income.',
     },
-    references: ['FAO Nile Tilapia Technical Production Manual', 'WorldFish Better Management Practices for Tilapia', 'CNRDPA — تربية البلطي في الجزائر'],
+    references: [
+      'FAO Nile Tilapia Technical Production Manual',
+      'WorldFish Better Management Practices for Tilapia',
+      'CNRDPA — تربية البلطي في الجزائر',
+      'أ.د. زينب عطية نجدي وآخرون — تطبيقات في الاستزراع السمكي وإدارة الأمونيا (المعمل المركزي لبحوث الثروة السمكية، مصر)',
+      'أ.د. عمرو محمد النجعاوي — تأثير استخدام المخلفات الزراعية في تسميد الأحواض السمكية وإدارة جودة المياه (جامعة عين شمس، مصر)',
+    ],
   },
 
   carp: {
@@ -96,6 +106,7 @@ export const BLUEPRINTS_AQUATIC_AND_CROPS: Record<string, CourseProjectBlueprint
       b('cp-do', 'الأكسجين المذاب للشبوط (Carp)', 'Carp Dissolved Oxygen', '5.0 – 8.0', '< 2.5', 'mg/L', 'يتحمل الشبوط الشائع/الفضي ملوحة ومياه أقل صفاءً من الأسماك الحساسة.', 'Hardy carp tolerates wider turbidity yet thrives at DO ≥ 5 mg/L.'),
       b('cp-temp', 'الحرارة المثلى للنمو', 'Thermal Growth Range', '22 – 28°م', '< 10°م (توقف تغذية)', '°C', 'ينخفض التمثيل الغذائي تدريجياً شتاءً دون نفوق.', 'Metabolism slows safely in winter without cold mortality.'),
       b('cp-cp', 'البروتين الغذائي للكارب', 'Carp Dietary Protein', '32% ← 24%', '< 20% CP', '% CP', 'تسميد الأحواض الترابية بالزبل المختمر ينتج غذاءً طبيعياً مجانياً.', 'Fertilized green-water ponds supply free plankton/benthos protein.'),
+      b('cp-secchi', 'شفافية سيكي والتسميد المتوازن', 'Secchi Visibility & Safe Fertilization', '30 – 40 cm', '< 20 cm (ازدهار مفرط)', 'cm', 'ضبط جرعات المخلفات الزراعية/العضوية يمنع تأرجح pH واختناق الفجر.', 'Balanced agri-waste fertilization prevents algae crashes & dawn hypoxia.'),
     ],
     checklist: [
       p('cp-1', 'المرحلة 1: تحضير الحوض الترابي والتسميد الأخضر', 'Phase 1: Earthen Pond Prep & Green Water', [
@@ -139,6 +150,7 @@ export const BLUEPRINTS_AQUATIC_AND_CROPS: Record<string, CourseProjectBlueprint
       d('تجمع الشبوط حول مداخل المياه فجراً مع غيوم خضراء كثيفة', 'Carp crowding water inlet at dawn in thick green bloom', 'انهيار الأكسجين ليلاً بسبب إفراط التسميد أو الطحالب (Secchi < 20 سم).', 'Nighttime oxygen depletion from excessive algae bloom (Secchi < 20 cm).', 'تشغيل التهوية القصوى، وقف التسميد والعلف، وتبديل 20% بماء نظيف.', 'Run full aeration, pause feed/fertilizer, flush 20% fresh water.'),
       d('ديدان دقيقة متدلية من الجلد والقشور مع حك الأسماك', 'Visible tiny hair-like parasites attached to skin/fins', 'طفيلي الدودة المرساة (Lernaea / Anchor worm).', 'Anchor worm (Lernaea) crustacean parasite.', 'رفع المصاب وعزله، تعقيم الحوض وفق إرشاد بيطري، ومنع دخول مياه غير مصفاة.', 'Isolate severe cases, apply vet-approved pond treatment, screen inflow.'),
       d('نفوق حاد في حرارة 18–25°م مع خياشيم متآكلة بيضاء', 'Acute die-off at 18–25°C with pale necrotic gills', 'احتمال فيروس الهربس للكارب (KHV) أو عدوى Columnaris.', 'Suspect Koi Herpesvirus (KHV) or acute Columnaris gill rot.', 'حجر فوري للحوض وعدم نقل أي سمكة أو شباك، وإبلاغ المختبر البيطري.', 'Quarantine pond strictly, halt all movements, notify aquatic lab.'),
+      d('خمول عصراً مع قراءة pH > 8.3 بعد التسميد أو إضافة جير', 'Afternoon lethargy with pH > 8.3 after fertilizing or liming', 'تحول الأمونيا الكلية إلى طور NH₃ السام بسبب ارتفاع pH وحرارة الماء.', 'High pH shifted TAN rapidly into toxic unionized NH₃.', 'تجنب الجير أثناء الذروة، تبديل جزئي للماء وفحص NH₃ بحاسبة الأمونيا بالأسفل.', 'Avoid lime during peak pH; exchange water partially and check NH₃ calculator below.'),
     ],
     economics: {
       cycleAr: '8 – 14 شهراً للوصول إلى 1.0 – 2.0 كجم (الأكثر اقتصاداً بالماء)',
@@ -150,7 +162,12 @@ export const BLUEPRINTS_AQUATIC_AND_CROPS: Record<string, CourseProjectBlueprint
       marginTipAr: 'الاستزراع المتعدد (مع البوري أو البلطي) يرفع الإنتاج 35% بنفس كمية العلف.',
       marginTipEn: 'Polyculture (with mullet/tilapia) raises output 35% at zero extra feed.',
     },
-    references: ['FAO Common Carp Cultured Aquatic Species Fact Sheet', 'CNRDPA — الاستزراع السمكي القاري في السدود والأحواض'],
+    references: [
+      'FAO Common Carp Cultured Aquatic Species Fact Sheet',
+      'CNRDPA — الاستزراع السمكي القاري في السدود والأحواض',
+      'أ.د. زينب عطية نجدي وآخرون — تطبيقات في الاستزراع السمكي وإدارة الأمونيا (المعمل المركزي لبحوث الثروة السمكية، مصر)',
+      'أ.د. عمرو محمد النجعاوي — تأثير استخدام المخلفات الزراعية في تسميد الأحواض السمكية وإدارة جودة المياه (جامعة عين شمس، مصر)',
+    ],
   },
 
   seabass: {
@@ -573,6 +590,7 @@ export const BLUEPRINTS_AQUATIC_AND_CROPS: Record<string, CourseProjectBlueprint
       d('تآكل أبيض قطني على الجسم بعد الفرز أو شتاءً', 'White cottony patches on body after handling or cold snap', 'سقوط قشور وإصابة بفطر Saprolegnia أو بكتيريا Aeromonas.', 'Lost scales infected by Saprolegnia fungus or Aeromonas.', 'تجنب الفرز في الماء البارد (< 16°م)، إضافة ملح خفيف (1–3 ppt) وعلاج وقائي.', 'Avoid handling below 16°C; hold mild salinity (1–3 ppt) to aid healing.'),
       d('قفز عصبي للأسماك أو تجمع فجراً بالسطح', 'Frantic jumping or gulping at dawn surface', 'نقص أكسجين مذاب (< 3 mg/L) أو هبوط مفاجئ بالضغط.', 'Dawn dissolved oxygen crash (< 3 mg/L).', 'تشغيل البدالات فوراً وتجديد جزئي للماء وتغطية الحواف بشباك.', 'Activate aerators immediately, flush water, secure jump netting.'),
       d('طعم طيني واضح عند البيع في أحواض المياه العذبة', 'Muddy geosmin flavor in freshwater pond harvest', 'تراكم الطحالب الزرقاء الخضراء (Cyanobacteria) بالقاع الراكد.', 'Benthic cyanobacteria bloom producing geosmin.', 'نقل السمك لماء نظيف جارٍ لمدة 3–5 أيام قبل التسويق.', 'Purge harvested mullet 3–5 days in clean flowing water.'),
+      d('إجهاد واضح وخمول عصراً عند استخدام مياه ري أو صرف زراعي', 'Afternoon stress & lethargy using canal or drainage water', 'تقلب القلوية والعناصر الصغرى أو ارتفاع NH₃ السامة مع pH > 8.0 عصراً.', 'Alkalinity/micro-element shifts or afternoon NH₃ surge at pH > 8.0.', 'فحص مصدر المياه بانتظام واستخدام حاسبة الأمونيا (NH₃) وتخفيف الحمل العضوي بالقاع.', 'Screen source water routinely, run NH₃ calculator below, avoid raw manure overload.'),
     ],
     economics: {
       cycleAr: '10 – 14 شهراً للوصول إلى وزن تسويقي 350 – 600 جم',
@@ -584,7 +602,12 @@ export const BLUEPRINTS_AQUATIC_AND_CROPS: Record<string, CourseProjectBlueprint
       marginTipAr: 'دمج البوري مع البلطي واستخراج البوتارغ يرفع هامش الربح فوق 45%.',
       marginTipEn: 'Polyculture plus Bottarga curing pushes gross margins > 45%.',
     },
-    references: ['FAO Mugil cephalus Cultured Aquatic Species Fact Sheet', 'CNRDPA — استزراع البوري في الأحواض والسدود الجزائرية'],
+    references: [
+      'FAO Mugil cephalus Cultured Aquatic Species Fact Sheet',
+      'CNRDPA — استزراع البوري في الأحواض والسدود الجزائرية',
+      'أ.د. زينب عطية نجدي وآخرون — تطبيقات في الاستزراع السمكي وإدارة الأمونيا (المعمل المركزي لبحوث الثروة السمكية، مصر)',
+      'أ.د. عمرو محمد النجعاوي — تأثير استخدام المخلفات الزراعية في تسميد الأحواض السمكية وإدارة جودة المياه (جامعة عين شمس، مصر)',
+    ],
   },
 
   eel: {
