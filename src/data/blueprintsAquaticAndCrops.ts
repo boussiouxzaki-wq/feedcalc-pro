@@ -175,6 +175,8 @@ export const BLUEPRINTS_AQUATIC_AND_CROPS: Record<string, CourseProjectBlueprint
       b('sb-do', 'الأكسجين المذاب للقاروص البحري (DO)', 'Seabass Dissolved Oxygen', '6.0 – 8.5', '< 4.0', 'mg/L', 'نوع بحري نشط شديد الحساسية لهبوط الأكسجين خصوصاً فوق 24°م.', 'Active marine fish highly sensitive to DO drops above 24°C.'),
       b('sb-cp', 'البروتين والدهن في علف القاروص', 'High-Protein Marine Diet', '45% ← 42% CP | 14–18% دهن', '< 38% CP', '%', 'يحتاج زيت سمك وأوميغا-3 للحفاظ على المناعة وسرعة النمو.', 'Needs marine omega-3 oils for immunity and feed conversion.'),
       b('sb-temp', 'الحرارة والملوحة المثلى', 'Thermal & Salinity Window', '20 – 25°م | 20 – 38 ppt', '> 28°م أو < 12°م', '°C / ppt', 'يُربى في أقفاص بحرية أو RAS ساحلي بنجاح كبير.', 'Ideal for Mediterranean sea cages or coastal RAS.'),
+      b('sb-cage-depth', 'خلوص عمق القاع تحت الأقفاص HDPE', 'Net-to-Seabed Clearance', '≥ ضعف عمق الشبكة (+6–10 م)', '< 3 م فوق القاع', 'm', 'يضمن تشتيت الفضلات وتقليل عكارة القاع ونقص الأكسجين.', 'Ensures clean waste dispersion beneath floating HDPE net pens.'),
+      b('sb-moor-sf', 'كثافة الحصاد في الأقفاص البحرية', 'HDPE Cage Harvest Density', '15 – 25 kg/m³', '> 30 kg/m³ (إجهاد/فيبريو)', 'kg/m³', 'يجب فحص حجم الشبكة الفعّال بعد أثر التيار عبر حاسبة الأقفاص بالأسفل.', 'Account for current-driven net deformation using the cage estimator below.'),
     ],
     checklist: [
       p('sb-1', 'المرحلة 1: دراسة الموقع البحري / نظام RAS', 'Phase 1: Site Current Survey / RAS Loop', [
@@ -218,6 +220,8 @@ export const BLUEPRINTS_AQUATIC_AND_CROPS: Record<string, CourseProjectBlueprint
       d('دوران لولبي غير طبيعي واضطراب توازن لدى الزريعة', 'Corkscrew swimming and loss of balance in fry/juveniles', 'فيروس النخر العصبي (VNN / Betanodavirus) خاصة بحرارة > 24°م.', 'Viral Nervous Necrosis (VNN) outbreak above 24°C.', 'عزل القفص/الحوض، خفض الكثافة والإجهاد، والالتزام بزريعة مفحوصة PCR.', 'Isolate unit, cut handling stress, source strictly PCR-certified VNN-free fry.'),
       d('تقرحات دموية جلدية مع تورم بطني ورفض العلف', 'Hemorrhagic skin ulcers, swollen belly, anorexia', 'عدوى بكتيريا Vibrio anguillarum البحرية.', 'Marine Vibriosis bacterial septicemia.', 'خفض حرارة/كثافة الحوض، إرسال عينة للتشخيص المخبري وتطبيق علاج/تحصين.', 'Confirm via culture, reduce stress, apply prescribed treatment/vaccination.'),
       d('حك الأسماك بالشباك مع بهتان لون الخياشيم', 'Flashing against nets and pale irritated gills', 'طفيليات الخياشيم (Diplectanum / Isopods).', 'Gill monogeneans or marine isopod parasites.', 'تنظيف الشباك المتراكمة وتطبيق حمامات وقائية بإشراف مختص مائي.', 'Swap fouled nets and run vet-supervised bath treatments.'),
+      d('انكماش شكل الشبكة وتزاحم الأسماك أثناء التيارات القوية', 'Net bag deforming & crowding fish in strong current', 'نقص وزن أنبوب القاع (Sinker Tube) أو تراكم حشف حيوي يزيد مقاومة التيار.', 'Undersized sinker tube or heavy biofouling spiking hydrodynamic drag.', 'تركيب/تثقيل أنبوب القاع، استبدال الشبكة المتسخة، وفحص ألواح وأغلال الإرساء بالغوص.', 'Upgrade sinker-tube weighting, swap fouled net, dive-check shackles and plates.'),
+      d('انزياح طوق القفص أو تآكل حبال الإرساء بعد عاصفة', 'Cage collar drift or chafed mooring bridles after storm', 'زحف مرساة أو احتكاك حبال/سلاسل على قاع غير مناسب أو حمل مفرط.', 'Anchor drag or rope/shackle chafing under peak wave/current loads.', 'فحص غوص فوري كامل لشبكة الإرساء (Grid Mooring)، استبدال الأغلال التالفة وتقوية المرساة وفق دراسة مهندس بحري.', 'Run immediate dive audit of grid mooring, replace worn shackles/ropes, re-engineer anchor capacity.'),
     ],
     economics: {
       cycleAr: '14 – 18 شهراً للوصول إلى وزن 350 – 500 جم (أو 24 شهراً للكبير)',
@@ -229,7 +233,13 @@ export const BLUEPRINTS_AQUATIC_AND_CROPS: Record<string, CourseProjectBlueprint
       marginTipAr: 'البيع كمنتج مبرد طازج مصنف حسب الوزن يرفع الهامش +30%.',
       marginTipEn: 'Selling graded fresh-on-ice portions lifts price +30%.',
     },
-    references: ['FAO Dicentrarchus labrax Cultured Aquatic Species Fact Sheet', 'GFCM Mediterranean Finfish Aquaculture Guides'],
+    references: [
+      'FAO Dicentrarchus labrax Cultured Aquatic Species Fact Sheet',
+      'GFCM Mediterranean Finfish Aquaculture Guides',
+      'FAO Technical Paper No. 593 — Aquaculture Operations in Floating HDPE Cages (Francesco Cardia & Alessandro Lovatelli)',
+      'FAO Offshore/Artisanal Marine Cage Field Manuals (Fabrizio Piccolotti & Alessandro Lovatelli)',
+      'Global Offshore Mariculture Engineering Contributions (Trond Severinsen — AKVA Group, Stendert Zuurbier — Aq.Ad Srl, Alessandro Ciattaglia — Badinotti Group SpA, Neil Anthony Sims — Kampachi Farms)',
+    ],
   },
 
   mariculture: {
@@ -237,6 +247,7 @@ export const BLUEPRINTS_AQUATIC_AND_CROPS: Record<string, CourseProjectBlueprint
       b('mc-sal', 'الملوحة والصفاء والتيار البحري', 'Salinity, Clarity & Flushing Flow', '32 – 38 ppt | تيار 10–30 سم/ث', '< 25 ppt (نفوق محار)', 'ppt / cm·s⁻¹', 'المحار وبلح البحر تتغذى بالترشيح؛ جودة الماء وتجديده أساسيان.', 'Filter-feeding bivalves depend strictly on clean high-turnover sea flow.'),
       b('mc-temp', 'الحرارة الآمنة لبلح البحر والمحار', 'Bivalve Thermal Comfort', '14 – 24°م', '> 27°م (إجهاد/مد أحمر)', '°C', 'راقب إنذارات المد الأحمر والسموم الحيوية دورياً.', 'Track harmful algal bloom (HAB) biotoxin alerts continuously.'),
       b('mc-dep', 'فترة التطهير (Depuration) قبل البيع', 'Mandatory Shellfish Depuration', '24 – 48 ساعة في ماء بحري معقم UV', 'البيع المباشر من منطقة مشبوهة', 'ساعة', 'ضرورية صحياً لسلامة المستهلك وتصدير المحاريات.', 'Critical food-safety step before marketing live bivalves.'),
+      b('mc-offshore', 'هوامش الأمان للأقفاص والحبال المكشوفة', 'Exposed Offshore Gear Rating', 'ربط شبكي + طوافات مغمورة', 'حبال خفيفة بلا هامش أمواج', 'Safety Factor', 'في المواقع المفتوحة يُصمم الإرساء وفق أقصى ارتفاع موج وسرعة تيار.', 'Design offshore moorings & submerged gear for storm wave/current peaks.'),
     ],
     checklist: [
       p('mc-1', 'المرحلة 1: التصاريح البيئية ودراسة التيارات والسموم', 'Phase 1: Marine Zoning & HAB Testing', [
@@ -280,6 +291,7 @@ export const BLUEPRINTS_AQUATIC_AND_CROPS: Record<string, CourseProjectBlueprint
       d('تباطؤ النمو وذبول لحم المحار مع صدفة خفيفة', 'Poor meat yield and stunted thin shells', 'اكتظاظ الحبال أو قلة العوالق أو تلوث الأعشاب الملتصقة.', 'Overcrowding, low phytoplankton flow, or heavy fouling.', 'تخفيف الكثافة 40%، تنظيف الشباك، وإبعاد الحبال عن المناطق الراكدة.', 'Thin socks by 40%, clear fouling, relocate to stronger current.'),
       d('فتح الأصداف ونفوق صيفي مفاجئ', 'Gaping valves and abrupt summer die-offs', 'موجة حر بحري (> 27°م) أو نقص ملوحة/أكسجين بعد سيول ساحلية.', 'Thermal spike (> 27°C) or freshwater runoff salinity drop.', 'إنزال الحبال لعمق أبرد بـ 2–4 أمتار ومراقبة الحرارة يومياً.', 'Lower longlines 2–4 m into cooler deeper water and log temp.'),
       d('إنذار سموم بحرية (Red Tide) أو ارتفاع E. coli', 'Positive HAB biotoxin or E. coli advisory', 'ازدهار طحالب سامة أو جريان صرف بعد أمطار غزيرة.', 'Harmful algal bloom or storm-drain coastal contamination.', 'إيقاف الحصاد والتسويق فوراً حتى صدور نتيجتين مخبريتين سلبيتين متتاليتين.', 'Close harvest immediately until two consecutive clean lab clearances.'),
+      d('غوص وهبوط الطوافات أو ارتخاء خطوط الإرساء البحرية', 'Submerging surface floats or slack mooring lines', 'تضاعف وزن المحار والحشف الحيوي أو فقدان طفو مع تيار عاصف.', 'Excess bivalve/biofouling weight or storm buoyancy loss.', 'إضافة طوافات احتياطية مضغوطة وتخفيف الجوارب فوراً وفحص المراسي والسلاسل بالغوص.', 'Add buoyancy floats, thin socks immediately, and inspect anchors/chains by dive.'),
     ],
     economics: {
       cycleAr: '10 – 18 شهراً (بلح البحر) إلى 18 – 30 شهراً (محار/أوستر)',
@@ -291,7 +303,12 @@ export const BLUEPRINTS_AQUATIC_AND_CROPS: Record<string, CourseProjectBlueprint
       marginTipAr: 'الشهادة الصحية والمطابقة للتصدير تفتح أسواق المطاعم والفنادق بضعف السعر.',
       marginTipEn: 'Certified depuration unlocks premium hotel/export pricing.',
     },
-    references: ['FAO Bivalve Hatchery & Culture Manual', 'CNRDPA Marine Shellfish Farming Guidelines (Algeria)'],
+    references: [
+      'FAO Bivalve Hatchery & Culture Manual (Alessandro Lovatelli)',
+      'CNRDPA Marine Shellfish Farming Guidelines (Algeria)',
+      'FAO Technical Paper No. 593 — Floating HDPE Cages (Francesco Cardia & Alessandro Lovatelli)',
+      'Offshore Mariculture & Submersible/Drifting Cage Expertise (Neil Anthony Sims — Kampachi Farms, Stendert Zuurbier — Aq.Ad Srl, Fabrizio Piccolotti, Trond Severinsen, Alessandro Ciattaglia)',
+    ],
   },
 
   spirulina: {

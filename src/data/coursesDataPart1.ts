@@ -2086,7 +2086,7 @@ export const COURSES_PART_1: IconCourse[] = [
     emoji: '🌊',
     levelAr: 'متوسط ← محترف',
     levelEn: 'Intermediate → Pro',
-    durationMinutes: 65,
+    durationMinutes: 95,
     learnAnythingSlug: 'marine-biology',
     learnAnythingTitleEn: 'Marine Aquaculture & Seabass',
     titleAr: 'دورة استزراع وتغذية سمك القاروص البحري (اللوبار)',
@@ -2202,6 +2202,46 @@ export const COURSES_PART_1: IconCourse[] = [
         exerciseAr: 'أدخل حرارة ماء 27°م في الحاسبة لمعاينة تنبيه الإجهاد الحراري البحري في لوحة CNRDPA.',
         exerciseEn: 'Test 27°C water temp in InputForm to view automated marine Vibriosis & DO alerts in ResultsView.'
       },
+      {
+        id: 'seabass-m6',
+        titleAr: 'هندسة الأقفاص البحرية العائمة (HDPE) ونظم الإرساء الشبكي (Grid Mooring)',
+        titleEn: 'Floating HDPE Cage Design, Site Assessment & Grid Mooring Systems',
+        durationMin: 15,
+        objectiveAr: 'تطبيق قواعد اختيار الموقع البحري وأعماق الأمان وتكوين شبكة الإرساء لامتصاص طاقة الأمواج والتيارات.',
+        objectiveEn: 'Apply marine site bathymetry, wave/current limits, and grid mooring layouts to keep cages storm-safe.',
+        keyPointsAr: [
+          'تقييم الموقع قبل التثبيت: عمق المياه يجب أن يضمن خلوصاً كافياً بين قاع الشبكة والتربة البحرية لتشتيت الفضلات (عادة ≥ ضعف عمق الشبكة أو عمق الشبكة + 6 إلى 10 م على الأقل).',
+          'أنظمة الإرساء الشبكي (Grid Mooring) تربط عدة أقفاص HDPE بشبكة حبال رئيسية (Mainlines) وأعنة ربط (Bridles) وألواح ربط مثلثية وطوافات تحت سطحية ومراسي (كتل ثقيلة أو مراسي انغراز) حسب نوع القاع (طيني/رملي/صخري).',
+          'في المواقع المكشوفة وبعيدة عن الشاطئ تُستخدم أنظمة أقفاص مغمورة أو طافية معززة مع هوامش أمان لمقياس بوفورت للأمواج والرياح.'
+        ],
+        keyPointsEn: [
+          'Site selection requires generous seabed clearance beneath the net bottom (typically ≥ 2× net depth or at least net depth + 6–10 m) for waste dispersion.',
+          'Grid mooring interconnects floating HDPE collars via mainlines, bridles, triangular steel plates, subsurface buoys, chains, shackles, and deadweight/drag-embedment anchors matched to seabed substrate.',
+          'Exposed offshore sites shift toward reinforced submerged or drifting cage designs engineered for extreme wave height and current velocity.'
+        ],
+        exerciseAr: 'افتح حاسبة الأقفاص البحرية في تبويب المعايير وجرّب قطر 20 م وعمق 8 م مع سرعة تيار 0.7 م/ث لمعاينة هبوط الحجم الفعّال ونطاق المرساة.',
+        exerciseEn: 'Test a 20m diameter, 8m deep cage at 0.7 m/s current inside the Sea-Cage Estimator in Benchmarks.'
+      },
+      {
+        id: 'seabass-m7',
+        titleAr: 'هندسة الشباك، أثقال القاع (Sinker Tubes)، المفترسات ومكافحة الحشف الحيوي (Biofouling)',
+        titleEn: 'Netting Polymers, Sinker Tubes, Predator/Bird Guards & Biofouling Cycles',
+        durationMin: 15,
+        objectiveAr: 'حفظ حجم الشبكة أمام التيارات، منع الهروب والمفترسات، وضمان تجدد الأكسجين بالتنظيف والتبديل المجدول.',
+        objectiveEn: 'Preserve rearing-net geometry, deter predators, choose durable polymers, and prevent biofouling DO drops.',
+        keyPointsAr: [
+          'تكوين الحماية الثلاثية: (1) شبكة التربية الرئيسية (بولياميد/نايلون أو بولي إيثيلين عالي الأداء)، (2) شبكة خارجية ضد المفترسات البحرية، (3) شبكة علوية ضد الطيور البحرية.',
+          'استخدام أنابيب الثقل السفلية (Sinker Tubes) يحافظ على استدارة وعمق الشبكة ويمنع انكماشها أو التفافها بالتيار القوي مقارنة بالأوزان المفردة فقط.',
+          'الحشف الحيوي (تراكم الطحالب وبلح البحر والبارنكلز) يسد عيون الشبكة ويضاعف مقاومة التيار ويخفض الأكسجين المذاب؛ لذا يجب جدولة تبديل/غسيل الشباك بانتظام مع فحص الغوص لعقد الإرساء والأغلال.'
+        ],
+        keyPointsEn: [
+          'Layer containment properly: primary rearing net (PA/nylon, PE, or high-performance polymers), outer anti-predator net, and raised top bird net.',
+          'Sinker tubes distribute vertical tension cleanly around the lower perimeter, preventing current-driven net deformation better than isolated hanging weights.',
+          'Biofouling restricts water exchange and skyrockets mooring drag; schedule net swaps/washes alongside regular dive inspections of shackles, ropes, and seams.'
+        ],
+        exerciseAr: 'راجع جدول تبديل الشباك في حاسبة الأقفاص وقارن أثر التيار الهادئ (0.15 م/ث) مع التيار المتوسط (0.45 م/ث).',
+        exerciseEn: 'Compare net-swap intervals inside the calculator for calm (0.15 m/s) vs moderate (0.45 m/s) currents.'
+      },
     ],
     quiz: [
       {
@@ -2230,6 +2270,24 @@ export const COURSES_PART_1: IconCourse[] = [
         correctIndex: 0,
         explanationAr: 'كلما زادت الملوحة والحرارة قلت قدرة الماء على حمل الأكسجين، مما يجعل نظافة الشباك والتهوية أساسية لبقاء القاروص.',
         explanationEn: 'Salinity plus warmth shrinks water oxygen capacity, requiring clean nets and higher DO floors.',
+      },
+      {
+        questionAr: 'ما الفائدة الهندسية الأساسية من تركيب أنبوب ثقل سفلي (Sinker Tube) في الأقفاص البحرية HDPE؟',
+        questionEn: 'What is the main engineering benefit of fitting a bottom sinker tube to a floating HDPE cage net?',
+        optionsAr: ['الحفاظ على حجم وشكل الشبكة ومنع انكماشها أمام التيار البحري', 'زيادة ملوحة الماء داخل القفص', 'إيقاف حاجة السمك للأكسجين'],
+        optionsEn: ['Preserves net geometry and rearing volume against current deformation', 'Increases water salinity', 'Eliminates fish oxygen needs'],
+        correctIndex: 0,
+        explanationAr: 'تيار البحر القوي قد يدفع الشباك غير المثقّلة بشكل صحيح فيقلص حجمها الفعّال ويزيد كثافة وإجهاد الأسماك.',
+        explanationEn: 'Strong currents deform poorly weighted nets, sharply shrinking effective volume and crowding fish.',
+      },
+      {
+        questionAr: 'ما أبرز خطر مباشر لتراكم الحشف الحيوي (الطحالب والبارنكلز) على شباك الأقفاص البحرية؟',
+        questionEn: 'What is the primary operational risk of heavy biofouling on marine rearing nets?',
+        optionsAr: ['انسداد تبادل المياه وانخفاض الأكسجين المذاب ومضاعفة الشد على المراسي', 'رفع نقاوة الماء دائماً', 'منع الأسماك من النمو الزائد بشكل مفيد'],
+        optionsEn: ['Blocks water exchange, drops DO, and massively spikes drag load on moorings', 'Improves water purity', 'Safely slows harvest'],
+        correctIndex: 0,
+        explanationAr: 'الحشف يخنق القفص من الأكسجين ويُحمّل حبال ومراسي الإرساء أوزاناً وقوى سحب عالية أثناء العواصف.',
+        explanationEn: 'Biofouling suffocates the cage while dramatically multiplying hydrodynamic drag on mooring lines and anchors.',
       },
     ],
   },

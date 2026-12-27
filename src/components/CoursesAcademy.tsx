@@ -48,6 +48,7 @@ import {
   unlockReferencesWithCode,
 } from '../utils/referencesAccess';
 import { AmmoniaRiskCalculator } from './AmmoniaRiskCalculator';
+import { SeaCageCalculator } from './SeaCageCalculator';
 
 interface CoursesAcademyProps {
   lang: Language;
@@ -1038,6 +1039,10 @@ export const CoursesAcademy: React.FC<CoursesAcademyProps> = ({
 
           {['tilapia', 'carp', 'mullet', 'catfish_clarias', 'pikeperch_trout', 'aquaponics'].includes(activeCourse.iconId) && (
             <AmmoniaRiskCalculator lang={lang} />
+          )}
+
+          {['seabass', 'mariculture'].includes(activeCourse.iconId) && (
+            <SeaCageCalculator lang={lang} />
           )}
 
           {/* Authoritative References — Permission-Gated */}
